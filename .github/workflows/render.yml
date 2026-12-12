@@ -1,0 +1,101 @@
+# Rendu d'un film Thin Section sur un serveur GitHub (Chrome disponible, sans GPU).
+# Lancement manuel : onglet Actions > "Render film" > Run workflow.
+name: Render film
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "demo:<style> (démo lemo-opuscar) ou chemin d'un film du repo (ex. films/No.003-milk)"
+        required: true
+        default: "demo:marker-paper"
+      t0:
+        description: "Début en secondes (démo uniquement)"
+        default: "0"
+      t1:
+        description: "Fin en secondes (démo uniquement)"
+        default: "12"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LEMO_COMMIT: 439b98af08b04400f8fd8a8dd19cd773c0c96532
+      LIB: ${{ github.workspace }}/lemo-opuscar
+      LEMO_ANGLE: swiftshader
+      WORKERS: "2"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ffmpeg 7 (binaire statique)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ffmpeg"
+          curl -sSfL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
+          echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/ffmpeg/ffmpeg" -version | head -1
+
+      - name: lemo-opuscar (version figée)
+        run: |
+          git clone --filter=blob:none https://github.com/lemomo-ai/lemo-opuscar.git "$LIB"
+          git -C "$LIB" checkout --quiet "$LEMO_COMMIT"
+
+      - name: Cache des modèles et banques de sons
+        uses: actions/cache@v4
+        with:
+          path: |
+            lemo-opuscar/core/tts/kokoro-v1.0.onnx
+            lemo-opuscar/core/tts/voices-v1.0.bin
+            lemo-opuscar/core/assets/polyhaven
+            lemo-opuscar/core/audio/instruments
+          key: lemo-assets-${{ env.LEMO_COMMIT }}
+
+      - name: Dépendances (npm, Chromium, Python voix + musique)
+        working-directory: lemo-opuscar
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          node node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+          python -m venv .venv
+          .venv/bin/python -m pip install --quiet -r requirements.txt -r requirements-voice.txt -r requirements-music.txt
+          [ -f core/tts/kokoro-v1.0.onnx ] || sh tools/fetch.sh voice
+          [ -d core/assets/polyhaven ] || sh tools/fetch.sh hdri
+
+      - name: Rendu
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          T="${{ inputs.target }}"
+          START=$(date +%s)
+          case "$T" in
+            demo:*)
+              S="${T#demo:}"
+              sh "$LIB/styles/$S/demo/build.sh" "${{ inputs.t0 }}" "${{ inputs.t1 }}" "$GITHUB_WORKSPACE/out/$S-test.mp4"
+              ;;
+            *)
+              [ -f "$GITHUB_WORKSPACE/$T/build.sh" ] || { echo "pas de build.sh dans $T"; exit 1; }
+              sh "$GITHUB_WORKSPACE/$T/build.sh"
+              find "$GITHUB_WORKSPACE/$T" -name '*.mp4' -newer "$GITHUB_WORKSPACE/$T/build.sh" -exec cp {} "$GITHUB_WORKSPACE/out/" \;
+              ;;
+          esac
+          echo "Durée du rendu : $(( ($(date +%s) - START) / 60 )) min" | tee "$GITHUB_WORKSPACE/out/duree.txt"
+          ls -la "$GITHUB_WORKSPACE/out"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rendu-${{ github.run_number }}
+          path: out/
+          retention-days: 14
