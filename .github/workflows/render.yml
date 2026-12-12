@@ -63,7 +63,7 @@ jobs:
             lemo-opuscar/core/tts/voices-v1.0.bin
             lemo-opuscar/core/assets/polyhaven
             lemo-opuscar/core/audio/instruments
-          key: lemo-assets-${{ env.LEMO_COMMIT }}
+          key: lemo-assets-v2-${{ env.LEMO_COMMIT }}
 
       - name: Dépendances (npm, Chromium, Python voix + musique)
         working-directory: lemo-opuscar
@@ -73,7 +73,7 @@ jobs:
           python -m venv .venv
           .venv/bin/python -m pip install --quiet -r requirements.txt -r requirements-voice.txt -r requirements-music.txt
           [ -f core/tts/kokoro-v1.0.onnx ] || sh tools/fetch.sh voice
-          [ -d core/assets/polyhaven ] || sh tools/fetch.sh hdri
+          [ -f core/assets/polyhaven/photo_studio_loft_hall_2k.hdr ] || sh tools/fetch.sh hdri
 
       - name: Rendu
         env:
