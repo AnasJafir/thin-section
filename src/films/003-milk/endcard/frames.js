@@ -245,12 +245,12 @@ async function frameSlide() {
     const x = (px + .5 - TW / 2) / k, y = (TH / 2 - py - .5) / k, f = Math.hypot(x / B0, y / A0), mx = x * 1000, my = y * 1000;
     // the gland in transmitted light: lobules of alveoli (round sacs, a ring of pink cells round a pale lumen holding milk), parted by bands of connective tissue
     const wx = mx + .5 * (fbm(mx * .4 + 3, my * .4, 3) - .5), wy = my + .5 * (fbm(mx * .4, my * .4 + 8, 3) - .5);
-    const sep = wall(wx * .32, wy * .32), [a1, a2] = wor(wx * 2.1, wy * 2.1), ring = 1 - sst(.08, .26, a2 - a1), m = fbm(mx * 3 + 5, my * 3, 3);
-    const nuc = ring * sst(.62, .78, vn(wx * 9, wy * 9)), sec = (1 - ring) * sst(.55, .9, fbm(wx * 4.5, wy * 4.5 + 2, 3)), edge = sst(.88, 1, f);
-    let T = [.97, .93, .9].map((v, i) => mix(v, [.95, .82, .86][i], sec * .6));                            // lumen: milk, faintly pink where it has set
-    T = T.map((v, i) => mix(v, [.82, .42, .64][i] * (.85 + .2 * m), ring));                                  // the cells
-    T = T.map((v, i) => mix(v, [.36, .2, .52][i], nuc * .85));                                                // their nuclei
-    T = T.map((v, i) => mix(v, [.96, .74, .8][i] * (.88 + .16 * vn(wx * 1.2, wy * 7)), sep * .9));           // connective tissue
+    const sep = wall(wx * .13, wy * .13) ** 3, [a1, a2] = wor(wx * .45, wy * .45), ring = 1 - sst(.12, .42, a2 - a1), m = fbm(mx * 1.5 + 5, my * 1.5, 3);
+    const nuc = ring * sst(.6, .74, vn(wx * 3.4, wy * 3.4)), sec = (1 - ring) * sst(.5, .85, fbm(wx * 1.4, wy * 1.4 + 2, 3)), edge = sst(.88, 1, f);
+    let T = [.96, .9, .9].map((v, i) => mix(v, [.93, .74, .82][i], sec * .7));                            // lumen: milk, faintly pink where it has set
+    T = T.map((v, i) => mix(v, [.74, .3, .54][i] * (.85 + .2 * m), ring));                                  // the cells
+    T = T.map((v, i) => mix(v, [.3, .14, .46][i], nuc * .9));                                                // their nuclei
+    T = T.map((v, i) => mix(v, [.9, .56, .66][i] * (.88 + .16 * vn(wx * .6, wy * 3)), sep * .95));           // connective tissue
     T = T.map(v => v * (1 - .3 * edge));
     const A = T.map((v, i) => mix(v, [.9, .78, .76][i], .45) * (.9 + .1 * m));
     const o = (py * TW + px) * 4;

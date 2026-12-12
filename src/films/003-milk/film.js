@@ -325,7 +325,7 @@ const gm = SCN.gm = grp(scene, [0, YS.gm, 0]); floorAt(YS.gm, 0, 3);
   mesh(mergeGeometries(blades[0]), phys({ color: '#4c7a2a', rough: .45, cc: .35, ccr: .3, sheen: .3 }), gm, [-.058, 0, 0]);
   mesh(mergeGeometries(blades[1]), phys({ color: '#6b8f34', rough: .5, cc: .3, ccr: .3, sheen: .3 }), gm, [-.058, 0, 0]);
   mesh(lumps(26, .007, [.026, .004, .026], 3), phys({ color: '#4a3626', rough: .92 }), gm, [-.058, .004, 0]);
-  const glass = mesh(shell([[.031, .0], [.034, .12]], .0022, 96), phys({ color: '#ffffff', rough: .04, cc: 1, ccr: .02, opacity: .2 }), gm, [.052, 0, 0]);
+  const glass = mesh(shell([[.031, .0], [.034, .12]], .0022, 96), phys({ color: '#ffffff', rough: .04, cc: 1, ccr: .02, opacity: .2 }), gm, [.052, 0, 0]); glass.material.depthWrite = true;
   glass.material.depthWrite = false; glass.renderOrder = 2; glass.castShadow = false;
   mesh(cylY(.0305, 0, .006, 64), phys({ color: '#ffffff', rough: .05, cc: 1, opacity: .3 }), gm, [.052, 0, 0]).renderOrder = 2;
   mesh(lathe([[0, .006], [.0292, .006], [.0315, .092], [.0305, .0935], [0, .0935]], 96), phys({ color: '#f4f1e9', rough: .28, sheen: .5, cc: .5, ccr: .2, emis: '#151412' }), gm, [.052, 0, 0]);
@@ -493,7 +493,7 @@ const NM = 26, avMilk = inst(new THREE.SphereGeometry(.016, 14, 10), { color: '#
 const R = (t, a, b) => ss(seg(t, a, b));
 // shots: keys are [t, x, y, d, elevation, azimuth, ox, oy]; between two shots the camera travels to the next subject
 const SH = [
-  { S: .25, aper: 55, k: [[0, .0, YS.gm + .072, .78, 7, 24, 0, -230], [3.05, .0, YS.gm + .072, .72, 7, 18, 0, -230]] },
+  { S: .25, aper: 35, k: [[0, .0, YS.gm + .072, .78, 7, 24, 0, -230], [3.05, .0, YS.gm + .072, .72, 7, 18, 0, -230]] },
   { S: 1.5, k: [[3.65, .2, YS.st + .7, 8.2, 9, 18, 0, -40], [6.6, .2, YS.st + .68, 7.4, 8, 10, 0, -40], [7.4, -.2, YS.st + .62, 4.6, 7, 6, 0, -40], [11.1, -.2, YS.st + .62, 4.3, 7, 2, 0, -40]] },
   { S: 1.6, aper: 160, k: [[11.75, 0, YS.mc, 3.2, 4, 12, 0, -40], [17.2, 0, YS.mc, 2.7, 4, 4, 0, -40], [18.4, .1, YS.mc - .05, 3.0, 3, 22, 0, -40], [22.6, .1, YS.mc - .05, 2.8, 3, 26, 0, -40]] },
   { S: 1.5, k: [[23.1, .32, YS.st + .9, 5.6, 8, 14, 0, -40], [28.3, .32, YS.st + .9, 5.2, 8, 8, 0, -40], [29.2, .42, YS.st + .62, 3.3, 9, 10, 0, -40], [33.2, .42, YS.st + .62, 3.0, 9, 4, 0, -40], [34.0, .75, YS.st + .36, 3.8, 12, 6, 0, -40], [38.4, .75, YS.st + .36, 3.5, 12, 2, 0, -40]] },
@@ -501,7 +501,7 @@ const SH = [
   { S: .9, k: [[43.0, 0, YS.ud + .62, 3.1, 6, 16, 0, -40], [44.3, 0, YS.ud + .6, 2.8, 5, 6, 0, -40], [48.6, 0, YS.ud + .6, 2.6, 5, 2, 0, -40]] },
   { S: .8, aper: 200, k: [[49.1, 0, YS.av + .9, 2.6, 6, 14, 0, -40], [54.9, 0, YS.av + .92, 2.0, 6, 6, 0, -40], [55.7, 0, YS.av + .92, 1.95, 6, 6, 0, -40], [58.6, 0, YS.av + .92, 1.8, 6, 2, 0, -40]] },
   { S: .6, k: [[59.1, .14, YS.ud + .43, 1.4, 3, 8, 0, -40], [61.9, .14, YS.ud + .41, 1.25, 3, 4, 0, -40]] },
-  { S: .25, aper: 55, k: [[62.5, .0, YS.gm + .07, .8, 8, 26, 0, -40], [68.75, .0, YS.gm + .07, .72, 8, 18, 0, -40]] },
+  { S: .25, aper: 35, k: [[62.5, .0, YS.gm + .07, .8, 8, 26, 0, -40], [68.75, .0, YS.gm + .07, .72, 8, 18, 0, -40]] },
 ];
 function camAt(t) {
   let A, B, u, S, aper = 300;
