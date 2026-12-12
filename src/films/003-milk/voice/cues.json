@@ -1,0 +1,83 @@
+{
+ "total": 68.12,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 3.019,
+   "text": "How does a cow turn grass into milk?"
+  },
+  {
+   "id": "n02",
+   "t0": 3.619,
+   "t1": 6.713,
+   "text": "It starts in one stomach with four chambers."
+  },
+  {
+   "id": "n03",
+   "t0": 7.213,
+   "t1": 11.002,
+   "text": "The first, the rumen, holds about a hundred litres."
+  },
+  {
+   "id": "n04",
+   "t0": 11.502,
+   "t1": 17.254,
+   "text": "Microbes live in it. They break down the fibre the cow can't digest on its own."
+  },
+  {
+   "id": "n05",
+   "t0": 17.854,
+   "t1": 22.441,
+   "text": "Their acids feed the cow: up to seventy percent of its energy."
+  },
+  {
+   "id": "n06",
+   "t0": 23.041,
+   "t1": 28.215,
+   "text": "Then the cow brings the grass back up and chews it again, eight hours a day."
+  },
+  {
+   "id": "n07",
+   "t0": 28.815,
+   "t1": 33.021,
+   "text": "The reticulum sorts it. The omasum squeezes out the water."
+  },
+  {
+   "id": "n08",
+   "t0": 33.621,
+   "t1": 38.27,
+   "text": "Only the fourth chamber digests with acid, like our own stomach."
+  },
+  {
+   "id": "n09",
+   "t0": 38.97,
+   "t1": 42.238,
+   "text": "What the cow digests passes into the blood."
+  },
+  {
+   "id": "n10",
+   "t0": 42.838,
+   "t1": 48.307,
+   "text": "For every litre of milk, about five hundred litres of blood flow through the udder."
+  },
+  {
+   "id": "n11",
+   "t0": 48.907,
+   "t1": 55.031,
+   "text": "Inside are tiny sacs, the alveoli. Their cells build milk from what the blood carries."
+  },
+  {
+   "id": "n12",
+   "t0": 55.631,
+   "t1": 61.311,
+   "text": "At milking, a hormone makes the sacs squeeze, and the milk runs down to the teat."
+  },
+  {
+   "id": "n13",
+   "t0": 62.311,
+   "t1": 67.515,
+   "text": "That's how a cow turns grass into milk: microbes first, then the udder."
+  }
+ ]
+}

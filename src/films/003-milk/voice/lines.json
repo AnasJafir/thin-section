@@ -1,0 +1,105 @@
+[
+ {
+  "id": "n01",
+  "text": "How does a cow turn grass into milk?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "It starts in one stomach with four chambers.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n03",
+  "text": "The first, the rumen, holds about a hundred litres.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n04",
+  "text": "Microbes live in it. They break down the fibre the cow can't digest on its own.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n05",
+  "text": "Their acids feed the cow: up to seventy percent of its energy.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n06",
+  "text": "Then the cow brings the grass back up and chews it again, eight hours a day.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n07",
+  "text": "The reticulum sorts it. The omasum squeezes out the water.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n08",
+  "text": "Only the fourth chamber digests with acid, like our own stomach.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n09",
+  "text": "What the cow digests passes into the blood.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n10",
+  "text": "For every litre of milk, about five hundred litres of blood flow through the udder.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n11",
+  "text": "Inside are tiny sacs, the alveoli. Their cells build milk from what the blood carries.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n12",
+  "text": "At milking, a hormone makes the sacs squeeze, and the milk runs down to the teat.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n13",
+  "text": "That's how a cow turns grass into milk: microbes first, then the udder.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 1.0
+ }
+]

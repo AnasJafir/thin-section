@@ -1,0 +1,110 @@
+# Images fixes d'un film Thin Section (contrôle de la mise en scène) + événements son + vérification de la voix.
+# Lancement manuel : onglet Actions > "Stills" > Run workflow. Les images vont sur la branche diag.
+name: Stills
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "dossier d'un film du repo (ex. src/films/003-milk)"
+        required: true
+        default: "src/films/003-milk"
+      times:
+        description: "instants en secondes, séparés par des espaces"
+        default: "1 6 10 15 20 26 31 36 41 46 53 57 60 65"
+      q:
+        description: "qualité (pr, ss)"
+        default: "pr=1&ss=1"
+      extra:
+        description: "asr (vérifier la voix) et/ou events (événements son), séparés par des espaces"
+        default: "events"
+
+permissions:
+  contents: write   # pour déposer les fichiers de contrôle (diag/) sur la branche diag
+
+concurrency:
+  group: stills-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEMO_COMMIT: 439b98af08b04400f8fd8a8dd19cd773c0c96532
+      LIB: ${{ github.workspace }}/lemo-opuscar
+      LEMO_ANGLE: swiftshader
+      WORKERS: "2"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ffmpeg 7 (binaire statique)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ffmpeg"
+          curl -sSfL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
+          echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/ffmpeg/ffmpeg" -version | head -1
+
+      - name: lemo-opuscar (version figée)
+        run: |
+          git clone --filter=blob:none https://github.com/lemomo-ai/lemo-opuscar.git "$LIB"
+          git -C "$LIB" checkout --quiet "$LEMO_COMMIT"
+
+      - name: Cache des modèles et banques de sons
+        uses: actions/cache@v4
+        with:
+          path: |
+            lemo-opuscar/core/tts/kokoro-v1.0.onnx
+            lemo-opuscar/core/tts/voices-v1.0.bin
+            lemo-opuscar/core/assets/polyhaven
+            lemo-opuscar/core/audio/instruments
+          key: lemo-assets-v2-${{ env.LEMO_COMMIT }}
+
+      - name: Dépendances (npm, Chromium, Python voix + musique)
+        working-directory: lemo-opuscar
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          node node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+          python -m venv .venv
+          .venv/bin/python -m pip install --quiet -r requirements.txt -r requirements-voice.txt -r requirements-music.txt
+          [ -f core/tts/kokoro-v1.0.onnx ] || sh tools/fetch.sh voice
+          [ -f core/assets/polyhaven/photo_studio_loft_hall_2k.hdr ] || sh tools/fetch.sh hdri
+
+      - name: Images fixes
+        env:
+          T: ${{ inputs.target }}
+          TIMES: ${{ inputs.times }}
+          QQ: ${{ inputs.q }}
+          X: ${{ inputs.extra }}
+        run: |
+          D="$RUNNER_TEMP/diag/stills-${{ github.run_number }}"; mkdir -p "$D"
+          F="$GITHUB_WORKSPACE/$T"; cd "$LIB"
+          START=$(date +%s)
+          node core/render/still.mjs "$F" $TIMES --size 1080x1920 --q "$QQ" --out "$RUNNER_TEMP/st" 2>&1 | tee "$D/log.txt"
+          echo "Durée : $(( $(date +%s) - START )) s" | tee -a "$D/log.txt"
+          for f in "$RUNNER_TEMP"/st/*.jpg; do ffmpeg -loglevel error -y -i "$f" -vf scale=720:1280 -q:v 4 "$D/$(basename "$f")"; done
+          case " $X " in *" events "*) node core/render/events.mjs "$F" --size 1080x1920 2>&1 | tail -3 | tee -a "$D/log.txt"; cp "$F/events.json" "$D/" || true;; esac
+          case " $X " in *" asr "*)
+            .venv/bin/python core/tts/tts.py "$F/voice/lines.json" "$RUNNER_TEMP/wav" > /dev/null
+            .venv/bin/python -m pip install --quiet faster-whisper || true
+            .venv/bin/python core/tts/asr_check.py "$F/voice/lines.json" "$RUNNER_TEMP/wav" --lang en > "$D/asr.txt" 2>&1 || true;;
+          esac
+          ls -la "$D"
+          echo "D=$D" >> "$GITHUB_ENV"
+
+      - name: Dépôt sur la branche diag
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin diag 2>/dev/null && git checkout -B diag FETCH_HEAD || git checkout --orphan diag
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p diag && cp -r "$D" diag/
+          git add diag && git commit -qm "Images fixes ${{ github.run_number }}" && git push -q origin diag
