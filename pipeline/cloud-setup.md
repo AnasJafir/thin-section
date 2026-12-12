@@ -1,0 +1,17 @@
+# Rendu dans le cloud (session Claude, Linux, sans GPU)
+
+Constaté le 12 déc. 2026 sur la machine cloud : 4 cœurs, 15 Go de RAM, pas de GPU, Node 22, Python 3.13, ffmpeg 6.1.
+
+À installer à chaque session (la machine est recréée) :
+1. lemo-opuscar à la version de `LEMO_VERSION` (`git clone` puis `git checkout`).
+2. `setup.sh deps` : paquets npm (playwright-core, three), Chromium headless, `.venv` Python (numpy, scipy, soundfile, soxr, pillow, fonttools).
+3. `setup.sh deps voice` : kokoro-onnx, faster-whisper, av (~0,55 Go + Whisper ~145 Mo).
+4. `setup.sh deps music` : numba (~140 Mo) ; `tools/fetch.sh` pour le modèle Kokoro, les HDRI et les banques de sons (jusqu'à ~1,4 Go).
+5. ffmpeg 7+ en binaire statique (la 6.1 de la machine est trop ancienne selon le README de lemo-opuscar).
+
+Variables : `LEMO_ANGLE=swiftshader` (WebGL logiciel, sinon images noires sans GPU).
+Aucune clé API n'est nécessaire (voix et musique locales). Les styles marqués ✦ (image IA via Codex) ne sont pas utilisés.
+
+Licences : films libres d'usage commercial ; voix Kokoro Apache 2.0 ; banques Salamander (CC BY 3.0) et MuldjordKit (CC BY 4.0) à créditer (`CREDITS` généré). Éviter edge-tts pour les films monétisés.
+
+Rendu attendu plus lent qu'un PC avec GPU : à mesurer sur le premier film test.

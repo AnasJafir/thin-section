@@ -1,0 +1,13 @@
+# Jamais de médias lourds dans git : ils vont dans Google Drive
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+frames/
+render/
+out/
+node_modules/
+.venv/
+.env
