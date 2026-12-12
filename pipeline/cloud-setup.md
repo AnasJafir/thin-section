@@ -19,3 +19,10 @@ Rendu attendu plus lent qu'un PC avec GPU : à mesurer sur le premier film test.
 ## État au 12 déc. 2026 (session Claude Duet)
 - Installé : paquets npm (playwright-core, three), `.venv` Python (core, voice, music), modèle Kokoro, HDRI, ffmpeg récent via le paquet PyPI imageio-ffmpeg.
 - **Bloqué : le navigateur Chromium.** Le téléchargement des navigateurs Playwright est coupé dans cet environnement, et aucun navigateur n'y est préinstallé. Sans lui, pas de rendu d'images. Les films No.001 et No.002 avaient été rendus dans une conversation claude.ai, dont l'environnement le permettait.
+
+## Rendu sur GitHub Actions : mesures du 12 déc. 2026
+- Serveur standard d'un repo privé : 2 processeurs, 7 Go, pas de GPU (SwiftShader).
+- No.002, extrait 30–33 s (torréfacteur), qualité finale `pr=1.25&ss=1.25` : 72 images en 1 162 s, soit **16 s par image** (run 4).
+- Film complet No.002 = 1 560 + 168 images ≈ 7 h 45 de calcul. Une tâche GitHub est limitée à 6 h : il faut découper le film en plusieurs tâches parallèles puis les assembler.
+- Son : `mix_002.py` tourne sans navigateur (quelques secondes). Le mix refait est propre : aucun clic, aucune coupure, −13,6 LUFS sur l'extrait.
+- `pipeline/excerpt.sh` rend un extrait ; `pipeline/diag.sh` dépose une planche d'images et des mesures du son sur la branche `diag` (les artefacts ne sont pas lisibles depuis la session Claude).
