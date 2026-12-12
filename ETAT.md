@@ -2,7 +2,7 @@
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
 Dernière mise à jour : 12 déc. 2026, 03h20 (heure du Maroc).
-Repo de travail : **AnasJafir/thin-section** (public). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
+Repo de travail : **AnasJafir/thin-section** (historique propre ; à passer en public par Jafir). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
 | Film | État | Où |
@@ -15,12 +15,12 @@ Repo de travail : **AnasJafir/thin-section** (public). L'ancien repo `thinsectio
 - Rien en ce moment.
 
 ## Ce qui bloque ou attend
-- Repo public depuis le 12 déc. (accord de Jafir) : minutes d'Actions gratuites sans limite sur les serveurs standards. Historique nettoyé (plus d'e-mail personnel). Pour les dépôts par le site GitHub, Jafir peut cocher « Keep my email addresses private » dans ses réglages e-mail GitHub.
+- Passage en public : Jafir a dit oui (12 déc.), mais la session Claude Duet ne peut pas changer les réglages d'un repo. Jafir le fait lui-même (Settings > General > Danger Zone > Change visibility > Public). Une fois public : minutes d'Actions gratuites sans limite sur les serveurs standards. Historique nettoyé (plus d'e-mail personnel). Pour les dépôts par le site GitHub, Jafir peut cocher « Keep my email addresses private » dans ses réglages e-mail GitHub.
 - Rendu complet pas encore automatisé : un film = environ 7 h 45 de calcul sur 2 processeurs, au-delà de la limite de 6 h par tâche GitHub. Il faut découper le rendu en plusieurs tâches parallèles, puis une tâche d'assemblage.
 - La session Claude Duet ne peut pas installer Chromium ni télécharger les artefacts GitHub : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`.
 
 ## Prochaine action
-1. Relancer un extrait sur le repo public pour mesurer la vitesse des serveurs publics (4 processeurs annoncés).
+1. Une fois `thin-section` public, relancer un extrait pour mesurer la vitesse des serveurs publics (4 processeurs annoncés).
 2. Écrire le rendu complet découpé (`render.yml` : une matrice de tâches avec `pipeline/render_range.mjs --start`, puis l'assemblage avec `assemble.sh`).
 3. Produire le No.003 (lait) en partant d'une copie de `src/films/002-chocolate/`.
 
