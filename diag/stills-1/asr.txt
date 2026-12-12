@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+OK   n01 | How does a cow turn grass into milk? → How does a cow turn grass into milk? 
+OK   n02 | It starts in one stomach with four chambers. → It starts in one stomach with four chambers. 
+DIFF n03 | The first, the rumen, holds about a hundred litres. → The first, the rumen, holds about 100 litres. 
+DIFF n04 | Microbes live in it. They break down the fibre the cow can't digest on its own. → Microbes live in it. They break down the fiber the cow can't digest on its own. 
+DIFF n05 | Their acids feed the cow: up to seventy percent of its energy. → Their acids feed the cow up to 70% of its energy. 
+DIFF n06 | Then the cow brings the grass back up and chews it again, eight hours a day. → Then the cow brings the grass back up and choose it again 8 hours a day. 
+DIFF n07 | The reticulum sorts it. The omasum squeezes out the water. → The reticulum sorts it. The omasom squeezes out the water. 
+OK   n08 | Only the fourth chamber digests with acid, like our own stomach. → Only the fourth chamber digests with acid, like our own stomach. 
+OK   n09 | What the cow digests passes into the blood. → What the cow digests passes into the blood. 
+DIFF n10 | For every litre of milk, about five hundred litres of blood flow through the udder. → For every liter of milk, about 500 liters of blood flow through the udder. 
+DIFF n11 | Inside are tiny sacs, the alveoli. Their cells build milk from what the blood carries. → Inside are tiny sacks, the alveoli, their cells build milk from what the blood carries. 
+OK   n12 | At milking, a hormone makes the sacs squeeze, and the milk runs down to the teat. → At milking, a hormone makes the sacs squeeze and the milk runs down to the teat. 
+DIFF n13 | That's how a cow turns grass into milk: microbes first, then the udder. → That's how a cow turns grass into milk, microbes first, then the other. 
+mismatches: 8 (lang=en, model=base.en)
