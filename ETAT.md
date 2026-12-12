@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 12 déc. 2026, 19h00 (heure du Maroc).
+Dernière mise à jour : 12 déc. 2026, 20h05 (heure du Maroc).
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -26,12 +26,13 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Défauts vus sur le rendu : le verre de lait est flou dans le plan d'ouverture et le retour final (mise au point) ; l'étiquette « Muscle cells » est peu lisible sur les alvéoles. Jafir a accepté le flou cette fois (12 déc., 18h49) : « ne le répète pas la prochaine fois ». D'où le contrôle de netteté obligatoire avant tout rendu complet (`WORKFLOW.md`, étape 4).
 
 ## Ce qui bloque ou attend
+- Drive : le connecteur refuse les fichiers de plus de ~7 Mo (testé le 12 déc.). La vidéo finale reste dans la release GitHub du film ; Jafir la dépose dans Drive s'il veut.
 - Metricool : le compte est gratuit, donc pas de mode « envoyer en révision ». Les posts sont créés en **brouillons** ; Jafir les relit et les passe en programmé dans Metricool.
 - La session Claude Duet ne peut pas installer Chromium : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si (workflow « Publier une release »).
 
 ## Prochaine action
 1. Jafir : ouvrir Metricool, relire les 4 brouillons du No.003 (dim. 13 déc., 17h00), les passer en programmé. Les brouillons ne partent pas tout seuls.
-2. Si tout est bon : Jafir donne son feu vert pour l'automatisation complète (tâche tous les 2 jours). Rien n'est lancé avant.
+2. Automatisation : Jafir a donné son feu vert le 12 déc. (19h48). Le runbook d'une exécution est `AUTOMATION.md` ; la tâche planifiée est créée depuis le chat principal de Claude Duet. Il manque les ids des playlists YouTube The body, The Earth et Field to table (Animals = `PLO5hOz7CFI2Q`).
 3. Prochain film (No.004 carie) : contrôle de netteté avant le rendu complet.
 
 ## Comment reprendre
@@ -39,6 +40,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Images test d'un film : « Stills » (`target`, `times` en secondes) ; résultat dans `diag/stills-N/`.
 - Extrait : GitHub > Actions > « Render film » > Run workflow, avec `target` = `src/films/002-chocolate`, `t0`/`t1` en secondes (ou `t1` = `fin` pour le film complet, encore limité par les 6 h).
   En ligne de commande : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/render.yml/dispatches -f ref=main -f 'inputs[target]=src/films/002-chocolate' -f 'inputs[t0]=30' -f 'inputs[t1]=33'`
+- Produire un film de bout en bout (session automatique) : suivre `AUTOMATION.md`.
 - Vidéo à une adresse publique : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/release.yml/dispatches -f ref=main -f 'inputs[run_id]=<run>' -f 'inputs[artifact]=film-1' -f 'inputs[tag]=ts-00X' -f 'inputs[title]=Thin Section No. 00X'` ; lien : `https://github.com/AnasJafir/thin-section/releases/download/ts-00X/<slug>.mp4`.
 - Lire le résultat sans télécharger la vidéo : branche `diag`, dossier `diag/run-N/` (planche d'images, spectre, volume, clics, durées).
 - Rendu sur le PC de Jafir : voir `src/LISEZ-MOI-SOURCES.md` (lemo-opuscar commit `439b98a`, `LEMO_ANGLE=swiftshader`, `sh src/films/00X-sujet/build.sh`).

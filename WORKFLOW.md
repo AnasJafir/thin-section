@@ -45,4 +45,5 @@ Objectif : un film tous les 1 à 2 jours (60 à 90 s, vertical 1080×1920), plus
 - `analytics/` : relevés J+1, J+3, J+7 (impressions, vues, interactions) via Metricool.
 
 ## Automatisation (cible)
+Runbook détaillé pour une session automatique : `AUTOMATION.md`.
 Une tâche planifiée tous les 2 jours lance une session cloud qui : choisit le sujet (1), écrit (2), génère la voix (3), rend (4), écrit les légendes (5), dépose dans Drive (6) et prépare les posts Metricool « à valider » (7). Rien n'est publié sans validation tant que Jafir n'a pas décidé autrement.
