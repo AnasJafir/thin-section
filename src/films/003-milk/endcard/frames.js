@@ -1,4 +1,4 @@
-// Thin Section No. 001 — the end card: the olive's thin section on its slide (6.5 s). ?s= picks the stain.
+// Thin Section No. 003 — the end card: a thin section of udder tissue (mammary gland) on its slide (7 s). ?s= picks the stain (animal for this film).
 // The slice between two cuts, on a glass slide, lit from behind; the two halves it came from stand behind it.
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
@@ -218,7 +218,7 @@ function setCam(tgt, d, el, az, fov = 26, ox = 0, oy = 0, aper = 300, maxCoc = 1
 
 // ───────── the signature shot: the slice between two cuts, on a glass slide, lit from behind ─────────
 async function frameSlide() {
-  const A0 = .0139, B0 = .0087, R = B0, YC = .08;                   // a fresh cacao bean in its coat of pulp, life size: half length, half width (m)
+  const A0 = .0128, B0 = .0084, R = B0, YC = .08;                   // a small block of udder tissue, life size: half length, half width (m)
   const prof = a => [Math.cos(a) * B0, Math.sin(a) * A0];
   // the outline of the bean in its flat plane
   const N = 90, OUT = [];
@@ -238,22 +238,21 @@ async function frameSlide() {
     return 1 - sst(.02, .16, Math.sqrt(f2) - Math.sqrt(f1)); };
   const mix = (a, b, t) => a + (b - a) * t, sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const enc = v => Math.round(255 * Math.pow(Math.min(1, Math.max(0, v)), 1 / 2.2));
+  const wor = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y); let f1 = 9, f2 = 9;                       // Worley distances F1, F2
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const d = (xi + i + .15 + .7 * hsh(xi + i, yi + j) - x) ** 2 + (yi + j + .15 + .7 * hsh(yi + j + 17.3, xi + i + 4.1) - y) ** 2; if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) f2 = d; }
+    return [Math.sqrt(f1), Math.sqrt(f2)]; };
   for (let py = 0; py < TH; py++) for (let px = 0; px < TW; px++) {
     const x = (px + .5 - TW / 2) / k, y = (TH / 2 - py - .5) / k, f = Math.hypot(x / B0, y / A0), mx = x * 1000, my = y * 1000;
-    const fk = Math.hypot(x / (B0 - .0017), y / (A0 - .0019)) + .03 * (fbm(Math.atan2(y, x) * 4 + 3, 1.3, 3) - .5);                 // 1 on the seed coat
-    let T, A;
-    if (fk >= 1) {                                                   // the pulp: clear, a little cloudy, darker against the seed coat
-      const m = fbm(mx * .9 + 2, my * .9, 4), edge = sst(.9, 1, f), coat = 1 - sst(1, 1.07, fk);
-      T = [.98, .93, .8].map(v => v * (.7 + .3 * m) * (1 - .25 * edge) * (1 - .6 * coat));
-      A = [.93, .91, .86].map(v => v * (.9 + .12 * m) * (1 - .3 * coat));
-    } else {                                                         // the seed: two folded purple cotyledons, pale seams where the folds meet
-      const wx = mx + 1.7 * (fbm(mx * .5 + 9, my * .5, 3) - .5), wy = my + 1.7 * (fbm(mx * .5, my * .5 + 4, 3) - .5);
-      const seam = Math.max(1 - sst(0, .2, Math.abs(Math.sin(wy * 1.25 + 1.3 * Math.sin(wx * .85)))), 1 - sst(0, .24, Math.abs(wx)));
-      const m = fbm(mx * 1.4 + 5, my * 1.4, 4), rim = sst(.9, 1, fk), rad = 1 - sst(0, 1, Math.hypot(x / .0015, (y + A0 * .6) / .0026));
-      const b = (.62 + .3 * m) * (1 - .35 * rim);
-      T = [mix(.74, 1, seam) * b, mix(.24, .8, seam) * b, mix(.6, .9, seam) * b].map((v, i) => mix(v, [.95, .85, .7][i], rad * .8));
-      A = [mix(.5, .86, seam), mix(.3, .76, seam), mix(.47, .8, seam)].map((v, i) => mix(v * (.85 + .2 * m) * (1 - .25 * rim), [.9, .84, .7][i], rad * .8));
-    }
+    // the gland in transmitted light: lobules of alveoli (round sacs, a ring of pink cells round a pale lumen holding milk), parted by bands of connective tissue
+    const wx = mx + .5 * (fbm(mx * .4 + 3, my * .4, 3) - .5), wy = my + .5 * (fbm(mx * .4, my * .4 + 8, 3) - .5);
+    const sep = wall(wx * .32, wy * .32), [a1, a2] = wor(wx * 2.1, wy * 2.1), ring = 1 - sst(.08, .26, a2 - a1), m = fbm(mx * 3 + 5, my * 3, 3);
+    const nuc = ring * sst(.62, .78, vn(wx * 9, wy * 9)), sec = (1 - ring) * sst(.55, .9, fbm(wx * 4.5, wy * 4.5 + 2, 3)), edge = sst(.88, 1, f);
+    let T = [.97, .93, .9].map((v, i) => mix(v, [.95, .82, .86][i], sec * .6));                            // lumen: milk, faintly pink where it has set
+    T = T.map((v, i) => mix(v, [.82, .42, .64][i] * (.85 + .2 * m), ring));                                  // the cells
+    T = T.map((v, i) => mix(v, [.36, .2, .52][i], nuc * .85));                                                // their nuclei
+    T = T.map((v, i) => mix(v, [.96, .74, .8][i] * (.88 + .16 * vn(wx * 1.2, wy * 7)), sep * .9));           // connective tissue
+    T = T.map(v => v * (1 - .3 * edge));
+    const A = T.map((v, i) => mix(v, [.9, .78, .76][i], .45) * (.9 + .1 * m));
     const o = (py * TW + px) * 4;
     iT.data[o] = enc(T[0]); iT.data[o + 1] = enc(T[1]); iT.data[o + 2] = enc(T[2]); iT.data[o + 3] = 255;
     iR.data[o] = enc(A[0]); iR.data[o + 1] = enc(A[1]); iR.data[o + 2] = enc(A[2]); iR.data[o + 3] = 255;
@@ -279,10 +278,10 @@ async function frameSlide() {
   await Promise.all(['600 118px "Newsreader"', 'italic 400 60px "Newsreader"', '500 40px "IBM Plex Mono"'].map(f => document.fonts.load(f)));
   const lc = document.createElement('canvas'); lc.width = 640; lc.height = 480; const lg = lc.getContext('2d');
   lg.fillStyle = '#ece6d8'; lg.fillRect(0, 0, 640, 480); lg.fillStyle = STAIN; lg.fillRect(0, 0, 640, 30);
-  lg.fillStyle = '#17181a'; lg.font = '500 40px "IBM Plex Mono"'; lg.fillText('TS–002', 36, 104); lg.textAlign = 'right'; lg.fillText('L.S.', 604, 104); lg.textAlign = 'left';
-  lg.font = '600 124px "Newsreader"'; lg.fillText('Cacao', 30, 236);
-  lg.font = 'italic 400 60px "Newsreader"'; lg.fillText('Theobroma cacao', 36, 312);
-  lg.fillStyle = 'rgba(23,24,26,.72)'; lg.font = '500 29px "IBM Plex Mono"'; lg.fillText('SEED, LONGITUDINAL SECTION', 36, 388); lg.fillText('FIELD TO TABLE', 36, 432);
+  lg.fillStyle = '#17181a'; lg.font = '500 40px "IBM Plex Mono"'; lg.fillText('TS–003', 36, 104); lg.textAlign = 'right'; lg.fillText('T.S.', 604, 104); lg.textAlign = 'left';
+  lg.font = '600 124px "Newsreader"'; lg.fillText('Udder', 30, 236);
+  lg.font = 'italic 400 60px "Newsreader"'; lg.fillText('Bos taurus', 36, 312);
+  lg.fillStyle = 'rgba(23,24,26,.72)'; lg.font = '500 29px "IBM Plex Mono"'; lg.fillText('MAMMARY GLAND, SECTION', 36, 388); lg.fillText('ANIMALS', 36, 432);
   const lt = new THREE.CanvasTexture(lc); lt.colorSpace = THREE.SRGBColorSpace; lt.anisotropy = 8;
   const lb = new THREE.Mesh(new THREE.PlaneGeometry(23.6 * mm, 17.7 * mm), new THREE.MeshStandardMaterial({ map: lt, roughness: .92, emissive: '#ffffff', emissiveMap: lt, emissiveIntensity: .2 }));
   lb.position.set(0, -27.6 * mm, .57 * mm); lb.renderOrder = 3; sl.add(lb);
@@ -292,7 +291,7 @@ async function frameSlide() {
   const hgeo = new THREE.LatheGeometry(pts, 96, Math.PI / 2, Math.PI); hgeo.scale(1, 1, .62); hgeo.computeVertexNormals();
   const half = (pos, rot) => {
     const h = grp(scene, pos); h.rotation.set(...rot);
-    mesh(hgeo, phys({ color: '#f1ede2', rough: .22, cc: 1, ccr: .12 }), h);
+    mesh(hgeo, phys({ color: '#dcae9e', rough: .4, cc: .5, ccr: .2, sheen: .4 }), h);
     const f = new THREE.Mesh(fixUV(new THREE.ShapeGeometry(shape)), new THREE.MeshPhysicalMaterial({ map: texR, roughness: .46, clearcoat: .75, clearcoatRoughness: .2 }));
     f.position.z = .00002; f.castShadow = f.receiveShadow = true; h.add(f); return h;
   };
@@ -304,7 +303,7 @@ async function frameSlide() {
   const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; scene.background = bt;
   const ss = u => u * u * (3 - 2 * u), seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), eo = u => 1 - Math.pow(1 - u, 3);
   const TGT = new THREE.Vector3(0, YC, 0);
-  const end = div('end', `${WM}<div class="tl">The natural world, cut open.</div><div class="hd">@thinsectionfilms</div>`), src = div('src', `<b>No. 002</b>&nbsp;·&nbsp;Sources in the caption`);
+  const end = div('end', `${WM}<div class="tl">The natural world, cut open.</div><div class="hd">@thinsectionfilms</div>`), src = div('src', `<b>No. 003</b>&nbsp;·&nbsp;Sources in the caption`);
   const capEl = div('cap', '', { bottom: 'auto', top: '262px' });
   const cover = div('', '', { position: 'absolute', left: 0, top: 0, width: '1080px', height: '1920px', background: '#0B0C0E' });
   const caps = CAPS.filter(c => c.t0 >= EDIT).map(c => ({ ...c, t0: c.t0 - EDIT, t1: c.t1 - EDIT }));

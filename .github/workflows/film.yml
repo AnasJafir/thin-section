@@ -1,0 +1,193 @@
+# Rendu complet d'un film Thin Section, découpé en tâches parallèles (une tâche GitHub est limitée à 6 h).
+# Lancement manuel : onglet Actions > "Film complet" > Run workflow.
+# Résultat : l'artefact "film-<run>" (vidéo finale, sous-titres, couverture) sur la page du run,
+# et les contrôles (planche, son, volume, couverture réduite) sur la branche diag, dossier diag/film-<run>/.
+name: Film complet
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "dossier du film (ex. src/films/003-milk)"
+        required: true
+        default: "src/films/003-milk"
+      slug:
+        description: "nom du fichier final, sans .mp4"
+        default: "thin-section-003-milk"
+      frames:
+        description: "images du film sans la carte de fin (durée EDIT × 24)"
+        default: "1650"
+
+permissions:
+  contents: write
+
+env:
+  LEMO_COMMIT: 439b98af08b04400f8fd8a8dd19cd773c0c96532
+  LEMO_ANGLE: swiftshader
+
+jobs:
+  picture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, end]
+    env:
+      LIB: ${{ github.workspace }}/lemo-opuscar
+      WORKERS: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ffmpeg 7 (binaire statique)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ffmpeg"
+          curl -sSfL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
+          echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/ffmpeg/ffmpeg" -version | head -1
+
+      - name: lemo-opuscar (version figée)
+        run: |
+          git clone --filter=blob:none https://github.com/lemomo-ai/lemo-opuscar.git "$LIB"
+          git -C "$LIB" checkout --quiet "$LEMO_COMMIT"
+
+      - name: Cache des modèles et banques de sons
+        uses: actions/cache@v4
+        with:
+          path: |
+            lemo-opuscar/core/tts/kokoro-v1.0.onnx
+            lemo-opuscar/core/tts/voices-v1.0.bin
+            lemo-opuscar/core/assets/polyhaven
+            lemo-opuscar/core/audio/instruments
+          key: lemo-assets-v2-${{ env.LEMO_COMMIT }}
+
+      - name: Dépendances (npm, Chromium, Python voix + musique)
+        working-directory: lemo-opuscar
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          node node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+          python -m venv .venv
+          .venv/bin/python -m pip install --quiet -r requirements.txt -r requirements-voice.txt -r requirements-music.txt
+          [ -f core/tts/kokoro-v1.0.onnx ] || sh tools/fetch.sh voice
+          [ -f core/assets/polyhaven/photo_studio_loft_hall_2k.hdr ] || sh tools/fetch.sh hdri
+
+      - name: Images (tranche ${{ matrix.part }})
+        env:
+          T: ${{ inputs.target }}
+          FR: ${{ inputs.frames }}
+          P: ${{ matrix.part }}
+        run: |
+          F="$GITHUB_WORKSPACE/$T"; OUT="$RUNNER_TEMP/pieces"; mkdir -p "$OUT"; cd "$LIB"
+          if [ "$P" = end ]; then
+            node "$GITHUB_WORKSPACE/pipeline/render_range.mjs" "$F/endcard" "$OUT" --name end --frames 168 --fps 24 --workers $WORKERS --size 1080x1920 --q 'pr=1.5&ss=1.5'
+          else
+            A=$(( P * 210 )); B=$(( (P + 1) * 210 )); [ $B -gt $FR ] && B=$FR
+            if [ $A -lt $FR ]; then node "$GITHUB_WORKSPACE/pipeline/render_range.mjs" "$F" "$OUT" --name film --start $A --frames $B --fps 24 --workers $WORKERS --size 1080x1920 --q 'pr=1.25&ss=1.25'; fi
+          fi
+          rm -f "$OUT"/*.part.mp4; ls "$OUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pieces-${{ matrix.part }}
+          path: ${{ runner.temp }}/pieces/
+          retention-days: 3
+          if-no-files-found: ignore
+
+  assemble:
+    needs: picture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LIB: ${{ github.workspace }}/lemo-opuscar
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ffmpeg 7 (binaire statique)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ffmpeg"
+          curl -sSfL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
+          echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/ffmpeg/ffmpeg" -version | head -1
+
+      - name: lemo-opuscar (version figée)
+        run: |
+          git clone --filter=blob:none https://github.com/lemomo-ai/lemo-opuscar.git "$LIB"
+          git -C "$LIB" checkout --quiet "$LEMO_COMMIT"
+
+      - name: Cache des modèles et banques de sons
+        uses: actions/cache@v4
+        with:
+          path: |
+            lemo-opuscar/core/tts/kokoro-v1.0.onnx
+            lemo-opuscar/core/tts/voices-v1.0.bin
+            lemo-opuscar/core/assets/polyhaven
+            lemo-opuscar/core/audio/instruments
+          key: lemo-assets-v2-${{ env.LEMO_COMMIT }}
+
+      - name: Dépendances (npm, Chromium, Python voix + musique)
+        working-directory: lemo-opuscar
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          node node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+          python -m venv .venv
+          .venv/bin/python -m pip install --quiet -r requirements.txt -r requirements-voice.txt -r requirements-music.txt
+          [ -f core/tts/kokoro-v1.0.onnx ] || sh tools/fetch.sh voice
+          [ -f core/assets/polyhaven/photo_studio_loft_hall_2k.hdr ] || sh tools/fetch.sh hdri
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pieces-*
+          merge-multiple: true
+          path: ${{ github.workspace }}/${{ inputs.target }}/out/pieces
+
+      - name: Son, sous-titres, assemblage
+        env:
+          T: ${{ inputs.target }}
+          SLUG: ${{ inputs.slug }}
+        run: |
+          F="$GITHUB_WORKSPACE/$T"; cd "$LIB"
+          ls "$F/out/pieces" | wc -l
+          node core/render/events.mjs "$F" --size 1080x1920
+          .venv/bin/python "$F"/mix_0*.py
+          .venv/bin/python core/render/srt.py "$F/out/cues.json" "$F/$(echo "$SLUG" | cut -d- -f1-3).en.srt"
+          sh "$F/assemble.sh"
+          ffmpeg -loglevel error -y -ss 1.8 -i "$F/$SLUG.mp4" -frames:v 1 -q:v 2 "$F/TS-$(echo "$SLUG" | cut -d- -f3)-cover.jpg"
+          D="$RUNNER_TEMP/diag/film-${{ github.run_number }}"; mkdir -p "$D"
+          PY="$LIB/.venv/bin/python" sh "$GITHUB_WORKSPACE/pipeline/diag.sh" "$F/$SLUG.mp4" "$D"
+          ffmpeg -loglevel error -y -i "$F"/TS-*-cover.jpg -vf scale=540:960 -q:v 4 "$D/couverture.jpg"
+          cp "$F"/*.en.srt "$F/events.json" "$D/"
+          ls -la "$F/$SLUG.mp4" | tee "$D/taille.txt"
+          mkdir -p "$RUNNER_TEMP/livrable"; cp "$F/$SLUG.mp4" "$F"/*.en.srt "$F"/TS-*-cover.jpg "$RUNNER_TEMP/livrable/"
+          echo "D=$D" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ github.run_number }}
+          path: ${{ runner.temp }}/livrable/
+          retention-days: 30
+
+      - name: Dépôt des contrôles sur la branche diag
+        if: always()
+        run: |
+          [ -n "$D" ] || exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin diag 2>/dev/null && git checkout -B diag FETCH_HEAD || git checkout --orphan diag
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p diag && cp -r "$D" diag/
+          git add diag && git commit -qm "Film complet ${{ github.run_number }}" && git push -q origin diag

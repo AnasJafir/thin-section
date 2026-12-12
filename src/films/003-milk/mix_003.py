@@ -1,8 +1,8 @@
-"""Sound for Thin Section No. 002 — Where does chocolate get its taste? (72 s)
-George's narration (voice/narration.wav) over a quiet score on a 96 bpm grid and the foley of each step, all on the film's clock.
+"""Sound for Thin Section No. 003 — How does a cow turn grass into milk? (75.75 s)
+George's narration (voice/narration.wav) over a quiet score in F, 27 bars of film, and the foley of each step, all on the film's clock.
 
 Reads events.json (window.EV exported by events.mjs). Writes out/mix.wav, out/bed.wav and out/cues.json.
-usage:  LIB=<library> <LIB>/.venv/bin/python mix_002.py
+usage:  LIB=<library> <LIB>/.venv/bin/python mix_003.py
 """
 import json, os, sys
 import numpy as np, soundfile as sf
@@ -16,7 +16,7 @@ D = json.load(open(os.path.join(HERE, 'events.json')))
 EDIT = float(D['dur']); EV = D['ev']; END = 7.0; FULL = EDIT + END      # the film, then the end card
 N = int((FULL + .5) * SR)
 rng = np.random.default_rng(12)
-BPM = 96; BEAT = 60 / BPM; BAR = 4 * BEAT                    # 26 bars of film, then the end card
+BAR = EDIT / 27; BEAT = BAR / 4; BPM = 60 / BEAT              # 27 bars of film (≈94 bpm), then the end card
 bar = lambda m, b=1: (m - 1) * BAR + (b - 1) * BEAT
 def thin(evs, gap):
     out, last = [], -9
@@ -24,26 +24,26 @@ def thin(evs, gap):
         if e['t'] - last >= gap: out.append(e); last = e['t']
     return out
 _ev = lambda k: [e for e in EV if e['type'] == k]
-GAP = {'roll': .16, 'crack': .14}
+GAP = {'roll': .16, 'crack': .14, 'tick': .1}
 ev = lambda k: thin(_ev(k), GAP[k]) if k in GAP else _ev(k)
 
 # ───────────────── score: one colour per step of the process ─────────────────
-CH = [['D3', 'F3', 'A3', 'C4', 'E4'], ['Bb2', 'F3', 'A3', 'D4'], ['G2', 'F3', 'Bb3', 'D4'], ['A2', 'E3', 'G3', 'D4']]   # Dm9 | Bbmaj7 | Gm7 | Asus4
-CHB = [['D3', 'F3', 'A3', 'C4', 'E4'], ['Bb2', 'F3', 'A3', 'D4'], ['G2', 'F3', 'Bb3', 'D4'], ['A2', 'E3', 'G3', 'C#4']]
+CH = [['F3', 'A3', 'C4', 'E4', 'G4'], ['D3', 'F3', 'A3', 'C4'], ['Bb2', 'F3', 'A3', 'D4'], ['C3', 'F3', 'G3', 'Bb3']]   # Fmaj9 | Dm7 | Bbmaj7 | C7sus4
+CHB = [['F3', 'A3', 'C4', 'E4', 'G4'], ['D3', 'F3', 'A3', 'C4'], ['Bb2', 'F3', 'A3', 'D4'], ['C3', 'E3', 'G3', 'Bb3']]
 up = lambda p, k: S.name(S.midi(p) + k)
 low = lambda p: up(p, -12) if S.midi(p) > 45 else p
 sc = []
 def n(t, inst, p, d, v, pan=0., **kw): sc.append(dict(t=t, inst=inst, pitch=p, dur=d, vel=v, pan=pan, **kw))
-# the pod (5 bars), fermentation (5), drying (1), the roaster (3), the winnower (4), the grinder (2), the conche (3), tempering (3)
-STY = ['air'] * 5 + ['slow'] * 5 + ['still'] + ['walk'] * 3 + ['spin'] * 4 + ['drone'] * 2 + ['slow'] * 3 + ['still'] * 3
+# grass (1 bar), the stomach (3), the microbes (5), cud and the other chambers (6), the blood (2), the udder (2), the alveoli (4), the teat (1), back to the glass (3)
+STY = ['air'] + ['slow'] * 3 + ['air'] * 5 + ['walk'] * 6 + ['drone'] * 2 + ['slow'] * 2 + ['air'] * 4 + ['still'] + ['still'] * 3
 assert len(STY) == round(EDIT / BAR), (len(STY), EDIT / BAR)
 prev = None
 for m, sty in enumerate(STY, 1):
-    ch = (CHB if m >= 19 else CH)[(m - 1) % 4]; t0 = bar(m); first = sty != prev; prev = sty
+    ch = (CHB if m >= 20 else CH)[(m - 1) % 4]; t0 = bar(m); first = sty != prev; prev = sty
     vib = [p for p in ch[1:] if S.midi(p) >= S.midi('F3')]
     if sty == 'air':                                          # airy vibraphone + glockenspiel
         for i, p in enumerate(vib): n(t0 + i * .06, 'vibraphone', up(p, 12) if S.midi(p) < 60 else p, BAR * .9, .3, -.3 + .2 * i)
-        mel = [(0, 'A5', .42), (2, 'D6', .36), (3, 'C6', .3)] if m % 2 else [(0, 'F5', .38), (2, 'A5', .34)]
+        mel = [(0, 'C6', .42), (2, 'F6', .36), (3, 'E6', .3)] if m % 2 else [(0, 'A5', .38), (2, 'C6', .34)]
         for b, p, v in mel: n(t0 + b * BEAT, 'glockenspiel', p, 1.6, v, .25)
     elif sty == 'walk':                                       # bass + marimba
         n(t0, 'cellos_pizz', low(ch[0]), .5, .68, -.1); n(t0 + 2 * BEAT, 'cellos_pizz', low(ch[0]), .5, .52, -.1)
@@ -55,9 +55,9 @@ for m, sty in enumerate(STY, 1):
         n(t0, 'cellos_pizz', low(ch[0]), 1.0, .6, -.15); n(t0 + 2 * BEAT, 'cellos_pizz', ch[1], 1.0, .42, .1)
         for i, p in enumerate(ch[1:]): n(t0 + BEAT * .5 + i * .14, 'harp', up(p, 12), 2.0, .36, .35 - .15 * i)
     elif sty == 'drone':                                      # low drone + bowed vibraphone
-        n(t0, 'cellos', 'D2' if m % 2 else 'A2', BAR * .98, .5, 0, attack=.4)
-        n(t0, 'vibraphone_bowed', 'A4' if m % 2 else 'F4', BAR * .9, .3, .2, attack=.5)
-        for i in range(8): n(t0 + i * .5 * BEAT, 'marimba', ['D4', 'A4', 'F4', 'A4'][i % 4], .25, .22, -.2)
+        n(t0, 'cellos', 'F2' if m % 2 else 'C3', BAR * .98, .5, 0, attack=.4)
+        n(t0, 'vibraphone_bowed', 'C5' if m % 2 else 'A4', BAR * .9, .3, .2, attack=.5)
+        for i in range(8): n(t0 + i * .5 * BEAT, 'marimba', ['F4', 'C5', 'A4', 'C5'][i % 4], .25, .22, -.2)
     elif sty == 'spin':                                       # vibraphone + marimba
         n(t0, 'cellos_pizz', low(ch[0]), .6, .58, -.1)
         for i, p in enumerate(vib): n(t0 + i * .05, 'vibraphone', up(p, 12) if S.midi(p) < 60 else p, BAR * .8, .28, -.2 + .15 * i)
@@ -67,12 +67,12 @@ for m, sty in enumerate(STY, 1):
         if m < len(STY): n(t0 + BEAT * 2, 'glockenspiel', up(ch[2], 24), 1.4, .3, .2)
 # the end card. Sonic logo: two glass taps (the two cuts), then a fifth on the vibraphone as the light comes on behind the slide
 LOGO = EDIT + .92
-for i, p in enumerate(['D3', 'A3', 'D4', 'E4', 'A4']): n(LOGO + i * .07, 'harp', up(p, 12), 3.2, .4, .3 - .15 * i)
-n(LOGO, 'vibraphone', 'D5', 4.5, .42, -.15); n(LOGO + .03, 'vibraphone', 'A5', 4.5, .36, .15)
-n(LOGO, 'cellos', 'D2', 4.6, .4, 0, attack=.5)
+for i, p in enumerate(['F3', 'C4', 'F4', 'G4', 'C5']): n(LOGO + i * .07, 'harp', up(p, 12), 3.2, .4, .3 - .15 * i)
+n(LOGO, 'vibraphone', 'F5', 4.5, .42, -.15); n(LOGO + .03, 'vibraphone', 'C6', 4.5, .36, .15)
+n(LOGO, 'cellos', 'F2', 4.6, .4, 0, attack=.5)
 WM = EDIT + END - 1.28                                                                                    # the wordmark
-for i, p in enumerate(['D4', 'A4', 'D5']): n(WM + i * .08, 'harp', p, 2.4, .46, .2 - .2 * i)
-n(WM + .08, 'glockenspiel', 'A6', 2.5, .46, 0); n(WM + .1, 'vibraphone', 'D5', 2.0, .4, 0)
+for i, p in enumerate(['F4', 'C5', 'F5']): n(WM + i * .08, 'harp', p, 2.4, .46, .2 - .2 * i)
+n(WM + .08, 'glockenspiel', 'C7', 2.5, .46, 0); n(WM + .1, 'vibraphone', 'F5', 2.0, .4, 0)
 mus = S.render(sc, dur=N / SR, master=False)
 mus = S.room(mus, size=.45, mix=.18)
 mus = mus[:N]
@@ -137,6 +137,14 @@ for po in _ev('pour'):
         add(fx, plopf(.35, 250 + 120 * rng.random(), 520 + 200 * rng.random()), po['t'] + i / 7 + .03 * rng.random(), .5, .3)
     bed(po['t'], po['t1'], 300, 1500, .04, fade=.3)
 for e in _ev('snap'): add(fx, knock(420, 1., ring=(2100, 3900)), e['t'], .5); add(fx, wood(.9), e['t'] + .004, .5)
+for e in ev('tick'):                                                     # acids into the wall, milk droplets forming: small wet clicks
+    add(fx, plopf(.5 * e.get('v', 1), 900 + 500 * rng.random(), 1800 + 600 * rng.random()), e['t'], .4, e.get('pan', 0))
+def beatf(v):                                                             # a soft heartbeat, felt more than heard
+    d = .3; tt = t_(d); x = np.sin(2 * np.pi * 52 * tt) * np.exp(-tt / .07) + .4 * np.sin(2 * np.pi * 95 * tt) * np.exp(-tt / .03)
+    return lp(x, 300)[:len(tt)] / (np.abs(x).max() + 1e-9) * v
+for e in _ev('beat'): add(fx, beatf(e.get('v', 1)), e['t'], .7)
+for e in _ev('squeeze'):                                                  # the muscle cells close round the sacs
+    add(fx, swish(1.1, 300, 900, .8), e['t'], .4); add(fx, thump(.6), e['t'] + .05, .5)
 for e in ev('label'):
     d = .05; tt = t_(d); x = np.sin(2 * np.pi * 2600 * tt) * np.exp(-tt / .008); add(fx, x, e['t'], .05)
 # the end card: two glass taps, a soft rise as the light comes on
@@ -146,7 +154,7 @@ def tap(f, v):
 add(fx, tap(2350, .8), EDIT + .5, .34, -.2); add(fx, tap(2640, .8), EDIT + .68, .34, .2)
 add(fx, whoosh(1.4, .5), EDIT + .5, .26)
 tt = np.arange(N) / SR
-fx_gate = np.clip((EDIT - .25 - tt) / .3, 0, 1) + (tt > EDIT + .3)      # the mill goes quiet under the dip before the end card
+fx_gate = np.clip((EDIT - .25 - tt) / .3, 0, 1) + (tt > EDIT + .3)      # the foley goes quiet under the dip before the end card
 fx_room = np.stack([rt, rt], 1)[:N]
 fx = (fx - fx_room) * np.clip(fx_gate, 0, 1)[:, None] + fx_room
 

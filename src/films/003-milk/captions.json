@@ -1,106 +1,90 @@
 {
- "no": "002",
- "name": "Chocolate",
- "series": "Field to table",
- "video": "thin-section-002-chocolate.mp4",
- "srt": "thin-section-002.en.srt",
- "cover": "TS-002-cover.jpg",
- "keyword": "how chocolate is made (environ 75 000 recherches YouTube par mois, vidIQ, 8 déc. 2026)",
+ "no": "003",
+ "name": "Milk",
+ "series": "Animals",
+ "video": "thin-section-003-milk.mp4",
+ "srt": "thin-section-003.en.srt",
+ "cover": "TS-003-cover.jpg",
+ "keyword": "how is milk made (volume de recherche non vérifié : vidIQ pas consulté cette nuit)",
  "secondary": [
-  "cacao",
-  "cocoa butter",
-  "dark chocolate",
-  "bean to bar"
+  "how do cows make milk",
+  "cow stomach",
+  "rumen",
+  "four stomachs"
  ],
- "title": "How chocolate is made: from a bitter bean to a bar",
+ "title": "How is milk made? How a cow turns grass into milk",
  "title_alt": [
-  "Where does chocolate get its taste? How chocolate is made",
-  "How chocolate is made, step by step, in 3D"
+  "How does a cow turn grass into milk?",
+  "Inside a cow's stomach and udder, in 3D"
  ],
  "tags": [
-  "chocolate",
-  "how chocolate is made",
-  "cacao",
-  "cocoa beans",
-  "cocoa butter",
-  "dark chocolate",
-  "bean to bar",
-  "food science",
+  "milk",
+  "how is milk made",
+  "how do cows make milk",
+  "cow stomach",
+  "rumen",
+  "ruminant",
+  "four stomachs",
+  "dairy",
+  "biology",
   "3D animation"
  ],
  "hashtags": {
   "youtube": [
-   "#chocolate",
-   "#howchocolateismade",
-   "#foodscience"
+   "#milk",
+   "#howismilkmade",
+   "#biology"
   ],
   "instagram": [
-   "#chocolate",
-   "#cacao",
-   "#howchocolateismade",
-   "#foodscience",
+   "#milk",
+   "#cow",
+   "#howismilkmade",
+   "#biology",
    "#3danimation"
   ],
   "tiktok": [
-   "#chocolate",
-   "#howchocolateismade",
-   "#cacao",
-   "#foodscience",
+   "#milk",
+   "#howismilkmade",
+   "#cow",
+   "#biology",
    "#3danimation"
   ],
   "facebook": [
-   "#chocolate",
-   "#howchocolateismade",
-   "#foodscience"
+   "#milk",
+   "#howismilkmade",
+   "#biology"
   ]
  },
- "youtube": "How chocolate is made, from the cacao pod to the bar. A fresh cacao bean is bitter and astringent. The taste of chocolate is built in two steps: fermentation on the farm, then roasting.\n\nA cacao pod holds 20 to 60 beans in sweet white pulp. The beans ferment in that pulp for five to seven days, in heaps covered with leaves or in wooden boxes. The heap heats itself up to 50 °C. The heat and the acids kill the seed, and the compounds that roasting will turn into flavour form inside it. The pulp turns liquid and drains away.\n\nThe beans dry in the sun, from about 55% water down to 7.5%. They are roasted at 105 to 150 °C for 20 to 30 minutes, which brings out the taste and loosens the shell. A winnower cracks the beans and blows the shells away. What is left is the nib, about 53% cocoa butter.\n\nGrinding breaks the cell walls and frees the butter, so the nibs turn into a thick liquid, the cocoa liquor. Sugar goes in. The mix is refined to about 25 microns and conched, stirred warm, for four hours to three days. Last comes tempering: the chocolate is heated to 45 °C, cooled to about 27 °C and warmed again to 31 °C. That leaves the cocoa butter in Form V, the one crystal form of six that gives a bar its gloss and its snap.\n\nThe machines are simplified models, and the steps that take days or hours pass in seconds here. The real times and temperatures are the ones written on screen.",
- "instagram": "Where does chocolate get its taste? A fresh cacao bean is bitter. The taste is built in two steps.\n\nHere is how chocolate is made, step by step.\n1. A cacao pod holds 20 to 60 beans in sweet white pulp.\n2. The beans ferment in that pulp for five to seven days. The heap heats itself up to 50 °C, and the first building blocks of flavour form inside the seed.\n3. They dry in the sun, from about 55% water down to 7.5%.\n4. Roasting, at 105 to 150 °C, brings out the taste of chocolate and loosens the shell.\n5. A winnower cracks the beans and blows the shells away. The nib that is left is about 53% cocoa butter.\n6. Grinding turns the nibs into a thick liquid.\n7. Sugar goes in. The mix is ground finer and stirred warm for four hours to three days.\n8. Tempering (45 °C, then 27 °C, then 31 °C) sets the cocoa butter in the one crystal form that shines and snaps.\n\nThe machines are simplified models. The real times and temperatures are the ones written on screen.",
- "tiktok": "How chocolate is made. Where does chocolate get its taste? A fresh cacao bean is bitter. The taste is built in two steps: fermentation, then roasting.\n\nThe beans ferment in their pulp for five to seven days, and the heap heats itself up to 50 °C. They dry in the sun and are roasted at 105 to 150 °C. A winnower cracks them and blows the shells away. The nib that is left is about half cocoa butter. Grinding turns it into a thick liquid. Sugar goes in, and the mix is stirred warm for hours or days. Tempering then sets the butter in the one crystal form that shines and snaps.",
- "facebook": "Where does chocolate get its taste? A fresh cacao bean is bitter.\n\nThis is how chocolate is made: the taste is built twice, once in the fermenting heap and once in the roaster.",
+ "youtube": "How is milk made? A cow eats grass, but it can't digest most of it on its own. Microbes do that first, and the udder does the rest.\n\nA cow has one stomach with four chambers. The first, the rumen, holds about a hundred litres. Bacteria, protozoa and fungi live in it and break down the plant fibre. The acids they make give the cow 50 to 70% of its energy. The cow brings the grass back up and chews it again, the cud, for about eight hours a day. The reticulum, with its honeycomb wall, sorts what goes on. The omasum squeezes out water. Only the fourth chamber, the abomasum, digests with acid and enzymes, like our own stomach.\n\nWhat is digested passes into the blood. For every litre of milk, about 500 litres of blood flow through the udder. Inside are tiny sacs, the alveoli, each lined with one layer of cells that build milk from what the blood brings. At milking, the hormone oxytocin makes the muscle cells around each sac contract, and the milk runs down to the teat.\n\nThe stomach and the udder are simplified models, and the microbes and cells are shown much larger than life. The figures are the ones written on screen.",
+ "instagram": "How does a cow turn grass into milk? It can't digest the fibre in grass on its own.\n\nHere is the whole trip, step by step.\n1. One stomach, four chambers. The first, the rumen, holds about 100 litres.\n2. Microbes in the rumen break down the plant fibre.\n3. Their acids give the cow up to 70% of its energy.\n4. The cow brings the grass back up and chews it again, about 8 hours a day.\n5. The reticulum sorts it, the omasum squeezes out the water.\n6. Only the fourth chamber digests with acid, like our stomach.\n7. About 500 litres of blood flow through the udder for every litre of milk.\n8. Cells lining tiny sacs, the alveoli, build the milk from what the blood brings.\n9. At milking, oxytocin makes the sacs squeeze and the milk runs down to the teat.\n\nThe stomach and udder are simplified models. Microbes and cells are shown much larger than life.",
+ "tiktok": "How is milk made? A cow can't digest the fibre in grass on its own. Microbes in its stomach do it first.\n\nThe rumen, the first of four chambers, holds about 100 litres. Its microbes break down the fibre, and their acids give the cow up to 70% of its energy. The cow chews the grass a second time, about 8 hours a day. Then the blood takes the nutrients to the udder: about 500 litres of blood for each litre of milk. Cells in tiny sacs build the milk, and at milking a hormone squeezes it out.",
+ "facebook": "How does a cow turn grass into milk? It can't digest the fibre in grass on its own.\n\nMicrobes in a 100-litre stomach chamber do that first. Then about 500 litres of blood flow through the udder for each litre of milk.",
  "sources": [
   {
-   "what": "The pod and its 20 to 60 beans",
-   "ref": "Britannica, \"cocoa bean\"",
-   "url": "https://www.britannica.com/topic/cocoa-bean"
+   "what": "One stomach with four chambers; microbes digest the fibre",
+   "ref": "Washington State University, \"Myth: cattle have four stomachs\"",
+   "url": "https://ansci.wsu.edu/2022/08/02/myth-cattle-have-four-stomachs/"
   },
   {
-   "what": "Unfermented beans are bitter and astringent",
-   "ref": "Schwan & Fleet (eds), Cocoa and Coffee Fermentations",
-   "url": "https://www.taylorfrancis.com/books/9780429062926/chapters/10.1201/b17536-9"
+   "what": "Rumen size, 50 to 70% of energy from the acids, time spent chewing cud, what each chamber does",
+   "ref": "University of Minnesota Extension, \"The ruminant digestive system\"",
+   "url": "https://extension.umn.edu/dairy-nutrition/ruminant-digestive-system"
   },
   {
-   "what": "Fermentation time, roasting, winnowing, nibs, refining, conching, tempering",
-   "ref": "IFT, \"How Dark Chocolate Is Processed\"",
-   "url": "https://www.ift.org/food-technology-magazine/how-dark-chocolate-is-processed"
+   "what": "500 litres of blood per litre of milk, the udder and the teat",
+   "ref": "FAO, \"Milk and milk production\"",
+   "url": "https://www.fao.org/3/t1265e/t1280e03.htm"
   },
   {
-   "what": "Up to 50 °C, the seed dies, flavour precursors form",
-   "ref": "Schwan & Wheals, 2004",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/15462126/"
-  },
-  {
-   "what": "Drying from 55% to 7.5% water, flavour developed in two parts",
-   "ref": "ICCO, \"Processing Cocoa\"",
-   "url": "https://www.icco.org/processing-cocoa/"
-  },
-  {
-   "what": "What roasting and grinding do",
-   "ref": "Britannica, \"cocoa\"",
-   "url": "https://www.britannica.com/topic/cocoa-food/Fermentation"
-  },
-  {
-   "what": "Six crystal forms, only Form V gives gloss and snap",
-   "ref": "AIP, Inside Science",
-   "url": "https://www.aip.org/inside-science/an-easier-way-to-temper-chocolate"
+   "what": "The alveoli, how the cells make milk, oxytocin and let-down",
+   "ref": "Goff et al., Dairy Science and Technology eBook, \"Milk biosynthesis\"",
+   "url": "https://books.lib.uoguelph.ca/dairyscienceandtechnologyebook/chapter/milk-biosynthesis/"
   }
  ],
  "sources_short": [
-  "Britannica",
-  "IFT, \"How Dark Chocolate Is Processed\"",
-  "ICCO, \"Processing Cocoa\"",
-  "Schwan & Wheals 2004 (PubMed 15462126)",
-  "Schwan & Fleet, Cocoa and Coffee Fermentations",
-  "AIP Inside Science"
+  "Washington State University",
+  "University of Minnesota Extension",
+  "FAO, \"Milk and milk production\"",
+  "Goff et al., Dairy Science and Technology eBook"
  ]
 }

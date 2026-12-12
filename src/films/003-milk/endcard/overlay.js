@@ -1,7 +1,7 @@
 // Thin Section — the on-screen text layer shared by every film (components are styled in brand.css).
 const Q = new URLSearchParams(location.search), W = 1080;
 export const STAINS = { field: '#F2B441', body: '#EE6C8A', animal: '#35BFA9', earth: '#8C8CFF' };   // one stain per series
-export const STAIN = STAINS[Q.get('s') || 'field'];
+export const STAIN = STAINS[Q.get('s') || 'animal'];
 document.documentElement.style.setProperty('--stain', STAIN);
 const ov = document.getElementById('ov'), svg = document.getElementById('lines');
 export const div = (cls, html, css = {}) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; Object.assign(d.style, css); ov.appendChild(d); return d; };
