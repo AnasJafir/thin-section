@@ -1,15 +1,15 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 12 déc. 2026, 06h15 (heure du Maroc).
-Repo de travail : **AnasJafir/thin-section** (historique propre ; à passer en public par Jafir). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
+Dernière mise à jour : 12 déc. 2026, 19h00 (heure du Maroc).
+Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
 | Film | État | Où |
 |---|---|---|
 | No.001 huile d'olive | Publié le 9 déc. (à la main) | Drive `published/TS-001-olive-oil/`, sources `src/films/001-olive-oil/` |
 | No.002 chocolat | Publié le 11 déc. à 17h (Metricool) | Drive `pending/TS-002-chocolate/` (à déplacer dans `published/` par Jafir), sources `src/films/002-chocolate/` |
-| No.003 lait | Rendu le 12 déc. (v1.0, 75,75 s, −14 LUFS) ; à valider par Jafir, **rien publié ni programmé** | Vidéo : artefact « film-1 » du run 48926064650 (GitHub, 30 jours) ; textes, .srt, aperçus : Drive `pending/TS-003-milk/` ; sources `src/films/003-milk/` |
+| No.003 lait | Rendu le 12 déc. ; flou du verre accepté par Jafir. **4 brouillons Metricool** pour le dim. 13 déc. à 17h00 (Casablanca), à relire et passer en programmé par Jafir | Drive `pending/TS-003-milk/` (vidéo déposée par Jafir, textes, .srt) ; release `ts-003` du repo (mp4, couverture, .srt) ; sources `src/films/003-milk/` |
 | No.004 carie, 005 diamant, 006 géode | Sujets prévus, rien de produit | — |
 
 ## Ce qui tourne
@@ -23,22 +23,23 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; à passer en p
 - Carte de fin : lame TS–003 « Udder · Bos taurus · MAMMARY GLAND, SECTION · ANIMALS », coupe de glande mammaire dessinée en code.
 - Textes des 4 réseaux : `captions.json` (passés au humanizer ; Facebook 376 caractères avec hashtags). Mot-clé « how is milk made » : volume de recherche **non vérifié** (vidIQ pas consulté).
 - Reconnaissance vocale de contrôle (Whisper base) : tout correspond, sauf deux homophones sans gravité (« chews » entendu « choose », « udder » entendu « other ») ; le texte est de toute façon affiché à l'écran.
-- Défauts vus sur le rendu : le verre de lait est flou dans le plan d'ouverture et le retour final (mise au point) ; l'étiquette « Muscle cells » est peu lisible sur les alvéoles. Correction proposée à Jafir : refaire ces plans (≈ 1 h 30 sur GitHub).
+- Défauts vus sur le rendu : le verre de lait est flou dans le plan d'ouverture et le retour final (mise au point) ; l'étiquette « Muscle cells » est peu lisible sur les alvéoles. Jafir a accepté le flou cette fois (12 déc., 18h49) : « ne le répète pas la prochaine fois ». D'où le contrôle de netteté obligatoire avant tout rendu complet (`WORKFLOW.md`, étape 4).
 
 ## Ce qui bloque ou attend
-- Passage en public : Jafir a dit oui (12 déc.), mais la session Claude Duet ne peut pas changer les réglages d'un repo. Jafir le fait lui-même (Settings > General > Danger Zone > Change visibility > Public). Une fois public : minutes d'Actions gratuites sans limite sur les serveurs standards. Historique nettoyé (plus d'e-mail personnel). Pour les dépôts par le site GitHub, Jafir peut cocher « Keep my email addresses private » dans ses réglages e-mail GitHub.
-- La vidéo finale ne peut pas aller dans Drive depuis la session Claude Duet (pas de vidéo dans git, artefacts GitHub non téléchargeables d'ici). Elle est dans l'artefact « film-N » du run (page du run sur GitHub > Artifacts, gardé 30 jours) : Jafir la télécharge et la dépose dans Drive `pending/TS-003-milk/`.
-- La session Claude Duet ne peut pas installer Chromium ni télécharger les artefacts GitHub : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`.
+- Metricool : le compte est gratuit, donc pas de mode « envoyer en révision ». Les posts sont créés en **brouillons** ; Jafir les relit et les passe en programmé dans Metricool.
+- La session Claude Duet ne peut pas installer Chromium : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si (workflow « Publier une release »).
 
 ## Prochaine action
-1. Jafir : télécharger la vidéo (GitHub > Actions > run « Film complet » du 12 déc. > Artifacts > film-1), la regarder, la déposer dans Drive `pending/TS-003-milk/`, valider ou demander des retouches (verre flou à l'ouverture). Ensuite seulement : programmation Metricool.
-3. Une fois `thin-section` public, minutes d'Actions illimitées : le rendu complet ne coûte plus rien.
+1. Jafir : ouvrir Metricool, relire les 4 brouillons du No.003 (dim. 13 déc., 17h00), les passer en programmé. Les brouillons ne partent pas tout seuls.
+2. Si tout est bon : Jafir donne son feu vert pour l'automatisation complète (tâche tous les 2 jours). Rien n'est lancé avant.
+3. Prochain film (No.004 carie) : contrôle de netteté avant le rendu complet.
 
 ## Comment reprendre
 - Film complet : GitHub > Actions > « Film complet » > Run workflow (`target`, `slug`, `frames` = durée × 24). En ligne de commande : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/film.yml/dispatches -f ref=main -f 'inputs[target]=src/films/003-milk' -f 'inputs[slug]=thin-section-003-milk' -f 'inputs[frames]=1650'`
 - Images test d'un film : « Stills » (`target`, `times` en secondes) ; résultat dans `diag/stills-N/`.
 - Extrait : GitHub > Actions > « Render film » > Run workflow, avec `target` = `src/films/002-chocolate`, `t0`/`t1` en secondes (ou `t1` = `fin` pour le film complet, encore limité par les 6 h).
   En ligne de commande : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/render.yml/dispatches -f ref=main -f 'inputs[target]=src/films/002-chocolate' -f 'inputs[t0]=30' -f 'inputs[t1]=33'`
+- Vidéo à une adresse publique : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/release.yml/dispatches -f ref=main -f 'inputs[run_id]=<run>' -f 'inputs[artifact]=film-1' -f 'inputs[tag]=ts-00X' -f 'inputs[title]=Thin Section No. 00X'` ; lien : `https://github.com/AnasJafir/thin-section/releases/download/ts-00X/<slug>.mp4`.
 - Lire le résultat sans télécharger la vidéo : branche `diag`, dossier `diag/run-N/` (planche d'images, spectre, volume, clics, durées).
 - Rendu sur le PC de Jafir : voir `src/LISEZ-MOI-SOURCES.md` (lemo-opuscar commit `439b98a`, `LEMO_ANGLE=swiftshader`, `sh src/films/00X-sujet/build.sh`).
 - Son seul, sans navigateur : `LIB=<lemo-opuscar> <lemo-opuscar>/.venv/bin/python src/films/002-chocolate/mix_002.py` (écrit `out/mix.wav`).
@@ -49,6 +50,8 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; à passer en p
 - 12 déc. : le son « saccadé » du premier essai (démo marker-paper) est le bruitage du feutre de la démo, pas un défaut.
 
 ## Règles à respecter
+- Contrôle de netteté (sujet principal et couverture) avant tout rendu complet.
+- Rien publié ni programmé dans Metricool sans la validation de Jafir : brouillons seulement.
 - Réponses en français ; aucun e-mail envoyé à la place de Jafir ; toute action risquée signalée avant.
 - Pas de vidéos dans git (elles vont dans Drive `Thin Section/pending/` puis `published/`).
 - Crédit Claude Duet : à 95 % des 500 $ de la semaine, s'arrêter, mettre cette fiche à jour et laisser la suite à la conversation Claude habituelle de Jafir.
