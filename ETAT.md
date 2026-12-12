@@ -1,7 +1,8 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 12 déc. 2026, 03h15 (heure du Maroc).
+Dernière mise à jour : 12 déc. 2026, 03h20 (heure du Maroc).
+Repo de travail : **AnasJafir/thin-section** (public). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
 | Film | État | Où |
@@ -14,19 +15,18 @@ Dernière mise à jour : 12 déc. 2026, 03h15 (heure du Maroc).
 - Rien en ce moment.
 
 ## Ce qui bloque ou attend
-- Repo encore privé : Jafir a dit oui pour le passer en public (12 déc.). Avant de basculer, il faut retirer son e-mail personnel d'un ancien commit (son envoi du zip par le site GitHub) et supprimer les 4 runs d'essai ; j'attends son accord pour ces deux nettoyages.
-- Tant que le repo est privé : environ 2 000 minutes d'Actions gratuites par mois (forfait exact de Jafir inconnu), soit environ 4 films.
+- Repo public depuis le 12 déc. (accord de Jafir) : minutes d'Actions gratuites sans limite sur les serveurs standards. Historique nettoyé (plus d'e-mail personnel). Pour les dépôts par le site GitHub, Jafir peut cocher « Keep my email addresses private » dans ses réglages e-mail GitHub.
 - Rendu complet pas encore automatisé : un film = environ 7 h 45 de calcul sur 2 processeurs, au-delà de la limite de 6 h par tâche GitHub. Il faut découper le rendu en plusieurs tâches parallèles, puis une tâche d'assemblage.
 - La session Claude Duet ne peut pas installer Chromium ni télécharger les artefacts GitHub : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`.
 
 ## Prochaine action
-1. Passer le repo en public (après les nettoyages ci-dessus) et relancer un extrait pour mesurer la vitesse sur les serveurs publics (4 processeurs annoncés).
+1. Relancer un extrait sur le repo public pour mesurer la vitesse des serveurs publics (4 processeurs annoncés).
 2. Écrire le rendu complet découpé (`render.yml` : une matrice de tâches avec `pipeline/render_range.mjs --start`, puis l'assemblage avec `assemble.sh`).
 3. Produire le No.003 (lait) en partant d'une copie de `src/films/002-chocolate/`.
 
 ## Comment reprendre
 - Lancer un rendu : GitHub > Actions > « Render film » > Run workflow, avec `target` = `src/films/002-chocolate`, `t0`/`t1` en secondes (ou `t1` = `fin` pour le film complet, encore limité par les 6 h).
-  En ligne de commande : `gh api -X POST repos/AnasJafir/thinsection-films/actions/workflows/render.yml/dispatches -f ref=main -f 'inputs[target]=src/films/002-chocolate' -f 'inputs[t0]=30' -f 'inputs[t1]=33'`
+  En ligne de commande : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/render.yml/dispatches -f ref=main -f 'inputs[target]=src/films/002-chocolate' -f 'inputs[t0]=30' -f 'inputs[t1]=33'`
 - Lire le résultat sans télécharger la vidéo : branche `diag`, dossier `diag/run-N/` (planche d'images, spectre, volume, clics, durées).
 - Rendu sur le PC de Jafir : voir `src/LISEZ-MOI-SOURCES.md` (lemo-opuscar commit `439b98a`, `LEMO_ANGLE=swiftshader`, `sh src/films/00X-sujet/build.sh`).
 - Son seul, sans navigateur : `LIB=<lemo-opuscar> <lemo-opuscar>/.venv/bin/python src/films/002-chocolate/mix_002.py` (écrit `out/mix.wav`).
