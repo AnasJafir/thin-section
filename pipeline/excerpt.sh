@@ -3,12 +3,16 @@
 #   LIB=<lemo-opuscar> sh pipeline/excerpt.sh <dossier du film> <t0> <t1> <sortie.mp4>
 # Le film doit contenir events.json, voice/narration.wav et un mix_*.py.
 set -e
+HERE=$(cd "$(dirname "$0")" && pwd)
 FILM=$(cd "$1" && pwd); A=$2; B=$3; OUT=$4
 PY="$LIB/.venv/bin/python"; WK=${WORKERS:-2}
 mkdir -p "$FILM/out"
 D=$(awk "BEGIN{print $B-$A}")
 S=$(date +%s)
-(cd "$LIB" && node core/render/video.mjs "$FILM" --q "s0=$A&s1=$B&pr=1.25&ss=1.25" --size 1080x1920 --fps 24 --workers "$WK" --out "$FILM/out/excerpt-video.mp4")
+F0=$(awk "BEGIN{printf \"%d\", $A*24}"); F1=$(awk "BEGIN{printf \"%d\", $B*24}")
+node "$HERE/render_range.mjs" "$FILM" "$FILM/out/pieces-$A-$B" --name x --start "$F0" --frames "$F1" --fps 24 --workers "$WK" --piece 24 --size 1080x1920 --q 'pr=1.25&ss=1.25'
+ls "$FILM/out/pieces-$A-$B"/x_*_*.mp4 | grep -v '\.part\.' | sort | sed "s/.*/file '&'/" > "$FILM/out/pieces.txt"
+ffmpeg -loglevel error -y -f concat -safe 0 -i "$FILM/out/pieces.txt" -c copy "$FILM/out/excerpt-video.mp4"
 echo "image: $(( $(date +%s) - S )) s pour $D s de film" | tee "$FILM/out/timing.txt"
 S=$(date +%s)
 "$PY" "$(ls "$FILM"/mix_*.py | head -1)"

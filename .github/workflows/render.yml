@@ -11,10 +11,10 @@ on:
         default: "src/films/002-chocolate"
       t0:
         description: "Début en secondes"
-        default: "29"
+        default: "30"
       t1:
         description: "Fin en secondes, ou « fin » pour le film complet"
-        default: "35"
+        default: "33"
 
 permissions:
   contents: write   # pour déposer les fichiers de contrôle (diag/) sur la branche diag
@@ -82,6 +82,8 @@ jobs:
           B: ${{ inputs.t1 }}
         run: |
           O="$GITHUB_WORKSPACE/out"; mkdir -p "$O"
+          echo "Machine : $(nproc) processeurs, $(free -g | awk '/Mem/{print $2}') Go" | tee "$O/machine.txt"
+          [ "$(nproc)" -le 2 ] && export WORKERS=1
           START=$(date +%s)
           case "$T" in
             demo:*)
