@@ -1,0 +1,105 @@
+[
+ {
+  "id": "n01",
+  "text": "Where does chocolate get its taste?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "A cacao pod holds twenty to sixty beans in sweet white pulp.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.55
+ },
+ {
+  "id": "n03",
+  "text": "Fresh, they are bitter. The taste of chocolate is not there yet.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n04",
+  "text": "So they ferment in their pulp for five to seven days.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n05",
+  "text": "The heap heats itself up to fifty degrees Celsius. The seed dies, and the makings of flavour form inside it.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n06",
+  "text": "The beans dry in the sun, then they are roasted.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.75
+ },
+ {
+  "id": "n07",
+  "text": "Roasting brings out the taste of chocolate and loosens the shell.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n08",
+  "text": "A winnower cracks the beans and blows the shells away.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n09",
+  "text": "What stays is the nib. About half of it is fat: cocoa butter.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n10",
+  "text": "Grinding breaks the cells open, and the nibs turn into a thick liquid.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n11",
+  "text": "Sugar goes in. The mix is ground finer and stirred warm, for hours or for days.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n12",
+  "text": "Last, it is cooled and warmed again, so the butter sets in the one crystal form that shines and snaps.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.75
+ },
+ {
+  "id": "n13",
+  "text": "Chocolate's taste is made twice: once in the heap, once in the roaster.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 1.18
+ }
+]

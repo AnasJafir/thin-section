@@ -1,0 +1,114 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-08T16:03:21Z"
+ },
+ "title": "Thin Section",
+ "namespace": "ThinSection",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Frames"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "thin-section-mark.svg",
+    "thin-section-mark-small.svg",
+    "thin-section-avatar.jpg",
+    "thin-section-lockup.jpg",
+    "thin-section-stains.jpg"
+   ],
+   "files": {
+    "thin-section-mark.svg": {
+     "name": "thin-section-mark.svg",
+     "blob": "1836f78bee492c9b095382bfb02bb7f0",
+     "size": 947,
+     "type": "image/svg+xml"
+    },
+    "thin-section-mark-small.svg": {
+     "name": "thin-section-mark-small.svg",
+     "blob": "8a5b4808c554ec7abe5456a2e9c76871",
+     "size": 522,
+     "type": "image/svg+xml"
+    },
+    "thin-section-avatar.jpg": {
+     "name": "thin-section-avatar.jpg",
+     "blob": "3a4a1ce25a18fc1b841bc61a755ed690",
+     "size": 49915,
+     "type": "image/jpeg"
+    },
+    "thin-section-lockup.jpg": {
+     "name": "thin-section-lockup.jpg",
+     "blob": "6c4651799dfa4860a7734e7a905a7094",
+     "size": 40688,
+     "type": "image/jpeg"
+    },
+    "thin-section-stains.jpg": {
+     "name": "thin-section-stains.jpg",
+     "blob": "63437ab3519225b7e74141b1b86ed4d7",
+     "size": 60729,
+     "type": "image/jpeg"
+    }
+   }
+  },
+  "Frames": {
+   "name": "Frames",
+   "tile": "l",
+   "order": [
+    "00-contact-sheet.jpg",
+    "01-hook.jpg",
+    "02-specimen-labels.jpg",
+    "03-process.jpg",
+    "04-slide-end-card.jpg"
+   ],
+   "files": {
+    "00-contact-sheet.jpg": {
+     "name": "00-contact-sheet.jpg",
+     "blob": "c16bf4751e6c8f2ad3ee23fd4e71453a",
+     "size": 215855,
+     "type": "image/jpeg"
+    },
+    "01-hook.jpg": {
+     "name": "01-hook.jpg",
+     "blob": "3ac1743a3fbe6b4d36c88b3bb6aaae09",
+     "size": 153463,
+     "type": "image/jpeg"
+    },
+    "02-specimen-labels.jpg": {
+     "name": "02-specimen-labels.jpg",
+     "blob": "6f47a0f65e8b48d31500cce9a452120c",
+     "size": 146677,
+     "type": "image/jpeg"
+    },
+    "03-process.jpg": {
+     "name": "03-process.jpg",
+     "blob": "39b3b74d301aeca7d6e30ab6647ec7f8",
+     "size": 236633,
+     "type": "image/jpeg"
+    },
+    "04-slide-end-card.jpg": {
+     "name": "04-slide-end-card.jpg",
+     "blob": "336142da436797d42359ed6499ea5017",
+     "size": 133380,
+     "type": "image/jpeg"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Jafir",
+  "at": "2026-12-08T16:25:17Z",
+  "via": "Claude",
+  "note": "Symbole redessiné (angles droits, extrémité dépolie, spécimen en anneau) et tranche de la lame de fin recalculée en lumière transmise."
+ }
+}

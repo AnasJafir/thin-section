@@ -1,0 +1,46 @@
+/* Thin Section — on-screen components for 1080×1920 films. Loaded after tokens.css; every colour, face and inset is a token. */
+.ts-wm{font-family:var(--font-serif);font-size:34px;line-height:1;letter-spacing:-.012em;font-variation-settings:"opsz" 36;white-space:nowrap;color:var(--glass)}
+.ts-wm i{font-style:normal;font-weight:280;margin-right:.22em}
+.ts-wm b{font-weight:640}
+/* brand line: mark, wordmark, film number */
+.ts-brand{display:flex;align-items:center;gap:var(--space-2);white-space:nowrap}
+.ts-brand svg{display:block}
+.ts-no{font:500 19px/1 var(--font-mono);letter-spacing:.1em;color:var(--stain);margin-left:6px;padding-top:4px}
+/* figure line */
+.ts-fig{font:500 20px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--glass-3);white-space:nowrap}
+.ts-fig b{font-weight:500;color:var(--stain)}
+/* hook */
+.ts-hook{font-family:var(--font-serif);font-weight:600;font-size:108px;line-height:.98;letter-spacing:-.022em;font-variation-settings:"opsz" 72;color:var(--glass)}
+.ts-hook em{font-style:italic;font-weight:500;color:var(--stain)}
+/* specimen label */
+.ts-lab{white-space:nowrap;color:var(--glass)}
+.ts-lab.r{text-align:right}
+.ts-lab .i{display:block;font:500 19px/1 var(--font-mono);letter-spacing:.1em;color:var(--stain);margin-bottom:9px}
+.ts-lab .n{font-family:var(--font-serif);font-weight:580;font-size:54px;line-height:1.04;letter-spacing:-.012em;font-variation-settings:"opsz" 60}
+.ts-lab .s{font:500 23px/1.4 var(--font-mono);color:var(--glass-2);margin-top:6px}
+/* data chip */
+.ts-chip{display:inline-block;font:500 27px/1 var(--font-mono);letter-spacing:.02em;color:var(--glass);border:1.6px solid var(--glass-3);border-radius:var(--radius-slide);padding:13px 18px 12px;background:var(--plate)}
+.ts-chip b{font-weight:500;color:var(--stain)}
+/* narration caption */
+.ts-cap{text-align:center;font:600 48px/1.5 var(--font-sans);letter-spacing:-.005em;font-stretch:96%;color:var(--glass)}
+.ts-cap span{background:var(--plate);padding:.11em .4em .13em;border-radius:var(--radius-plate);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ts-cap b{font-weight:600;color:var(--stain)}
+/* end card */
+.ts-end{text-align:center}
+.ts-end .ts-wm{font-size:128px;font-variation-settings:"opsz" 72;letter-spacing:-.022em}
+.ts-end .ts-wm i{font-weight:230}
+.ts-tl{margin-top:var(--space-3);font:450 36px/1.2 var(--font-sans);color:var(--glass-2)}
+.ts-src{text-align:center;font:500 22px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--glass-3)}
+.ts-src b{font-weight:500;color:var(--stain)}
+/* placement on the 1080×1920 stage */
+.ts-stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--stage)}
+.ts-stage>.ts-brand{position:absolute;left:var(--safe-left);top:var(--safe-top)}
+.ts-stage>.ts-fig{position:absolute;left:var(--safe-left);top:286px}
+.ts-stage>.ts-hook{position:absolute;left:var(--safe-left);top:330px;width:860px}
+.ts-stage>.ts-lab{position:absolute}
+.ts-stage>.ts-chip{position:absolute;right:80px;top:268px}
+.ts-stage>.ts-cap{position:absolute;left:70px;right:70px;bottom:var(--safe-bottom)}
+.ts-stage>.ts-end{position:absolute;left:0;right:0;top:236px}
+.ts-stage>.ts-src{position:absolute;left:0;right:0;bottom:var(--safe-bottom)}
+/* preview cards */
+.ts-card{margin:0;background:var(--stage);color:var(--glass);font-family:var(--font-sans);padding:var(--space-4) var(--safe-left);display:flex;gap:72px;align-items:flex-start;flex-wrap:wrap}

@@ -1,0 +1,71 @@
+{
+ "total": 58.97,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 2.79,
+   "text": "Where does an olive keep its oil?"
+  },
+  {
+   "id": "n02",
+   "t0": 3.29,
+   "t1": 8.52,
+   "text": "Almost all of it is in the flesh, in tiny droplets inside the cells."
+  },
+  {
+   "id": "n03",
+   "t0": 8.97,
+   "t1": 11.546,
+   "text": "Getting it out takes six machines."
+  },
+  {
+   "id": "n04",
+   "t0": 12.296,
+   "t1": 15.811,
+   "text": "The fruit is washed, then hammers crush it to a paste."
+  },
+  {
+   "id": "n04b",
+   "t0": 16.45,
+   "t1": 20.204,
+   "text": "The holes in the grid decide how fine it will be."
+  },
+  {
+   "id": "n05",
+   "t0": 21.411,
+   "t1": 29.34,
+   "text": "The paste is stirred slowly, never above twenty-seven degrees Celsius, and the small droplets join into bigger ones."
+  },
+  {
+   "id": "n06",
+   "t0": 30.09,
+   "t1": 34.566,
+   "text": "A centrifuge spins it at three thousand turns a minute or more."
+  },
+  {
+   "id": "n07",
+   "t0": 34.966,
+   "t1": 40.307,
+   "text": "The solids are thrown to the wall. The oil, the lightest, stays at the centre."
+  },
+  {
+   "id": "n08",
+   "t0": 41.057,
+   "t1": 45.763,
+   "text": "A second, faster centrifuge takes out the last of the water."
+  },
+  {
+   "id": "n09",
+   "t0": 46.513,
+   "t1": 52.066,
+   "text": "The oil rests in a steel tank, then goes into dark glass, away from the light."
+  },
+  {
+   "id": "n10",
+   "t0": 52.916,
+   "t1": 57.372,
+   "text": "No solvents at any step. The oil was in the olive all along."
+  }
+ ]
+}

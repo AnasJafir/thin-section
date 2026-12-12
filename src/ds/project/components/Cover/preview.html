@@ -1,0 +1,55 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thin Section</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wdth,wght@85..100,100..700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--stage); color:var(--glass); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .amber { fill:var(--amber); } .eosin { fill:var(--eosin); } .teal { fill:var(--teal); } .violet { fill:var(--violet); }
+  .slide { rx:var(--radius-slide); }
+  .hole { fill:var(--stage); }
+  .lbl { fill:var(--label); rx:var(--radius-slide); }
+  .words { position:absolute; left:var(--space-3); bottom:var(--space-3); max-width:440px; }
+  .name { margin:0; font-family:var(--font-serif); font-size:104px; line-height:.95; letter-spacing:-.022em; font-variation-settings:"opsz" 72; color:var(--glass); }
+  .name i { font-style:normal; font-weight:230; display:block; }
+  .name b { font-weight:640; display:block; }
+  .tag { margin:var(--space-1) 0 0 4px; font-size:14px; line-height:20px; color:var(--glass-2); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      amber 96×232 bled off the top (the default stain, first and largest) · eosin 96×248 bled off the bottom · teal 96×184 bled off the top · violet 96×200 bled off the bottom — the four stains at full value, ≈30% of 960×288
+  arrangement four slides standing in a rack, staggered up and down, space-2 gutters, space-3 from the right edge
+  pattern     the literal motif: each block is a microscope slide, so one disc (the specimen) is cut out of it in stage and one label sits at its end in label — "every film ends as a slide in the collection"
+  scales      slide width 6 × space-2; gutters space-2; disc radius space-3; label inset 12 with height 6 × space-1; corners radius-slide
+-->
+<rect class="amber slide" x="24" y="-16" width="96" height="232" rx="8"/>
+<rect class="eosin slide" x="136" y="56" width="96" height="248" rx="8"/>
+<rect class="teal slide" x="248" y="-16" width="96" height="184" rx="8"/>
+<rect class="violet slide" x="360" y="104" width="96" height="200" rx="8"/>
+<circle class="hole" cx="72" cy="128" r="24"/>
+<circle class="hole" cx="184" cy="176" r="24"/>
+<circle class="hole" cx="296" cy="88" r="24"/>
+<circle class="hole" cx="408" cy="216" r="24"/>
+<rect class="lbl" x="36" y="12" width="72" height="48" rx="8"/>
+<rect class="lbl" x="148" y="68" width="72" height="48" rx="8"/>
+<rect class="lbl" x="260" y="-4" width="72" height="48" rx="8"/>
+<rect class="lbl" x="372" y="116" width="72" height="48" rx="8"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name"><i>Thin</i><b>Section</b></h1>
+<p class="tag">The natural world, cut open.</p>
+</div>
+</div>
+</body>
+</html>

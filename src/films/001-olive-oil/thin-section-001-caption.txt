@@ -1,0 +1,26 @@
+THIN SECTION No. 001 — text to paste when publishing
+
+TITLE (YouTube Shorts, Facebook)
+Where does an olive keep its oil? How olive oil is made
+
+SHORT CAPTION (Instagram Reels, TikTok)
+Where does an olive keep its oil? Almost all of it is in the flesh, in tiny droplets inside the cells. Six machines get it out, and no solvents are used. Sources below.
+#oliveoil #howitsmade #foodscience #3danimation #science
+
+DESCRIPTION (YouTube, Facebook). On Instagram and TikTok, paste the Sources block under the short caption.
+Almost all of an olive's oil is in the flesh, in droplets inside the cells. Six machines get it out: a leaf fan, a washer, a hammer crusher, a malaxer, a decanter and a vertical separator. The oil then rests in a steel tank and goes into dark glass. No solvents are used at any step.
+
+The machines turn more slowly on screen than in a mill, so the parts can be seen. The real speeds are the ones written on screen.
+
+Sources
+1. Structure of the olive; skin is 1–3% of the fruit: European Journal of Histochemistry, https://ejh.it/index.php/ejh/article/view/3149/3045
+2. Skin and pulp hold 96–98% of the oil, the stone 2–4%: https://pmc.ncbi.nlm.nih.gov/articles/PMC4909686
+3. Processing steps, the 27 °C limit, vertical centrifuge at about 6,000 rpm, coloured glass: IFT, "How Olive Oil Is Processed", https://www.ift.org/food-technology-magazine/how-olive-oil-is-processed
+4. Malaxing at 15–20 rpm for 30 to 75 minutes: AOCS, https://www.aocs.org/resource/olive-oil/
+5. Small droplets join during malaxing: https://pmc.ncbi.nlm.nih.gov/articles/PMC8614922
+6. Decanter at 3,000–3,500 rpm: "The Physics of Olive Oil", https://arxiv.org/pdf/2601.00017
+7. Washing and hammer crushing: Alfa Laval, olive oil solutions, https://www.alfalaval.com/products/process-solutions/olive-oil-solutions/
+8. Layers in the decanter and the scroll: https://en.wikipedia.org/wiki/Decanter_centrifuge
+9. Settling for 24 to 48 hours; mechanical extraction without solvents: UC Davis, https://ucfoodquality.ucdavis.edu/node/151
+
+3D animation rendered in code. Narration: synthetic voice. Music: CC0 samples by Versilian Studios.

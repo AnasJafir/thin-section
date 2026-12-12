@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Thin Section · identity frames</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B0C0E}
+  #stage,#ov{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #stage{overflow:hidden}
+  #stage canvas{display:block;width:1080px!important;height:1920px!important}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="stage"></div><div id="ov" class="ts-ov"><svg id="lines" width="1080" height="1920" style="position:absolute;left:0;top:0;overflow:visible"></svg></div>
+<!-- ?f=1 hook · 2 labelled section · 3 process frame (brand layer on clean film stills) · 4 the signature slide (rendered live) · 5 avatar (1024²) · 6 lockup (1600×640) · 7 the four stains (1600×560) · 8 mark before and after (1320×380) -->
+<script type="module">const f = +new URLSearchParams(location.search).get('f') || 1; import(f === 4 ? './frames.js' : f > 4 ? './logo.js' : './compose.js');</script></body></html>

@@ -1,0 +1,48 @@
+/* Thin Section — brand tokens and on-screen components (1080×1920 film overlay). Fonts: Newsreader, IBM Plex Sans, IBM Plex Mono (all SIL OFL 1.1). */
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader-VF.ttf) format("truetype");font-weight:200 800;font-style:normal;font-display:block}
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader-Italic-VF.ttf) format("truetype");font-weight:200 800;font-style:italic;font-display:block}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/IBMPlexSans-VF.ttf) format("truetype");font-weight:100 700;font-stretch:85% 100%;font-display:block}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/IBMPlexMono-Medium.ttf) format("truetype");font-weight:500;font-display:block}
+:root{
+  --stage:#0B0C0E; --stage-2:#17191C; --glass:#F1EFE9; --glass-2:rgba(241,239,233,.66); --glass-3:rgba(241,239,233,.52);
+  --light:#FFF1D2;
+  --amber:#F2B441; --eosin:#EE6C8A; --teal:#35BFA9; --violet:#8C8CFF;   /* the four stains: field to table, body, animals, earth */
+  --stain:var(--amber);
+  --serif:"Newsreader",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  /* safe area on Shorts / Reels / TikTok: keep text inside x 64–920, y 220–1490 */
+  --safe-l:64px; --safe-t:228px; --safe-b:430px;
+}
+.ts-ov{pointer-events:none;color:var(--glass);font-family:var(--sans)}
+/* brand line, top left of every film */
+.brand{position:absolute;left:var(--safe-l);top:var(--safe-t);display:flex;align-items:center;gap:16px;white-space:nowrap}
+.brand .mk{display:block}
+.wm{font-family:var(--serif);font-size:34px;line-height:1;letter-spacing:-.012em;font-variation-settings:"opsz" 36}
+.wm i{font-style:normal;font-weight:280;margin-right:.22em}
+.wm b{font-weight:640}
+.brand .no{font:500 19px/1 var(--mono);letter-spacing:.1em;color:var(--stain);margin-left:6px;padding-top:4px}
+/* figure line under the brand line */
+.fig{position:absolute;left:var(--safe-l);top:286px;font:500 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--glass-3);white-space:nowrap}
+.fig b{font-weight:500;color:var(--stain)}
+/* hook: the question, first second of the film */
+.hook{position:absolute;left:var(--safe-l);top:330px;width:860px;font-family:var(--serif);font-weight:600;font-size:108px;line-height:.98;letter-spacing:-.022em;font-variation-settings:"opsz" 72;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.hook em{font-style:italic;font-weight:500;color:var(--stain)}
+/* specimen labels */
+.lab{position:absolute;white-space:nowrap}
+.lab.r{text-align:right}.lab.l{text-align:left}
+.lab .i{display:block;font:500 19px/1 var(--mono);letter-spacing:.1em;color:var(--stain);margin-bottom:9px}
+.lab .n{font-family:var(--serif);font-weight:580;font-size:54px;line-height:1.04;letter-spacing:-.012em;font-variation-settings:"opsz" 60}
+.lab .s{font:500 23px/1.4 var(--mono);color:var(--glass-2);margin-top:6px}
+/* data chip */
+.chip{position:absolute;left:var(--safe-l);top:330px;font:500 27px/1 var(--mono);letter-spacing:.02em;color:var(--glass);border:1.6px solid var(--glass-3);border-radius:8px;padding:13px 18px 12px;background:rgba(11,12,14,.72)}
+.chip b{font-weight:500;color:var(--stain)}
+/* narration captions: phrase by phrase, on a dark plate so they hold on any picture; one stained keyword */
+.cap{position:absolute;left:70px;right:70px;bottom:var(--safe-b);text-align:center;font:600 48px/1.5 var(--sans);letter-spacing:-.005em;font-stretch:96%}
+.cap span{background:rgba(11,12,14,.74);padding:.11em .4em .13em;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cap b{font-weight:600;color:var(--stain)}
+/* end card */
+.end{position:absolute;left:0;right:0;top:236px;text-align:center}
+.end .wm{font-size:128px;font-variation-settings:"opsz" 72;letter-spacing:-.022em}
+.end .wm i{font-weight:230}
+.end .tl{margin-top:26px;font:450 36px/1.2 var(--sans);color:var(--glass-2)}
+.src{position:absolute;left:0;right:0;bottom:var(--safe-b);text-align:center;font:500 22px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--glass-3)}
+.src b{font-weight:500;color:var(--stain)}

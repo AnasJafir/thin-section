@@ -1,0 +1,83 @@
+{
+ "total": 71.01,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 2.853,
+   "text": "Where does chocolate get its taste?"
+  },
+  {
+   "id": "n02",
+   "t0": 3.403,
+   "t1": 8.237,
+   "text": "A cacao pod holds twenty to sixty beans in sweet white pulp."
+  },
+  {
+   "id": "n03",
+   "t0": 8.737,
+   "t1": 12.901,
+   "text": "Fresh, they are bitter. The taste of chocolate is not there yet."
+  },
+  {
+   "id": "n04",
+   "t0": 13.601,
+   "t1": 17.4,
+   "text": "So they ferment in their pulp for five to seven days."
+  },
+  {
+   "id": "n05",
+   "t0": 17.9,
+   "t1": 25.87,
+   "text": "The heap heats itself up to fifty degrees Celsius. The seed dies, and the makings of flavour form inside it."
+  },
+  {
+   "id": "n06",
+   "t0": 26.62,
+   "t1": 30.073,
+   "text": "The beans dry in the sun, then they are roasted."
+  },
+  {
+   "id": "n07",
+   "t0": 30.573,
+   "t1": 34.974,
+   "text": "Roasting brings out the taste of chocolate and loosens the shell."
+  },
+  {
+   "id": "n08",
+   "t0": 35.674,
+   "t1": 39.404,
+   "text": "A winnower cracks the beans and blows the shells away."
+  },
+  {
+   "id": "n09",
+   "t0": 39.904,
+   "t1": 44.494,
+   "text": "What stays is the nib. About half of it is fat: cocoa butter."
+  },
+  {
+   "id": "n10",
+   "t0": 45.194,
+   "t1": 49.875,
+   "text": "Grinding breaks the cells open, and the nibs turn into a thick liquid."
+  },
+  {
+   "id": "n11",
+   "t0": 50.575,
+   "t1": 56.456,
+   "text": "Sugar goes in. The mix is ground finer and stirred warm, for hours or for days."
+  },
+  {
+   "id": "n12",
+   "t0": 57.206,
+   "t1": 64.22,
+   "text": "Last, it is cooled and warmed again, so the butter sets in the one crystal form that shines and snaps."
+  },
+  {
+   "id": "n13",
+   "t0": 65.4,
+   "t1": 70.411,
+   "text": "Chocolate's taste is made twice: once in the heap, once in the roaster."
+  }
+ ]
+}

@@ -6,18 +6,18 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: "demo:<style> (démo lemo-opuscar) ou chemin d'un film du repo (ex. films/No.003-milk)"
+        description: "demo:<style> (démo lemo-opuscar) ou dossier d'un film du repo (ex. src/films/002-chocolate)"
         required: true
-        default: "demo:marker-paper"
+        default: "src/films/002-chocolate"
       t0:
-        description: "Début en secondes (démo uniquement)"
-        default: "0"
+        description: "Début en secondes"
+        default: "29"
       t1:
-        description: "Fin en secondes (démo uniquement)"
-        default: "12"
+        description: "Fin en secondes, ou « fin » pour le film complet"
+        default: "35"
 
 permissions:
-  contents: read
+  contents: write   # pour déposer les fichiers de contrôle (diag/) sur la branche diag
 
 concurrency:
   group: render
@@ -76,23 +76,43 @@ jobs:
           [ -d core/assets/polyhaven ] || sh tools/fetch.sh hdri
 
       - name: Rendu
+        env:
+          T: ${{ inputs.target }}
+          A: ${{ inputs.t0 }}
+          B: ${{ inputs.t1 }}
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/out"
-          T="${{ inputs.target }}"
+          O="$GITHUB_WORKSPACE/out"; mkdir -p "$O"
           START=$(date +%s)
           case "$T" in
             demo:*)
               S="${T#demo:}"
-              sh "$LIB/styles/$S/demo/build.sh" "${{ inputs.t0 }}" "${{ inputs.t1 }}" "$GITHUB_WORKSPACE/out/$S-test.mp4"
+              sh "$LIB/styles/$S/demo/build.sh" "$A" "$B" "$O/$S-test.mp4"
               ;;
             *)
-              [ -f "$GITHUB_WORKSPACE/$T/build.sh" ] || { echo "pas de build.sh dans $T"; exit 1; }
-              sh "$GITHUB_WORKSPACE/$T/build.sh"
-              find "$GITHUB_WORKSPACE/$T" -name '*.mp4' -newer "$GITHUB_WORKSPACE/$T/build.sh" -exec cp {} "$GITHUB_WORKSPACE/out/" \;
+              F="$GITHUB_WORKSPACE/$T"
+              [ -f "$F/film.js" ] || { echo "pas de film.js dans $T"; exit 1; }
+              if [ "$B" = "fin" ]; then
+                sh "$F/build.sh"
+                find "$F" -maxdepth 1 -name '*.mp4' -newer "$F/film.js" -exec cp {} "$O/" \;
+              else
+                sh "$GITHUB_WORKSPACE/pipeline/excerpt.sh" "$F" "$A" "$B" "$O/$(basename "$T")-$A-$B.mp4"
+                cp "$F/out/timing.txt" "$O/"
+              fi
               ;;
           esac
-          echo "Durée du rendu : $(( ($(date +%s) - START) / 60 )) min" | tee "$GITHUB_WORKSPACE/out/duree.txt"
-          ls -la "$GITHUB_WORKSPACE/out"
+          echo "Durée totale du rendu : $(( $(date +%s) - START )) s" | tee "$O/duree.txt"
+          ls -la "$O"
+
+      - name: Fichiers de contrôle (branche diag)
+        run: |
+          D="$RUNNER_TEMP/diag/run-${{ github.run_number }}"
+          for v in out/*.mp4; do sh pipeline/diag.sh "$v" "$D/$(basename "$v" .mp4)"; done
+          cp out/*.txt "$D/" 2>/dev/null || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin diag 2>/dev/null && git checkout -B diag FETCH_HEAD || git checkout --orphan diag
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p diag && cp -r "$D" diag/
+          git add diag && git commit -qm "Contrôle du rendu ${{ github.run_number }}" && git push -q origin diag
 
       - uses: actions/upload-artifact@v4
         with:

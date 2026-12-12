@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><title>من الزيتونة للقرعة · photoréaliste</title>
+<style>
+  @font-face{font-family:"NotoAr";src:url(fonts/NotoSansArabic-VF.ttf) format("truetype");font-weight:100 900;font-display:block}
+  @font-face{font-family:"Plex Mono";src:url(fonts/IBMPlexMono-Medium.ttf) format("truetype");font-weight:500;font-display:block}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0d0e10}
+  #stage,#ov{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  #stage canvas{display:block;width:1080px!important;height:1920px!important}
+  #ov{pointer-events:none;font-family:"NotoAr",sans-serif;color:#f1efe9}
+  .lab{position:absolute;direction:rtl;text-align:right;white-space:nowrap}
+  .lab .i{font:500 19px/1 "Plex Mono",monospace;color:#ff6b3d;letter-spacing:.06em;direction:ltr;display:block;margin-bottom:8px}
+  .lab .n{font:600 46px/1.15 "NotoAr",sans-serif;color:#f1efe9}
+  .lab .s{font:450 29px/1.35 "NotoAr",sans-serif;color:rgba(241,239,233,.62)}
+  .lab .s .m,.tag .m{font-family:"Plex Mono",monospace;direction:ltr;unicode-bidi:isolate}
+  .tag{position:absolute;right:72px;top:150px;font:500 26px/1 "NotoAr",sans-serif;color:rgba(241,239,233,.7);direction:rtl}
+  .kick{position:absolute;right:72px;top:96px;font:500 24px/1 "NotoAr",sans-serif;color:rgba(241,239,233,.5);direction:rtl}
+  .kick .m{font:500 20px/1 "Plex Mono",monospace;letter-spacing:.14em;color:#ff6b3d;direction:ltr;unicode-bidi:isolate}
+  .sub{position:absolute;left:60px;right:60px;bottom:150px;text-align:center;direction:rtl;font:560 46px/1.4 "NotoAr",sans-serif;color:#f1efe9;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}
+  .sub .m{font-family:"Plex Mono",monospace;font-size:.9em;direction:ltr;unicode-bidi:isolate}
+  .card{position:absolute;right:72px;top:720px;width:440px;direction:rtl;border-top:1.6px solid #f1efe9;border-bottom:1.6px solid #f1efe9;padding:18px 0}
+  .card .k{display:block;font:500 17px/1 "Plex Mono",monospace;letter-spacing:.18em;color:#ff6b3d;direction:ltr;text-align:right;margin-bottom:12px}
+  .card .t{font:700 56px/1.15 "NotoAr",sans-serif;color:#f1efe9}
+  .card .s2{font:450 30px/1.4 "NotoAr",sans-serif;color:rgba(241,239,233,.62);margin-top:10px}
+  #ov{display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="stage"></div><div id="ov"><svg id="lines" width="1080" height="1920" style="position:absolute;left:0;top:0;overflow:visible"></svg></div>
+<script type="module" src="film.js"></script></body></html>
