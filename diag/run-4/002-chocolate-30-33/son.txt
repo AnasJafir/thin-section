@@ -1,0 +1,5 @@
+durée 3.01 s | crête 0.681
+clics possibles 0 []
+coupures isolées []
+niveau dB p10/p50/p90 [-28.5, -15.7, -14.0]
+niveau dB par seconde [-11.7, -13.8, -12.5]
