@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 12 déc. 2026, 03h40 (heure du Maroc).
+Dernière mise à jour : 12 déc. 2026, 06h15 (heure du Maroc).
 Repo de travail : **AnasJafir/thin-section** (historique propre ; à passer en public par Jafir). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -9,12 +9,11 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; à passer en p
 |---|---|---|
 | No.001 huile d'olive | Publié le 9 déc. (à la main) | Drive `published/TS-001-olive-oil/`, sources `src/films/001-olive-oil/` |
 | No.002 chocolat | Publié le 11 déc. à 17h (Metricool) | Drive `pending/TS-002-chocolate/` (à déplacer dans `published/` par Jafir), sources `src/films/002-chocolate/` |
-| No.003 lait | En rendu sur GitHub (nuit du 12 déc.) ; à valider par Jafir, **rien publié ni programmé** | `src/films/003-milk/` ; livraison prévue dans Drive `pending/TS-003-milk/` |
+| No.003 lait | Rendu le 12 déc. (v1.0, 75,75 s, −14 LUFS) ; à valider par Jafir, **rien publié ni programmé** | Vidéo : artefact « film-1 » du run 48926064650 (GitHub, 30 jours) ; textes, .srt, aperçus : Drive `pending/TS-003-milk/` ; sources `src/films/003-milk/` |
 | No.004 carie, 005 diamant, 006 géode | Sujets prévus, rien de produit | — |
 
 ## Ce qui tourne
-- Rendu complet du No.003 : GitHub Actions, workflow « Film complet » (`.github/workflows/film.yml`), run 48926064650, lancé le 12 déc. à 03h36. 9 tâches en parallèle (8 tranches de 210 images + la carte de fin), puis une tâche d'assemblage (son, sous-titres, vidéo, couverture). Durée prévue : 1 à 3 h.
-  Suivre : `gh api repos/AnasJafir/thin-section/actions/runs/48926064650 --jq .status,.conclusion`. Contrôles sur la branche `diag`, dossier `diag/film-1/`.
+- Rien. Le rendu complet du No.003 (run 48926064650, workflow « Film complet ») a réussi : lancé à 03h36, fini à 06h11 (tranche la plus lente : les alvéoles, 2 h 30). Contrôles dans `diag/film-1/` : 34 Mo, −14,0 LUFS, crête −1,7 dBFS, aucun clic.
 
 ## No.003 (lait) : choix faits sans Jafir (à valider)
 - Sujet « How does a cow turn grass into milk? », série Animals (couleur #35BFA9), 13 phrases, 68,75 s + carte de fin 7 s = 75,75 s ; voix George (Kokoro bm_george, vitesse 0,9).
@@ -24,7 +23,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; à passer en p
 - Carte de fin : lame TS–003 « Udder · Bos taurus · MAMMARY GLAND, SECTION · ANIMALS », coupe de glande mammaire dessinée en code.
 - Textes des 4 réseaux : `captions.json` (passés au humanizer ; Facebook 376 caractères avec hashtags). Mot-clé « how is milk made » : volume de recherche **non vérifié** (vidIQ pas consulté).
 - Reconnaissance vocale de contrôle (Whisper base) : tout correspond, sauf deux homophones sans gravité (« chews » entendu « choose », « udder » entendu « other ») ; le texte est de toute façon affiché à l'écran.
-- Images non contrôlées avant le rendu : 57 s, 60,5 s, 65 s (la capture test dépassait 30 s). À regarder sur la planche du rendu.
+- Défauts vus sur le rendu : le verre de lait est flou dans le plan d'ouverture et le retour final (mise au point) ; l'étiquette « Muscle cells » est peu lisible sur les alvéoles. Correction proposée à Jafir : refaire ces plans (≈ 1 h 30 sur GitHub).
 
 ## Ce qui bloque ou attend
 - Passage en public : Jafir a dit oui (12 déc.), mais la session Claude Duet ne peut pas changer les réglages d'un repo. Jafir le fait lui-même (Settings > General > Danger Zone > Change visibility > Public). Une fois public : minutes d'Actions gratuites sans limite sur les serveurs standards. Historique nettoyé (plus d'e-mail personnel). Pour les dépôts par le site GitHub, Jafir peut cocher « Keep my email addresses private » dans ses réglages e-mail GitHub.
@@ -32,8 +31,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; à passer en p
 - La session Claude Duet ne peut pas installer Chromium ni télécharger les artefacts GitHub : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`.
 
 ## Prochaine action
-1. Attendre la fin du run 48926064650, lire `diag/film-1/` (planche, son, volume), puis ranger dans Drive `pending/TS-003-milk/` : couverture, .srt, sources.txt, STATUT.txt, 4 fichiers de textes.
-2. Jafir : télécharger la vidéo (artefact du run), la regarder, valider ou demander des retouches. Ensuite seulement : programmation Metricool.
+1. Jafir : télécharger la vidéo (GitHub > Actions > run « Film complet » du 12 déc. > Artifacts > film-1), la regarder, la déposer dans Drive `pending/TS-003-milk/`, valider ou demander des retouches (verre flou à l'ouverture). Ensuite seulement : programmation Metricool.
 3. Une fois `thin-section` public, minutes d'Actions illimitées : le rendu complet ne coûte plus rien.
 
 ## Comment reprendre
