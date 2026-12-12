@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 12 déc. 2026, 20h05 (heure du Maroc).
+Dernière mise à jour : 12 déc. 2026, 20h00 (heure du Maroc).
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -26,6 +26,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Défauts vus sur le rendu : le verre de lait est flou dans le plan d'ouverture et le retour final (mise au point) ; l'étiquette « Muscle cells » est peu lisible sur les alvéoles. Jafir a accepté le flou cette fois (12 déc., 18h49) : « ne le répète pas la prochaine fois ». D'où le contrôle de netteté obligatoire avant tout rendu complet (`WORKFLOW.md`, étape 4).
 
 ## Ce qui bloque ou attend
+- Release GitHub : Jafir veut que la vidéo ne reste dans la release que le temps que Metricool la copie, puis qu'elle y revienne après la sortie (archive). Le 12 déc. à 19h55, la plateforme a refusé à la session de retirer `thin-section-003-milk.mp4` de la release `ts-003` (HTTP 403, modification des releases interdite pour ce type de session). La vidéo est donc **toujours visible par lien** dans la release. Jafir peut la retirer lui-même : GitHub > thin-section > Releases > ts-003 > Edit > supprimer le fichier .mp4. Pour la remettre après la sortie : l'artefact film-1 du run 48926064650 reste disponible jusqu'au ~11 janv. 2027. L'étape 8 de `AUTOMATION.md` (release par workflow) attend sa décision.
 - Drive : le connecteur refuse les fichiers de plus de ~7 Mo (testé le 12 déc.). La vidéo finale reste dans la release GitHub du film ; Jafir la dépose dans Drive s'il veut.
 - Metricool : le compte est gratuit, donc pas de mode « envoyer en révision ». Les posts sont créés en **brouillons** ; Jafir les relit et les passe en programmé dans Metricool.
 - La session Claude Duet ne peut pas installer Chromium : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si (workflow « Publier une release »).

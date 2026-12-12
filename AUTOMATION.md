@@ -63,9 +63,11 @@ Metricool n'a pas d'outil qui liste les playlists : un id n'est connu que s'il a
 - Attendre sans boucle serrée : regarder l'état du run toutes les 10 à 15 min.
 - Vérification à la fin (`diag/film-N/`) : durée attendue, 1080×1920, 24 i/s, −14 LUFS (±0,5), crête sous −1 dBFS, aucun clic ; planche d'images cohérente.
 
-## 8. Vidéo à une adresse publique (≈ 3 min)
-- `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/release.yml/dispatches -f ref=main -f 'inputs[run_id]=<run du film>' -f 'inputs[artifact]=film-N' -f 'inputs[tag]=ts-NNN' -f 'inputs[title]=Thin Section No. NNN'`
-- Lien : `https://github.com/AnasJafir/thin-section/releases/download/ts-NNN/thin-section-NNN-slug.mp4` (couverture `TS-NNN-cover.jpg`, sous-titres `.srt`). Le télécharger une fois pour vérifier la taille et regarder la couverture.
+## 8. Vidéo à une adresse publique (≈ 3 min) — EN ATTENTE DE DÉCISION
+- **Le 12 déc. 2026, la plateforme a refusé à la session de modifier une release** (« Creating, editing, or deleting releases is not permitted for this session type », HTTP 403). Le workflow `release.yml` fait la même chose depuis GitHub Actions : ne pas l'utiliser tant que Jafir n'a pas tranché, et ne chercher aucun autre chemin.
+- Règle voulue par Jafir (12 déc., 19h54) : la vidéo ne reste dans la release que le temps que Metricool la copie, puis elle est retirée ; après la sortie, elle est remise dans la release, qui sert d'archive.
+- En attendant : s'arrêter avant cette étape, mettre `ETAT.md` à jour (film rendu, run X, légendes prêtes) et dire dans le rapport que la vidéo attend une adresse publique.
+- Ancienne commande, pour mémoire : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/release.yml/dispatches -f ref=main -f 'inputs[run_id]=<run du film>' -f 'inputs[artifact]=film-N' -f 'inputs[tag]=ts-NNN' -f 'inputs[title]=Thin Section No. NNN'`.
 
 ## 9. Légendes (≈ 20 min)
 - `captions.json` du film (même structure que celle du No.003) : titre YouTube avec le mot-clé au début, textes YouTube, Instagram, TikTok, Facebook, hashtags (5 au plus sur Instagram et TikTok, 3 sur YouTube et Facebook), tags, sources. Mot-clé choisi avec vidIQ (`vidiq_keyword_research`) ; noter le volume vu.
@@ -84,7 +86,8 @@ Metricool n'a pas d'outil qui liste les playlists : un id n'est connu que s'il a
 - **Instagram** : `instagramData {type: "REEL", showReelOnFeed: true, isAiGenerated: true, isPaidPartnership: false}`.
 - **TikTok** : `tiktokData {privacyOption: "PUBLIC_TO_EVERYONE", title: <titre court>, isAigc: true}`.
 - **Facebook** : `facebookData {type: "REEL"}`, texte court, `firstCommentText` = sources.
-- Relire avec `getScheduledPosts` : 4 posts, `draft: true`, bonne date.
+- Relire avec `getScheduledPosts` : 4 posts, `draft: true`, bonne date, média sur `static.metricool.com`.
+- Ensuite, selon la règle de l'étape 8 : retirer la vidéo de la release, puis la remettre après la sortie (même refus de la plateforme : en attente de décision).
 
 ## 12. Fin (≈ 10 min)
 - `ETAT.md` (repo) : tableau des films, prochaine action (« Jafir relit les brouillons No.NNN »), mesures. Le pousser.
