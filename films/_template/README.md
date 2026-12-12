@@ -8,4 +8,4 @@ Fichiers attendus :
 - `notes.md` : statut, date et heure de publication, liens, retours
 - code du film lemo-opuscar (`index.html`, `TREATMENT.md`, `build.sh`, `CREDITS`), sans médias
 
-Vidéo : Drive `Thin Section/Pending/` puis `Publiés/`.
+Vidéo : Drive `Thin Section/pending/` puis `published/`.

@@ -28,7 +28,7 @@ Objectif : un film tous les 1 à 2 jours (60 à 90 s, vertical 1080×1920), plus
 - Facebook : légende **courte** (retour de Facebook sur les légendes longues).
 
 ## 6. Rangement et validation
-- Le `.mp4` final est déposé dans Drive `Thin Section/Pending/No.00X-slug/`.
+- Le `.mp4` final est déposé dans Drive `Thin Section/pending/TS-00X-slug/`.
 - Jafir valide (ou demande une retouche).
 
 ## 7. Publication
@@ -37,7 +37,7 @@ Objectif : un film tous les 1 à 2 jours (60 à 90 s, vertical 1080×1920), plus
 - Après publication : mention IA et playlist YouTube à régler à la main si Metricool ne le fait pas.
 
 ## 8. Archivage et suivi
-- Le dossier Drive du film passe de `Pending/` à `Publiés/`.
+- Le dossier Drive du film passe de `pending/` à `published/`.
 - `films/No.00X-slug/notes.md` : date, heure, liens des posts.
 - `analytics/` : relevés J+1, J+3, J+7 (impressions, vues, interactions) via Metricool.
 
