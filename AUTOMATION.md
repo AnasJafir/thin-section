@@ -14,6 +14,11 @@ Avant tout : lire `ETAT.md` (où en est le travail), puis `WORKFLOW.md` (le pour
 - Un refus de la plateforme (téléchargement de Chromium, artefacts GitHub, réglages du repo) n'est pas contourné. Le rendu se fait sur GitHub Actions.
 - Si une étape échoue deux fois de la même façon : s'arrêter, écrire dans `ETAT.md` ce qui bloque, et le dire dans le rapport.
 
+## 0 bis. Skills d'écriture (dossier `skills/`, voir `skills/README.md`)
+Lire le `SKILL.md` du skill au moment de l'étape ; n'en prendre que la méthode (ses exemples visent le B2B). Les règles de l'étape 4 (11 à 14 phrases, style documentaire, faits sourcés) restent prioritaires.
+- **made-to-stick**, à l'étape 4, script écrit et **avant la voix** : écrire en tête de `FACTS.md` la seule idée que le spectateur doit retenir (une phrase) ; vérifier que la phrase du hook ouvre une vraie question liée à cette idée (inattendu, pas un effet gratuit) ; au moins **un chiffre concret** ramené à l'échelle humaine (« de quoi remplir… », « plus que… »), sourcé dans `FACTS.md` ; aucun mot technique sans son explication simple juste après. Noter le score SUCCESs (6 critères sur 10) dans le rapport et corriger le critère le plus faible avant de lancer la voix.
+- **contagious**, à l'étape 9, **avant le humanizer** : choisir l'angle des légendes avec STEPPS. Au minimum : un fait « Did you know » qui fait paraître malin celui qui partage (monnaie sociale), le lien avec l'objet du quotidien qui rappellera le film (déclencheur), et l'émerveillement plutôt que la peur (émotion forte). La question finale invite à répondre ou à envoyer le film à quelqu'un, sans promesse fausse ni piège à clics ; tout fait reste sourcé.
+
 ## 1. Démarrage (≈ 15 min)
 1. Crédit : `get_project_settings` → champ `usage_credit` (ex. « $52 used this week »). Au-delà de 475 $ : ne rien lancer, rapport seulement.
 2. Repo : ajouter `AnasJafir/thin-section` à la session (`add_repo`), le cloner, lire `ETAT.md`.
