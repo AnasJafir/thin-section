@@ -1,0 +1,18 @@
+[note] WebGL runs on software rendering (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh): 3D/CRT demos will be slow. macOS: LEMO_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.
+/home/runner/work/_temp/st/t_1.8.jpg 5597ms
+/home/runner/work/_temp/st/t_2.6.jpg 4453ms
+/home/runner/work/_temp/st/t_6.5.jpg 5191ms
+/home/runner/work/_temp/st/t_10.5.jpg 16190ms
+/home/runner/work/_temp/st/t_16.jpg 16226ms
+/home/runner/work/_temp/st/t_21.jpg 15964ms
+/home/runner/work/_temp/st/t_26.jpg 16247ms
+/home/runner/work/_temp/st/t_30.jpg 15582ms
+/home/runner/work/_temp/st/t_33.5.jpg 15527ms
+/home/runner/work/_temp/st/t_38.jpg 15078ms
+/home/runner/work/_temp/st/t_41.jpg 5538ms
+/home/runner/work/_temp/st/t_42.8.jpg 5246ms
+/home/runner/work/_temp/st/t_47.jpg 4927ms
+/home/runner/work/_temp/st/t_52.5.jpg 4851ms
+/home/runner/work/_temp/st/t_57.5.jpg 4758ms
+/home/runner/work/_temp/st/t_60.jpg 4827ms
+Durée : 165 s
