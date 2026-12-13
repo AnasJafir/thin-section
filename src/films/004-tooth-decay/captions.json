@@ -1,0 +1,90 @@
+{
+ "no": "003",
+ "name": "Milk",
+ "series": "Animals",
+ "video": "thin-section-003-milk.mp4",
+ "srt": "thin-section-003.en.srt",
+ "cover": "TS-003-cover.jpg",
+ "keyword": "how is milk made (volume de recherche non vérifié : vidIQ pas consulté cette nuit)",
+ "secondary": [
+  "how do cows make milk",
+  "cow stomach",
+  "rumen",
+  "four stomachs"
+ ],
+ "title": "How is milk made? How a cow turns grass into milk",
+ "title_alt": [
+  "How does a cow turn grass into milk?",
+  "Inside a cow's stomach and udder, in 3D"
+ ],
+ "tags": [
+  "milk",
+  "how is milk made",
+  "how do cows make milk",
+  "cow stomach",
+  "rumen",
+  "ruminant",
+  "four stomachs",
+  "dairy",
+  "biology",
+  "3D animation"
+ ],
+ "hashtags": {
+  "youtube": [
+   "#milk",
+   "#howismilkmade",
+   "#biology"
+  ],
+  "instagram": [
+   "#milk",
+   "#cow",
+   "#howismilkmade",
+   "#biology",
+   "#3danimation"
+  ],
+  "tiktok": [
+   "#milk",
+   "#howismilkmade",
+   "#cow",
+   "#biology",
+   "#3danimation"
+  ],
+  "facebook": [
+   "#milk",
+   "#howismilkmade",
+   "#biology"
+  ]
+ },
+ "youtube": "How is milk made? A cow eats grass, but it can't digest most of it on its own. Microbes do that first, and the udder does the rest.\n\nA cow has one stomach with four chambers. The first, the rumen, holds about a hundred litres. Bacteria, protozoa and fungi live in it and break down the plant fibre. The acids they make give the cow 50 to 70% of its energy. The cow brings the grass back up and chews it again, the cud, for about eight hours a day. The reticulum, with its honeycomb wall, sorts what goes on. The omasum squeezes out water. Only the fourth chamber, the abomasum, digests with acid and enzymes, like our own stomach.\n\nWhat is digested passes into the blood. For every litre of milk, about 500 litres of blood flow through the udder. Inside are tiny sacs, the alveoli, each lined with one layer of cells that build milk from what the blood brings. At milking, the hormone oxytocin makes the muscle cells around each sac contract, and the milk runs down to the teat.\n\nThe stomach and the udder are simplified models, and the microbes and cells are shown much larger than life. The figures are the ones written on screen.",
+ "instagram": "How does a cow turn grass into milk? It can't digest the fibre in grass on its own.\n\nHere is the whole trip, step by step.\n1. One stomach, four chambers. The first, the rumen, holds about 100 litres.\n2. Microbes in the rumen break down the plant fibre.\n3. Their acids give the cow up to 70% of its energy.\n4. The cow brings the grass back up and chews it again, about 8 hours a day.\n5. The reticulum sorts it, the omasum squeezes out the water.\n6. Only the fourth chamber digests with acid, like our stomach.\n7. About 500 litres of blood flow through the udder for every litre of milk.\n8. Cells lining tiny sacs, the alveoli, build the milk from what the blood brings.\n9. At milking, oxytocin makes the sacs squeeze and the milk runs down to the teat.\n\nThe stomach and udder are simplified models. Microbes and cells are shown much larger than life.",
+ "tiktok": "How is milk made? A cow can't digest the fibre in grass on its own. Microbes in its stomach do it first.\n\nThe rumen, the first of four chambers, holds about 100 litres. Its microbes break down the fibre, and their acids give the cow up to 70% of its energy. The cow chews the grass a second time, about 8 hours a day. Then the blood takes the nutrients to the udder: about 500 litres of blood for each litre of milk. Cells in tiny sacs build the milk, and at milking a hormone squeezes it out.",
+ "facebook": "How does a cow turn grass into milk? It can't digest the fibre in grass on its own.\n\nMicrobes in a 100-litre stomach chamber do that first. Then about 500 litres of blood flow through the udder for each litre of milk.",
+ "sources": [
+  {
+   "what": "One stomach with four chambers; microbes digest the fibre",
+   "ref": "Washington State University, \"Myth: cattle have four stomachs\"",
+   "url": "https://ansci.wsu.edu/2022/08/02/myth-cattle-have-four-stomachs/"
+  },
+  {
+   "what": "Rumen size, 50 to 70% of energy from the acids, time spent chewing cud, what each chamber does",
+   "ref": "University of Minnesota Extension, \"The ruminant digestive system\"",
+   "url": "https://extension.umn.edu/dairy-nutrition/ruminant-digestive-system"
+  },
+  {
+   "what": "500 litres of blood per litre of milk, the udder and the teat",
+   "ref": "FAO, \"Milk and milk production\"",
+   "url": "https://www.fao.org/3/t1265e/t1280e03.htm"
+  },
+  {
+   "what": "The alveoli, how the cells make milk, oxytocin and let-down",
+   "ref": "Goff et al., Dairy Science and Technology eBook, \"Milk biosynthesis\"",
+   "url": "https://books.lib.uoguelph.ca/dairyscienceandtechnologyebook/chapter/milk-biosynthesis/"
+  }
+ ],
+ "sources_short": [
+  "Washington State University",
+  "University of Minnesota Extension",
+  "FAO, \"Milk and milk production\"",
+  "Goff et al., Dairy Science and Technology eBook"
+ ]
+}

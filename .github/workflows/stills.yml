@@ -16,7 +16,7 @@ on:
         description: "qualité (pr, ss)"
         default: "pr=1&ss=1"
       extra:
-        description: "asr (vérifier la voix) et/ou events (événements son), séparés par des espaces"
+        description: "voice (refaire la voix et la pousser sur la branche), asr (vérifier la voix), events (événements son), mix (son complet et contrôles), séparés par des espaces"
         default: "events"
 
 permissions:
@@ -87,11 +87,25 @@ jobs:
         run: |
           D="$RUNNER_TEMP/diag/stills-${{ github.run_number }}"; mkdir -p "$D"
           F="$GITHUB_WORKSPACE/$T"; cd "$LIB"
+          case " $X " in *" voice "*)
+            .venv/bin/python -c "import json,sys; L=json.load(open(sys.argv[1])); [l.__setitem__('text', l.pop('say')) for l in L if 'say' in l]; json.dump(L, open(sys.argv[2], 'w'))" "$F/voice/lines.json" "$RUNNER_TEMP/tts.json"
+            .venv/bin/python core/tts/tts.py "$RUNNER_TEMP/tts.json" "$F/voice/wav" | tee "$D/voice.txt"
+            (cd "$F" && "$LIB/.venv/bin/python" voice_build.py && python3 make_narration.py) | tee -a "$D/voice.txt"
+            cp "$F/voice/cues.json" "$D/";;
+          esac
           START=$(date +%s)
-          node core/render/still.mjs "$F" $TIMES --size 1080x1920 --q "$QQ" --out "$RUNNER_TEMP/st" 2>&1 | tee "$D/log.txt"
+          [ -n "$TIMES" ] && node core/render/still.mjs "$F" $TIMES --size 1080x1920 --q "$QQ" --out "$RUNNER_TEMP/st" 2>&1 | tee "$D/log.txt"
           echo "Durée : $(( $(date +%s) - START )) s" | tee -a "$D/log.txt"
-          for f in "$RUNNER_TEMP"/st/*.jpg; do ffmpeg -loglevel error -y -i "$f" -vf scale=720:1280 -q:v 4 "$D/$(basename "$f")"; done
+          for f in "$RUNNER_TEMP"/st/*.jpg; do [ -f "$f" ] || continue; ffmpeg -loglevel error -y -i "$f" -vf scale=720:1280 -q:v 4 "$D/$(basename "$f")"; done
           case " $X " in *" events "*) node core/render/events.mjs "$F" --size 1080x1920 2>&1 | tail -3 | tee -a "$D/log.txt"; cp "$F/events.json" "$D/" || true;; esac
+          case " $X " in *" mix "*)
+            [ -f "$F/events.json" ] || node core/render/events.mjs "$F" --size 1080x1920
+            .venv/bin/python "$F"/mix_0*.py 2>&1 | tail -6 | tee "$D/mix.txt"
+            M="$F/out"; ffmpeg -hide_banner -i "$M/mix.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=summary -f null - 2>&1 | tail -14 >> "$D/mix.txt"
+            ffmpeg -loglevel error -y -i "$M/mix.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a pcm_s16le "$M/check.wav"
+            .venv/bin/python "$GITHUB_WORKSPACE/pipeline/audio_check.py" "$M/check.wav" >> "$D/mix.txt" 2>&1 || true
+            ffmpeg -loglevel error -y -i "$M/check.wav" -c:a libmp3lame -b:a 128k "$D/mix.mp3" || true;;
+          esac
           case " $X " in *" asr "*)
             .venv/bin/python core/tts/tts.py "$F/voice/lines.json" "$RUNNER_TEMP/wav" > /dev/null
             .venv/bin/python -m pip install --quiet faster-whisper || true
@@ -99,6 +113,15 @@ jobs:
           esac
           ls -la "$D"
           echo "D=$D" >> "$GITHUB_ENV"
+
+      - name: Voix sur la branche du film
+        if: contains(inputs.extra, 'voice')
+        env:
+          T: ${{ inputs.target }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$T/voice/narration.wav" "$T/voice/cues.json" "$T/voice/wav/dur.json" "$T/narration.js" "$T/endcard/narration.js"
+          git commit -qm "Voix ${{ inputs.target }} (Stills ${{ github.run_number }})" && git push -q origin "HEAD:${{ github.ref_name }}"
 
       - name: Dépôt sur la branche diag
         if: always()
