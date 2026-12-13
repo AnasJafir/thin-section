@@ -1,0 +1,28 @@
+n01 2.803 How does sugar put a hole in a tooth?
+n02 4.476 A tooth is wrapped in enamel, the hardest substance in the body.
+n03 3.932 It's ninety-six percent mineral, packed into tiny rods.
+n04 4.525 On its surface lives a sticky film of bacteria, called plaque.
+n05 4.154 When we eat sugar, they feed on it too, and turn it into acid.
+n06 5.08 Below a P H of about five and a half, the acid dissolves the enamel.
+n07 3.212 Calcium and phosphate leak out of the rods.
+n08 2.819 Saliva and fluoride can put them back.
+n09 3.751 But when sugar comes again and again, the losses win.
+n10 3.557 First a white spot, then a hole that can't grow back.
+n11 4.881 Under the enamel, the dentin is softer, so the decay spreads faster.
+n12 4.41 When it reaches the pulp, where the nerve is, the tooth starts to hurt.
+n13 4.571 Bacteria, acid and time: that's how sugar makes a cavity.
+n01 0.3 3.103 How does sugar put a hole in a tooth?
+n02 3.703 8.18 A tooth is wrapped in enamel, the hardest substance in the body.
+n03 8.68 12.611 It's ninety-six percent mineral, packed into tiny rods.
+n04 13.211 17.736 On its surface lives a sticky film of bacteria, called plaque.
+n05 18.236 22.391 When we eat sugar, they feed on it too, and turn it into acid.
+n06 22.891 27.971 Below a pH of about five and a half, the acid dissolves the enamel.
+n07 28.471 31.683 Calcium and phosphate leak out of the rods.
+n08 32.183 35.002 Saliva and fluoride can put them back.
+n09 35.602 39.353 But when sugar comes again and again, the losses win.
+n10 39.953 43.51 First a white spot, then a hole that can't grow back.
+n11 44.11 48.991 Under the enamel, the dentin is softer, so the decay spreads faster.
+n12 49.591 54.001 When it reaches the pulp, where the nerve is, the tooth starts to hurt.
+n13 55.001 59.573 Bacteria, acid and time: that's how sugar makes a cavity.
+total 60.17 s | words 140 | peak 0.832
+EDIT 60.291666666666664 frames 1447 caps 29 last {'t0': 56.83, 't1': 59.75, 'html': "that's how sugar makes a <b>cavity</b>.", 's': 'n13'}
