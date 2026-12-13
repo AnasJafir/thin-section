@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 13 déc. 2026, 01h00 (heure du Maroc).
+Dernière mise à jour : 13 déc. 2026, 01h10 (heure du Maroc).
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -9,7 +9,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 |---|---|---|
 | No.001 huile d'olive | Publié le 9 déc. (à la main) | Drive `published/TS-001-olive-oil/`, sources `src/films/001-olive-oil/` |
 | No.002 chocolat | Publié le 11 déc. à 17h (Metricool) | Drive `pending/TS-002-chocolate/` (à déplacer dans `published/` par Jafir), sources `src/films/002-chocolate/` |
-| No.003 lait | Rendu le 12 déc. ; flou du verre accepté par Jafir. **4 posts Metricool programmés** par Jafir pour le dim. 13 déc. à 17h00 (Casablanca) | Drive `pending/TS-003-milk/` (vidéo déposée par Jafir, textes, .srt) ; release `ts-003` du repo (mp4, couverture, .srt) ; sources `src/films/003-milk/` |
+| No.003 lait | Rendu le 12 déc. ; flou du verre accepté par Jafir. **4 posts Metricool programmés** par Jafir pour le dim. 13 déc. à 17h00 (Casablanca) | Drive `pending/TS-003-milk/` (vidéo déposée par Jafir, textes, .srt) ; release `ts-003` du repo (couverture, .srt ; vidéo à remettre après la sortie) ; sources `src/films/003-milk/` |
 | No.004 carie, 005 diamant, 006 géode | Sujets prévus, rien de produit | — |
 
 ## Ce qui tourne
@@ -26,7 +26,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Défauts vus sur le rendu : le verre de lait est flou dans le plan d'ouverture et le retour final (mise au point) ; l'étiquette « Muscle cells » est peu lisible sur les alvéoles. Jafir a accepté le flou cette fois (12 déc., 18h49) : « ne le répète pas la prochaine fois ». D'où le contrôle de netteté obligatoire avant tout rendu complet (`WORKFLOW.md`, étape 4).
 
 ## Ce qui bloque ou attend
-- Release GitHub : règle de Jafir, la vidéo ne reste dans la release que le temps que Metricool la copie, puis elle y revient après la sortie (archive). La plateforme interdit à la session de toucher aux releases (HTTP 403, 12 déc.), donc la session ne lance pas le workflow « Release d'un film » (`release.yml` : actions `create`, `strip`, `restore`) : c'est Jafir qui le lance depuis GitHub > Actions. **No.003 : la vidéo est encore dans la release `ts-003`** ; à faire par Jafir : `action` = `strip`, `tag` = `ts-003` (Metricool a déjà sa copie), puis après la sortie du 13 déc. à 17h : `action` = `restore`, `tag` = `ts-003`, `run_id` = `48926064650`, `artifact` = `film-1` (artefact disponible jusqu'au ~11 janv. 2027).
+- Release GitHub : règle de Jafir, la vidéo ne reste dans la release que le temps que Metricool la copie, puis elle y revient après la sortie (archive). La plateforme interdit à la session de toucher aux releases (HTTP 403, 12 déc.), donc la session ne lance pas le workflow « Release d'un film » (`release.yml` : actions `create`, `strip`, `restore`) : c'est Jafir qui le lance depuis GitHub > Actions. **No.003 : vidéo retirée de la release `ts-003`** par Jafir le 13 déc. à 01h08 (strip réussi ; restent la couverture et le .srt). À faire par Jafir après la sortie du 13 déc. à 17h : `action` = `restore`, `tag` = `ts-003`, `run_id` = `48926064650`, `artifact` = `film-1` (artefact disponible jusqu'au ~11 janv. 2027).
 - Drive : le connecteur refuse les fichiers de plus de ~7 Mo (testé le 12 déc.). La vidéo finale reste dans la release GitHub du film ; Jafir la dépose dans Drive s'il veut.
 - Metricool : le compte est gratuit, donc pas de mode « envoyer en révision ». Les posts sont créés en **brouillons** ; Jafir les relit et les passe en programmé dans Metricool.
 - La session Claude Duet ne peut pas installer Chromium : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si (workflow « Publier une release »).
