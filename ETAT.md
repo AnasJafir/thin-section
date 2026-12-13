@@ -9,7 +9,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 |---|---|---|
 | No.001 huile d'olive | Publié le 9 déc. (à la main) | Drive `published/TS-001-olive-oil/`, sources `src/films/001-olive-oil/` |
 | No.002 chocolat | Publié le 11 déc. à 17h (Metricool) | Drive `pending/TS-002-chocolate/` (à déplacer dans `published/` par Jafir), sources `src/films/002-chocolate/` |
-| No.003 lait | Rendu le 12 déc. ; flou du verre accepté par Jafir. **4 brouillons Metricool** pour le dim. 13 déc. à 17h00 (Casablanca), à relire et passer en programmé par Jafir | Drive `pending/TS-003-milk/` (vidéo déposée par Jafir, textes, .srt) ; release `ts-003` du repo (mp4, couverture, .srt) ; sources `src/films/003-milk/` |
+| No.003 lait | Rendu le 12 déc. ; flou du verre accepté par Jafir. **4 posts Metricool programmés** par Jafir pour le dim. 13 déc. à 17h00 (Casablanca) | Drive `pending/TS-003-milk/` (vidéo déposée par Jafir, textes, .srt) ; release `ts-003` du repo (mp4, couverture, .srt) ; sources `src/films/003-milk/` |
 | No.004 carie, 005 diamant, 006 géode | Sujets prévus, rien de produit | — |
 
 ## Ce qui tourne
