@@ -1,8 +1,8 @@
-"""Sound for Thin Section No. 003 — How does a cow turn grass into milk? (75.75 s)
-George's narration (voice/narration.wav) over a quiet score in F, 27 bars of film, and the foley of each step, all on the film's clock.
+"""Sound for Thin Section No. 004 — How does a tooth decay? (67.29 s)
+George's narration (voice/narration.wav) over a quiet score in F, 24 bars of film, and the foley of each step, all on the film's clock.
 
 Reads events.json (window.EV exported by events.mjs). Writes out/mix.wav, out/bed.wav and out/cues.json.
-usage:  LIB=<library> <LIB>/.venv/bin/python mix_003.py
+usage:  LIB=<library> <LIB>/.venv/bin/python mix_004.py
 """
 import json, os, sys
 import numpy as np, soundfile as sf
@@ -16,7 +16,7 @@ D = json.load(open(os.path.join(HERE, 'events.json')))
 EDIT = float(D['dur']); EV = D['ev']; END = 7.0; FULL = EDIT + END      # the film, then the end card
 N = int((FULL + .5) * SR)
 rng = np.random.default_rng(12)
-BAR = EDIT / 27; BEAT = BAR / 4; BPM = 60 / BEAT              # 27 bars of film (≈94 bpm), then the end card
+BAR = EDIT / 24; BEAT = BAR / 4; BPM = 60 / BEAT              # 24 bars of film (≈96 bpm), then the end card
 bar = lambda m, b=1: (m - 1) * BAR + (b - 1) * BEAT
 def thin(evs, gap):
     out, last = [], -9
@@ -34,12 +34,12 @@ up = lambda p, k: S.name(S.midi(p) + k)
 low = lambda p: up(p, -12) if S.midi(p) > 45 else p
 sc = []
 def n(t, inst, p, d, v, pan=0., **kw): sc.append(dict(t=t, inst=inst, pitch=p, dur=d, vel=v, pan=pan, **kw))
-# grass (1 bar), the stomach (3), the microbes (5), cud and the other chambers (6), the blood (2), the udder (2), the alveoli (4), the teat (1), back to the glass (3)
-STY = ['air'] + ['slow'] * 3 + ['air'] * 5 + ['walk'] * 6 + ['drone'] * 2 + ['slow'] * 2 + ['air'] * 4 + ['still'] + ['still'] * 3
+# the tooth (1 bar), the model cut open (2), enamel and plaque (3), bacteria and acid (5), minerals leave and return (4), again (1), the decay cut open (5), the pulp and back to the tooth (3)
+STY = ['air'] + ['slow'] * 2 + ['air'] * 3 + ['walk'] * 5 + ['spin'] * 4 + ['walk'] + ['drone'] * 5 + ['still'] * 3
 assert len(STY) == round(EDIT / BAR), (len(STY), EDIT / BAR)
 prev = None
 for m, sty in enumerate(STY, 1):
-    ch = (CHB if m >= 20 else CH)[(m - 1) % 4]; t0 = bar(m); first = sty != prev; prev = sty
+    ch = (CHB if m >= 22 else CH)[(m - 1) % 4]; t0 = bar(m); first = sty != prev; prev = sty
     vib = [p for p in ch[1:] if S.midi(p) >= S.midi('F3')]
     if sty == 'air':                                          # airy vibraphone + glockenspiel
         for i, p in enumerate(vib): n(t0 + i * .06, 'vibraphone', up(p, 12) if S.midi(p) < 60 else p, BAR * .9, .3, -.3 + .2 * i)
@@ -137,13 +137,13 @@ for po in _ev('pour'):
         add(fx, plopf(.35, 250 + 120 * rng.random(), 520 + 200 * rng.random()), po['t'] + i / 7 + .03 * rng.random(), .5, .3)
     bed(po['t'], po['t1'], 300, 1500, .04, fade=.3)
 for e in _ev('snap'): add(fx, knock(420, 1., ring=(2100, 3900)), e['t'], .5); add(fx, wood(.9), e['t'] + .004, .5)
-for e in ev('tick'):                                                     # acids into the wall, milk droplets forming: small wet clicks
+for e in ev('tick'):                                                     # sugar landing, ions coming back: small wet clicks
     add(fx, plopf(.5 * e.get('v', 1), 900 + 500 * rng.random(), 1800 + 600 * rng.random()), e['t'], .4, e.get('pan', 0))
 def beatf(v):                                                             # a soft heartbeat, felt more than heard
     d = .3; tt = t_(d); x = np.sin(2 * np.pi * 52 * tt) * np.exp(-tt / .07) + .4 * np.sin(2 * np.pi * 95 * tt) * np.exp(-tt / .03)
     return lp(x, 300)[:len(tt)] / (np.abs(x).max() + 1e-9) * v
 for e in _ev('beat'): add(fx, beatf(e.get('v', 1)), e['t'], .7)
-for e in _ev('squeeze'):                                                  # the muscle cells close round the sacs
+for e in _ev('squeeze'):                                                  # (not used in this film)
     add(fx, swish(1.1, 300, 900, .8), e['t'], .4); add(fx, thump(.6), e['t'] + .05, .5)
 for e in ev('label'):
     d = .05; tt = t_(d); x = np.sin(2 * np.pi * 2600 * tt) * np.exp(-tt / .008); add(fx, x, e['t'], .05)

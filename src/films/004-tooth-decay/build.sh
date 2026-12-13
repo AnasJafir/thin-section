@@ -1,5 +1,5 @@
 #!/bin/sh
-# Thin Section No. 003 — How does a cow turn grass into milk? (1080×1920, 75.75 s, English narration by George)
+# Thin Section No. 004 — How does a tooth decay? (1080×1920, 67.29 s, English narration by George)
 #   LIB=<Lemo-Opuscar library> sh build.sh     (software GL: LEMO_ANGLE=swiftshader)
 # The picture is rendered in short pieces by render.sh, which can be run again after an interruption; assemble.sh joins them.
 set -e
@@ -9,6 +9,6 @@ cd "$LIB"
 "$PY" "$HERE/voice_build.py" && (cd "$HERE" && python3 make_narration.py)          # voice/narration.wav, voice/cues.json, narration.js
 node core/render/events.mjs "$HERE" --size $SIZE
 sh "$HERE/render.sh"
-"$PY" "$HERE/mix_003.py"
-"$PY" core/render/srt.py "$HERE/out/cues.json" "$HERE/thin-section-003.en.srt"
+"$PY" "$HERE/mix_004.py"
+"$PY" core/render/srt.py "$HERE/out/cues.json" "$HERE/thin-section-004.en.srt"
 sh "$HERE/assemble.sh"

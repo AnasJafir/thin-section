@@ -1,4 +1,4 @@
-// Thin Section No. 003 — the end card: a thin section of udder tissue (mammary gland) on its slide (7 s). ?s= picks the stain (animal for this film).
+// Thin Section No. 004 — the end card: a ground section of the molar, with its decay, on a slide (7 s). ?s= picks the stain (body for this film).
 // The slice between two cuts, on a glass slide, lit from behind; the two halves it came from stand behind it.
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
@@ -208,6 +208,7 @@ function perforated(cols = 64, rows = 10) {        // alpha map for a perforated
 
 import { div, WM, STAIN, fontsReady } from './overlay.js';
 import { CAPS, EDIT, END } from './narration.js';
+import { toothSDF, pulpSDF, enamelT, toothGeometry, LES } from './tooth.js';
 function setCam(tgt, d, el, az, fov = 26, ox = 0, oy = 0, aper = 300, maxCoc = 12) {
   const E = deg(el), A = deg(az);
   camera.position.set(tgt.x + d * Math.cos(E) * Math.sin(A), tgt.y + d * Math.sin(E), tgt.z + d * Math.cos(E) * Math.cos(A));
@@ -216,52 +217,55 @@ function setCam(tgt, d, el, az, fov = 26, ox = 0, oy = 0, aper = 300, maxCoc = 1
   post.dof.focus = d; post.dof.aper = aper; post.dof.maxCoc = maxCoc;
 }
 
-// ───────── the signature shot: the slice between two cuts, on a glass slide, lit from behind ─────────
+// ───────── the signature shot: a ground section of the molar on its slide, lit from behind ─────────
 async function frameSlide() {
-  const A0 = .0128, B0 = .0084, R = B0, YC = .08;                   // a small block of udder tissue, life size: half length, half width (m)
-  const prof = a => [Math.cos(a) * B0, Math.sin(a) * A0];
-  // the outline of the bean in its flat plane
-  const N = 90, OUT = [];
-  for (let i = 0; i <= N; i++) OUT.push(prof(-Math.PI / 2 + Math.PI * i / N));
-  for (let i = N - 1; i > 0; i--) { const [x, y] = prof(-Math.PI / 2 + Math.PI * i / N); OUT.push([-x, y]); }
-  // the section computed pixel by pixel, as a real thin section behaves in transmitted light: the flesh glows, the woody stone blocks the light,
-  // the empty chamber round the seed lets it straight through. Two textures from one field: tex (light through the slice) and texR (the cut face of the halves, in reflected light).
-  const TW = 1024, TH = 1700, SX = R * 1.16, SY = SX * TH / TW, k = TW / (2 * SX);
+  const KE = .009, YC = .08, YM = -.27;                        // tooth units → metres (1 unit ≈ 9 mm), slide height, middle of the tooth (units)
+  { let y = 1; while (y > 0 && toothSDF(LES.x, y, LES.z) > 0) y -= .002; LES.top = y; }
+  // the section computed pixel by pixel from the same shape as the film: a ground section in transmitted light. Enamel greyish and translucent with
+  // brown growth lines, dentin pale straw with its tubules, the empty pulp chamber and canals clear, the decay a brown cone from the fissure.
+  // Two textures from one field: tex (light through the slice) and texR (the cut face of the halves, in reflected light), and an alpha mask.
+  const SXU = .62, SYU = 1.12, TW = 800, TH = Math.round(TW * SYU / SXU), k = TW / (2 * SXU);
+  const SX = SXU * KE, SY = SYU * KE;
   const mk = () => { const c = document.createElement('canvas'); c.width = TW; c.height = TH; return c; };
-  const cT = mk(), cR = mk(), gT = cT.getContext('2d'), gR = cR.getContext('2d'), iT = gT.createImageData(TW, TH), iR = gR.createImageData(TW, TH);
+  const cT = mk(), cR = mk(), cA = mk(), gT = cT.getContext('2d'), gR = cR.getContext('2d'), gA = cA.getContext('2d');
+  const iT = gT.createImageData(TW, TH), iR = gR.createImageData(TW, TH), iA = gA.createImageData(TW, TH);
   const hsh = (x, y) => { const v = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return v - Math.floor(v); };
   const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
     const a = hsh(xi, yi), b = hsh(xi + 1, yi), c = hsh(xi, yi + 1), d = hsh(xi + 1, yi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
   const fbm = (x, y, o = 4) => { let v = 0, a = .5; for (let i = 0; i < o; i++) { v += a * vn(x, y); x *= 2.03; y *= 2.03; a *= .5; } return v; };
-  const wall = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y); let f1 = 9, f2 = 9;                     // cell walls (Worley F2 − F1)
-    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const d = (xi + i + hsh(xi + i, yi + j) - x) ** 2 + (yi + j + hsh(yi + j + 17.3, xi + i + 4.1) - y) ** 2; if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) f2 = d; }
-    return 1 - sst(.02, .16, Math.sqrt(f2) - Math.sqrt(f1)); };
   const mix = (a, b, t) => a + (b - a) * t, sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const mixc = (A, B, t) => A.map((v, i) => mix(v, B[i], t));
   const enc = v => Math.round(255 * Math.pow(Math.min(1, Math.max(0, v)), 1 / 2.2));
-  const wor = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y); let f1 = 9, f2 = 9;                       // Worley distances F1, F2
-    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const d = (xi + i + .15 + .7 * hsh(xi + i, yi + j) - x) ** 2 + (yi + j + .15 + .7 * hsh(yi + j + 17.3, xi + i + 4.1) - y) ** 2; if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) f2 = d; }
-    return [Math.sqrt(f1), Math.sqrt(f2)]; };
+  const px1 = 1 / k;
   for (let py = 0; py < TH; py++) for (let px = 0; px < TW; px++) {
-    const x = (px + .5 - TW / 2) / k, y = (TH / 2 - py - .5) / k, f = Math.hypot(x / B0, y / A0), mx = x * 1000, my = y * 1000;
-    // the gland in transmitted light: lobules of alveoli (round sacs, a ring of pink cells round a pale lumen holding milk), parted by bands of connective tissue
-    const wx = mx + .5 * (fbm(mx * .4 + 3, my * .4, 3) - .5), wy = my + .5 * (fbm(mx * .4, my * .4 + 8, 3) - .5);
-    const sep = wall(wx * .13, wy * .13) ** 3, [a1, a2] = wor(wx * .45, wy * .45), ring = 1 - sst(.12, .42, a2 - a1), m = fbm(mx * 1.5 + 5, my * 1.5, 3);
-    const nuc = ring * sst(.6, .74, vn(wx * 3.4, wy * 3.4)), sec = (1 - ring) * sst(.5, .85, fbm(wx * 1.4, wy * 1.4 + 2, 3)), edge = sst(.88, 1, f);
-    let T = [.96, .9, .9].map((v, i) => mix(v, [.93, .74, .82][i], sec * .7));                            // lumen: milk, faintly pink where it has set
-    T = T.map((v, i) => mix(v, [.74, .3, .54][i] * (.85 + .2 * m), ring));                                  // the cells
-    T = T.map((v, i) => mix(v, [.3, .14, .46][i], nuc * .9));                                                // their nuclei
-    T = T.map((v, i) => mix(v, [.9, .56, .66][i] * (.88 + .16 * vn(wx * .6, wy * 3)), sep * .95));           // connective tissue
-    T = T.map(v => v * (1 - .3 * edge));
-    const A = T.map((v, i) => mix(v, [.9, .78, .76][i], .45) * (.9 + .1 * m));
-    const o = (py * TW + px) * 4;
+    const x = (px + .5 - TW / 2) / k, y = YM + (TH / 2 - py - .5) / k;
+    const d = toothSDF(x, y, 0), o = (py * TW + px) * 4;
+    const inA = 1 - sst(-px1, px1, d);
+    if (inA <= 0) { iT.data[o + 3] = iR.data[o + 3] = 255; iA.data[o] = iA.data[o + 1] = iA.data[o + 2] = 0; iA.data[o + 3] = 255; continue; }
+    const dep = -d, tT = enamelT(y), en = y > -.03 && dep < tT, pu = pulpSDF(x, y, 0), m = fbm(x * 30 + 3, y * 30, 3);
+    // enamel: incremental (Retzius) lines parallel to the surface; dentin: tubules running out from the pulp, and faint growth lines
+    const stri = .5 + .5 * Math.sin(dep * 330 + 3 * fbm(x * 9, y * 9, 2)), tub = .5 + .5 * Math.sin(Math.atan2(y - .2, x) * 520 + 10 * Math.sin(dep * 9) + 2 * vn(x * 40, y * 40));
+    let T, A;
+    if (pu < 0) { T = [.97, .96, .93]; A = mixc([.72, .26, .26], [.86, .5, .45], m); }                                            // empty canal in the slice; red pulp on the halves
+    else if (en) { T = mixc([.8, .77, .7], [.6, .52, .41], .55 * sst(.55, 1, stri)); T = mixc(T, [.92, .9, .85], .25 * m); A = mixc([.96, .95, .9], [.88, .86, .8], .4 * stri); }
+    else { T = mixc([.96, .9, .74], [.84, .74, .55], .45 * sst(.4, 1, tub)); T = mixc(T, [.9, .8, .6], .2 * (.5 + .5 * Math.sin(-pu * 90))); A = mixc([.93, .85, .66], [.86, .76, .56], .3 * tub);
+      if (y < .02 && dep < .022) { T = mixc(T, [.86, .78, .6], .8); A = mixc(A, [.84, .74, .5], .7); } }                         // cementum on the roots
+    // the decay: a cone in the enamel under the fissure, a wider brown cone in the dentin beneath, a small hole at the top
+    const rr = Math.abs(x - LES.x), dd = LES.top - y, n = .015 * (fbm(x * 40, y * 40, 2) - .5);
+    if (en && dd > -.03 && dd < tT + .02 && rr < .04 + .32 * Math.max(dd, 0) + n) { const u = Math.max(0, dd) / tT; T = mixc(T, [.5, .34, .2], .45 + .35 * u); A = mixc(A, [.62, .44, .26], .7); }
+    else if (!en && pu > 0 && dd > tT - .04 && dd < tT + .2) { const w = .17 - .6 * Math.max(0, dd - tT) + n;
+      if (rr < w) { const u = Math.max(rr / w, (dd - tT) / .2); T = mixc(T, mixc([.36, .2, .09], [.7, .52, .3], sst(.3, 1, u)), .9); A = mixc(A, mixc([.44, .27, .12], [.72, .55, .32], sst(.3, 1, u)), .9); } }
+    if (dd > -.03 && dd < .045 && rr < .025 + .3 * Math.max(dd, 0) + n) { T = [.97, .96, .93]; A = [.08, .06, .05]; }               // the hole
+    const ed = sst(-.02, 0, d); T = T.map(v => v * (1 - .25 * ed));
     iT.data[o] = enc(T[0]); iT.data[o + 1] = enc(T[1]); iT.data[o + 2] = enc(T[2]); iT.data[o + 3] = 255;
     iR.data[o] = enc(A[0]); iR.data[o + 1] = enc(A[1]); iR.data[o + 2] = enc(A[2]); iR.data[o + 3] = 255;
+    const a = Math.round(255 * inA); iA.data[o] = iA.data[o + 1] = iA.data[o + 2] = a; iA.data[o + 3] = 255;
   }
-  gT.putImageData(iT, 0, 0); gR.putImageData(iR, 0, 0);
-  const tex = new THREE.CanvasTexture(cT), texR = new THREE.CanvasTexture(cR);
+  gT.putImageData(iT, 0, 0); gR.putImageData(iR, 0, 0); gA.putImageData(iA, 0, 0);
+  const tex = new THREE.CanvasTexture(cT), texR = new THREE.CanvasTexture(cR), alp = new THREE.CanvasTexture(cA);
   for (const t of [tex, texR]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; }
-  const shape = new THREE.Shape(OUT.map(([x, y]) => new THREE.Vector2(x, y)));
-  const fixUV = geo => { const p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / (2 * SX) + .5, p.getY(i) / (2 * SY) + .5); return geo; };
+  alp.anisotropy = 8;
+  const faceGeo = () => new THREE.PlaneGeometry(2 * SX, 2 * SY).translate(0, YM * KE, 0);          // in the tooth's own frame (metres), the neck at y = 0
 
   // the slide: 25 × 75 mm of glass, the section under the light, a typed label
   const mm = .001, sl = grp(scene, [0, YC, 0]); sl.rotation.set(-.05, -.34, .025);
@@ -269,8 +273,8 @@ async function frameSlide() {
   const gl = new THREE.Mesh(new THREE.BoxGeometry(25 * mm, 75 * mm, 1.1 * mm), glass); gl.renderOrder = 2; sl.add(gl);
   const edge = new THREE.MeshStandardMaterial({ color: '#1b2a2a', roughness: .15, emissive: '#bfeee0', emissiveIntensity: .62 });
   for (const [w, h, x, y] of [[25, .34, 0, 37.33], [25, .34, 0, -37.33], [.34, 75, 12.33, 0], [.34, 75, -12.33, 0]]) { const e = new THREE.Mesh(new THREE.BoxGeometry(w * mm, h * mm, 1.12 * mm), edge); e.position.set(x * mm, y * mm, 0); sl.add(e); }
-  const sec = new THREE.Mesh(fixUV(new THREE.ExtrudeGeometry(shape, { depth: .0002, bevelEnabled: false })), new THREE.MeshStandardMaterial({ color: '#000000', roughness: .8, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 1.3 }));
-  sec.scale.setScalar(.9); sec.position.set(0, 10 * mm, .58 * mm); sec.renderOrder = 3; sl.add(sec);
+  const sec = new THREE.Mesh(faceGeo(), new THREE.MeshStandardMaterial({ color: '#000000', roughness: .8, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 1.3, alphaMap: alp, alphaTest: .5 }));
+  sec.scale.setScalar(.9); sec.position.set(0, (10 - YM * KE / mm * .9) * mm, .58 * mm); sec.renderOrder = 3; sl.add(sec);      // the middle of the tooth at 10 mm
   const slip = new THREE.Mesh(new THREE.BoxGeometry(22 * mm, 32 * mm, .17 * mm), new THREE.MeshPhysicalMaterial({ color: '#dff1f2', roughness: .02, transparent: true, opacity: .06, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 2.4, depthWrite: false }));
   slip.position.set(0, 10 * mm, .92 * mm); slip.renderOrder = 4; sl.add(slip);                      // the cover slip, 22 × 32 mm
   const edge2 = new THREE.MeshStandardMaterial({ color: '#1b2a2a', roughness: .15, emissive: '#d9fff0', emissiveIntensity: .34 });
@@ -278,32 +282,43 @@ async function frameSlide() {
   await Promise.all(['600 118px "Newsreader"', 'italic 400 60px "Newsreader"', '500 40px "IBM Plex Mono"'].map(f => document.fonts.load(f)));
   const lc = document.createElement('canvas'); lc.width = 640; lc.height = 480; const lg = lc.getContext('2d');
   lg.fillStyle = '#ece6d8'; lg.fillRect(0, 0, 640, 480); lg.fillStyle = STAIN; lg.fillRect(0, 0, 640, 30);
-  lg.fillStyle = '#17181a'; lg.font = '500 40px "IBM Plex Mono"'; lg.fillText('TS–003', 36, 104); lg.textAlign = 'right'; lg.fillText('T.S.', 604, 104); lg.textAlign = 'left';
-  lg.font = '600 124px "Newsreader"'; lg.fillText('Udder', 30, 236);
-  lg.font = 'italic 400 60px "Newsreader"'; lg.fillText('Bos taurus', 36, 312);
-  lg.fillStyle = 'rgba(23,24,26,.72)'; lg.font = '500 29px "IBM Plex Mono"'; lg.fillText('MAMMARY GLAND, SECTION', 36, 388); lg.fillText('ANIMALS', 36, 432);
+  lg.fillStyle = '#17181a'; lg.font = '500 40px "IBM Plex Mono"'; lg.fillText('TS–004', 36, 104); lg.textAlign = 'right'; lg.fillText('L.S.', 604, 104); lg.textAlign = 'left';
+  lg.font = '600 124px "Newsreader"'; lg.fillText('Molar', 30, 236);
+  lg.font = 'italic 400 60px "Newsreader"'; lg.fillText('Homo sapiens', 36, 312);
+  lg.fillStyle = 'rgba(23,24,26,.72)'; lg.font = '500 29px "IBM Plex Mono"'; lg.fillText('TOOTH, GROUND SECTION', 36, 388); lg.fillText('THE BODY', 36, 432);
   const lt = new THREE.CanvasTexture(lc); lt.colorSpace = THREE.SRGBColorSpace; lt.anisotropy = 8;
   const lb = new THREE.Mesh(new THREE.PlaneGeometry(23.6 * mm, 17.7 * mm), new THREE.MeshStandardMaterial({ map: lt, roughness: .92, emissive: '#ffffff', emissiveMap: lt, emissiveIntensity: .2 }));
   lb.position.set(0, -27.6 * mm, .57 * mm); lb.renderOrder = 3; sl.add(lb);
 
-  // the two halves the slice came from, opened like a book behind the slide
-  const pts = []; for (let i = 0; i <= 48; i++) { const [r, y] = prof(-Math.PI / 2 + Math.PI * i / 48); pts.push(new THREE.Vector2(Math.max(0, r), y)); }
-  const hgeo = new THREE.LatheGeometry(pts, 96, Math.PI / 2, Math.PI); hgeo.scale(1, 1, .62); hgeo.computeVertexNormals();
+  // the two halves the slice came from, opened like a book behind the slide: the tooth mesh cut at z = 0 (keep z < 0), the cut face in reflected light
+  const full = toothGeometry(120), P = full.attributes.position, Nn = full.attributes.normal, C = full.attributes.color;
+  const outP = [], outN = [], outC = [];
+  const vtx = i => ({ p: [P.getX(i), P.getY(i), P.getZ(i)], n: [Nn.getX(i), Nn.getY(i), Nn.getZ(i)], c: [C.getX(i), C.getY(i), C.getZ(i)] });
+  const lerpV = (a, b, t) => ({ p: a.p.map((v, j) => v + (b.p[j] - v) * t), n: a.n.map((v, j) => v + (b.n[j] - v) * t), c: a.c.map((v, j) => v + (b.c[j] - v) * t) });
+  for (let i = 0; i < P.count; i += 3) {
+    const tri = [vtx(i), vtx(i + 1), vtx(i + 2)], poly = [];
+    for (let j = 0; j < 3; j++) { const a = tri[j], b = tri[(j + 1) % 3], ia = a.p[2] <= 0, ib = b.p[2] <= 0;
+      if (ia) poly.push(a); if (ia !== ib) poly.push(lerpV(a, b, a.p[2] / (a.p[2] - b.p[2]))); }
+    for (let j = 1; j + 1 < poly.length; j++) for (const v of [poly[0], poly[j], poly[j + 1]]) { outP.push(...v.p.map(q => q * KE)); outN.push(...v.n); outC.push(...v.c); }
+  }
+  const hgeo = new THREE.BufferGeometry();
+  hgeo.setAttribute('position', new THREE.Float32BufferAttribute(outP, 3)); hgeo.setAttribute('normal', new THREE.Float32BufferAttribute(outN, 3)); hgeo.setAttribute('color', new THREE.Float32BufferAttribute(outC, 3));
+  const hmat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', vertexColors: true, roughness: .3, clearcoat: .45, clearcoatRoughness: .22 });
   const half = (pos, rot) => {
     const h = grp(scene, pos); h.rotation.set(...rot);
-    mesh(hgeo, phys({ color: '#dcae9e', rough: .4, cc: .5, ccr: .2, sheen: .4 }), h);
-    const f = new THREE.Mesh(fixUV(new THREE.ShapeGeometry(shape)), new THREE.MeshPhysicalMaterial({ map: texR, roughness: .46, clearcoat: .75, clearcoatRoughness: .2 }));
+    mesh(hgeo, hmat, h);
+    const f = new THREE.Mesh(faceGeo(), new THREE.MeshPhysicalMaterial({ map: texR, alphaMap: alp, alphaTest: .5, roughness: .4, clearcoat: .75, clearcoatRoughness: .2 }));
     f.position.z = .00002; f.castShadow = f.receiveShadow = true; h.add(f); return h;
   };
-  const HL = half([-.0285, YC + .013, -.03], [.05, .98, .16]);
-  const HR = half([.029, YC + .007, -.034], [-.04, -.94, -.13]);
+  const HL = half([-.0285, YC + .013 - YM * KE, -.03], [.05, .98, .16]);
+  const HR = half([.029, YC + .007 - YM * KE, -.034], [-.04, -.94, -.13]);
   scene.remove(studio(new THREE.Vector3(0, YC, 0), .06, 0));
   post.bloom.strength = .42; post.bloom.radius = .6; post.bloom.threshold = 1.22;
   const bc = document.createElement('canvas'); bc.width = W; bc.height = H; const bg = bc.getContext('2d');
   const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; scene.background = bt;
   const ss = u => u * u * (3 - 2 * u), seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), eo = u => 1 - Math.pow(1 - u, 3);
   const TGT = new THREE.Vector3(0, YC, 0);
-  const end = div('end', `${WM}<div class="tl">The natural world, cut open.</div><div class="hd">@thinsectionfilms</div>`), src = div('src', `<b>No. 003</b>&nbsp;·&nbsp;Sources in the caption`);
+  const end = div('end', `${WM}<div class="tl">The natural world, cut open.</div><div class="hd">@thinsectionfilms</div>`), src = div('src', `<b>No. 004</b>&nbsp;·&nbsp;Sources in the caption`);
   const capEl = div('cap', '', { bottom: 'auto', top: '262px' });
   const cover = div('', '', { position: 'absolute', left: 0, top: 0, width: '1080px', height: '1920px', background: '#0B0C0E' });
   const caps = CAPS.filter(c => c.t0 >= EDIT).map(c => ({ ...c, t0: c.t0 - EDIT, t1: c.t1 - EDIT }));

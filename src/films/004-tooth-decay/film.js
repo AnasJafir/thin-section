@@ -1,11 +1,13 @@
-// Thin Section No. 003 — How does a cow turn grass into milk? The four-chamber stomach and the udder, cut open (68.75 s; the end card is a separate scene).
-// The toolkit below (renderer, studio, cut faces, geometry, text helpers) is the one No. 001 and No. 002 use.
+// Thin Section No. 004 — How does sugar put a hole in a tooth? Enamel, plaque, the acid attack and the decay, on a molar cut open (60.29 s; the end card is a separate scene).
+// The toolkit below (renderer, studio, cut faces, geometry, text helpers) is the one No. 001 to No. 003 use.
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { makePost } from '/core/three/post.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { EDIT, HOOK, CAPS, CUES } from './narration.js';
+import { toothGeometry, toothSDF, toothMat, LES } from './tooth.js';
 
 const Q = new URLSearchParams(location.search);
 const W = 1080, H = 1920, TAU = Math.PI * 2;
@@ -256,9 +258,6 @@ const ei = u => u * u * u;
 const V3 = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 
 
-// ═════════════════════════ No. 003 · HOW DOES A COW TURN GRASS INTO MILK? ═════════════════════════
-// (the toolkit above is No. 001's; from here on everything is this film's)
-// The organs are teaching models: true in their parts and proportions, not to the millimetre.
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
 const setI = (m, i, x, y, z, s, rx = 0, ry = 0, rz = 0) => { _q.setFromEuler(_e.set(rx, ry, rz)); m.setMatrixAt(i, _m.compose(_p.set(x, y, z), _q, _s.set(s, s, s))); };
 const setIQ = (m, i, p, q, sx, sy = sx, sz = sx) => m.setMatrixAt(i, _m.compose(p, q, _s.set(sx, sy, sz)));
@@ -274,352 +273,187 @@ function lights(tgt, S, az = 0) {            // the studio around a subject of s
   top.width = top.height = 3 * S; top.position.set(tgt.x, tgt.y + 3.2 * S, tgt.z); top.lookAt(tgt);
 }
 const lumpy = (a, f, sd = 0) => (x, y, z) => a * 2 * (noise3(x * f + 3 + sd, y * f, z * f) - .5);
-// a closed organ wall: an ellipsoid shell (radii rx, ry; depth rz) with a wall th thick. fo / fi push the outer / inner surface out (+) or in (−), in metres;
-// the lining (inner surface) and the outside get their own colours; warp bends the result
-function ellShell(rx, ry, th, nY = 110, nA = 150) {
-  const a = [], b = [];
-  for (let i = 0; i <= nY; i++) { const t = -Math.PI / 2 + Math.PI * i / nY; a.push([rx * Math.cos(t), ry * Math.sin(t)]); }
-  for (let i = nY; i >= 0; i--) { const t = -Math.PI / 2 + Math.PI * i / nY; b.push([(rx - th) * Math.cos(t), (ry - th) * Math.sin(t)]); }
-  return lathe([...a, ...b], nA);
-}
-function organ({ rx, ry, rz = rx, th, fo = () => 0, fi = fo, co, ci, warp, nY = 110, nA = 150 }) {
-  const g = ellShell(rx, ry, th, nY, nA), p = g.attributes.position, lim = 1 - th / (2 * Math.min(rx, ry)), cO = C(co), cI = C(ci), col = new Float32Array(p.count * 3), w = V3(0, 0, 0);
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, y, z) || 1e-6, inner = Math.hypot(x / rx, y / ry, z / rx) < lim;
-    const d = (inner ? fi : fo)(x, y, z, Math.atan2(z, x) + Math.PI, Math.acos(clamp(y / r, -1, 1))), k = 1 + d / r;
-    w.set(x * k, y * k, z * k * rz / rx); if (warp) warp(w);
-    p.setXYZ(i, w.x, w.y, w.z); (inner ? cI : cO).toArray(col, i * 3);
-  }
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals(); return g;
-}
-function tube(L, r, th, cO, cI, n = 64) {     // an open tube of wall th along y, 0 … L; the lining gets its own colour
-  const g = shell([[r, 0], [r, L]], th, n), p = g.attributes.position, col = new Float32Array(p.count * 3), a = C(cO), b = C(cI);
-  for (let i = 0; i < p.count; i++) (Math.hypot(p.getX(i), p.getZ(i)) < r - th / 2 ? b : a).toArray(col, i * 3);
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
-}
-const vc = m => { m.vertexColors = true; m.color.set('#ffffff'); return m; };
-function cellEdge(u, v) {                     // honeycomb: 1 on the walls between cells, 0 in the middle of a cell
-  const j0 = Math.floor(v); let d1 = 9, d2 = 9;
-  for (let j = j0 - 1; j <= j0 + 1; j++) {
-    const off = (((j % 2) + 2) % 2) * .5, i0 = Math.floor(u - off);
-    for (let i = i0 - 1; i <= i0 + 1; i++) { const d = Math.hypot(u - (i + off + .5), (v - (j + .5)) * 1.15); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
-  }
-  return 1 - ss(clamp((d2 - d1) / .2));
-}
-const YS = { gm: 0, st: -10, mc: -20, bl: -30, ud: -40, av: -50 };
+
+// ═════════════════════════ No. 004 · HOW DOES SUGAR PUT A HOLE IN A TOOTH? ═════════════════════════
+// The molar is a teaching model: true in its layers and proportions, not to the millimetre. Plaque, bacteria and the enamel rods are shown very magnified.
+const YS = { gm: 0, th: -10, mg: -20 };
 const SCN = {};                                 // the scenes, hidden when the camera is elsewhere
+const TG = toothGeometry(150);                 // the molar's surface, in tooth units (1 ≈ 9 mm)
+{ let y = 1; while (y > 0 && toothSDF(LES.x, y, LES.z) > 0) y -= .002; LES.top = y; }   // the floor of the central fissure, where the decay starts
 
-// ── 1 · grass and a glass of milk, life size
-const gm = SCN.gm = grp(scene, [0, YS.gm, 0]); floorAt(YS.gm, 0, 3);
+const toothMatF = (cut, les, ls = 1) => toothMat(cut ? CUTS[cut] : null, les, ls, TIME);
+const toothMesh = (parent, mat, K) => { const m = mesh(TG, mat, parent); m.scale.setScalar(K); return m; };
+const fixInv = m => { m.updateWorldMatrix(true, false); m.material.userData.U.uInv.value.copy(m.matrixWorld).invert(); };
+
+// ── 1 · a molar, life size, lying beside sugar cubes
+const gm = SCN.gm = grp(scene, [0, YS.gm, 0]); floorAt(YS.gm, 0, .8);
+const KG = .009, LESG = { value: new THREE.Vector4() };
+const gmT = grp(gm, [-.004, .48 * KG + .0002, 0]); gmT.rotation.y = deg(-58);   // the crown faces left, the roots point back right
+const gTooth = toothMesh(gmT, toothMatF(null, LESG, 2.4), KG); gTooth.rotation.x = Math.PI / 2;
 {
-  const blades = [[], []];
-  for (let i = 0; i < 54; i++) {
-    const h = .1 + .09 * h3(i, 1, 1), w = .0075 + .003 * h3(i, 2, 1), bend = .5 + .9 * h3(i, 3, 1);
-    const g = new THREE.PlaneGeometry(w, h, 1, 14); g.translate(0, h / 2, 0);
-    const p = g.attributes.position;
-    for (let k = 0; k < p.count; k++) { const x = p.getX(k), y = p.getY(k), u = y / h; p.setXYZ(k, x * (1 - u * .9), y - bend * bend * u * u * h * .12, bend * u * u * h * .45); }
-    g.rotateY(TAU * h3(i, 4, 1)); g.rotateX(.18 * (h3(i, 5, 1) - .5)); g.rotateZ(.25 * (h3(i, 6, 1) - .5));
-    const a = TAU * h3(i, 7, 1), d = .016 * Math.sqrt(h3(i, 8, 1)); g.translate(Math.cos(a) * d, .004, Math.sin(a) * d);
-    blades[i % 2].push(g);
-  }
-  mesh(mergeGeometries(blades[0]), phys({ color: '#4c7a2a', rough: .45, cc: .35, ccr: .3, sheen: .3 }), gm, [-.058, 0, 0]);
-  mesh(mergeGeometries(blades[1]), phys({ color: '#6b8f34', rough: .5, cc: .3, ccr: .3, sheen: .3 }), gm, [-.058, 0, 0]);
-  mesh(lumps(26, .007, [.026, .004, .026], 3), phys({ color: '#4a3626', rough: .92 }), gm, [-.058, .004, 0]);
-  const glass = mesh(shell([[.031, .0], [.034, .12]], .0022, 96), phys({ color: '#ffffff', rough: .04, cc: 1, ccr: .02, opacity: .2 }), gm, [.052, 0, 0]); glass.material.depthWrite = true;
-  glass.material.depthWrite = false; glass.renderOrder = 2; glass.castShadow = false;
-  mesh(cylY(.0305, 0, .006, 64), phys({ color: '#ffffff', rough: .05, cc: 1, opacity: .3 }), gm, [.052, 0, 0]).renderOrder = 2;
-  mesh(lathe([[0, .006], [.0292, .006], [.0315, .092], [.0305, .0935], [0, .0935]], 96), phys({ color: '#f4f1e9', rough: .28, sheen: .5, cc: .5, ccr: .2, emis: '#151412' }), gm, [.052, 0, 0]);
-}
-
-// ── 2 · the stomach: one organ, four chambers (a teaching model on a stand), cut open along its middle
-const st = SCN.st = grp(scene, [0, YS.st, 0]); cutPlane('st', 1e4); floorAt(YS.st, 0, 12);
-const base = () => phys({ color: '#232527', rough: .92 });
-const TIS = { rough: .38, cc: .55, ccr: .3, sheen: .25, cut: 'st', mode: 4, cap: '#e2a998', capR: .6 };
-const groove = (x, y) => -.045 * Math.exp(-(((y + .02) / .05) ** 2)) * ss(clamp((x + .38) / .3));
-const RU = { x: -.22, y: .62, rx: .46, ry: .36, rz: .32, th: .028, lv: .04 };
-const rumen = grp(st, [RU.x, RU.y, 0]), soft = lumpy(.012, 4);
-mesh(organ({ rx: RU.rx, ry: RU.ry, rz: RU.rz, th: RU.th, nY: 130, nA: 180, co: '#cf9887', ci: '#6f5339',
-  fo: (x, y, z) => groove(x, y) + soft(x, y, z), fi: (x, y, z) => groove(x, y) + soft(x, y, z) - .016 * Math.pow(noise3(x * 48, y * 48, z * 48), 3) }), vc(phys(TIS)), rumen);
-{ // what the rumen holds: a fibre mat floating on a brown-green liquid; gas above
-  const a = [], rx = RU.rx - RU.th - .02, ry = RU.ry - RU.th - .02, t1 = Math.asin(RU.lv / ry);
-  for (let i = 0; i <= 60; i++) { const t = -Math.PI / 2 + (t1 + Math.PI / 2) * i / 60; a.push([rx * Math.cos(t), ry * Math.sin(t)]); }
-  a.push([0, RU.lv]);
-  const g = lathe(a, 140), p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, y, z) || 1e-6, k = 1 + (groove(x, y) + soft(x, y, z)) / r; p.setXYZ(i, x * k, y, z * k * RU.rz / RU.rx); }
-  g.computeVertexNormals();
-  mesh(g, phys({ color: '#5d5a30', rough: .2, cc: .8, ccr: .15, cut: 'st', mode: 4, cap: '#6c6838', capR: .4 }), rumen);
-  const gs = [];
-  for (let i = 0; i < 170; i++) {
-    const L = .05 + .09 * h3(i, 1, 2), r = .0028 + .003 * h3(i, 2, 2), c = new THREE.CylinderGeometry(r, r * .7, L, 5, 1);
-    c.rotateX(TAU * h3(i, 3, 2)); c.rotateZ(TAU * h3(i, 4, 2));
-    let x, y, z, k = 0; do { x = (h3(i, 5, 2 + k) - .5) * .76; y = RU.lv - .01 + .075 * h3(i, 6, 2 + k); z = (h3(i, 7, 2 + k) - .5) * .5; k++; } while ((x / .38) ** 2 + (y / .27) ** 2 + (z / .25) ** 2 > 1 && k < 30);
-    c.translate(x, y, z); gs.push(c);
-  }
-  mesh(mergeGeometries(gs), phys({ color: '#9da552', rough: .6, sheen: .3, cut: 'st', mode: 4, cap: '#b9bb6a', capR: .6 }), rumen);
-}
-const RE = { x: .3, y: .5, z: .03, r: .17 };
-const ret = grp(st, [RE.x, RE.y, RE.z]);
-mesh(organ({ rx: RE.r, ry: RE.r, rz: .15, th: .018, nY: 150, nA: 220, co: '#cf9887', ci: '#8f6c4d', fo: lumpy(.006, 7, 1),
-  fi: (x, y, z, th, ph) => lumpy(.006, 7, 1)(x, y, z) - .013 * cellEdge(th * 37 / TAU, ph * 6.2) }), vc(phys(TIS)), ret);
-const OM = { x: .53, y: .71, z: .06, r: .15 };
-const om = grp(st, [OM.x, OM.y, OM.z]), omLeaves = grp(om);
-mesh(organ({ rx: OM.r, ry: OM.r, rz: .13, th: .015, co: '#cf9887', ci: '#b49473', fo: lumpy(.006, 7, 2) }), vc(phys(TIS)), om);
-for (let i = 0; i < 11; i++) {
-  const x = -.11 + .022 * i, r = Math.sqrt(Math.max(0, .128 ** 2 - x * x)) * .96, g = new THREE.CylinderGeometry(r, r, .0045, 48); g.rotateZ(Math.PI / 2); g.scale(1, 1, .13 / .15);
-  mesh(g, phys({ color: '#d2bb98', rough: .55, sheen: .3, cut: 'st', mode: 4, cap: '#e2cfb0', capR: .6 }), omLeaves, [x, 0, 0]);
-}
-const AB = { x: .44, y: .43, z: .04, a: -105 };
-const ab = grp(st, [AB.x, AB.y, AB.z]); ab.rotation.z = deg(AB.a);
-mesh(organ({ rx: .115, ry: .34, rz: .1, th: .014, nY: 140, nA: 120, co: '#cc8e82', ci: '#b24a40', fo: lumpy(.005, 6, 3),
-  fi: (x, y, z, th) => lumpy(.005, 6, 3)(x, y, z) - .012 * Math.max(0, Math.sin(11 * th + y * 9)) ** 2,
-  warp: w => { const s = (w.y + .34) / .68, k = 1 - .5 * s; w.x *= k; w.z *= k; w.y += .34; w.x -= .2 * s * s; } }), vc(phys(TIS)), ab);
-const ES = { x: .14, y: .74, a: 35, L: 1.6 };
-const es = grp(st, [ES.x, ES.y, 0]); es.rotation.z = deg(-ES.a);
-mesh(tube(ES.L, .042, .011, '#cf9a8c', '#bf7a6e', 72), vc(phys(TIS)), es);
-const bolus = mesh(displace(new THREE.IcosahedronGeometry(.03, 3), .005, 60, 4), phys({ color: '#76733a', rough: .5, cc: .4 }), st);
-mesh(box(2.2, .06, .8, .2, .03, 0), base(), st);
-for (const [x, y1] of [[-.22, .3], [.7, .25]]) mesh(cylY(.014, .06, y1, 24), phys({ ...MAT.steelDark(), rough: .5 }), st, [x, 0, -.02]);
-
-// ── 3 · inside the rumen, magnified: plant fibres, the microbes that break them down, the wall that soaks up their acids
-const mc = SCN.mc = grp(scene, [0, YS.mc, 0]);
-const FIB = [[-1.2, .25, .05, 1.3, -.1, .1, .07], [-1.3, -.35, -.12, 1.2, .15, -.05, .06], [-.6, 1.0, .12, .7, -1.0, -.1, .055], [-1.4, .55, -.35, 1.4, .7, -.2, .065], [.2, -1.1, -.05, -.3, 1.1, .08, .05], [-1.3, -.8, .2, 1.3, -.5, -.15, .045]];
-const fibres = FIB.map(([x0, y0, z0, x1, y1, z1, r], i) => {
-  const a = V3(x0, y0, z0), b = V3(x1, y1, z1), L = a.distanceTo(b), g = new THREE.CylinderGeometry(r, r, L, 28, 60, true), p = g.attributes.position;
-  for (let k = 0; k < p.count; k++) { const x = p.getX(k), y = p.getY(k), z = p.getZ(k), th = Math.atan2(z, x), q = 1 + .09 * Math.cos(9 * th + y * 2) + .25 * (noise3(x * 30, y * 8 + i, z * 30) - .5); p.setXYZ(k, x * q, y, z * q); }
-  g.computeVertexNormals();
-  const m = mesh(g, phys({ color: i % 2 ? '#a7ad5a' : '#b9b46e', rough: .55, sheen: .4, cc: .2 }), mc);
-  m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize());
-  return { m, a, b, r };
-});
-const wallZ = -.85;
-mesh(displace(new THREE.PlaneGeometry(5, 4, 60, 48), .03, 3, 5), phys({ color: '#6a4c35', rough: .6, cc: .3 }), mc, [0, 0, wallZ]);
-const NPA = 150, papG = new THREE.CapsuleGeometry(.045, .2, 4, 12); papG.translate(0, .145, 0); papG.rotateX(Math.PI / 2);
-const pap = inst(papG, { color: '#7a5940', rough: .5, cc: .35, sheen: .3 }, NPA, mc), PAP = [];
-for (let i = 0; i < NPA; i++) { const x = -2.1 + (i % 15) * .3 + .1 * (h3(i, 1, 3) - .5) + (Math.floor(i / 15) % 2) * .15, y = -1.5 + Math.floor(i / 15) * .32 + .1 * (h3(i, 2, 3) - .5), s = .8 + .4 * h3(i, 3, 3); PAP.push(V3(x, y, wallZ + .2 * s)); setI(pap, i, x, y, wallZ, s, .15 * (h3(i, 4, 3) - .5), .15 * (h3(i, 5, 3) - .5), 0); }
-const NB = 330, bactG = new THREE.CapsuleGeometry(.012, .042, 4, 10), bact = inst(bactG, { color: '#ffffff', rough: .35, cc: .6, sheen: .4 }, NB, mc), BACT = [];
-const BCOL = ['#dfe9e6', '#e9dbb8', '#d3dbe9', '#efe3d2', '#c9e3dc'];
-for (let i = 0; i < NB; i++) {
-  bact.setColorAt(i, C(BCOL[i % 5]));
-  const f = i < 260 ? fibres[i % fibres.length] : null;
-  BACT.push({ f, u: h3(i, 1, 4), th: TAU * h3(i, 2, 4), x: (h3(i, 3, 4) - .5) * 2.4, y: (h3(i, 4, 4) - .5) * 2.4, z: (h3(i, 5, 4) - .5) * .9, ph: TAU * h3(i, 6, 4) });
-}
-const protoG = new THREE.SphereGeometry(.085, 32, 20); protoG.scale(1, .62, .62);
-const proto = [0, 1, 2].map(i => mesh(protoG, phys({ color: '#ece2d0', rough: .3, sheen: .7, cc: .6, opacity: .88 }), mc));
-const NV = 110, vfa = inst(new THREE.SphereGeometry(.016, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(.55, 2.2, 1.9) }), NV, mc);
-
-// ── 4 · a blood vessel, magnified and cut open lengthwise: red cells, and what the cow digested joining them
-const bl = SCN.bl = grp(scene, [0, YS.bl, 0]); cutPlane('bl', 1e4);
-const VR = .24;
-mesh(alongX(tube(3.8, VR, .035, '#b65a52', '#7c2424', 96)), vc(phys({ rough: .25, cc: .8, ccr: .1, cut: 'bl', mode: 4, cap: '#cf7a6c', capR: .55 })), bl, [-1.9, 0, 0]);
-const rbcG = (() => { const R = .05, a = [], n = 24, t = r => .011 * (.35 + 1.5 * (r / R) ** 2 - 1.15 * (r / R) ** 4); for (let i = 0; i <= n; i++) a.push([R * i / n, t(R * i / n)]); for (let i = n; i >= 0; i--) a.push([R * i / n, -t(R * i / n)]); return lathe(a, 40); })();
-const NR = 190, rbc = inst(rbcG, { color: '#ad1a1f', rough: .32, cc: .7, ccr: .2, cut: 'bl', mode: 4, cap: '#c7383a', capR: .4 }, NR, bl);
-const NN = 70, nut = inst(new THREE.SphereGeometry(.014, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(.55, 2.2, 1.9) }), NN, bl);
-
-// ── 5 · the udder, a teaching model hanging from its mount, cut through the two quarters on one side
-const ud = SCN.ud = grp(scene, [0, YS.ud, 0]); cutPlane('ud', 1e4); floorAt(YS.ud, 0, 6);
-const UD = { y: .64, rx: .32, ry: .27, rz: .28, zc: .13 };
-{
-  const g = new THREE.SphereGeometry(1, 180, 140), p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-    if (y > .55) y = .55 + (y - .55) * .4;                                              // flat on top, where it meets the body
-    const k = 1 - .07 * Math.exp(-((z / .12) ** 2)) * (1 - y) - .03 * Math.exp(-((x / .1) ** 2)) * (1 - y) + .02 * (noise3(x * 3, y * 3, z * 3) - .5);
-    p.setXYZ(i, x * UD.rx * k, y * UD.ry, z * UD.rz * k);
-  }
-  g.computeVertexNormals();
-  mesh(g, phys({ color: '#d7ad9a', rough: .5, sheen: .4, cc: .25, cut: 'ud', mode: 4, cap: '#ecc9b9', capR: .7 }), ud, [0, UD.y, 0]);
-  mesh(box(.78, .03, .66, 0, UD.y + .165, 0), base(), ud); mesh(box(.04, .9, .04, 0, UD.y + .63, -.28), base(), ud);
-}
-const MILK = { color: '#f6f3ec', rough: .3, sheen: .3, cut: 'ud', mode: 4, cap: '#fbf9f4', capR: .5 };
-const teatFill = [], cisterns = [];
-for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-  const x = sx * .14, z = sz * UD.zc, y0 = .44;
-  const tg = shell([[.026, 0], [.025, -.04], [.021, -.075], [.012, -.092], [.003, -.096]], .007, 48);
-  mesh(tg, phys({ color: '#d9a798', rough: .45, sheen: .4, cc: .3, cut: 'ud', mode: 4, cap: '#e8bfae', capR: .6 }), ud, [x, y0, z]);
-  if (sz > 0) {
-    const f = mesh(lathe([[0, 0], [.018, 0], [.017, -.04], [.013, -.072], [0, -.078]], 40), phys(MILK), ud, [x, y0 + .002, z]); teatFill.push(f);
-    const c = new THREE.SphereGeometry(1, 40, 28); c.scale(.07, .045, .05);
-    cisterns.push(mesh(c, phys(MILK), ud, [x, y0 + .05, z]));
+  const sug = phys({ color: '#f6f4ee', rough: .62, sheen: .5, sheenRoughness: .4, cc: .25, ccr: .5 });
+  const cube = s => displace(new RoundedBoxGeometry(s, s, s, 3, s * .1), s * .012, 400, 3);
+  mesh(cube(.016), sug, gm, [.024, .008, -.012], [0, deg(28), 0]);
+  mesh(cube(.016), sug, gm, [.022, .0242, -.013], [deg(2), deg(41), deg(-3)]);
+  mesh(cube(.016), sug, gm, [.006, .008, -.034], [0, deg(-14), 0]);
+  const NS = 260, cr = inst(new THREE.BoxGeometry(1, 1, 1), { color: '#ffffff', rough: .2, cc: 1, ccr: .05 }, NS, gm);
+  for (let i = 0; i < NS; i++) {
+    const a = TAU * h3(i, 1, 21), d = .006 + .03 * Math.sqrt(h3(i, 2, 21)), s = .0006 + .0006 * h3(i, 3, 21);
+    setI(cr, i, .018 + Math.cos(a) * d * 1.2, s / 2, -.01 + Math.sin(a) * d * .8, s, TAU * h3(i, 4, 21), TAU * h3(i, 5, 21), TAU * h3(i, 6, 21));
   }
 }
-const ductM = phys({ ...MILK, color: '#f1ebe0' }), lobM = phys({ color: '#efd3c6', rough: .5, sheen: .4, cut: 'ud', mode: 4, cap: '#f6e2d8', capR: .6 }), vesM = phys({ color: '#9c1d25', rough: .35, cc: .5, cut: 'ud', mode: 4, cap: '#bf2f38', capR: .5 });
-const ENDS = [];
-for (const sx of [-1, 1]) {
-  const c0 = V3(sx * .14, .53, UD.zc);
-  for (let b = 0; b < 3; b++) {
-    const a1 = deg(-38 + 38 * b + 10 * (h3(b, sx, 5) - .5)), p1 = V3(c0.x + .09 * Math.sin(a1), c0.y + .09 * Math.cos(a1), UD.zc + .01 * (b - 1));
-    mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([c0, c0.clone().lerp(p1, .5).add(V3(.01, 0, 0)), p1]), 16, .009, 10), ductM, ud);
-    for (let c = 0; c < 3; c++) {
-      const a2 = a1 + deg(-30 + 30 * c), p2 = V3(p1.x + .085 * Math.sin(a2), p1.y + .085 * Math.cos(a2), UD.zc + .015 * (h3(b, c, 6) - .5));
-      mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p1, p1.clone().lerp(p2, .5).add(V3(0, .01, 0)), p2]), 12, .0055, 8), ductM, ud);
-      ENDS.push(p2);
-    }
-  }
-}
-const lob = inst(new THREE.SphereGeometry(.015, 14, 10), lobM, ENDS.length * 11, ud);
-ENDS.forEach((e, j) => { for (let i = 0; i < 11; i++) { const a = TAU * h3(i, j, 7), b = Math.acos(2 * h3(i, j, 8) - 1), r = .026 * Math.cbrt(h3(i, j, 9)); setI(lob, j * 11 + i, e.x + r * Math.sin(b) * Math.cos(a), e.y + .01 + r * Math.cos(b), e.z + r * Math.sin(b) * Math.sin(a), .8 + .4 * h3(i, j, 10)); } });
-for (let i = 0; i < 9; i++) {                         // blood vessels coming down from the body and running between the lobules
-  const x = (i - 4) * .065, pts = [V3(x * .6, UD.y + .2, UD.zc + .01), V3(x, .76, UD.zc + .02 * (h3(i, 1, 8) - .5)), V3(x * 1.15 + .02 * (h3(i, 2, 8) - .5), .62, UD.zc + .015), V3(x * 1.1, .52 + .03 * h3(i, 3, 8), UD.zc - .01)];
-  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, i % 3 ? .006 : .009, 10), vesM, ud);
-}
-const NDR = 8, drops = inst(new THREE.SphereGeometry(.007, 14, 10), { color: '#f8f6f0', rough: .15, cc: 1 }, NDR, ud);
 
-// ── 6 · alveoli, magnified: sacs of milk-making cells around a duct, wrapped in muscle cells and capillaries; cut through the middle
-const av = SCN.av = grp(scene, [0, YS.av, 0]); cutPlane('av', 1e4);
-const AVC = V3(0, .92, 0), RA = .085, ALV = [];
-for (let i = 0; i < 18; i++) {                       // the sacs sit on a dome around the end of the duct
-  const y = 1 - 1.75 * (i + .5) / 18, r = Math.sqrt(Math.max(0, 1 - y * y)), a = i * 2.39996 + .4;
-  ALV.push(V3(AVC.x + .27 * r * Math.cos(a), AVC.y + .25 * y + .02, AVC.z + .27 * r * Math.sin(a)));
+// ── 2 · the same molar as a teaching model, ≈ 1 m tall, on a stand; cut through the middle, front to back
+const th = SCN.th = grp(scene, [0, YS.th, 0]); cutPlane('th', 1e4); floorAt(YS.th, 0, 12);
+const KT = .42, TO = V3(0, .06 + .12 + 1.32 * KT, 0), LEST = { value: new THREE.Vector4() };
+const tTooth = toothMesh(th, toothMatF('th', LEST), KT); tTooth.position.copy(TO);
+const TW = (x, y, z = 0) => V3(x * KT, y * KT + TO.y + YS.th, z * KT);
+mesh(box(1.1, .06, .8, 0, .03, 0), phys({ color: '#232527', rough: .9 }), th);
+mesh(cylY(.012, .06, .2, 24), phys({ ...MAT.steelDark(), rough: .5 }), th, [-.35 * KT, 0, 0]);
+mesh(cylY(.012, .06, .2, 24), phys({ ...MAT.steelDark(), rough: .5 }), th, [.22 * KT, 0, 0]);
+
+// ── 3 · the enamel surface, magnified: hexagonal rods of mineral; plaque on top, its bacteria, the sugar they eat, the acid they make
+const mg = SCN.mg = grp(scene, [0, YS.mg, 0]);
+const ROD = [], RS = .13, RR = .07;
+for (let j = 0; j < 11; j++) for (let i = 0; i < 17; i++) {
+  const x = -1.04 + i * RS + (j % 2) * RS / 2, z = .42 - j * RS * .866;
+  ROD.push({ x, z, h: h3(i, j, 31), w: (.5 + .5 * h3(i, j, 32)) * (.45 + .55 * Math.exp(-((x / .75) ** 2) - (((z + .12) / .6) ** 2))) });
 }
-const NC = 120, cellG = new THREE.SphereGeometry(.0135, 10, 8); cellG.scale(1, .78, 1);
-const cells = inst(cellG, { color: '#e3aea7', rough: .4, sheen: .5, cc: .3, cut: 'av', mode: 4, cap: '#efc7c0', capR: .6 }, ALV.length * NC, av);
-const nucl = inst(new THREE.SphereGeometry(.005, 10, 8), { color: '#6b467a', rough: .4, cut: 'av', mode: 4, cap: '#8a5f9c', capR: .5 }, ALV.length * NC, av);
-const lumen = inst(new THREE.SphereGeometry(1, 36, 24), { color: '#f6f3ec', rough: .3, sheen: .3, cut: 'av', mode: 4, cap: '#fbf9f4', capR: .5 }, ALV.length, av);
-const myo = inst(new THREE.TorusGeometry(RA + .012, .0035, 6, 56), { color: '#b4514c', rough: .4, cc: .4, cut: 'av', mode: 4, cap: '#c8635d', capR: .5 }, ALV.length * 3, av);
-const CELLDIR = []; for (let k = 0; k < NC; k++) { const y = 1 - 2 * (k + .5) / NC, r = Math.sqrt(1 - y * y), a = k * 2.39996; CELLDIR.push(V3(r * Math.cos(a), y, r * Math.sin(a))); }
-const MYOQ = ALV.map((_, i) => [0, 1, 2].map(k => new THREE.Quaternion().setFromEuler(new THREE.Euler(TAU * h3(i, k, 11), TAU * h3(i, k, 12), TAU * h3(i, k, 13)))));
-const avDuct = phys({ color: '#efe5da', rough: .35, sheen: .3, cut: 'av', mode: 4, cap: '#f7f1ea', capR: .5 });
-mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(0, .05, 0), V3(.02, .45, 0), V3(0, .8, 0)]), 40, .03, 16), avDuct, av);
-for (const c of ALV) mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(0, .8, 0), AVC.clone().lerp(c, .45), c]), 16, .012, 10), avDuct, av);
-const capM = phys({ color: '#b0212b', rough: .35, cc: .5, cut: 'av', mode: 4, cap: '#c93a42', capR: .5 });
-for (let i = 0; i < 12; i++) {
-  const pts = []; for (let k = 0; k < 7; k++) { const j = (i * 3 + k) % ALV.length, c = ALV[j], d = CELLDIR[(i * 17 + k * 29) % NC]; pts.push(c.clone().addScaledVector(d, RA + .022)); }
-  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 90, .0055, 8), capM, av);
+const rodG = new THREE.CylinderGeometry(RR * .97, RR * .97, 1, 6, 1); rodG.translate(0, .5, 0); rodG.rotateY(Math.PI / 6);
+const rods = inst(rodG, { color: '#ffffff', rough: .26, cc: .7, ccr: .15, sheen: .3 }, ROD.length, mg);
+const matrixSlab = mesh(box(2.06, 1, 1.1, .03, -.5, -.19), phys({ color: '#8d8679', rough: .7 }), mg);
+const NCH = 56, BAC = [];
+for (let c = 0; c < NCH; c++) {
+  const n = 4 + Math.floor(5 * h3(c, 1, 33)); let x = (h3(c, 2, 33) - .5) * 1.4, z = -.62 + .86 * h3(c, 3, 33), y = .04 + .11 * h3(c, 4, 33), a = TAU * h3(c, 5, 33);
+  const t0 = 13.4 + 2.2 * h3(c, 6, 33);
+  for (let k = 0; k < n; k++) { BAC.push({ x, y, z, t0, c }); a += .5 * (h3(c, k, 34) - .5); x += Math.cos(a) * .05; z += Math.sin(a) * .05; y += .012 * (h3(c, k, 35) - .5); }
 }
-const NF = 220, fat = inst(new THREE.SphereGeometry(.0042, 10, 8), { color: '#f7ebc0', rough: .2, cc: 1 }, NF, av);
-const NM = 26, avMilk = inst(new THREE.SphereGeometry(.016, 14, 10), { color: '#f8f6f0', rough: .2, cc: 1, cut: 'av', mode: 4, cap: '#fbf9f4' }, NM, av);
+const bac = inst(new THREE.SphereGeometry(.026, 18, 12), { color: '#ffffff', rough: .35, cc: .5, sheen: .5 }, BAC.length, mg);
+const BCOL = C('#a9c95e');
+const plaque = mesh(lumps(46, .11, [.78, .035, .5], 7), phys({ color: '#d8cc9a', rough: .3, cc: .7, ccr: .2, sheen: .4, opacity: .42 }), mg, [0, .07, -.2]);
+plaque.material.depthWrite = false; plaque.renderOrder = 2; plaque.castShadow = false;
+const SUG = [], BURST = [18.3, 35.75, 37.05, 38.35];
+for (let i = 0; i < 64; i++) { const b = i < 34 ? 0 : 1 + (i % 3); SUG.push({ b, t0: BURST[b] + (b ? .55 : 1.5) * h3(i, 1, 36), x: (h3(i, 2, 36) - .5) * 1.3, z: -.6 + .75 * h3(i, 3, 36), r: TAU * h3(i, 4, 36) }); }
+const sugar = inst(new RoundedBoxGeometry(.042, .042, .042, 2, .006), { color: '#fbfaf6', rough: .25, cc: 1, ccr: .05 }, SUG.length, mg);
+const glow = (r, g, b) => new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b) });
+const NA = 160, ACID = [];
+for (let i = 0; i < NA; i++) { const late = i >= 110; ACID.push({ s: BAC[(i * 7) % BAC.length], t0: late ? 35.9 + 3.1 * h3(i, 1, 37) : 19.4 + 8.4 * h3(i, 1, 37), rod: (i * 13) % ROD.length }); }
+const acid = inst(new THREE.SphereGeometry(.013, 10, 8), glow(2.6, .55, .2), NA, mg);
+const FRONT = ROD.map((r, i) => i).filter(i => ROD[i].z > -.1);
+const NI = 120, ION = [];
+for (let i = 0; i < NI; i++) ION.push({ rod: FRONT[(i * 11) % FRONT.length], ca: i % 2 === 0, back: h3(i, 1, 38) < .6, t0: 28.6 + 2.6 * h3(i, 2, 38), t1: 32.5 + 2.2 * h3(i, 3, 38), t2: 36.0 + 3.0 * h3(i, 4, 38), a: TAU * h3(i, 5, 38), hgt: .35 + .55 * h3(i, 6, 38) });
+const caI = inst(new THREE.SphereGeometry(.02, 14, 10), glow(2.2, 1.9, .9), NI / 2, mg), poI = inst(new THREE.TetrahedronGeometry(.027), glow(1.7, .75, 2.2), NI / 2, mg);
+const NFL = 60, FL = [];
+for (let i = 0; i < NFL; i++) FL.push({ rod: FRONT[(i * 7) % FRONT.length], t0: 32.3 + 2.0 * h3(i, 1, 39), x: (h3(i, 2, 39) - .5) * .5 });
+const fluo = inst(new THREE.SphereGeometry(.016, 12, 8), glow(.45, 2.3, .95), NFL, mg);
 
 // ───────── the film runs on the narration's clock: t in seconds, 0 … EDIT ─────────
 const R = (t, a, b) => ss(seg(t, a, b));
-// shots: keys are [t, x, y, d, elevation, azimuth, ox, oy]; between two shots the camera travels to the next subject
+const LW0 = TW(LES.x, LES.top, 0);
+// shots: keys are [t, x, y, d, elevation, azimuth, ox, oy]; between two shots the camera travels to the next subject. Depth of field: aperture ∝ distance, so the subject stays sharp
 const SH = [
-  { S: .25, aper: 35, k: [[0, .0, YS.gm + .072, .78, 7, 24, 0, -230], [3.05, .0, YS.gm + .072, .72, 7, 18, 0, -230]] },
-  { S: 1.5, k: [[3.65, .2, YS.st + .7, 8.2, 9, 18, 0, -40], [6.6, .2, YS.st + .68, 7.4, 8, 10, 0, -40], [7.4, -.2, YS.st + .62, 4.6, 7, 6, 0, -40], [11.1, -.2, YS.st + .62, 4.3, 7, 2, 0, -40]] },
-  { S: 1.6, aper: 160, k: [[11.75, 0, YS.mc, 3.2, 4, 12, 0, -40], [17.2, 0, YS.mc, 2.7, 4, 4, 0, -40], [18.4, .1, YS.mc - .05, 3.0, 3, 22, 0, -40], [22.6, .1, YS.mc - .05, 2.8, 3, 26, 0, -40]] },
-  { S: 1.5, k: [[23.1, .32, YS.st + .9, 5.6, 8, 14, 0, -40], [28.3, .32, YS.st + .9, 5.2, 8, 8, 0, -40], [29.2, .42, YS.st + .62, 3.3, 9, 10, 0, -40], [33.2, .42, YS.st + .62, 3.0, 9, 4, 0, -40], [34.0, .75, YS.st + .36, 3.8, 12, 6, 0, -40], [38.4, .75, YS.st + .36, 3.5, 12, 2, 0, -40]] },
-  { S: 1.2, aper: 220, k: [[39.0, 0, YS.bl, 3.4, 6, 14, 0, -40], [42.5, 0, YS.bl, 3.0, 6, 8, 0, -40]] },
-  { S: .9, k: [[43.0, 0, YS.ud + .62, 3.1, 6, 16, 0, -40], [44.3, 0, YS.ud + .6, 2.8, 5, 6, 0, -40], [48.6, 0, YS.ud + .6, 2.6, 5, 2, 0, -40]] },
-  { S: .8, aper: 200, k: [[49.1, 0, YS.av + .9, 2.6, 6, 14, 0, -40], [54.9, 0, YS.av + .92, 2.0, 6, 6, 0, -40], [55.7, 0, YS.av + .92, 1.95, 6, 6, 0, -40], [58.6, 0, YS.av + .92, 1.8, 6, 2, 0, -40]] },
-  { S: .6, k: [[59.1, .14, YS.ud + .43, 1.4, 3, 8, 0, -40], [61.9, .14, YS.ud + .41, 1.25, 3, 4, 0, -40]] },
-  { S: .25, aper: 35, k: [[62.5, .0, YS.gm + .07, .8, 8, 26, 0, -40], [68.75, .0, YS.gm + .07, .72, 8, 18, 0, -40]] },
+  { S: .05, k: [[0, .004, YS.gm + .0045, .118, 12, 32, 0, -230], [3.1, .004, YS.gm + .0045, .108, 12, 24, 0, -230]] },
+  { S: 1.1, k: [[3.75, 0, YS.th + .66, 4.5, 8, 20, 0, -40], [8.15, 0, YS.th + .7, 3.9, 7, 6, 0, -40]] },
+  { S: 1.6, k: [[8.75, 0, YS.mg - .36, 2.9, 15, -26, 0, -40], [12.6, 0, YS.mg - .33, 2.55, 15, -15, 0, -40], [13.3, 0, YS.mg - .02, 2.7, 30, -8, 0, -40], [22.4, 0, YS.mg - .02, 2.3, 27, 6, 0, -40],
+    [23.0, .1, YS.mg - .08, 1.95, 14, 10, 0, -40], [35.1, .1, YS.mg - .06, 1.7, 13, 2, 0, -40], [35.7, 0, YS.mg - .02, 2.25, 24, -4, 0, -40], [39.35, 0, YS.mg - .02, 2.05, 24, -10, 0, -40]] },
+  { S: .8, k: [[40.0, LW0.x, LW0.y, 1.75, 42, 12, 0, -40], [43.5, LW0.x, LW0.y, 1.5, 38, 4, 0, -40], [44.2, 0, YS.th + .9, 2.1, 4, 4, 0, -40], [49.0, 0, YS.th + .88, 1.9, 4, 0, 0, -40],
+    [49.6, 0, YS.th + .82, 2.5, 5, 0, 0, -40], [54.0, 0, YS.th + .8, 2.3, 5, -4, 0, -40]] },
+  { S: .05, k: [[55.1, -.004, YS.gm + .005, .1, 22, -40, 0, -40], [EDIT, -.004, YS.gm + .005, .088, 22, -50, 0, -40]] },
 ];
 function camAt(t) {
-  let A, B, u, S, aper = 300;
+  let A, B, u, S;
   for (let i = 0; i < SH.length; i++) {
     const k = SH[i].k, nx = SH[i + 1];
     if (t <= k[k.length - 1][0] || !nx) {
       let j = 0; while (j < k.length - 2 && t > k[j + 1][0]) j++;
-      A = k[j]; B = k[j + 1] ?? k[j]; u = ss(seg(t, A[0], B[0])); S = SH[i].S; aper = SH[i].aper ?? 300; break;
+      A = k[j]; B = k[j + 1] ?? k[j]; u = ss(seg(t, A[0], B[0])); S = SH[i].S; break;
     }
-    if (t < nx.k[0][0]) { A = k[k.length - 1]; B = nx.k[0]; u = eio(seg(t, A[0], B[0])); S = Math.exp(lerp(Math.log(SH[i].S), Math.log(nx.S), u)); aper = lerp(SH[i].aper ?? 300, nx.aper ?? 300, u); break; }
+    if (t < nx.k[0][0]) { A = k[k.length - 1]; B = nx.k[0]; u = eio(seg(t, A[0], B[0])); S = Math.exp(lerp(Math.log(SH[i].S), Math.log(nx.S), u)); break; }
   }
   const v = i => lerp(A[i], B[i], u), tg = V3(v(1), v(2), 0);
   const d = Math.exp(lerp(Math.log(A[3]), Math.log(B[3]), u));
-  lights(tg, S, v(5)); setCam(tg, d, v(4), v(5), 26, v(6), v(7), aper);
+  lights(tg, S, v(5)); setCam(tg, d, v(4), v(5), 26, v(6), v(7), 9 * d);
 }
-
-const ES_D = V3(Math.sin(deg(ES.a)), Math.cos(deg(ES.a)), 0), YAX = V3(0, 1, 0), _d = V3(0, 0, 1), _e1 = V3(), _e2 = V3(), _v = V3(), _w = V3();
-const CELLQ = CELLDIR.map(d => new THREE.Quaternion().setFromUnitVectors(YAX, d));
-const BPOS = BACT.map(() => V3()), NPOS = Array.from({ length: NN }, () => V3());
+const KA = [[23.2, 0], [28.2, .22], [31.7, .3], [32.4, .3], [35.0, .17], [35.9, .17], [36.6, .3], [37.1, .23], [37.8, .37], [38.4, .3], [39.2, .46], [99, .46]];
+const keyed = (K, t) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][1], K[i][1], ss(seg(t, K[i - 1][0], K[i][0]))); return K[K.length - 1][1]; };
+const rodTop = (i, A) => -.004 * ROD[i].h - .55 * A * ROD[i].w * (.75 + .5 * ROD[i].h);
+const _c = new THREE.Color(), RC0 = C('#e9e4d8'), RC1 = C('#fdfcf8');
 function state(t) {
   TIME.value = t;
-  // 2 · the stomach is cut open; the cud goes up the oesophagus and comes back down; the omasum's leaves press
-  CUTS.st.set(t < 4.3 ? 1e4 : lerp(.45, 0, eio(seg(t, 4.3, 5.4))));
-  const s = t < 26.3 ? lerp(-.12, 1.75, eio(seg(t, 23.6, 25.3))) : lerp(1.75, -.12, eio(seg(t, 26.3, 27.9)));
-  bolus.visible = t > 23.4 && t < 28.1; bolus.position.set(ES.x + ES_D.x * s, ES.y + ES_D.y * s, 0); bolus.scale.setScalar(t < 26 ? 1 : .82); bolus.rotation.set(t * .7, t * .4, 0);
-  omLeaves.scale.x = 1 - .1 * Math.max(0, Math.sin((t - 30.4) * 4.4)) * R(t, 30.2, 30.8) * (1 - R(t, 32.8, 33.4));
-  // 3 · in the rumen: the fibres thin as the microbes eat; the acids they make go into the wall
-  const kf = 1 - .2 * R(t, 12.4, 17.4);
-  for (const f of fibres) f.m.scale.set(kf, 1, kf);
-  BACT.forEach((b, i) => {
-    if (b.f) {
-      const f = b.f, L = f.a.distanceTo(f.b); _d.copy(f.b).sub(f.a).normalize();
-      _e1.crossVectors(_d, V3(0, 0, 1)); if (_e1.lengthSq() < 1e-4) _e1.set(1, 0, 0); _e1.normalize(); _e2.crossVectors(_d, _e1);
-      const u = b.u + .006 * Math.sin(t * 1.3 + b.ph), th = b.th + .15 * Math.sin(t * .9 + b.ph), rr = f.r * kf + .02;
-      BPOS[i].copy(f.a).addScaledVector(_d, L * u).addScaledVector(_e1, rr * Math.cos(th)).addScaledVector(_e2, rr * Math.sin(th));
-      _v.copy(_d).addScaledVector(_e1, .3 * Math.sin(b.ph + t)).normalize(); setIQ(bact, i, BPOS[i], _q.setFromUnitVectors(YAX, _v), 1);
-    } else {
-      BPOS[i].set(b.x + .06 * Math.sin(t * .5 + b.ph), b.y + .05 * Math.cos(t * .4 + b.ph), b.z + .04 * Math.sin(t * .3 + b.ph));
-      setI(bact, i, BPOS[i].x, BPOS[i].y, BPOS[i].z, 1, t * .6 + b.ph, b.ph * 2, t * .4);
-    }
+  // 1 · life size: healthy at the start, decayed at the end
+  LESG.value.set(t > 54 ? 1 : 0, t > 54 ? 1 : 0, 0, 0);
+  // 2 · the model is cut open; the decay goes from a white spot to a hole, through the dentin, into the pulp
+  CUTS.th.set(t < 4.4 ? 1e4 : lerp(.5, 0, eio(seg(t, 4.4, 5.3))));
+  LEST.value.set(R(t, 40.3, 41.5), R(t, 41.9, 43.0), .78 * R(t, 44.6, 48.6) + .22 * R(t, 49.8, 51.0), R(t, 51.0, 52.0));
+  // 3 · magnified: the rods lose mineral under the acid, take some back from saliva and fluoride, lose more each time
+  const A = keyed(KA, t);
+  for (let i = 0; i < ROD.length; i++) {
+    const r = ROD[i], top = rodTop(i, A);
+    setI(rods, i, r.x, -1, r.z, 1); rods.instanceMatrix.array[i * 16 + 5] = 1 + top;
+    rods.setColorAt(i, _c.copy(RC0).lerp(RC1, clamp(A * r.w * 2.2)));
+  }
+  rods.instanceMatrix.needsUpdate = true; rods.instanceColor.needsUpdate = true;
+  { const k = 1 - .3 * A; matrixSlab.scale.y = k; matrixSlab.position.y = k - 1 - .012; }
+  const grow = R(t, 13.3, 15.6); plaque.scale.set(.3 + .7 * grow, grow, .3 + .7 * grow); plaque.visible = grow > .01;
+  const eat = Math.max(R(t, 19.0, 19.6) * (1 - R(t, 22.0, 22.8)), ...BURST.slice(1).map(b => R(t, b + .5, b + .8) * (1 - R(t, b + 1.0, b + 1.3))));
+  BAC.forEach((b, i) => {
+    const s = eo(seg(t, b.t0, b.t0 + .6)), wob = .006 * Math.sin(t * 1.7 + i);
+    setI(bac, i, b.x * (.3 + .7 * grow) + wob, b.y * grow, (b.z + .2) * (.3 + .7 * grow) - .2, s, 0, 0, 0);
+    bac.setColorAt(i, _c.copy(BCOL).multiplyScalar(1 + .9 * eat * (.6 + .4 * Math.sin(t * 6 + b.c))));
   });
-  bact.instanceMatrix.needsUpdate = true;
-  proto.forEach((p, i) => { p.position.set([-.55, .6, .15][i] + .05 * (t - 12) * (i - 1), [.35, -.3, .75][i] + .03 * Math.sin(t * .6 + i), [.28, .25, -.25][i]); p.rotation.set(.3 * i, t * .3 + i, .2 * Math.sin(t + i)); });
-  for (let i = 0; i < NV; i++) {
-    const f = fibres[i % fibres.length], v = seg(t, 18.0 + 2.8 * h3(i, 1, 12), 19.7 + 2.8 * h3(i, 1, 12)), on = v > 0 && v < 1 && t < 22.6;
-    _v.copy(f.a).lerp(f.b, .15 + .7 * h3(i, 2, 12)); _w.copy(PAP[(i * 7) % NPA]);
-    const k = eio(v); _v.lerp(_w, k); _v.x += .04 * Math.sin(v * 9 + i); _v.y += .04 * Math.cos(v * 7 + i);
-    setI(vfa, i, _v.x, _v.y, _v.z, on ? 1 - .7 * ss(seg(v, .8, 1)) : 0);
-  }
-  vfa.instanceMatrix.needsUpdate = true;
-  // 4 · blood: red cells stream along the vessel; what the gut absorbed joins them
-  CUTS.bl.set(t < 39.1 ? 1e4 : lerp(.3, 0, eio(seg(t, 39.1, 39.8))));
-  for (let i = 0; i < NR; i++) {
-    const a = TAU * h3(i, 1, 14), rr = .19 * Math.sqrt(h3(i, 2, 14)), sp = .6 * (1 - .55 * (rr / VR) ** 2), x = ((h3(i, 3, 14) * 3.6 + sp * t) % 3.6) - 1.8;
-    setI(rbc, i, x, rr * Math.cos(a), rr * Math.sin(a), .9 + .2 * h3(i, 4, 14), t * .8 + i, i * 1.3, t * .5 + i);
-  }
-  rbc.instanceMatrix.needsUpdate = true;
-  for (let i = 0; i < NN; i++) {
-    const t0 = 39.2 + 2.2 * h3(i, 1, 15), v = eio(seg(t, t0, t0 + .9)), a = TAU * h3(i, 2, 15), rr = .17 * Math.sqrt(h3(i, 3, 15)), x0 = -1.2 + 2.4 * h3(i, 4, 15);
-    NPOS[i].set(x0 + .5 * Math.max(0, t - t0 - .9) + .1 * v, lerp(.2, rr * Math.cos(a), v), lerp(-.05, rr * Math.sin(a), v));
-    setI(nut, i, NPOS[i].x, NPOS[i].y, NPOS[i].z, t > t0 && t < 42.7 ? 1 : 0);
-  }
-  nut.instanceMatrix.needsUpdate = true;
-  // 5 · the udder is cut open; before milking the milk comes down into the cisterns and the teats
-  CUTS.ud.set(t < 43.4 ? 1e4 : lerp(.45, UD.zc, eio(seg(t, 43.4, 44.3))));
-  const fill = R(t, 58.8, 60.6);
-  cisterns.forEach(c => c.scale.setScalar(.7 + .3 * fill)); teatFill.forEach(f => { f.scale.y = .15 + .85 * fill; f.visible = fill > .01; });
-  for (let i = 0; i < NDR; i++) { const u = ((t - 60.7) * .9 + i / NDR) % 1, on = t > 60.7 && t - 60.7 > i / NDR / .9; setI(drops, i, .14, .344 - .3 * u * u, UD.zc, on ? 1 : 0); }
-  drops.instanceMatrix.needsUpdate = true;
-  // 6 · the alveoli: milk builds up inside the sacs; at milking the muscle cells around them squeeze it out into the duct
-  CUTS.av.set(t < 49.4 ? 1e4 : lerp(.4, 0, eio(seg(t, 49.4, 50.3))));
-  const sq = R(t, 56.0, 56.8) * (1 - R(t, 58.1, 58.7)), kA = 1 - .13 * sq * (.85 + .15 * Math.sin(t * 9)), lf = R(t, 50.6, 55.4);
-  ALV.forEach((c, i) => {
-    for (let k = 0; k < NC; k++) { const j = i * NC + k, dd = CELLDIR[k]; _v.copy(c).addScaledVector(dd, RA * kA); setIQ(cells, j, _v, CELLQ[k], 1); _v.copy(c).addScaledVector(dd, RA * kA - .0015); setIQ(nucl, j, _v, CELLQ[k], 1); }
-    setI(lumen, i, c.x, c.y, c.z, (RA - .012) * kA * (.4 + .6 * lf) * (1 - .25 * sq));
-    for (let k = 0; k < 3; k++) setIQ(myo, i * 3 + k, c, MYOQ[i][k], kA);
+  bac.instanceMatrix.needsUpdate = true; bac.instanceColor.needsUpdate = true;
+  SUG.forEach((s, i) => {
+    const f = eio(seg(t, s.t0, s.t0 + .9)), gone = R(t, s.t0 + 1.1, s.t0 + 2.4);
+    setI(sugar, i, s.x, lerp(1.3, .16, f), s.z, t > s.t0 ? 1 - gone : 0, s.r + t * .4, s.r * 2, s.r);
   });
-  for (const m of [cells, nucl, lumen, myo]) m.instanceMatrix.needsUpdate = true;
-  tint(myo.material, '#b4514c', '#e0675c', sq, '#c8635d', '#e8786c');
-  for (let j = 0; j < NF; j++) {
-    const c = ALV[j % ALV.length], t0 = 50.6 + 4.4 * h3(j, 1, 16), v = seg(t, t0, t0 + .9), dd = CELLDIR[(j * 13) % NC];
-    _v.copy(c).addScaledVector(dd, (RA - .014) * kA * (1 - .7 * eio(v)));
-    setI(fat, j, _v.x, _v.y, _v.z, v > 0 && v < 1 && t < 56 ? 1 : 0);
-  }
-  fat.instanceMatrix.needsUpdate = true;
-  for (let j = 0; j < NM; j++) { const u = ((t - 56.4) * .45 + j / NM) % 1, on = t > 56.4 && t < 58.9 && (t - 56.4) * .45 > j / NM - 1; setI(avMilk, j, .012 * Math.sin(j * 2.3), .8 - .72 * u, 0, on ? .9 + .3 * h3(j, 1, 17) : 0); }
-  avMilk.instanceMatrix.needsUpdate = true;
+  sugar.instanceMatrix.needsUpdate = true;
+  ACID.forEach((a, i) => {
+    const v = seg(t, a.t0, a.t0 + 1.3), on = v > 0 && v < 1, r = ROD[a.rod], b = a.s;
+    _p.set(b.x, b.y, b.z).lerp(_v.set(r.x, rodTop(a.rod, A) + .02, r.z), eio(v)); _p.x += .03 * Math.sin(v * 8 + i);
+    setI(acid, i, _p.x, _p.y, _p.z, on ? 1 - .8 * ss(seg(v, .8, 1)) : 0);
+  });
+  acid.instanceMatrix.needsUpdate = true;
+  let ci = 0, pi = 0;
+  ION.forEach((o, i) => {
+    const r = ROD[o.rod], out = o.back ? R(t, o.t0, o.t0 + 1.4) * (1 - R(t, o.t1, o.t1 + 1.3)) + R(t, o.t2, o.t2 + 1.2) : R(t, o.t0, o.t0 + 1.4) + .6 * R(t, o.t0 + 1.4, 35);
+    const y0 = rodTop(o.rod, A), vis = t > o.t0 && !(!o.back && t > 34.2) && out > .002;
+    const x = r.x + .12 * out * Math.cos(o.a), y = y0 + o.hgt * out + .02 * Math.sin(t * 2 + i), z = r.z + .12 * out * Math.sin(o.a);
+    const s = vis ? (o.back ? 1 : 1 - R(t, 33.6, 34.2)) : 0;
+    if (o.ca) setI(caI, ci++, x, y, z, s); else setI(poI, pi++, x, y, z, s, t + i, i, 0);
+  });
+  caI.instanceMatrix.needsUpdate = true; poI.instanceMatrix.needsUpdate = true;
+  FL.forEach((f, i) => {
+    const v = seg(t, f.t0, f.t0 + 1.2), r = ROD[f.rod];
+    setI(fluo, i, r.x + f.x * (1 - v), lerp(.9, rodTop(f.rod, A) + .01, eio(v)), r.z, v > 0 && v < 1 ? 1 - .7 * ss(seg(v, .85, 1)) : 0);
+  });
+  fluo.instanceMatrix.needsUpdate = true;
 }
+const _v = V3(0, 0, 0);
 
 // ───────── text layer: Thin Section (brand.css) ─────────
-const STAIN = '#35BFA9'; document.documentElement.style.setProperty('--stain', STAIN);
+const STAIN = '#EE6C8A'; document.documentElement.style.setProperty('--stain', STAIN);
 const MARK = `<svg class="mk" viewBox="0 0 132 44" width="66" height="22"><rect x="2" y="2" width="128" height="40" rx="2.5" fill="rgba(241,239,233,.08)" stroke="#F1EFE9" stroke-width="3.6"/><path fill-rule="evenodd" fill="${STAIN}" d="M31.6 22a18.4 12.4 0 1 0 36.8 0a18.4 12.4 0 1 0 -36.8 0zM42 22a8 4.2 0 1 1 16 0a8 4.2 0 1 1 -16 0z"/><rect x="94" y="3.6" width="34.4" height="36.8" fill="#F1EFE9"/><rect x="94" y="3.6" width="5.6" height="36.8" fill="${STAIN}"/></svg>`;
 div('', '', { position: 'absolute', left: 0, top: 0, width: '1080px', height: '460px', background: 'linear-gradient(rgba(11,12,14,.8), rgba(11,12,14,.62) 300px, rgba(11,12,14,0))' });
 const scrim = div('', '', { position: 'absolute', left: 0, top: 0, width: '1080px', height: '820px', background: 'linear-gradient(rgba(11,12,14,.62), rgba(11,12,14,.38) 62%, rgba(11,12,14,0))' });
-div('brand', `${MARK}<span class="wm"><i>Thin</i><b>Section</b></span><span class="no">No. 003</span>`);
+div('brand', `${MARK}<span class="wm"><i>Thin</i><b>Section</b></span><span class="no">No. 004</span>`);
 const hookEl = div('hook', HOOK);
-const KICKS = [[3.7, 11.2, '01', "A cow's stomach · teaching model"], [11.8, 22.6, '02', 'Inside the rumen'], [23.1, 28.4, '03', 'Chewing the cud'], [28.8, 33.4, '04', 'Reticulum and omasum'],
-  [33.8, 38.5, '05', 'Abomasum'], [39.0, 42.6, '06', 'A blood vessel'], [43.0, 48.7, '07', 'The udder, cut open'], [49.1, 58.7, '08', 'Alveoli · magnified'], [59.1, 62.0, '09', 'Teat']]
+const KICKS = [[3.7, 8.2, '01', 'A molar · teaching model'], [8.7, 12.7, '02', 'Enamel · magnified'], [13.2, 22.5, '03', 'Plaque on the enamel'], [22.9, 35.2, '04', 'An acid attack'],
+  [35.6, 39.4, '05', 'Again and again'], [39.95, 43.6, '06', 'The fissure, from above'], [44.1, 54.1, '07', 'Decay, cut open']]
   .map(([a, b, n, h]) => ({ a, b, d: div('fig', `<b>Fig. ${n}</b>&nbsp;&nbsp;${h}`) }));
-const LW = (g, x, y, z = 0) => () => g.localToWorld(V3(x, y, z));
-const ALV0 = ALV.reduce((b, c, i) => (Math.abs(c.z) < Math.abs(ALV[b].z) && c.x > 0 ? i : b), 0), ALV1 = ALV.reduce((b, c, i) => (Math.abs(c.z) < Math.abs(ALV[b].z) && c.x < 0 ? i : b), 1);
+const RODF = FRONT.reduce((b, i) => (ROD[i].z > ROD[b].z + .01 || (Math.abs(ROD[i].z - ROD[b].z) < .01 && Math.abs(ROD[i].x - .25) < Math.abs(ROD[b].x - .25)) ? i : b), FRONT[0]);
+const ionAt = ca => { const i = ION.findIndex(o => o.ca === ca && o.back && o.t0 < 29.0); return () => { const o = ION[i], r = ROD[o.rod], out = R(TIME.value, o.t0, o.t0 + 1.4); return mg.localToWorld(V3(r.x + .12 * out * Math.cos(o.a), rodTop(o.rod, keyed(KA, TIME.value)) + o.hgt * out, r.z + .12 * out * Math.sin(o.a))); }; };
+const BAC0 = BAC.findIndex(b => b.z > 0 && b.x > .15 && b.t0 < 14.6);
 const LAB = [
-  { id: 'rumen', plate: 1, i: '01', name: 'Rumen', sub: 'a fermentation vat', on: 7.6, out: 10.9, at: LW(rumen, -.1, -.1, -.03), pin: [420, 1160] },
-  { id: 'microbes', i: '01', name: 'Microbes', sub: 'bacteria, protozoa', on: 12.2, out: 17.2, at: () => mc.localToWorld(BPOS[5].clone()), pin: [1000, 470] },
-  { id: 'fibre', plate: 1, i: '02', name: 'Plant fibre', sub: 'cellulose', on: 13.2, out: 17.2, at: () => mc.localToWorld(fibres[1].a.clone().lerp(fibres[1].b, .7)), pin: [440, 1160] },
-  { id: 'wall', i: '01', name: 'Rumen wall', sub: 'soaks up the acids', on: 18.8, out: 22.3, at: () => mc.localToWorld(PAP[67].clone()), pin: [1000, 470] },
-  { id: 'oes', i: '01', name: 'Oesophagus', sub: 'up to the mouth and back', on: 23.7, out: 28.1, at: LW(es, 0, .9, 0), pin: [440, 470] },
-  { id: 'ret', plate: 1, i: '02', name: 'Reticulum', sub: 'honeycomb lining', on: 29.2, out: 33.2, at: LW(ret, -.02, -.06, -.01), pin: [400, 1160] },
-  { id: 'om', i: '03', name: 'Omasum', sub: 'its leaves take up water', on: 30.8, out: 33.2, at: LW(om, .02, .03, -.06), pin: [1000, 470] },
-  { id: 'ab', i: '04', name: 'Abomasum', sub: 'acid and enzymes', on: 34.2, out: 38.2, at: LW(ab, .01, .3, -.02), pin: [1000, 470] },
-  { id: 'rbc', plate: 1, i: '01', name: 'Red blood cells', sub: '', on: 39.6, out: 42.3, at: () => bl.localToWorld(V3(.25, -.12, -.08)), pin: [1000, 1160] },
-  { id: 'nut', i: '02', name: 'Nutrients', sub: 'from the gut', on: 40.3, out: 42.3, at: () => bl.localToWorld(NPOS[3].clone()), pin: [440, 470] },
-  { id: 'ves', i: '01', name: 'Blood vessels', sub: '', on: 44.4, out: 48.3, at: LW(ud, -.13, .76, UD.zc), pin: [440, 470] },
-  { id: 'duct', plate: 1, i: '02', name: 'Milk ducts', sub: '', on: 45.2, out: 48.3, at: LW(ud, .19, .62, UD.zc), pin: [1000, 1160] },
-  { id: 'alv', plate: 1, i: '01', name: 'Alveolus', sub: 'milk-making cells', on: 50.4, out: 55.1, at: () => av.localToWorld(ALV[ALV0].clone().add(V3(0, 0, 0))), pin: [1000, 1160] },
-  { id: 'cap', plate: 1, i: '02', name: 'Capillaries', sub: 'bring the blood', on: 51.6, out: 55.1, at: () => av.localToWorld(ALV[ALV1].clone().add(V3(-RA - .02, 0, 0))), pin: [440, 470] },
-  { id: 'myo', i: '01', name: 'Muscle cells', sub: 'squeeze the sac', on: 56.2, out: 58.5, at: () => av.localToWorld(ALV[ALV0].clone().add(V3(RA + .01, .02, 0))), pin: [1000, 470] },
-  { id: 'cist', plate: 1, i: '01', name: 'Teat cistern', sub: 'fills before milking', on: 59.6, out: 61.7, at: LW(ud, .14, .4, UD.zc), pin: [440, 1160] },
+  { id: 'enamel', plate: 1, i: '01', name: 'Enamel', sub: 'covers the crown', on: 5.6, out: 8.0, at: () => TW(-.47, .42, 0), pin: [440, 1180] },
+  { id: 'rods', plate: 1, i: '01', name: 'Enamel rods', sub: 'hydroxyapatite crystals', on: 9.6, out: 12.4, at: () => mg.localToWorld(V3(ROD[RODF].x, -.3, ROD[RODF].z + RR * .8)), pin: [1000, 1180] },
+  { id: 'plaque', i: '01', name: 'Plaque', sub: 'a film of bacteria', on: 14.4, out: 17.6, at: () => mg.localToWorld(V3(-.45, .13, -.05)), pin: [440, 470] },
+  { id: 'smutans', plate: 1, i: '02', name: '<i>Streptococcus mutans</i>', sub: 'turns sugar into lactic acid', on: 18.6, out: 22.2, at: () => mg.localToWorld(V3(BAC[BAC0].x, BAC[BAC0].y, BAC[BAC0].z)), pin: [1000, 1180] },
+  { id: 'ca', i: '01', name: 'Calcium', sub: '', on: 29.2, out: 31.6, at: ionAt(true), pin: [440, 470] },
+  { id: 'po', plate: 1, i: '02', name: 'Phosphate', sub: '', on: 29.6, out: 31.6, at: ionAt(false), pin: [1000, 1180] },
+  { id: 'white', plate: 1, i: '01', name: 'White spot', sub: 'minerals lost', on: 40.6, out: 41.8, at: () => TW(LES.x + .06, LES.top + .02, .08), pin: [1000, 1180] },
+  { id: 'cavity', plate: 1, i: '02', name: 'Cavity', sub: 'permanent damage', on: 42.2, out: 43.4, at: () => TW(LES.x, LES.top, .02), pin: [1000, 1180] },
+  { id: 'dentin', plate: 1, i: '01', name: 'Dentin', sub: 'softer than enamel', on: 45.0, out: 48.7, at: () => TW(-.36, .2, 0), pin: [440, 1180] },
+  { id: 'pulp', i: '02', name: 'Pulp', sub: 'nerves, blood vessels', on: 50.4, out: 53.8, at: () => TW(.1, .2, 0), pin: [1000, 470] },
 ].map(l => {
   const box = div('lab r' + (l.plate ? ' p' : ''), `<span class="i">${l.i}</span><div class="n">${l.name}</div>${l.sub ? `<div class="s">${l.sub}</div>` : ''}`);
   const NS = 'http://www.w3.org/2000/svg', ln = document.createElementNS(NS, 'line'), c1 = document.createElementNS(NS, 'circle'), c2 = document.createElementNS(NS, 'circle');
@@ -627,8 +461,8 @@ const LAB = [
   c1.setAttribute('r', 5); c1.setAttribute('fill', '#f1efe9'); c2.setAttribute('fill', 'none'); c2.setAttribute('stroke', STAIN); c2.setAttribute('stroke-width', '1.8');
   svg.append(ln, c1, c2); return { ...l, box, ln, c1, c2 };
 });
-const TAGS = [{ h: '≈ <b>100 litres</b>', on: 8.2, out: 10.9 }, { h: 'up to <b>70%</b> of its energy', on: 19.4, out: 22.3 }, { h: '<b>8–9 hours</b> a day', on: 26.6, out: 28.2 },
-  { h: '<b>500 L</b> of blood · <b>1 L</b> of milk', on: 44.0, out: 48.3 }, { h: 'hormone: <b>oxytocin</b>', on: 56.2, out: 58.5 }].map(g => ({ ...g, d: div('chip', g.h, { left: 'auto', right: '80px', top: '268px' }) }));
+const TAGS = [{ h: '<b>96%</b> mineral', on: 9.0, out: 12.4 }, { h: 'below <b>pH 5.5</b>', on: 23.6, out: 28.0 }, { h: 'saliva + <b>fluoride</b>', on: 32.4, out: 35.0 },
+  { h: 'each <b>sugary snack</b>', on: 36.0, out: 39.2 }].map(g => ({ ...g, d: div('chip', g.h, { left: 'auto', right: '80px', top: '268px' }) }));
 const capEl = div('cap', '');
 const cover = div('', '', { position: 'absolute', left: 0, top: 0, width: '1080px', height: '1920px', background: '#0B0C0E', opacity: 0 });
 function overlay(t) {
@@ -654,31 +488,29 @@ function overlay(t) {
 function frame(t) {
   state(t); camAt(t);
   for (const k in SCN) SCN[k].visible = Math.abs(camera.position.y - SCN[k].position.y) < 6;     // draw only the scene the camera is at
-  scene.updateMatrixWorld(true); post.composer.render(); overlay(t);
+  scene.updateMatrixWorld(true); fixInv(gTooth); fixInv(tTooth); post.composer.render(); overlay(t);
 }
 const S0 = +(Q.get('s0') || 0), S1 = +(Q.get('s1') || EDIT);          // ?s0=&s1= renders a slice of the film
 window.DUR = S1 - S0;
 window.render = u => frame(S0 + u);
 
-// ───────── sound and cue events, on the film's clock (read by mix_003.py) ─────────
+// ───────── sound and cue events, on the film's clock (read by mix_004.py) ─────────
 {
   const ev = [], at = (t, type, o = {}) => ev.push({ t: +t.toFixed(3), type, ...o }), rnd = (t, k) => h3(t, k, 1);
-  at(.2, 'bed', { t1: 3.2, lo: 2500, hi: 8000, v: .02 });                                                         // grass, open air
-  for (const a of [3.1, 11.15, 22.65, 38.45, 42.55, 48.65, 58.65, 61.95]) at(a - .05, 'whoosh', { d: 1.0, v: .7 }); // the camera moves to the next subject
-  at(4.3, 'cut'); at(4.35, 'slide', { v: .5 });                                                                    // the model is cut open
-  at(5.0, 'bed', { t1: 11.1, lo: 60, hi: 380, v: .06, mod: .45 }); at(23.2, 'bed', { t1: 38.3, lo: 60, hi: 380, v: .05, mod: .45 });   // the rumen at work: a slow low gurgle
-  at(11.8, 'bed', { t1: 22.6, lo: 300, hi: 2200, v: .035, mod: .9 });                                             // magnified fluid
-  for (let t = 12.0; t < 22.4; t += .55) at(t + .25 * rnd(t, 1), 'plop', { v: .18 + .2 * rnd(t, 2), pan: (rnd(t, 3) - .5) * .8 });   // gas bubbles
-  for (let t = 18.1; t < 22.2; t += .32) at(t + .1 * rnd(t, 4), 'tick', { v: .25 + .2 * rnd(t, 5), pan: (rnd(t, 6) - .5) * .6 });   // the acids going into the wall
-  at(23.6, 'lift', { v: .6 }); for (let t = 25.4; t < 26.3; t += .3) at(t, 'roll', { v: .3 }); at(26.3, 'lift', { v: .45 });    // the cud goes up, is chewed, comes down
-  for (let t = 30.4; t < 33.0; t += .71) at(t, 'plop', { v: .2, pan: .2 });                                        // the omasum presses
-  for (let t = 39.2; t < 42.5; t += .82) { at(t, 'beat', { v: .8 }); at(t + .28, 'beat', { v: .5 }); }             // a heartbeat in the vessel
-  at(39.1, 'cut', { v: .5 }); at(39.2, 'bed', { t1: 42.5, lo: 120, hi: 900, v: .05, mod: 1.2 });
-  at(43.4, 'cut', { v: .6 }); at(49.4, 'cut', { v: .5 });
-  for (let t = 50.8; t < 55.6; t += .45) at(t + .15 * rnd(t, 7), 'tick', { v: .15 + .15 * rnd(t, 8), pan: (rnd(t, 9) - .5) * .6 });  // milk droplets forming
-  at(56.0, 'squeeze'); at(56.4, 'pour', { t1: 58.6 });
-  for (let t = 60.75; t < 61.9; t += 1 / .9 / NDR * 2) at(t, 'plop', { v: .3, pan: .15 });                        // drops at the teat
-  at(62.4, 'bed', { t1: 68.4, lo: 2500, hi: 8000, v: .02 });
+  at(.2, 'bed', { t1: 3.2, lo: 2500, hi: 8000, v: .015 });                                                         // a quiet room
+  for (const a of [3.15, 8.2, 39.4, 54.05]) at(a - .05, 'whoosh', { d: 1.0, v: .7 });                              // the camera moves to the next subject
+  at(4.4, 'cut'); at(4.45, 'slide', { v: .5 });                                                                    // the model is cut open
+  at(8.8, 'bed', { t1: 39.3, lo: 300, hi: 2200, v: .03, mod: .7 });                                                // magnified: a soft wet hiss
+  for (let t = 13.5; t < 15.8; t += .35) at(t + .2 * rnd(t, 1), 'plop', { v: .12 + .12 * rnd(t, 2), pan: (rnd(t, 3) - .5) * .8 });   // the bacteria settle
+  for (const s of SUG) if (s.b === 0 || s.t0 < 39) at(s.t0 + .9, 'tick', { v: .2 + .2 * h3(s.t0, 1, 2), pan: s.x * .5 });          // sugar lands
+  at(19.6, 'bed', { t1: 28.2, lo: 3000, hi: 9000, v: .025, mod: 3.1 });                                           // the acid: a fizz
+  at(35.9, 'bed', { t1: 39.2, lo: 3000, hi: 9000, v: .025, mod: 3.1 });
+  for (let t = 28.7; t < 31.4; t += .3) at(t + .1 * rnd(t, 4), 'plop', { v: .15 + .15 * rnd(t, 5), pan: (rnd(t, 6) - .5) * .7 });  // minerals leave
+  for (let t = 32.5; t < 34.8; t += .28) at(t + .1 * rnd(t, 7), 'tick', { v: .15 + .12 * rnd(t, 8), pan: (rnd(t, 9) - .5) * .7 }); // and some come back
+  at(41.9, 'crack', { v: .6 });                                                                                     // the surface gives way
+  at(44.4, 'bed', { t1: 50.8, lo: 80, hi: 500, v: .04, mod: .5 });                                                // the decay spreads
+  for (let t = 51.2; t < 54.0; t += .62) { at(t, 'beat', { v: .9 }); at(t + .22, 'beat', { v: .55 }); }            // the pulp throbs
+  at(55.2, 'bed', { t1: 59.9, lo: 2500, hi: 8000, v: .015 });
   for (const l of LAB) at(l.on, 'label', { id: l.id });
   for (const c of CUES) ev.push({ t: c.t0, type: 'sub', t1: c.t1, text: c.text });
   window.EV = ev.sort((a, b) => a.t - b.t);

@@ -16,7 +16,7 @@ on:
         description: "qualité (pr, ss)"
         default: "pr=1&ss=1"
       extra:
-        description: "voice (refaire la voix et la pousser sur la branche), asr (vérifier la voix), events (événements son), mix (son complet et contrôles), séparés par des espaces"
+        description: "voice (refaire la voix et la pousser sur la branche), asr (vérifier la voix), events (événements son), mix (son complet et contrôles), full (images aussi en pleine définition, pour la netteté), séparés par des espaces"
         default: "events"
 
 permissions:
@@ -96,7 +96,7 @@ jobs:
           START=$(date +%s)
           [ -n "$TIMES" ] && node core/render/still.mjs "$F" $TIMES --size 1080x1920 --q "$QQ" --out "$RUNNER_TEMP/st" 2>&1 | tee "$D/log.txt"
           echo "Durée : $(( $(date +%s) - START )) s" | tee -a "$D/log.txt"
-          for f in "$RUNNER_TEMP"/st/*.jpg; do [ -f "$f" ] || continue; ffmpeg -loglevel error -y -i "$f" -vf scale=720:1280 -q:v 4 "$D/$(basename "$f")"; done
+          for f in "$RUNNER_TEMP"/st/*.jpg; do [ -f "$f" ] || continue; ffmpeg -loglevel error -y -i "$f" -vf scale=720:1280 -q:v 4 "$D/$(basename "$f")"; case " $X " in *" full "*) cp "$f" "$D/full_$(basename "$f")";; esac; done
           case " $X " in *" events "*) node core/render/events.mjs "$F" --size 1080x1920 2>&1 | tail -3 | tee -a "$D/log.txt"; cp "$F/events.json" "$D/" || true;; esac
           case " $X " in *" mix "*)
             [ -f "$F/events.json" ] || node core/render/events.mjs "$F" --size 1080x1920
