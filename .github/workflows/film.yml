@@ -50,7 +50,11 @@ jobs:
       - name: ffmpeg 7 (binaire statique)
         run: |
           mkdir -p "$RUNNER_TEMP/ffmpeg"
-          curl -sSfL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
+          for i in 1 2 3 4 5 6; do                       # the site sometimes answers with a page instead of the archive: try again
+            curl -sSfL --retry 3 -o "$RUNNER_TEMP/ff.tar.xz" https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && break
+            echo "ffmpeg download $i failed, waiting"; sleep $((15 * i))
+          done
+          tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
           echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/ffmpeg/ffmpeg" -version | head -1
 
@@ -121,7 +125,11 @@ jobs:
       - name: ffmpeg 7 (binaire statique)
         run: |
           mkdir -p "$RUNNER_TEMP/ffmpeg"
-          curl -sSfL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
+          for i in 1 2 3 4 5 6; do                       # the site sometimes answers with a page instead of the archive: try again
+            curl -sSfL --retry 3 -o "$RUNNER_TEMP/ff.tar.xz" https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && break
+            echo "ffmpeg download $i failed, waiting"; sleep $((15 * i))
+          done
+          tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
           echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/ffmpeg/ffmpeg" -version | head -1
 
