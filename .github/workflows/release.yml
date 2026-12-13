@@ -1,20 +1,31 @@
-name: Publier une release (vidéo pour Metricool)
+name: Release d'un film (créer, retirer ou remettre la vidéo)
 
+# À lancer par Jafir depuis GitHub > Actions > ce workflow > Run workflow.
+# create  : crée la release ts-NNN avec la vidéo, la couverture et les sous-titres (adresse publique pour Metricool)
+# strip   : retire la vidéo de la release, une fois que Metricool en a sa copie (la release et la couverture restent)
+# restore : remet la vidéo dans la release après la sortie (archive)
 on:
   workflow_dispatch:
     inputs:
-      run_id:
-        description: "Id du run « Film complet » qui a produit la vidéo"
+      action:
+        description: "create, strip ou restore"
         required: true
-      artifact:
-        description: "Nom de l'artefact (ex. film-1)"
-        required: true
+        default: "create"
+        type: choice
+        options: [create, strip, restore]
       tag:
-        description: "Tag de la release (ex. ts-003)"
+        description: "Tag de la release (ex. ts-004)"
         required: true
+      run_id:
+        description: "Id du run « Film complet » (create et restore)"
+        required: false
+      artifact:
+        description: "Nom de l'artefact (create et restore, ex. film-1)"
+        required: false
+        default: "film-1"
       title:
-        description: "Titre de la release"
-        required: true
+        description: "Titre de la release (create)"
+        required: false
 
 permissions:
   contents: write
@@ -23,20 +34,36 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
     steps:
-      - uses: actions/download-artifact@v4
+      - if: inputs.action != 'strip'
+        uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.artifact }}
           run-id: ${{ inputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: out
-      - name: Lister
-        run: ls -la out
-      - name: Créer la release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: create
+        if: inputs.action == 'create'
         run: |
-          gh release create "${{ inputs.tag }}" out/* \
-            --repo "${{ github.repository }}" \
-            --title "${{ inputs.title }}" \
-            --notes "Fichiers du film, pour la programmation Metricool."
+          ls -la out
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber --repo "$REPO"
+          else
+            gh release create "$TAG" out/* --repo "$REPO" --title "${{ inputs.title || inputs.tag }}" --notes "Fichiers du film. La vidéo est retirée dès que Metricool l'a copiée, puis remise après la sortie."
+          fi
+      - name: strip
+        if: inputs.action == 'strip'
+        run: |
+          for a in $(gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name' | grep '\.mp4$'); do
+            gh release delete-asset "$TAG" "$a" --yes --repo "$REPO"; echo "retiré : $a"
+          done
+          gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name'
+      - name: restore
+        if: inputs.action == 'restore'
+        run: |
+          gh release upload "$TAG" out/*.mp4 --clobber --repo "$REPO"
+          gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name'
