@@ -132,7 +132,7 @@ const TCOL = `
     float d = toothSDF(q), tE = enamelT(q.y), pd = pulpSDF(q);
     bool en = d > -tE;
     vec3 c; float rgh = .5;
-    if (en && q.y > -.01) { c = vec3(.86, .88, .9) * (.95 + .07 * vn(q.xy * vec2(26., 160.))); rgh = .32; }          // enamel: fine rods
+    if (en && q.y > -.01) { c = vec3(.74, .77, .82) * (.95 + .07 * vn(q.xy * vec2(26., 160.))); rgh = .32; }          // enamel: fine rods
     else if (en) c = vec3(.8, .69, .45) * (.96 + .05 * vn(q.xy * 90.));                                              // cementum on the root
     else c = vec3(.93, .82, .58) * (.95 + .05 * vn(q.xy * vec2(140., 12.)));                                        // dentin
     if (pd < 0.) {                                                                                                     // pulp: soft tissue, vessels, a nerve
@@ -147,8 +147,8 @@ const TCOL = `
     }
     // the decay, down the fissure: a cone through the enamel, then wider and faster through the softer dentin, then the pulp
     float rr = length(q.xz - uL.xz), dd = uL.y - q.y, tT = enamelT(uL.y) + .02, n = .012 * (vn(q.xy * 60.) - .5);
-    if (en && q.y > 0. && dd > -.03 && dd < uLes.x * tT && rr < .05 + .6 * max(dd, 0.) + n) {
-      c = mix(vec3(1., .995, .97) * (.94 + .08 * vn(q.xy * 120.)), vec3(.62, .44, .24), .6 * uLes.y); rgh = .85;
+    if (en && q.y > 0. && dd > -.03 && dd < uLes.x * tT && rr < .06 + .7 * max(dd, 0.) + n) {
+      c = mix(vec3(1.15, 1.14, 1.1) * (.96 + .05 * vn(q.xy * 120.)), vec3(.62, .44, .24), .6 * uLes.y); rgh = .9;
     }
     float D = tT + uLes.z * (uL.y - .27 - tT);                                                                        // the front reaches the pulp roof at uLes.z = 1
     if (!en && pd > 0. && dd > tT - .04 && dd < D && uLes.z > 0.) {

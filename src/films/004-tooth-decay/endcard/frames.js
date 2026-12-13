@@ -273,7 +273,7 @@ async function frameSlide() {
   const gl = new THREE.Mesh(new THREE.BoxGeometry(25 * mm, 75 * mm, 1.1 * mm), glass); gl.renderOrder = 2; sl.add(gl);
   const edge = new THREE.MeshStandardMaterial({ color: '#1b2a2a', roughness: .15, emissive: '#bfeee0', emissiveIntensity: .62 });
   for (const [w, h, x, y] of [[25, .34, 0, 37.33], [25, .34, 0, -37.33], [.34, 75, 12.33, 0], [.34, 75, -12.33, 0]]) { const e = new THREE.Mesh(new THREE.BoxGeometry(w * mm, h * mm, 1.12 * mm), edge); e.position.set(x * mm, y * mm, 0); sl.add(e); }
-  const sec = new THREE.Mesh(faceGeo(), new THREE.MeshStandardMaterial({ color: '#000000', roughness: .8, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 1.3, alphaMap: alp, alphaTest: .5 }));
+  const sec = new THREE.Mesh(faceGeo(), new THREE.MeshStandardMaterial({ color: '#000000', roughness: .8, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: .67, alphaMap: alp, alphaTest: .5 }));
   sec.scale.setScalar(.9); sec.position.set(0, (10 - YM * KE / mm * .9) * mm, .58 * mm); sec.renderOrder = 3; sl.add(sec);      // the middle of the tooth at 10 mm
   const slip = new THREE.Mesh(new THREE.BoxGeometry(22 * mm, 32 * mm, .17 * mm), new THREE.MeshPhysicalMaterial({ color: '#dff1f2', roughness: .02, transparent: true, opacity: .06, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 2.4, depthWrite: false }));
   slip.position.set(0, 10 * mm, .92 * mm); slip.renderOrder = 4; sl.add(slip);                      // the cover slip, 22 × 32 mm
@@ -325,7 +325,7 @@ async function frameSlide() {
   // u: seconds from the start of the end card. The slide settles, the light behind it comes on, the last line is said, the wordmark closes.
   return u => {
     const on = ss(seg(u, .35, 1.7)), push = eo(seg(u, 0, END)), settle = 1 - eo(seg(u, 0, 1.6));
-    sec.material.emissiveIntensity = .05 + 1.25 * on;
+    sec.material.emissiveIntensity = .05 + .62 * on;
     sl.position.y = YC - .006 * settle; sl.rotation.y = -.34 - .12 * settle;
     HL.rotation.y = .98 + .14 * (1 - push); HR.rotation.y = -.94 - .14 * (1 - push);
     setCam(TGT, .352 - .024 * push, 3, 0, 26, 0, -14, 7, 18);

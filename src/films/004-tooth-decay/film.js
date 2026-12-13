@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { makePost } from '/core/three/post.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { EDIT, HOOK, CAPS, CUES } from './narration.js';
@@ -197,7 +197,8 @@ function oliveGeo(R) {            // an olive: an ellipsoid, a little fuller at 
 function lumps(n, R, spread, seed, shape = [1, 1, 1]) {   // a pile of crushed paste: many irregular lumps
   const gs = [];
   for (let i = 0; i < n; i++) {
-    const r = R * (.5 + .8 * h3(i, seed, 1)), g = displace(new THREE.IcosahedronGeometry(r, 2), r * .35, 3 / r, i + seed);
+    const r = R * (.5 + .8 * h3(i, seed, 1)), ico = new THREE.IcosahedronGeometry(r, 5); ico.deleteAttribute('normal'); ico.deleteAttribute('uv');
+    const g = displace(mergeVertices(ico), r * .35, 3 / r, i + seed);
     const a = h3(i, seed, 2) * TAU, d = Math.sqrt(h3(i, seed, 3));
     g.translate(Math.cos(a) * d * spread[0] * shape[0], (h3(i, seed, 4) - .5) * spread[1] * shape[1], Math.sin(a) * d * spread[2] * shape[2]);
     gs.push(g);
@@ -288,8 +289,8 @@ const fixInv = m => { m.updateWorldMatrix(true, false); m.material.userData.U.uI
 // ── 1 · a molar, life size, lying beside sugar cubes
 const gm = SCN.gm = grp(scene, [0, YS.gm, 0]); floorAt(YS.gm, 0, .8);
 const KG = .009, LESG = { value: new THREE.Vector4() };
-const gmT = grp(gm, [-.004, .48 * KG + .0002, 0]); gmT.rotation.y = deg(-58);   // the crown faces left, the roots point back right
-const gTooth = toothMesh(gmT, toothMatF(null, LESG, 2.4), KG); gTooth.rotation.x = Math.PI / 2;
+const gmT = grp(gm, [-.004, 1.31 * KG, 0]); gmT.rotation.y = deg(-25);          // standing on its roots, crown up
+const gTooth = toothMesh(gmT, toothMatF(null, LESG, 2.4), KG);
 {
   const sug = phys({ color: '#f6f4ee', rough: .62, sheen: .5, sheenRoughness: .4, cc: .25, ccr: .5 });
   const cube = s => displace(new RoundedBoxGeometry(s, s, s, 3, s * .1), s * .012, 400, 3);
@@ -320,7 +321,7 @@ for (let j = 0; j < 11; j++) for (let i = 0; i < 17; i++) {
   ROD.push({ x, z, h: h3(i, j, 31), w: (.5 + .5 * h3(i, j, 32)) * (.45 + .55 * Math.exp(-((x / .75) ** 2) - (((z + .12) / .6) ** 2))) });
 }
 const rodG = new THREE.CylinderGeometry(RR * .97, RR * .97, 1, 6, 1); rodG.translate(0, .5, 0); rodG.rotateY(Math.PI / 6);
-const rods = inst(rodG, { color: '#ffffff', rough: .26, cc: .7, ccr: .15, sheen: .3 }, ROD.length, mg);
+const rods = inst(rodG, { color: '#ffffff', rough: .38, cc: .45, ccr: .2, sheen: .3 }, ROD.length, mg);
 const matrixSlab = mesh(box(2.06, 1, 1.1, .03, -.5, -.19), phys({ color: '#8d8679', rough: .7 }), mg);
 const NCH = 56, BAC = [];
 for (let c = 0; c < NCH; c++) {
@@ -330,7 +331,7 @@ for (let c = 0; c < NCH; c++) {
 }
 const bac = inst(new THREE.SphereGeometry(.026, 18, 12), { color: '#ffffff', rough: .35, cc: .5, sheen: .5 }, BAC.length, mg);
 const BCOL = C('#a9c95e');
-const plaque = mesh(lumps(46, .11, [.78, .035, .5], 7), phys({ color: '#d8cc9a', rough: .3, cc: .7, ccr: .2, sheen: .4, opacity: .42 }), mg, [0, .07, -.2]);
+const plaque = mesh(lumps(46, .11, [.78, .035, .5], 7), phys({ color: '#d6c896', rough: .5, cc: .35, ccr: .3, sheen: .5, opacity: .5 }), mg, [0, .07, -.2]);
 plaque.material.depthWrite = false; plaque.renderOrder = 2; plaque.castShadow = false;
 const SUG = [], BURST = [18.3, 35.75, 37.05, 38.35];
 for (let i = 0; i < 64; i++) { const b = i < 34 ? 0 : 1 + (i % 3); SUG.push({ b, t0: BURST[b] + (b ? .55 : 1.5) * h3(i, 1, 36), x: (h3(i, 2, 36) - .5) * 1.3, z: -.6 + .75 * h3(i, 3, 36), r: TAU * h3(i, 4, 36) }); }
@@ -352,13 +353,13 @@ const R = (t, a, b) => ss(seg(t, a, b));
 const LW0 = TW(LES.x, LES.top, 0);
 // shots: keys are [t, x, y, d, elevation, azimuth, ox, oy]; between two shots the camera travels to the next subject. Depth of field: aperture ∝ distance, so the subject stays sharp
 const SH = [
-  { S: .05, k: [[0, .004, YS.gm + .0045, .118, 12, 32, 0, -230], [3.1, .004, YS.gm + .0045, .108, 12, 24, 0, -230]] },
+  { S: .05, k: [[0, -.004, YS.gm + .0095, .118, 10, 32, 0, -230], [3.1, -.004, YS.gm + .0095, .106, 12, 24, 0, -230]] },
   { S: 1.1, k: [[3.75, 0, YS.th + .66, 4.5, 8, 20, 0, -40], [8.15, 0, YS.th + .7, 3.9, 7, 6, 0, -40]] },
   { S: 1.6, k: [[8.75, 0, YS.mg - .36, 2.9, 15, -26, 0, -40], [12.6, 0, YS.mg - .33, 2.55, 15, -15, 0, -40], [13.3, 0, YS.mg - .02, 2.7, 30, -8, 0, -40], [22.4, 0, YS.mg - .02, 2.3, 27, 6, 0, -40],
     [23.0, .1, YS.mg - .08, 1.95, 14, 10, 0, -40], [35.1, .1, YS.mg - .06, 1.7, 13, 2, 0, -40], [35.7, 0, YS.mg - .02, 2.25, 24, -4, 0, -40], [39.35, 0, YS.mg - .02, 2.05, 24, -10, 0, -40]] },
   { S: .8, k: [[40.0, LW0.x, LW0.y, 1.75, 42, 12, 0, -40], [43.5, LW0.x, LW0.y, 1.5, 38, 4, 0, -40], [44.2, 0, YS.th + .9, 2.1, 4, 4, 0, -40], [49.0, 0, YS.th + .88, 1.9, 4, 0, 0, -40],
     [49.6, 0, YS.th + .82, 2.5, 5, 0, 0, -40], [54.0, 0, YS.th + .8, 2.3, 5, -4, 0, -40]] },
-  { S: .05, k: [[55.1, -.004, YS.gm + .005, .1, 22, -40, 0, -40], [EDIT, -.004, YS.gm + .005, .088, 22, -50, 0, -40]] },
+  { S: .05, k: [[55.1, -.004, YS.gm + .013, .1, 40, -40, 0, -40], [EDIT, -.004, YS.gm + .014, .082, 48, -50, 0, -40]] },
 ];
 function camAt(t) {
   let A, B, u, S;
@@ -377,7 +378,7 @@ function camAt(t) {
 const KA = [[23.2, 0], [28.2, .22], [31.7, .3], [32.4, .3], [35.0, .17], [35.9, .17], [36.6, .3], [37.1, .23], [37.8, .37], [38.4, .3], [39.2, .46], [99, .46]];
 const keyed = (K, t) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][1], K[i][1], ss(seg(t, K[i - 1][0], K[i][0]))); return K[K.length - 1][1]; };
 const rodTop = (i, A) => -.004 * ROD[i].h - .55 * A * ROD[i].w * (.75 + .5 * ROD[i].h);
-const _c = new THREE.Color(), RC0 = C('#e9e4d8'), RC1 = C('#fdfcf8');
+const _c = new THREE.Color(), RC0 = C('#d9d2c2'), RC1 = C('#ece8de');
 function state(t) {
   TIME.value = t;
   // 1 · life size: healthy at the start, decayed at the end
