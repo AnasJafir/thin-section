@@ -246,9 +246,9 @@ async function frameSlide() {
     // enamel: incremental (Retzius) lines parallel to the surface; dentin: tubules running out from the pulp, and faint growth lines
     const stri = .5 + .5 * Math.sin(dep * 330 + 3 * fbm(x * 9, y * 9, 2)), tub = .5 + .5 * Math.sin(Math.atan2(y - .2, x) * 520 + 10 * Math.sin(dep * 9) + 2 * vn(x * 40, y * 40));
     let T, A;
-    if (pu < 0) { T = [.97, .96, .93]; A = mixc([.72, .26, .26], [.86, .5, .45], m); }                                            // empty canal in the slice; red pulp on the halves
-    else if (en) { T = mixc([.8, .77, .7], [.6, .52, .41], .55 * sst(.55, 1, stri)); T = mixc(T, [.92, .9, .85], .25 * m); A = mixc([.96, .95, .9], [.88, .86, .8], .4 * stri); }
-    else { T = mixc([.96, .9, .74], [.84, .74, .55], .45 * sst(.4, 1, tub)); T = mixc(T, [.9, .8, .6], .2 * (.5 + .5 * Math.sin(-pu * 90))); A = mixc([.93, .85, .66], [.86, .76, .56], .3 * tub);
+    if (pu < 0) { T = [.95, .93, .88]; A = mixc([.72, .26, .26], [.86, .5, .45], m); }                                            // empty canal in the slice; red pulp on the halves
+    else if (en) { T = mixc([.66, .6, .5], [.46, .37, .26], .6 * sst(.55, 1, stri)); T = mixc(T, [.78, .74, .66], .25 * m); A = mixc([.96, .95, .9], [.88, .86, .8], .4 * stri); }
+    else { T = mixc([.9, .74, .46], [.76, .58, .32], .45 * sst(.4, 1, tub)); T = mixc(T, [.84, .66, .4], .2 * (.5 + .5 * Math.sin(-pu * 90))); A = mixc([.93, .85, .66], [.86, .76, .56], .3 * tub);
       if (y < .02 && dep < .022) { T = mixc(T, [.86, .78, .6], .8); A = mixc(A, [.84, .74, .5], .7); } }                         // cementum on the roots
     // the decay: a cone in the enamel under the fissure, a wider brown cone in the dentin beneath, a small hole at the top
     const rr = Math.abs(x - LES.x), dd = LES.top - y, n = .015 * (fbm(x * 40, y * 40, 2) - .5);
