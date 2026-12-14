@@ -12,7 +12,8 @@
   "voice": "bm_george",
   "speed": 0.9,
   "lang": "en-gb",
-  "gap": 0.6
+  "gap": 0.6,
+  "say": "A diamond is made of the same element as the led in a pencil: carbon."
  },
  {
   "id": "n03",
