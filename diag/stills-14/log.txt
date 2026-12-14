@@ -1,0 +1,18 @@
+[note] WebGL runs on software rendering (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh): 3D/CRT demos will be slow. macOS: LEMO_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.
+/home/runner/work/_temp/st/t_1.8.jpg 9343ms
+/home/runner/work/_temp/st/t_6.5.jpg 7924ms
+/home/runner/work/_temp/st/t_12.6.jpg 9213ms
+/home/runner/work/_temp/st/t_17.6.jpg 9272ms
+/home/runner/work/_temp/st/t_21.jpg 9344ms
+/home/runner/work/_temp/st/t_26.6.jpg 9422ms
+/home/runner/work/_temp/st/t_32.2.jpg 8968ms
+/home/runner/work/_temp/st/t_37.6.jpg 8224ms
+/home/runner/work/_temp/st/t_43.8.jpg 12783ms
+/home/runner/work/_temp/st/t_47.jpg 12273ms
+/home/runner/work/_temp/st/t_52.6.jpg 8734ms
+/home/runner/work/_temp/st/t_54.8.jpg 8559ms
+/home/runner/work/_temp/st/t_58.4.jpg 9506ms
+/home/runner/work/_temp/st/t_63.5.jpg 7633ms
+Durée : 146 s
+[note] WebGL runs on software rendering (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh): 3D/CRT demos will be slow. macOS: LEMO_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.
+events 84 dur 66.375 → /home/runner/work/thin-section/thin-section/src/films/005-diamond/events.json
