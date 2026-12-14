@@ -281,11 +281,11 @@ const A = (id, dt = 0) => CU[id].t0 + dt, Z = (id, dt = 0) => CU[id].t1 + dt, F 
 const R = (t, a, b) => ss(seg(t, a, b));
 const _v = V3(0, 0, 0), _y = V3(0, 1, 0), _c = new THREE.Color();
 // a jeweller's light box for the cut stone: white strips on black, so its facets flash the way a diamond's do under shop lights
-const GK = +(Q.get('gk') || 1), GI = +(Q.get('gi') || 1), GX = +(Q.get('gx') || 45), GB = +(Q.get('gb') || .3);   // light-box strength, reflection, tilt   // light-box strength, reflection, transmission, tilt
+const GK = +(Q.get('gk') || 1), GI = +(Q.get('gi') || 1), GX = +(Q.get('gx') || 45), GRY = +(Q.get('gb') || .3);   // light-box strength, reflection, tilt, grey of the room
 const gemEnv = (() => {
   const s = new THREE.Scene(); s.background = new THREE.Color('#030304');
   { const b = new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true }));   // a dim grey room, darker below
-    const pos = b.geometry.attributes.position, col = []; for (let i = 0; i < pos.count; i++) { const v = GB * (.35 + .65 * ss(seg(pos.getY(i) / 20, -.6, .7))); col.push(v, v, v * 1.04); }
+    const pos = b.geometry.attributes.position, col = []; for (let i = 0; i < pos.count; i++) { const v = GRY * (.35 + .65 * ss(seg(pos.getY(i) / 20, -.6, .7))); col.push(v, v, v * 1.04); }
     b.geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); s.add(b); }
   const strip = (w, h, x, y, z, k, tint = '#ffffff') => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(k), side: THREE.DoubleSide }));
