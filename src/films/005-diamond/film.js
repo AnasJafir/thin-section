@@ -281,7 +281,7 @@ const A = (id, dt = 0) => CU[id].t0 + dt, Z = (id, dt = 0) => CU[id].t1 + dt, F 
 const R = (t, a, b) => ss(seg(t, a, b));
 const _v = V3(0, 0, 0), _y = V3(0, 1, 0), _c = new THREE.Color();
 // a jeweller's light box for the cut stone: white strips on black, so its facets flash the way a diamond's do under shop lights
-const GK = +(Q.get('gk') || .3), GI = +(Q.get('gi') || 1), GT = +(Q.get('gt') || .3), GX = +(Q.get('gx') || 45);   // light-box strength, reflection, transmission, tilt
+const GK = +(Q.get('gk') || 1), GI = +(Q.get('gi') || 1), GX = +(Q.get('gx') || 45);   // light-box strength, reflection, tilt   // light-box strength, reflection, transmission, tilt
 const gemEnv = (() => {
   const s = new THREE.Scene(); s.background = new THREE.Color('#030304');
   const strip = (w, h, x, y, z, k, tint = '#ffffff') => {
@@ -291,12 +291,14 @@ const gemEnv = (() => {
   strip(6, 1.1, 0, 6, 1.5, 7); strip(1, 5, 5.5, 1.5, 2, 5, '#fff4e6'); strip(1, 5, -5.5, 1, 1.5, 4.5, '#e8f0ff');
   strip(3, .6, 2, 2.5, 6, 9); strip(3, .6, -2.5, 3.5, 5.5, 6); strip(.5, 3, 0, -1, 6, 3);
   strip(2, 2, 3, -4, -3, 2.5); strip(2.5, .5, -3, 4, -4, 5); strip(8, .4, 0, -5.5, 0, 1.2, '#ffd9b0');
+  [['#ff3b30', 4, 3], ['#ff9f0a', -4, 2.5], ['#34c759', 1, 5], ['#0a84ff', -1.5, -4], ['#bf5af2', 5, -1]].forEach(([c, x, z], i) => strip(.35, .35, x, 2 + i * .7, z, 3, c));   // the fire: small coloured flashes
   const pm = new THREE.PMREMGenerator(renderer), tx = pm.fromScene(s, .015).texture; pm.dispose(); return tx;
 })();
 function gemMat(tint = '#ffffff', rough = 0, o = {}) {
   const m = new THREE.MeshPhysicalMaterial({ color: tint, metalness: 0, roughness: rough, transmission: o.trans ?? 1, ior: 2.42, thickness: .6, specularIntensity: 1,
     envMapIntensity: o.envI ?? 2.6, flatShading: true, side: THREE.DoubleSide, attenuationColor: new THREE.Color(tint), attenuationDistance: 3 });
   if (o.env) m.envMap = o.env;
+  if (o.mirror) { m.metalness = 1; m.transmission = 0; m.dispersion = 0; m.iridescence = 0; }   // the cut stone: every facet mirrors either black or a light, as a diamond seems to
   m.dispersion = 5; m.iridescence = .15; return m;
 }
 const bond = (m, i, a, b, r = 1, s = 1) => {                       // a cylinder of height 1 laid from a to b
@@ -309,7 +311,7 @@ const life = SCN.life = grp(scene, [0, YS.life, 0]); floorAt(YS.life, 0, .8);
 const DD = .011;                                                  // the diamond: 11 mm across, a brilliant cut
 const gemG = new THREE.LatheGeometry([[0, -.43], [.24, -.21], [.5, -.008], [.5, .008], [.4, .085], [.285, .16], [0, .16]].map(([r, y]) => new THREE.Vector2(r * DD, y * DD)), 16);
 const gemP = grp(life, [.012, 0, .004]); gemP.rotation.set(deg(GX), deg(20), 0);
-const gem = mesh(gemG, gemMat('#ffffff', 0, { env: gemEnv, trans: GT, envI: GI }), gemP);
+const gem = mesh(gemG, gemMat('#ffffff', 0, { env: gemEnv, mirror: true, envI: GI }), gemP);
 { gemP.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(gem); gemP.position.y -= b.min.y - .00005; }
 const pen = grp(life, [-.004, 0, .006]); pen.rotation.y = deg(28);          // the pencil, tip toward the diamond
 {
