@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 13 déc. 2026, 20h10 (heure du Maroc), repo et copie Drive identiques.
+Dernière mise à jour : 14 déc. 2026, 00h15 (heure du Maroc), repo et copie Drive identiques.
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -10,7 +10,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 | No.001 huile d'olive | Publié le 9 déc. (à la main) | Drive `published/TS-001-olive-oil/`, sources `src/films/001-olive-oil/` |
 | No.002 chocolat | Publié le 11 déc. à 17h (Metricool) | Drive `pending/TS-002-chocolate/` (à déplacer dans `published/` par Jafir), sources `src/films/002-chocolate/` |
 | No.003 lait | **Publié le 13 déc. à 17h00** sur les 4 réseaux (Metricool) ; flou du verre accepté par Jafir | Drive `pending/TS-003-milk/` (vidéo déposée par Jafir, textes, .srt) ; release `ts-003` du repo (vidéo remise par Jafir le 13 déc. à 19h32, restore vérifié : vidéo, .srt, couverture) ; sources `src/films/003-milk/` |
-| No.004 carie (The body) | **Rendu complet en cours** (run 49157499192, artefact `film-2`, lancé à 20h07) ; sortie prévue mar. 15 déc. à 17h00 | Drive `pending/TS-004-tooth-decay/` (STATUT, narration, sources, captions/) ; sources `src/films/004-tooth-decay/` (branche `claude/project-thread-9b8h44`) |
+| No.004 carie (The body) | **Vidéo finie** (run 49182519024, artefact `film-3`, 14 déc. 00h06 ; contrôles `diag/film-3/` : 67,29 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS) ; attend la release `ts-004` (Jafir), puis 4 brouillons Metricool ; sortie prévue mar. 15 déc. à 17h00 | Drive `pending/TS-004-tooth-decay/` (STATUT, narration, sources, captions/, .srt, aperçu de couverture) ; sources `src/films/004-tooth-decay/` (branche `claude/project-thread-9b8h44`) |
 | No.005 diamant, 006 géode | Sujets prévus, rien de produit | — |
 
 ## No.004 carie : produit dans un thread du chat principal (13 déc., 19h25 → 20h10)
@@ -21,10 +21,11 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Faits et sources : `src/films/004-tooth-decay/FACTS.md` (RVC, Cleveland Clinic, StatPearls, dentalcare.com, Featherstone JADA 2000, NIDCR, OMS). La puce « ×3 sucre » d'un premier jet a été remplacée par « each sugary snack ».
 - Contrôle de netteté (Stills 5 à 11) : dent du plan d'ouverture et couverture à 1,8 s nettes, tache blanche visible, carte de fin lisible. Corrections faites avant le rendu : dent debout au lieu de couchée (elle ressemblait à un os), plaque lissée, dessus des prismes moins brûlé, lame de fin moins éclatée.
 - Légendes : `captions.json` (mot-clé « tooth decay » vérifié dans vidIQ le 13 déc. : ~76 000 recherches/mois, concurrence 32/100). Playlist YouTube The body : id inconnu, brouillon sans playlist.
-- Workflows : le téléchargement de ffmpeg échouait parfois (le site renvoie une page au lieu de l'archive) ; il est maintenant réessayé 6 fois (stills.yml, film.yml, render.yml).
+- Workflows : le téléchargement de ffmpeg échouait parfois (le site renvoie une page au lieu de l'archive) ; il est maintenant réessayé 6 fois (stills.yml, film.yml, render.yml). Même avec 6 essais, certaines machines GitHub sont refusées : le 13 déc. la tranche 0 a dû être relancée 1 fois et la tranche 7 3 fois (« Re-run failed jobs »). Une source de secours pour ffmpeg (build BtbN sur GitHub) a été écartée : la plateforme a bloqué cette modification, elle attend l'accord de Jafir.
+- Rendu : images du run 49157499192 (13 déc. 20h07 → 14 déc. 00h00, tranches lentes 2 et 3 : ~2 h 30). L'assemblage y a échoué (musique plus courte d'un échantillon) : corrigé dans `mix_004.py` (commit 28a3f0a). `film.yml` a une nouvelle entrée facultative `pieces_run` : avec l'id d'un run précédent, il réutilise ses images (gardées 3 jours) et refait seulement son, sous-titres et assemblage (run 49182519024, 4 min). Ces changements sont sur la branche `claude/project-thread-9b8h44`, pas encore dans `main`.
 
 ## Ce qui tourne
-- Rendu complet du No.004 : run 49157499192 (« Film complet », lancé le 13 déc. à 20h07, artefact `film-2`). Quand il a réussi : Jafir lance « Release d'un film » avec `action` = `create`, `tag` = `ts-004`, `run_id` = `49157499192`, `artifact` = `film-2`, `title` = `Thin Section No. 004`.
+- No.004 : vidéo prête dans l'artefact `film-3` du run 49182519024 (gardé jusqu'au 13 janv.). Jafir lance « Release d'un film » avec `action` = `create`, `tag` = `ts-004`, `run_id` = `49182519024`, `artifact` = `film-3`, `title` = `Thin Section No. 004`.
 - Le rendu complet du No.003 (run 48926064650, workflow « Film complet ») a réussi : lancé à 03h36, fini à 06h11 (tranche la plus lente : les alvéoles, 2 h 30). Contrôles dans `diag/film-1/` : 34 Mo, −14,0 LUFS, crête −1,7 dBFS, aucun clic.
 
 ## No.003 (lait) : choix faits sans Jafir (à valider)
@@ -44,7 +45,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - La session Claude Duet ne peut pas installer Chromium : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si (workflow « Publier une release »).
 
 ## Prochaine action
-1. Attendre la fin du rendu No.004 (run 49157499192), vérifier `diag/film-2/` (67,29 s, 1080×1920, −14 LUFS).
+1. Fait : rendu No.004 vérifié (`diag/film-3/`).
 2. Jafir : « Release d'un film », action `create` (valeurs ci-dessus).
 3. Claude : 4 brouillons Metricool pour le mar. 15 déc. à 17h00 (vidéo tirée de la release), puis Jafir les passe en programmé et lance `strip` sur ts-004 ; `restore` après la sortie.
 4. Routine « film tous les 2 jours » : elle ne peut pas produire (pas d'accès en écriture au repo). Les prochains films (005 diamant, 006 géode) se font dans un thread du chat principal. Il manque toujours les ids des playlists The body, The Earth et Field to table (Animals = `PLO5hOz7CFI2Q`).
