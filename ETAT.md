@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 14 déc. 2026, 00h15 (heure du Maroc), repo et copie Drive identiques.
+Dernière mise à jour : 14 déc. 2026, 00h25 (heure du Maroc), repo et copie Drive identiques.
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -10,7 +10,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 | No.001 huile d'olive | Publié le 9 déc. (à la main) | Drive `published/TS-001-olive-oil/`, sources `src/films/001-olive-oil/` |
 | No.002 chocolat | Publié le 11 déc. à 17h (Metricool) | Drive `pending/TS-002-chocolate/` (à déplacer dans `published/` par Jafir), sources `src/films/002-chocolate/` |
 | No.003 lait | **Publié le 13 déc. à 17h00** sur les 4 réseaux (Metricool) ; flou du verre accepté par Jafir | Drive `pending/TS-003-milk/` (vidéo déposée par Jafir, textes, .srt) ; release `ts-003` du repo (vidéo remise par Jafir le 13 déc. à 19h32, restore vérifié : vidéo, .srt, couverture) ; sources `src/films/003-milk/` |
-| No.004 carie (The body) | **Vidéo finie** (run 49182519024, artefact `film-3`, 14 déc. 00h06 ; contrôles `diag/film-3/` : 67,29 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS) ; attend la release `ts-004` (Jafir), puis 4 brouillons Metricool ; sortie prévue mar. 15 déc. à 17h00 | Drive `pending/TS-004-tooth-decay/` (STATUT, narration, sources, captions/, .srt, aperçu de couverture) ; sources `src/films/004-tooth-decay/` (branche `claude/project-thread-9b8h44`) |
+| No.004 carie (The body) | **Vidéo finie** (run 49182519024, artefact `film-3`, 14 déc. 00h06 ; contrôles `diag/film-3/` : 67,29 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS) ; release `ts-004` créée par Jafir le 14 déc. à 00h16 (vérifiée : vidéo, .srt, couverture) ; **4 brouillons Metricool** pour le mar. 15 déc. à 17h00 (ids 466895133 YT, 466895363 IG, 466895370 TT, 466895379 FB ; vidéo copiée sur static.metricool.com ; YouTube sans playlist, id The body inconnu ; Facebook sans étiquette IA, Metricool ne la propose pas) ; Jafir les passe en programmé, puis `strip` sur ts-004 | Drive `pending/TS-004-tooth-decay/` (STATUT, narration, sources, captions/, .srt, aperçu de couverture) ; sources `src/films/004-tooth-decay/` (branche `claude/project-thread-9b8h44`) |
 | No.005 diamant, 006 géode | Sujets prévus, rien de produit | — |
 
 ## No.004 carie : produit dans un thread du chat principal (13 déc., 19h25 → 20h10)
@@ -25,7 +25,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Rendu : images du run 49157499192 (13 déc. 20h07 → 14 déc. 00h00, tranches lentes 2 et 3 : ~2 h 30). L'assemblage y a échoué (musique plus courte d'un échantillon) : corrigé dans `mix_004.py` (commit 28a3f0a). `film.yml` a une nouvelle entrée facultative `pieces_run` : avec l'id d'un run précédent, il réutilise ses images (gardées 3 jours) et refait seulement son, sous-titres et assemblage (run 49182519024, 4 min). Ces changements sont sur la branche `claude/project-thread-9b8h44`, pas encore dans `main`.
 
 ## Ce qui tourne
-- No.004 : vidéo prête dans l'artefact `film-3` du run 49182519024 (gardé jusqu'au 13 janv.). Jafir lance « Release d'un film » avec `action` = `create`, `tag` = `ts-004`, `run_id` = `49182519024`, `artifact` = `film-3`, `title` = `Thin Section No. 004`.
+- No.004 : release `ts-004` créée (artefact `film-3` du run 49182519024, gardé jusqu'au 13 janv.). Metricool a sa copie : Jafir peut lancer `strip` (`tag` = `ts-004`). Après la sortie : `restore` avec `tag` = `ts-004`, `run_id` = `49182519024`, `artifact` = `film-3`.
 - Le rendu complet du No.003 (run 48926064650, workflow « Film complet ») a réussi : lancé à 03h36, fini à 06h11 (tranche la plus lente : les alvéoles, 2 h 30). Contrôles dans `diag/film-1/` : 34 Mo, −14,0 LUFS, crête −1,7 dBFS, aucun clic.
 
 ## No.003 (lait) : choix faits sans Jafir (à valider)
@@ -46,8 +46,8 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 
 ## Prochaine action
 1. Fait : rendu No.004 vérifié (`diag/film-3/`).
-2. Jafir : « Release d'un film », action `create` (valeurs ci-dessus).
-3. Claude : 4 brouillons Metricool pour le mar. 15 déc. à 17h00 (vidéo tirée de la release), puis Jafir les passe en programmé et lance `strip` sur ts-004 ; `restore` après la sortie.
+2. Fait : release `ts-004` (Jafir, 14 déc. 00h16) et 4 brouillons Metricool (Claude, 00h17).
+3. Jafir : passer les 4 brouillons en programmé dans Metricool, lancer `strip` sur ts-004, puis `restore` après la sortie du 15 déc. ; placer le Short dans la playlist The body à la main.
 4. Routine « film tous les 2 jours » : elle ne peut pas produire (pas d'accès en écriture au repo). Les prochains films (005 diamant, 006 géode) se font dans un thread du chat principal. Il manque toujours les ids des playlists The body, The Earth et Field to table (Animals = `PLO5hOz7CFI2Q`).
 
 ## Comment reprendre
