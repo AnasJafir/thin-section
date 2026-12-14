@@ -10,7 +10,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 | No.001 huile d'olive | Publié le 9 déc. (à la main) | Drive `published/TS-001-olive-oil/`, sources `src/films/001-olive-oil/` |
 | No.002 chocolat | Publié le 11 déc. à 17h (Metricool) | Drive `pending/TS-002-chocolate/` (à déplacer dans `published/` par Jafir), sources `src/films/002-chocolate/` |
 | No.003 lait | **Publié le 13 déc. à 17h00** sur les 4 réseaux (Metricool) ; flou du verre accepté par Jafir | Drive `pending/TS-003-milk/` (vidéo déposée par Jafir, textes, .srt) ; release `ts-003` du repo (vidéo remise par Jafir le 13 déc. à 19h32, restore vérifié : vidéo, .srt, couverture) ; sources `src/films/003-milk/` |
-| No.004 carie (The body) | **Vidéo finie** (run 49182519024, artefact `film-3`, 14 déc. 00h06 ; contrôles `diag/film-3/` : 67,29 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS) ; release `ts-004` créée par Jafir le 14 déc. à 00h16 (vérifiée : vidéo, .srt, couverture) ; **4 brouillons Metricool** pour le mar. 15 déc. à 17h00 (ids 466895133 YT, 466895363 IG, 466895370 TT, 466895379 FB ; vidéo copiée sur static.metricool.com ; YouTube sans playlist, id The body inconnu ; Facebook sans étiquette IA, Metricool ne la propose pas) ; Jafir les passe en programmé, puis `strip` sur ts-004 | Drive `pending/TS-004-tooth-decay/` (STATUT, narration, sources, captions/, .srt, aperçu de couverture) ; sources `src/films/004-tooth-decay/` (branche `claude/project-thread-9b8h44`) |
+| No.004 carie (The body) | **Vidéo finie** (run 49182519024, artefact `film-3`, 14 déc. 00h06 ; contrôles `diag/film-3/` : 67,29 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS) ; release `ts-004` créée par Jafir le 14 déc. à 00h16 (vérifiée : vidéo, .srt, couverture) ; **4 posts Metricool programmés** pour le mar. 15 déc. à 17h00 (sur l'accord de Jafir, 14 déc. 00h22 ; ids 466899413 YT, 466899422 IG, 466899432 TT, 466899442 FB, vérifiés draft:false ; vidéo copiée sur static.metricool.com ; YouTube sans playlist, id The body inconnu ; Facebook sans étiquette IA, Metricool ne la propose pas) ; reste à Jafir : `strip` sur ts-004 | Drive `pending/TS-004-tooth-decay/` (STATUT, narration, sources, captions/, .srt, aperçu de couverture) ; sources `src/films/004-tooth-decay/` (branche `claude/project-thread-9b8h44`) |
 | No.005 diamant, 006 géode | Sujets prévus, rien de produit | — |
 
 ## No.004 carie : produit dans un thread du chat principal (13 déc., 19h25 → 20h10)
@@ -46,8 +46,8 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 
 ## Prochaine action
 1. Fait : rendu No.004 vérifié (`diag/film-3/`).
-2. Fait : release `ts-004` (Jafir, 14 déc. 00h16) et 4 brouillons Metricool (Claude, 00h17).
-3. Jafir : passer les 4 brouillons en programmé dans Metricool, lancer `strip` sur ts-004, puis `restore` après la sortie du 15 déc. ; placer le Short dans la playlist The body à la main.
+2. Fait : release `ts-004` (Jafir, 14 déc. 00h16) ; 4 posts Metricool créés en brouillons (Claude, 00h17) puis programmés pour le 15 déc. 17h sur l'accord de Jafir (00h23).
+3. Jafir : lancer `strip` sur ts-004 (après avoir vu la vidéo), puis `restore` après la sortie du 15 déc. (tag ts-004, run_id 49182519024, artefact film-3) ; placer le Short dans la playlist The body à la main.
 4. Routine « film tous les 2 jours » : elle ne peut pas produire (pas d'accès en écriture au repo). Les prochains films (005 diamant, 006 géode) se font dans un thread du chat principal. Il manque toujours les ids des playlists The body, The Earth et Field to table (Animals = `PLO5hOz7CFI2Q`).
 
 ## Comment reprendre
