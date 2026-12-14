@@ -1,0 +1,3 @@
+[page] 404 http://127.0.0.1:36801/@film/tooth.js
+the page needs /@film/tooth.js (a script) but the server answered 404. Check the path: pages use absolute URLs like /core/lib.js (see core/README.md)
+Durée : 4 s
