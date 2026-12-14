@@ -17,9 +17,13 @@ on:
       frames:
         description: "images du film sans la carte de fin (durée EDIT × 24)"
         default: "1650"
+      pieces_run:
+        description: "facultatif : id d'un run précédent dont on réutilise les images (pas de nouveau rendu, seulement son et assemblage)"
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 env:
   LEMO_COMMIT: 439b98af08b04400f8fd8a8dd19cd773c0c96532
@@ -27,6 +31,7 @@ env:
 
 jobs:
   picture:
+    if: ${{ inputs.pieces_run == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     strategy:
@@ -50,7 +55,11 @@ jobs:
       - name: ffmpeg 7 (binaire statique)
         run: |
           mkdir -p "$RUNNER_TEMP/ffmpeg"
-          curl -sSfL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
+          for i in 1 2 3 4 5 6; do                       # the site sometimes answers with a page instead of the archive: try again
+            curl -sSfL --retry 3 -o "$RUNNER_TEMP/ff.tar.xz" https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && break
+            echo "ffmpeg download $i failed, waiting"; sleep $((15 * i))
+          done
+          tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
           echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/ffmpeg/ffmpeg" -version | head -1
 
@@ -103,6 +112,7 @@ jobs:
 
   assemble:
     needs: picture
+    if: ${{ !cancelled() && (needs.picture.result == 'success' || inputs.pieces_run != '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -121,7 +131,11 @@ jobs:
       - name: ffmpeg 7 (binaire statique)
         run: |
           mkdir -p "$RUNNER_TEMP/ffmpeg"
-          curl -sSfL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
+          for i in 1 2 3 4 5 6; do                       # the site sometimes answers with a page instead of the archive: try again
+            curl -sSfL --retry 3 -o "$RUNNER_TEMP/ff.tar.xz" https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && break
+            echo "ffmpeg download $i failed, waiting"; sleep $((15 * i))
+          done
+          tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
           echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/ffmpeg/ffmpeg" -version | head -1
 
@@ -154,6 +168,8 @@ jobs:
         with:
           pattern: pieces-*
           merge-multiple: true
+          run-id: ${{ inputs.pieces_run || github.run_id }}
+          github-token: ${{ github.token }}
           path: ${{ github.workspace }}/${{ inputs.target }}/out/pieces
 
       - name: Son, sous-titres, assemblage
