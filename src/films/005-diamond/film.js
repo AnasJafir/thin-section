@@ -281,11 +281,12 @@ const A = (id, dt = 0) => CU[id].t0 + dt, Z = (id, dt = 0) => CU[id].t1 + dt, F 
 const R = (t, a, b) => ss(seg(t, a, b));
 const _v = V3(0, 0, 0), _y = V3(0, 1, 0), _c = new THREE.Color();
 // a jeweller's light box for the cut stone: white strips on black, so its facets flash the way a diamond's do under shop lights
+const GK = +(Q.get('gk') || .3), GI = +(Q.get('gi') || 1), GT = +(Q.get('gt') || .3), GX = +(Q.get('gx') || 45);   // light-box strength, reflection, transmission, tilt
 const gemEnv = (() => {
   const s = new THREE.Scene(); s.background = new THREE.Color('#030304');
   const strip = (w, h, x, y, z, k, tint = '#ffffff') => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(k), side: THREE.DoubleSide }));
-    m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); m.material.color.multiplyScalar(GK); s.add(m);
   };
   strip(6, 1.1, 0, 6, 1.5, 7); strip(1, 5, 5.5, 1.5, 2, 5, '#fff4e6'); strip(1, 5, -5.5, 1, 1.5, 4.5, '#e8f0ff');
   strip(3, .6, 2, 2.5, 6, 9); strip(3, .6, -2.5, 3.5, 5.5, 6); strip(.5, 3, 0, -1, 6, 3);
@@ -307,8 +308,8 @@ const bond = (m, i, a, b, r = 1, s = 1) => {                       // a cylinder
 const life = SCN.life = grp(scene, [0, YS.life, 0]); floorAt(YS.life, 0, .8);
 const DD = .011;                                                  // the diamond: 11 mm across, a brilliant cut
 const gemG = new THREE.LatheGeometry([[0, -.43], [.24, -.21], [.5, -.008], [.5, .008], [.4, .085], [.285, .16], [0, .16]].map(([r, y]) => new THREE.Vector2(r * DD, y * DD)), 16);
-const gemP = grp(life, [.012, 0, .004]); gemP.rotation.set(deg(32), deg(20), 0);
-const gem = mesh(gemG, gemMat('#ffffff', 0, { env: gemEnv, trans: .3, envI: 1.7 }), gemP);
+const gemP = grp(life, [.012, 0, .004]); gemP.rotation.set(deg(GX), deg(20), 0);
+const gem = mesh(gemG, gemMat('#ffffff', 0, { env: gemEnv, trans: GT, envI: GI }), gemP);
 { gemP.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(gem); gemP.position.y -= b.min.y - .00005; }
 const pen = grp(life, [-.004, 0, .006]); pen.rotation.y = deg(28);          // the pencil, tip toward the diamond
 {
@@ -413,14 +414,14 @@ for (let i = 0; GR.length < 120 && i < 4000; i++) {
   const p = V3(h3(i, 1, 61) * 2 - 1, h3(i, 2, 61) * 2 - 1, h3(i, 3, 61) * 2 - 1).multiplyScalar(1.15);
   if (p.length() < .42 || p.length() > 1.15 || p.z > .18 + .35 * Math.abs(p.x)) continue;
   if (GR.some(g => g.p.distanceTo(p) < .2)) continue;
-  const k = h3(i, 4, 61); GR.push({ p, s: .75 + .6 * h3(i, 5, 61), r: [TAU * h3(i, 6, 61), TAU * h3(i, 7, 61), 0], col: k < .6 ? '#7d9a35' : k < .78 ? '#8f1d2b' : k < .92 ? '#2d3b2b' : '#5a6a2e' });
+  const k = h3(i, 4, 61); GR.push({ p, s: .75 + .6 * h3(i, 5, 61), r: [TAU * h3(i, 6, 61), TAU * h3(i, 7, 61), 0], col: k < .6 ? '#5f8f36' : k < .78 ? '#8f1d2b' : k < .92 ? '#2d3b2b' : '#5a6a2e' });
 }
 const grainM = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .45, clearcoat: .6, clearcoatRoughness: .3, emissive: '#ff3a08', emissiveIntensity: 0, transmission: 0 });
 const grains = inst(grainG, grainM, GR.length, deep);
 GR.forEach((g, i) => { setI(grains, i, g.p.x, g.p.y, g.p.z, g.s, ...g.r); grains.setColorAt(i, C(g.col)); });
 const crystal = mesh(new THREE.OctahedronGeometry(.2), gemMat('#fbf7ee', .02), deep); crystal.rotation.set(deg(10), deg(30), deg(8));
 const glowD = new THREE.PointLight('#ff6a2a', 0, 5, 1.4); glowD.position.set(0, -.2, .6); deep.add(glowD);
-const GRL = GR.reduce((b, g, i) => (g.col === '#7d9a35' && g.p.z > GR[b].p.z - .05 && g.p.x < -.2 && g.p.y > 0 ? i : b), 0);
+const GRL = GR.reduce((b, g, i) => (g.col === '#5f8f36' && g.p.z > GR[b].p.z - .05 && g.p.x < -.2 && g.p.y > 0 ? i : b), 0);
 
 // ───────── the film runs on the narration's clock: t in seconds, 0 … EDIT ─────────
 scene.updateMatrixWorld(true);
@@ -501,7 +502,7 @@ function state(t) {
   // 4 · deep in the mantle: hot rock, a crystal grows and waits
   const g = eo(seg(t, F('n09', .45), Z('n09', .3)));
   crystal.scale.setScalar(.04 + .96 * g); crystal.rotation.y = deg(30) + .18 * t; crystal.visible = t > A('n09', -.6);
-  grainM.emissiveIntensity = .03 + .05 * R(t, F('n09', .1), F('n09', .4)); glowD.intensity = 1.2 + 1.6 * R(t, F('n09', .1), F('n09', .4));
+  grainM.emissiveIntensity = .03 + .05 * R(t, F('n09', .1), F('n09', .4)); glowD.intensity = .6 + .9 * R(t, F('n09', .1), F('n09', .4));
   // 1 · the diamond turns a little, catching the light
   gem.rotation.y = .1 * t;
 }
