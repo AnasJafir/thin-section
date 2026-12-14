@@ -1,8 +1,8 @@
-"""Sound for Thin Section No. 004 — How does a tooth decay? (67.29 s)
+"""Sound for Thin Section No. 005 — How does plain carbon become a diamond? (66.33 s)
 George's narration (voice/narration.wav) over a quiet score in F, 24 bars of film, and the foley of each step, all on the film's clock.
 
 Reads events.json (window.EV exported by events.mjs). Writes out/mix.wav, out/bed.wav and out/cues.json.
-usage:  LIB=<library> <LIB>/.venv/bin/python mix_004.py
+usage:  LIB=<library> <LIB>/.venv/bin/python mix_005.py
 """
 import json, os, sys
 import numpy as np, soundfile as sf
@@ -34,8 +34,9 @@ up = lambda p, k: S.name(S.midi(p) + k)
 low = lambda p: up(p, -12) if S.midi(p) > 45 else p
 sc = []
 def n(t, inst, p, d, v, pan=0., **kw): sc.append(dict(t=t, inst=inst, pitch=p, dur=d, vel=v, pan=pan, **kw))
-# the tooth (1 bar), the model cut open (2), enamel and plaque (3), bacteria and acid (5), minerals leave and return (4), again (1), the decay cut open (5), the pulp and back to the tooth (3)
-STY = ['air'] + ['slow'] * 2 + ['air'] * 3 + ['walk'] * 5 + ['spin'] * 4 + ['walk'] + ['drone'] * 5 + ['still'] * 3
+# the diamond and the pencil (4 bars), graphite (1), the diamond frame (3), pressure and heat (2), down through the crust and mantle (4),
+# mantle rock and the growing crystal (4), the eruption (3), too slow (1), back to the diamond (2)
+STY = ['air'] * 4 + ['slow'] + ['spin'] * 3 + ['drone'] * 2 + ['walk'] * 4 + ['still'] * 4 + ['drone'] * 3 + ['slow'] + ['air'] * 2
 assert len(STY) == round(EDIT / BAR), (len(STY), EDIT / BAR)
 prev = None
 for m, sty in enumerate(STY, 1):
@@ -143,6 +144,8 @@ def beatf(v):                                                             # a so
     d = .3; tt = t_(d); x = np.sin(2 * np.pi * 52 * tt) * np.exp(-tt / .07) + .4 * np.sin(2 * np.pi * 95 * tt) * np.exp(-tt / .03)
     return lp(x, 300)[:len(tt)] / (np.abs(x).max() + 1e-9) * v
 for e in _ev('beat'): add(fx, beatf(e.get('v', 1)), e['t'], .7)
+for e in _ev('boom'):                                                     # the eruption: a deep thump and a burst of rumble
+    add(fx, thump(e.get('v', 1)), e['t'], .7); bed(e['t'], e['t'] + 2.2, 40, 220, .09 * e.get('v', 1), fade=.05)
 for e in _ev('squeeze'):                                                  # (not used in this film)
     add(fx, swish(1.1, 300, 900, .8), e['t'], .4); add(fx, thump(.6), e['t'] + .05, .5)
 for e in ev('label'):

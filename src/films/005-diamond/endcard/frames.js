@@ -1,4 +1,4 @@
-// Thin Section No. 004 — the end card: a ground section of the molar, with its decay, on a slide (7 s). ?s= picks the stain (body for this film).
+// Thin Section No. 005 — the end card: a thin section of kimberlite with a diamond in it, on a slide (7 s). ?s= picks the stain (earth for this film).
 // The slice between two cuts, on a glass slide, lit from behind; the two halves it came from stand behind it.
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
@@ -208,7 +208,34 @@ function perforated(cols = 64, rows = 10) {        // alpha map for a perforated
 
 import { div, WM, STAIN, fontsReady } from './overlay.js';
 import { CAPS, EDIT, END } from './narration.js';
-import { toothSDF, pulpSDF, enamelT, toothGeometry, LES } from './tooth.js';
+
+// ───────── the specimen: a pebble of kimberlite (units of 12 mm), with olivine and garnet grains and one octahedral diamond ─────────
+const KR = [.5, .9, .45], DMX = .06, DMY = .16, DMS = .17;   // the diamond: centre and half-diagonal of its square section
+function rockSDF(x, y, z) {
+  const q = Math.hypot(x / KR[0], y / KR[1], z / KR[2]);
+  return (q - 1) * .45 + .05 * (noise3(x * 4 + 1, y * 4, z * 4) - .5) + .018 * (noise3(x * 11, y * 11 + 2, z * 11) - .5);
+}
+const GRN = [];
+{ let i = 0; while (GRN.length < 46 && i < 3000) { i++;
+  const x = (h3(i, 1, 71) - .5) * .9, y = (h3(i, 2, 71) - .5) * 1.7, r = .03 + .085 * h3(i, 3, 71) ** 1.6;
+  if (rockSDF(x, y, 0) > -r - .03 || Math.abs(x - DMX) + Math.abs(y - DMY) < DMS + r + .03 || GRN.some(g => Math.hypot(g.x - x, g.y - y) < g.r + r + .015)) continue;
+  GRN.push({ x, y, r, gar: h3(i, 4, 71) < .27, a: h3(i, 5, 71) * TAU }); } }
+function rockGeometry(detail = 5) {             // the pebble's surface, found along rays from the centre where rockSDF changes sign; smooth normals from its gradient
+  const g = new THREE.IcosahedronGeometry(1, detail), P = g.attributes.position, N = new Float32Array(P.count * 3), Cc = new Float32Array(P.count * 3);
+  for (let i = 0; i < P.count; i++) {
+    const dx = P.getX(i), dy = P.getY(i), dz = P.getZ(i); let a = 0, b = 1.6;
+    for (let k = 0; k < 22; k++) { const m = (a + b) / 2; if (rockSDF(dx * m * KR[0], dy * m * KR[1], dz * m * KR[2]) < 0) a = m; else b = m; }
+    const x = dx * a * KR[0], y = dy * a * KR[1], z = dz * a * KR[2], e = .002;
+    P.setXYZ(i, x, y, z);
+    const nx = rockSDF(x + e, y, z) - rockSDF(x - e, y, z), ny = rockSDF(x, y + e, z) - rockSDF(x, y - e, z), nz = rockSDF(x, y, z + e) - rockSDF(x, y, z - e), l = Math.hypot(nx, ny, nz);
+    N.set([nx / l, ny / l, nz / l], i * 3);
+    const m = noise3(x * 14, y * 14, z * 14), sp = noise3(x * 38 + 5, y * 38, z * 38);
+    let c = [.27 + .08 * m, .31 + .08 * m, .29 + .06 * m];
+    if (sp > .78) c = [.42, .47, .24]; else if (sp < .12) c = [.38, .14, .14];
+    Cc.set(c, i * 3);
+  }
+  g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('color', new THREE.BufferAttribute(Cc, 3)); return g;
+}
 function setCam(tgt, d, el, az, fov = 26, ox = 0, oy = 0, aper = 300, maxCoc = 12) {
   const E = deg(el), A = deg(az);
   camera.position.set(tgt.x + d * Math.cos(E) * Math.sin(A), tgt.y + d * Math.sin(E), tgt.z + d * Math.cos(E) * Math.cos(A));
@@ -219,12 +246,11 @@ function setCam(tgt, d, el, az, fov = 26, ox = 0, oy = 0, aper = 300, maxCoc = 1
 
 // ───────── the signature shot: a ground section of the molar on its slide, lit from behind ─────────
 async function frameSlide() {
-  const KE = .009, YC = .08, YM = -.27;                        // tooth units → metres (1 unit ≈ 9 mm), slide height, middle of the tooth (units)
-  { let y = 1; while (y > 0 && toothSDF(LES.x, y, LES.z) > 0) y -= .002; LES.top = y; }
+  const KE = .012, YC = .08, YM = 0;                           // rock units → metres (1 unit = 12 mm), slide height, middle of the pebble (units)
   // the section computed pixel by pixel from the same shape as the film: a ground section in transmitted light. Enamel greyish and translucent with
   // brown growth lines, dentin pale straw with its tubules, the empty pulp chamber and canals clear, the decay a brown cone from the fissure.
   // Two textures from one field: tex (light through the slice) and texR (the cut face of the halves, in reflected light), and an alpha mask.
-  const SXU = .62, SYU = 1.12, TW = 800, TH = Math.round(TW * SYU / SXU), k = TW / (2 * SXU);
+  const SXU = .62, SYU = 1.08, TW = 800, TH = Math.round(TW * SYU / SXU), k = TW / (2 * SXU);
   const SX = SXU * KE, SY = SYU * KE;
   const mk = () => { const c = document.createElement('canvas'); c.width = TW; c.height = TH; return c; };
   const cT = mk(), cR = mk(), cA = mk(), gT = cT.getContext('2d'), gR = cR.getContext('2d'), gA = cA.getContext('2d');
@@ -237,25 +263,35 @@ async function frameSlide() {
   const mixc = (A, B, t) => A.map((v, i) => mix(v, B[i], t));
   const enc = v => Math.round(255 * Math.pow(Math.min(1, Math.max(0, v)), 1 / 2.2));
   const px1 = 1 / k;
+  // in transmitted light: a fine brownish groundmass, pale cracked olivine with greenish rims, pink garnet with dark rims, the diamond clear with dark edges and growth zones.
+  // In reflected light (the halves): dark green-grey rock, glassy green olivine, deep red garnet, the diamond bright.
   for (let py = 0; py < TH; py++) for (let px = 0; px < TW; px++) {
     const x = (px + .5 - TW / 2) / k, y = YM + (TH / 2 - py - .5) / k;
-    const d = toothSDF(x, y, 0), o = (py * TW + px) * 4;
+    const d = rockSDF(x, y, 0), o = (py * TW + px) * 4;
     const inA = 1 - sst(-px1, px1, d);
     if (inA <= 0) { iT.data[o + 3] = iR.data[o + 3] = 255; iA.data[o] = iA.data[o + 1] = iA.data[o + 2] = 0; iA.data[o + 3] = 255; continue; }
-    const dep = -d, tT = enamelT(y), en = y > -.03 && dep < tT, pu = pulpSDF(x, y, 0), m = fbm(x * 30 + 3, y * 30, 3);
-    // enamel: incremental (Retzius) lines parallel to the surface; dentin: tubules running out from the pulp, and faint growth lines
-    const stri = .5 + .5 * Math.sin(dep * 330 + 3 * fbm(x * 9, y * 9, 2)), tub = .5 + .5 * Math.sin(Math.atan2(y - .2, x) * 520 + 10 * Math.sin(dep * 9) + 2 * vn(x * 40, y * 40));
-    let T, A;
-    if (pu < 0) { T = [.95, .93, .88]; A = mixc([.72, .26, .26], [.86, .5, .45], m); }                                            // empty canal in the slice; red pulp on the halves
-    else if (en) { T = mixc([.66, .6, .5], [.46, .37, .26], .6 * sst(.55, 1, stri)); T = mixc(T, [.78, .74, .66], .25 * m); A = mixc([.96, .95, .9], [.88, .86, .8], .4 * stri); }
-    else { T = mixc([.9, .74, .46], [.76, .58, .32], .45 * sst(.4, 1, tub)); T = mixc(T, [.84, .66, .4], .2 * (.5 + .5 * Math.sin(-pu * 90))); A = mixc([.93, .85, .66], [.86, .76, .56], .3 * tub);
-      if (y < .02 && dep < .022) { T = mixc(T, [.86, .78, .6], .8); A = mixc(A, [.84, .74, .5], .7); } }                         // cementum on the roots
-    // the decay: a cone in the enamel under the fissure, a wider brown cone in the dentin beneath, a small hole at the top
-    const rr = Math.abs(x - LES.x), dd = LES.top - y, n = .015 * (fbm(x * 40, y * 40, 2) - .5);
-    if (en && dd > -.03 && dd < tT + .02 && rr < .04 + .32 * Math.max(dd, 0) + n) { const u = Math.max(0, dd) / tT; T = mixc(T, [.5, .34, .2], .45 + .35 * u); A = mixc(A, [.62, .44, .26], .7); }
-    else if (!en && pu > 0 && dd > tT - .04 && dd < tT + .2) { const w = .17 - .6 * Math.max(0, dd - tT) + n;
-      if (rr < w) { const u = Math.max(rr / w, (dd - tT) / .2); T = mixc(T, mixc([.36, .2, .09], [.7, .52, .3], sst(.3, 1, u)), .9); A = mixc(A, mixc([.44, .27, .12], [.72, .55, .32], sst(.3, 1, u)), .9); } }
-    if (dd > -.03 && dd < .045 && rr < .025 + .3 * Math.max(dd, 0) + n) { T = [.97, .96, .93]; A = [.08, .06, .05]; }               // the hole
+    const m = fbm(x * 40 + 3, y * 40, 4), m2 = fbm(x * 9, y * 9 + 4, 3);
+    let T = mixc([.66, .56, .42], [.48, .4, .3], m), A = mixc([.2, .25, .23], [.3, .35, .31], m);
+    T = mixc(T, [.32, .28, .24], .5 * sst(.62, .8, fbm(x * 90, y * 90 + 7, 2)));                                                  // tiny opaque grains
+    T = mixc(T, [.58, .6, .48], .3 * sst(.5, .8, m2));
+    for (const g of GRN) {
+      const dx = x - g.x, dy = y - g.y, ang = Math.atan2(dy, dx), rr = g.r * (1 + .12 * Math.sin(3 * ang + g.a) + .06 * Math.sin(5 * ang + 2 * g.a)), q = Math.hypot(dx, dy) / rr;
+      if (q > 1.12) continue;
+      if (g.gar) {
+        if (q < .88) { const v = fbm(dx * 60, dy * 60, 2); T = mixc([.86, .62, .62], [.78, .5, .52], v); A = mixc([.42, .08, .1], [.55, .12, .14], v); }
+        else if (q < 1.1) { T = [.16, .13, .11]; A = [.1, .09, .08]; }                                                         // kelyphite rim
+      } else if (q < 1) {
+        const cr = Math.abs(Math.sin((dx * Math.cos(g.a) + dy * Math.sin(g.a)) * 120 + 4 * vn(dx * 50, dy * 50))) < .06 || vn(dx * 70 + g.a, dy * 70) > .86;
+        T = q > .86 ? [.56, .6, .4] : cr ? [.5, .52, .4] : mixc([.93, .94, .88], [.86, .9, .8], vn(dx * 30, dy * 30));
+        A = mixc([.36, .46, .14], [.48, .56, .2], vn(dx * 30, dy * 30)); if (cr) A = mixc(A, [.2, .24, .12], .6);
+      }
+    }
+    const dd = Math.abs(x - DMX) + Math.abs(y - DMY);                                                                          // the diamond: a square, on its corner
+    if (dd < DMS) {
+      const zone = .5 + .5 * Math.sin(dd * 260), rim = sst(DMS - .012, DMS - .002, dd);
+      T = mixc(mixc([.98, .98, .96], [.88, .89, .9], .35 * zone), [.18, .18, .2], rim);
+      A = mixc(mixc([.92, .94, .98], [.78, .82, .9], .4 * zone), [.45, .47, .52], rim * .6);
+    }
     const ed = sst(-.02, 0, d); T = T.map(v => v * (1 - .25 * ed));
     iT.data[o] = enc(T[0]); iT.data[o + 1] = enc(T[1]); iT.data[o + 2] = enc(T[2]); iT.data[o + 3] = 255;
     iR.data[o] = enc(A[0]); iR.data[o + 1] = enc(A[1]); iR.data[o + 2] = enc(A[2]); iR.data[o + 3] = 255;
@@ -265,7 +301,7 @@ async function frameSlide() {
   const tex = new THREE.CanvasTexture(cT), texR = new THREE.CanvasTexture(cR), alp = new THREE.CanvasTexture(cA);
   for (const t of [tex, texR]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; }
   alp.anisotropy = 8;
-  const faceGeo = () => new THREE.PlaneGeometry(2 * SX, 2 * SY).translate(0, YM * KE, 0);          // in the tooth's own frame (metres), the neck at y = 0
+  const faceGeo = () => new THREE.PlaneGeometry(2 * SX, 2 * SY).translate(0, YM * KE, 0);          // in the pebble's own frame (metres)
 
   // the slide: 25 × 75 mm of glass, the section under the light, a typed label
   const mm = .001, sl = grp(scene, [0, YC, 0]); sl.rotation.set(-.05, -.34, .025);
@@ -274,7 +310,7 @@ async function frameSlide() {
   const edge = new THREE.MeshStandardMaterial({ color: '#1b2a2a', roughness: .15, emissive: '#bfeee0', emissiveIntensity: .62 });
   for (const [w, h, x, y] of [[25, .34, 0, 37.33], [25, .34, 0, -37.33], [.34, 75, 12.33, 0], [.34, 75, -12.33, 0]]) { const e = new THREE.Mesh(new THREE.BoxGeometry(w * mm, h * mm, 1.12 * mm), edge); e.position.set(x * mm, y * mm, 0); sl.add(e); }
   const sec = new THREE.Mesh(faceGeo(), new THREE.MeshStandardMaterial({ color: '#000000', roughness: .8, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: .67, alphaMap: alp, alphaTest: .5 }));
-  sec.scale.setScalar(.9); sec.position.set(0, (10 - YM * KE / mm * .9) * mm, .58 * mm); sec.renderOrder = 3; sl.add(sec);      // the middle of the tooth at 10 mm
+  sec.scale.setScalar(.72); sec.position.set(0, 10 * mm, .58 * mm); sec.renderOrder = 3; sl.add(sec);      // the middle of the pebble at 10 mm
   const slip = new THREE.Mesh(new THREE.BoxGeometry(22 * mm, 32 * mm, .17 * mm), new THREE.MeshPhysicalMaterial({ color: '#dff1f2', roughness: .02, transparent: true, opacity: .06, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 2.4, depthWrite: false }));
   slip.position.set(0, 10 * mm, .92 * mm); slip.renderOrder = 4; sl.add(slip);                      // the cover slip, 22 × 32 mm
   const edge2 = new THREE.MeshStandardMaterial({ color: '#1b2a2a', roughness: .15, emissive: '#d9fff0', emissiveIntensity: .34 });
@@ -282,16 +318,16 @@ async function frameSlide() {
   await Promise.all(['600 118px "Newsreader"', 'italic 400 60px "Newsreader"', '500 40px "IBM Plex Mono"'].map(f => document.fonts.load(f)));
   const lc = document.createElement('canvas'); lc.width = 640; lc.height = 480; const lg = lc.getContext('2d');
   lg.fillStyle = '#ece6d8'; lg.fillRect(0, 0, 640, 480); lg.fillStyle = STAIN; lg.fillRect(0, 0, 640, 30);
-  lg.fillStyle = '#17181a'; lg.font = '500 40px "IBM Plex Mono"'; lg.fillText('TS–004', 36, 104); lg.textAlign = 'right'; lg.fillText('L.S.', 604, 104); lg.textAlign = 'left';
-  lg.font = '600 124px "Newsreader"'; lg.fillText('Molar', 30, 236);
-  lg.font = 'italic 400 60px "Newsreader"'; lg.fillText('Homo sapiens', 36, 312);
-  lg.fillStyle = 'rgba(23,24,26,.72)'; lg.font = '500 29px "IBM Plex Mono"'; lg.fillText('TOOTH, GROUND SECTION', 36, 388); lg.fillText('THE BODY', 36, 432);
+  lg.fillStyle = '#17181a'; lg.font = '500 40px "IBM Plex Mono"'; lg.fillText('TS–005', 36, 104); lg.textAlign = 'right'; lg.fillText('30 µm', 604, 104); lg.textAlign = 'left';
+  lg.font = '600 124px "Newsreader"'; lg.fillText('Diamond', 30, 236);
+  lg.font = 'italic 400 60px "Newsreader"'; lg.fillText('in kimberlite', 36, 312);
+  lg.fillStyle = 'rgba(23,24,26,.72)'; lg.font = '500 29px "IBM Plex Mono"'; lg.fillText('ROCK, THIN SECTION', 36, 388); lg.fillText('THE EARTH', 36, 432);
   const lt = new THREE.CanvasTexture(lc); lt.colorSpace = THREE.SRGBColorSpace; lt.anisotropy = 8;
   const lb = new THREE.Mesh(new THREE.PlaneGeometry(23.6 * mm, 17.7 * mm), new THREE.MeshStandardMaterial({ map: lt, roughness: .92, emissive: '#ffffff', emissiveMap: lt, emissiveIntensity: .2 }));
   lb.position.set(0, -27.6 * mm, .57 * mm); lb.renderOrder = 3; sl.add(lb);
 
-  // the two halves the slice came from, opened like a book behind the slide: the tooth mesh cut at z = 0 (keep z < 0), the cut face in reflected light
-  const full = toothGeometry(120), P = full.attributes.position, Nn = full.attributes.normal, C = full.attributes.color;
+  // the two halves the slice came from, opened like a book behind the slide: the pebble cut at z = 0 (keep z < 0), the cut face in reflected light
+  const full = rockGeometry(5), P = full.attributes.position, Nn = full.attributes.normal, C = full.attributes.color;
   const outP = [], outN = [], outC = [];
   const vtx = i => ({ p: [P.getX(i), P.getY(i), P.getZ(i)], n: [Nn.getX(i), Nn.getY(i), Nn.getZ(i)], c: [C.getX(i), C.getY(i), C.getZ(i)] });
   const lerpV = (a, b, t) => ({ p: a.p.map((v, j) => v + (b.p[j] - v) * t), n: a.n.map((v, j) => v + (b.n[j] - v) * t), c: a.c.map((v, j) => v + (b.c[j] - v) * t) });
@@ -303,11 +339,11 @@ async function frameSlide() {
   }
   const hgeo = new THREE.BufferGeometry();
   hgeo.setAttribute('position', new THREE.Float32BufferAttribute(outP, 3)); hgeo.setAttribute('normal', new THREE.Float32BufferAttribute(outN, 3)); hgeo.setAttribute('color', new THREE.Float32BufferAttribute(outC, 3));
-  const hmat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', vertexColors: true, roughness: .3, clearcoat: .45, clearcoatRoughness: .22 });
+  const hmat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', vertexColors: true, roughness: .62, clearcoat: .2, clearcoatRoughness: .4 });
   const half = (pos, rot) => {
     const h = grp(scene, pos); h.rotation.set(...rot);
     mesh(hgeo, hmat, h);
-    const f = new THREE.Mesh(faceGeo(), new THREE.MeshPhysicalMaterial({ map: texR, alphaMap: alp, alphaTest: .5, roughness: .4, clearcoat: .75, clearcoatRoughness: .2 }));
+    const f = new THREE.Mesh(faceGeo(), new THREE.MeshPhysicalMaterial({ map: texR, alphaMap: alp, alphaTest: .5, roughness: .3, clearcoat: .9, clearcoatRoughness: .12 }));
     f.position.z = .00002; f.castShadow = f.receiveShadow = true; h.add(f); return h;
   };
   const HL = half([-.0285, YC + .013 - YM * KE, -.03], [.05, .98, .16]);
@@ -318,7 +354,7 @@ async function frameSlide() {
   const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; scene.background = bt;
   const ss = u => u * u * (3 - 2 * u), seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), eo = u => 1 - Math.pow(1 - u, 3);
   const TGT = new THREE.Vector3(0, YC, 0);
-  const end = div('end', `${WM}<div class="tl">The natural world, cut open.</div><div class="hd">@thinsectionfilms</div>`), src = div('src', `<b>No. 004</b>&nbsp;·&nbsp;Sources in the caption`);
+  const end = div('end', `${WM}<div class="tl">The natural world, cut open.</div><div class="hd">@thinsectionfilms</div>`), src = div('src', `<b>No. 005</b>&nbsp;·&nbsp;Sources in the caption`);
   const capEl = div('cap', '', { bottom: 'auto', top: '262px' });
   const cover = div('', '', { position: 'absolute', left: 0, top: 0, width: '1080px', height: '1920px', background: '#0B0C0E' });
   const caps = CAPS.filter(c => c.t0 >= EDIT).map(c => ({ ...c, t0: c.t0 - EDIT, t1: c.t1 - EDIT }));

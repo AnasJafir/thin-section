@@ -4,7 +4,7 @@ import json, re, pathlib, math
 END = 7.0
 HOOK = "How does<br>plain carbon<br>become a <em>diamond?</em>"
 CH = {
- 'n02': ["A diamond is made", "of the same element", "as the lead in a pencil: <b>carbon</b>."],
+ 'n02': ["A diamond is made", "of the same element", "as the tip of a pencil: <b>carbon</b>."],
  'n03': ["In <b>graphite</b>, the atoms lie", "in flat sheets that slide apart."],
  'n04': ["In a <b>diamond</b>, every atom", "locks onto four others,", "in a rigid frame."],
  'n05': ["No natural material is <b>harder</b>."],

@@ -1,5 +1,3 @@
-// Thin Section No. 004 — How does sugar put a hole in a tooth? Enamel, plaque, the acid attack and the decay, on a molar cut open (60.29 s; the end card is a separate scene).
-// The toolkit below (renderer, studio, cut faces, geometry, text helpers) is the one No. 001 to No. 003 use.
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
@@ -7,7 +5,6 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 import { makePost } from '/core/three/post.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { EDIT, HOOK, CAPS, CUES } from './narration.js';
-import { toothGeometry, toothSDF, toothMat, LES } from './tooth.js';
 
 const Q = new URLSearchParams(location.search);
 const W = 1080, H = 1920, TAU = Math.PI * 2;
@@ -275,186 +272,251 @@ function lights(tgt, S, az = 0) {            // the studio around a subject of s
 }
 const lumpy = (a, f, sd = 0) => (x, y, z) => a * 2 * (noise3(x * f + 3 + sd, y * f, z * f) - .5);
 
-// ═════════════════════════ No. 004 · HOW DOES SUGAR PUT A HOLE IN A TOOTH? ═════════════════════════
-// The molar is a teaching model: true in its layers and proportions, not to the millimetre. Plaque, bacteria and the enamel rods are shown very magnified.
-const YS = { gm: 0, th: -10, mg: -20 };
-const SCN = {};                                 // the scenes, hidden when the camera is elsewhere
-const TG = toothGeometry(150);                 // the molar's surface, in tooth units (1 ≈ 9 mm)
-{ let y = 1; while (y > 0 && toothSDF(LES.x, y, LES.z) > 0) y -= .002; LES.top = y; }   // the floor of the central fissure, where the decay starts
+// ═════════════════════════ No. 005 · HOW DOES PLAIN CARBON BECOME A DIAMOND? ═════════════════════════
+// The atoms, the mantle rock and the growing crystal are shown very magnified. The block of crust and mantle is a schematic, true in its depths (1 unit = 100 km).
+const YS = { life: 0, at: -10, deep: -20, e: -30 };
+const SCN = {};
+const CU = Object.fromEntries(CUES.map(c => [c.id, c]));
+const A = (id, dt = 0) => CU[id].t0 + dt, Z = (id, dt = 0) => CU[id].t1 + dt, F = (id, f) => CU[id].t0 + f * (CU[id].t1 - CU[id].t0);
+const R = (t, a, b) => ss(seg(t, a, b));
+const _v = V3(0, 0, 0), _y = V3(0, 1, 0), _c = new THREE.Color();
+function gemMat(tint = '#ffffff', rough = 0) {
+  const m = new THREE.MeshPhysicalMaterial({ color: tint, metalness: 0, roughness: rough, transmission: 1, ior: 2.42, thickness: .6, specularIntensity: 1,
+    envMapIntensity: 2.6, flatShading: true, side: THREE.DoubleSide, attenuationColor: new THREE.Color(tint), attenuationDistance: 3 });
+  m.dispersion = 5; m.iridescence = .15; return m;
+}
+const bond = (m, i, a, b, r = 1, s = 1) => {                       // a cylinder of height 1 laid from a to b
+  _v.subVectors(b, a); const L = _v.length(); _q.setFromUnitVectors(_y, _v.normalize());
+  setIQ(m, i, _p.addVectors(a, b).multiplyScalar(.5), _q, r * s, L * s, r * s);
+};
 
-const toothMatF = (cut, les, ls = 1) => toothMat(cut ? CUTS[cut] : null, les, ls, TIME);
-const toothMesh = (parent, mat, K) => { const m = mesh(TG, mat, parent); m.scale.setScalar(K); return m; };
-const fixInv = m => { m.updateWorldMatrix(true, false); m.material.userData.U.uInv.value.copy(m.matrixWorld).invert(); };
-
-// ── 1 · a molar, life size, lying beside sugar cubes
-const gm = SCN.gm = grp(scene, [0, YS.gm, 0]); floorAt(YS.gm, 0, .8);
-const KG = .009, LESG = { value: new THREE.Vector4() };
-const gmT = grp(gm, [-.004, 1.31 * KG, 0]); gmT.rotation.y = deg(-25);          // standing on its roots, crown up
-const gTooth = toothMesh(gmT, toothMatF(null, LESG, 2.4), KG);
+// ── 1 · a cut diamond beside a pencil, life size
+const life = SCN.life = grp(scene, [0, YS.life, 0]); floorAt(YS.life, 0, .8);
+const DD = .011;                                                  // the diamond: 11 mm across, a brilliant cut
+const gemG = new THREE.LatheGeometry([[0, -.43], [.24, -.21], [.5, -.008], [.5, .008], [.4, .085], [.285, .16], [0, .16]].map(([r, y]) => new THREE.Vector2(r * DD, y * DD)), 16);
+const gemP = grp(life, [.012, 0, .004]); gemP.rotation.set(deg(58), deg(20), 0);
+const gem = mesh(gemG, gemMat(), gemP);
+{ gemP.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(gem); gemP.position.y -= b.min.y - .00005; }
+const pen = grp(life, [-.004, 0, .006]); pen.rotation.y = deg(28);          // the pencil, tip toward the diamond
 {
-  const sug = phys({ color: '#f6f4ee', rough: .62, sheen: .5, sheenRoughness: .4, cc: .25, ccr: .5 });
-  const cube = s => displace(new RoundedBoxGeometry(s, s, s, 3, s * .1), s * .012, 400, 3);
-  mesh(cube(.016), sug, gm, [.024, .008, -.012], [0, deg(28), 0]);
-  mesh(cube(.016), sug, gm, [.022, .0242, -.013], [deg(2), deg(41), deg(-3)]);
-  mesh(cube(.016), sug, gm, [.006, .008, -.034], [0, deg(-14), 0]);
-  const NS = 260, cr = inst(new THREE.BoxGeometry(1, 1, 1), { color: '#ffffff', rough: .2, cc: 1, ccr: .05 }, NS, gm);
-  for (let i = 0; i < NS; i++) {
-    const a = TAU * h3(i, 1, 21), d = .006 + .03 * Math.sqrt(h3(i, 2, 21)), s = .0006 + .0006 * h3(i, 3, 21);
-    setI(cr, i, .018 + Math.cos(a) * d * 1.2, s / 2, -.01 + Math.sin(a) * d * .8, s, TAU * h3(i, 4, 21), TAU * h3(i, 5, 21), TAU * h3(i, 6, 21));
+  const r = .0036, hy = .866 * r;
+  const body = new THREE.CylinderGeometry(r, r, .16, 6, 1); body.translate(0, -.08 - .011, 0); alongX(body);
+  mesh(body, phys({ color: '#e7b22b', rough: .38, cc: .7, ccr: .2 }), pen, [0, hy, 0]);
+  const wood = new THREE.LatheGeometry([new THREE.Vector2(r, -.011), new THREE.Vector2(.0011, -.0015)], 6); alongX(wood);
+  mesh(wood, phys({ color: '#d8ad78', rough: .75, sheen: .3 }), pen, [0, hy, 0]);
+  const tip = new THREE.LatheGeometry([new THREE.Vector2(.0011, -.0015), new THREE.Vector2(.00012, .0009), new THREE.Vector2(0, .00095)], 24); alongX(tip);
+  mesh(tip, phys({ color: '#3a3c40', metal: .55, rough: .32 }), pen, [0, hy, 0]);
+}
+const TIPW = () => pen.localToWorld(V3(.0005, .0032, 0));
+const GEMW = () => gemP.localToWorld(V3(0, .14 * DD, 0));
+
+// ── 2 · carbon atoms, magnified about ten million times: graphite sheets, then the diamond frame
+const at = SCN.at = grp(scene, [0, YS.at, 0]);
+const LG = .25, LD = .27, AD = 4 * LD / Math.sqrt(3), NPER = 22, NAT = NPER * 3;
+let GP = [], DP = [];
+for (let s = 0; s < 3; s++) {                                     // honeycomb sheets, stacked ABA
+  const pts = [], a1 = V3(LG * Math.sqrt(3), 0, 0), a2 = V3(LG * Math.sqrt(3) / 2, 0, LG * 1.5), off = s === 1 ? V3(0, 0, LG) : V3(0, 0, 0);
+  for (let i = -6; i <= 6; i++) for (let j = -6; j <= 6; j++) for (const b of [V3(0, 0, 0), V3(0, 0, LG)]) {
+    const p = a1.clone().multiplyScalar(i).addScaledVector(a2, j).add(b).add(off); p.y = (s - 1) * .59; p.x += .03; p.z -= .05; pts.push(p);
+  }
+  pts.sort((p, q) => (p.x ** 2 + p.z ** 2) - (q.x ** 2 + q.z ** 2)); GP.push(...pts.slice(0, NPER));
+}
+{
+  const B = [V3(0, 0, 0), V3(0, .5, .5), V3(.5, 0, .5), V3(.5, .5, 0)], pts = [];
+  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) for (let k = -3; k <= 3; k++) for (const b of B) for (const o of [V3(0, 0, 0), V3(.25, .25, .25)])
+    pts.push(V3(i + b.x + o.x, j + b.y + o.y, k + b.z + o.z).multiplyScalar(AD));
+  pts.sort((p, q) => p.length() - q.length()); DP = pts.slice(0, NAT);   // DP[0] is the atom at the centre
+}
+const MAP = [];                                                   // each graphite atom moves to a diamond site: layer by layer, nearest first
+{
+  const order = DP.map((p, i) => i).sort((a, b) => DP[a].y - DP[b].y), used = new Set();
+  for (let s = 0; s < 3; s++) {
+    const pool = order.slice(s * NPER, s * NPER + NPER);
+    for (let k = 0; k < NPER; k++) {
+      const g = GP[s * NPER + k]; let best = -1, bd = 1e9;
+      for (const i of pool) if (!used.has(i)) { const d = (DP[i].x - g.x) ** 2 + (DP[i].z - g.z) ** 2; if (d < bd) { bd = d; best = i; } }
+      used.add(best); MAP.push(best);
+    }
   }
 }
+const pairs = (P, L, same) => { const o = []; for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) if ((!same || same(i, j)) && P[i].distanceTo(P[j]) < L * 1.08) o.push([i, j]); return o; };
+const GB = pairs(GP, LG, (i, j) => Math.floor(i / NPER) === Math.floor(j / NPER));
+const DB = pairs(DP, LD);
+const CENTRE = MAP.indexOf(0), MI = new Map(MAP.map((d, g) => [d, g]));
+const atomM = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .26, clearcoat: 1, clearcoatRoughness: .12, emissive: '#000000' });
+const atoms = inst(new THREE.SphereGeometry(.072, 32, 20), atomM, NAT, at);
+const bondG = new THREE.CylinderGeometry(.019, .019, 1, 14, 1);
+const gb = inst(bondG, { color: '#c9ccd2', rough: .3, cc: .5 }, GB.length, at), db = inst(bondG, { color: '#ffffff', rough: .28, cc: .6 }, DB.length, at);
+for (let i = 0; i < NAT; i++) atoms.setColorAt(i, C('#5a5e66')); atoms.setColorAt(CENTRE, C('#8C8CFF'));
+const DB4 = DB.map(([i, j], k) => (i === 0 || j === 0) ? k : -1).filter(k => k >= 0);
+for (let k = 0; k < DB.length; k++) db.setColorAt(k, C(DB4.includes(k) ? '#8C8CFF' : '#d8dbe0'));
+const plateM = phys({ ...MAT.steelDark(), rough: .35 });
+const plates = [1, -1].map(s => mesh(new RoundedBoxGeometry(2.6, .3, 1.9, 4, .03), plateM, at, [0, s * 2.2, 0]));
+const hot = new THREE.PointLight('#ff6a2a', 0, 4, 1.6); at.add(hot);
 
-// ── 2 · the same molar as a teaching model, ≈ 1 m tall, on a stand; cut through the middle, front to back
-const th = SCN.th = grp(scene, [0, YS.th, 0]); cutPlane('th', 1e4); floorAt(YS.th, 0, 12);
-const KT = .42, TO = V3(0, .06 + .12 + 1.32 * KT, 0), LEST = { value: new THREE.Vector4() };
-const tTooth = toothMesh(th, toothMatF('th', LEST), KT); tTooth.position.copy(TO);
-const TW = (x, y, z = 0) => V3(x * KT, y * KT + TO.y + YS.th, z * KT);
-mesh(box(1.1, .06, .8, 0, .03, 0), phys({ color: '#232527', rough: .9 }), th);
-mesh(cylY(.012, .06, .2, 24), phys({ ...MAT.steelDark(), rough: .5 }), th, [-.35 * KT, 0, 0]);
-mesh(cylY(.012, .06, .2, 24), phys({ ...MAT.steelDark(), rough: .5 }), th, [.22 * KT, 0, 0]);
+// ── 3 · the crust and the mantle, a block 2.2 units deep (220 km); later a kimberlite pipe erupts through it
+const e = SCN.e = grp(scene, [0, YS.e, 0]); floorAt(YS.e - 2.25, 0, 14);
+const BW = 2.4, BD = .9, KM = .01;
+function vcol(g, f) { const p = g.attributes.position, n = g.attributes.normal, c = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) { const k = f(p.getY(i), n.getY(i), p.getX(i)); c.set([k.r, k.g, k.b], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; }
+const vmat = o => { const m = phys(o); m.vertexColors = true; return m; };
+const crustG = vcol(new THREE.BoxGeometry(BW, .35, BD, 24, 4, 8).translate(0, -.175, 0), (y, ny) => ny > .5 ? C('#5d6b3c') : C('#7a6650').lerp(C('#5b4a3a'), -y / .35));
+mesh(crustG, vmat({ color: '#ffffff', rough: .85 }), e);
+const mantleG = vcol(new THREE.BoxGeometry(BW, 1.85, BD, 4, 40, 4).translate(0, -.35 - .925, 0), y => C('#9a4a24').lerp(C('#e0702a'), clamp((-y - .35) / 1.85)));
+const mantleM = vmat({ color: '#ffffff', rough: .9, emis: '#ff4a10' }); mantleM.emissiveIntensity = .18;
+mesh(mantleG, mantleM, e);
+const lineM = new THREE.MeshBasicMaterial({ color: new THREE.Color('#8C8CFF').multiplyScalar(1.6) });
+const deepLine = mesh(box(BW, .012, .004, 0, 0, 0), lineM, e, [0, -150 * KM, BD / 2 + .004]); deepLine.castShadow = false;
+const tickM = new THREE.MeshBasicMaterial({ color: '#f1efe9' });
+for (let k = 0; k <= 4; k++) mesh(box(k % 2 ? .05 : .09, .008, .004), tickM, e, [BW / 2 - (k % 2 ? .025 : .045), -k * 50 * KM, BD / 2 + .004]).castShadow = false;
+mesh(box(.006, 2, .004), tickM, e, [BW / 2 - .003, -1, BD / 2 + .004]).castShadow = false;
+const EH = 8.849 * KM;                                            // Mount Everest, 8.85 km: seventeen of them, one on top of another
+const evG = displace(mergeVertices((() => { const g = new THREE.ConeGeometry(.052, EH, 7, 4); g.deleteAttribute('normal'); g.deleteAttribute('uv'); return g.translate(0, EH * .42, 0); })()), .003, 60, 5).translate(0, EH * .08, 0);
+vcol(evG, y => y > EH * .55 ? C('#f2f3f5') : C('#6f7378'));
+const ev = inst(evG, vmat({ color: '#ffffff', rough: .6 }), 17, e);
+const EVT = i => F('n08', .08) + i * (F('n08', .7) - F('n08', .08)) / 16;
+const PX = .5, PZ = BD / 2 + .002;                                // the pipe, a carrot of kimberlite, cut by the front face
+cutPlane('pipe', PZ);
+const pipeM = phys({ color: '#2f3640', rough: .7, cut: 'pipe', mode: 3, cap: '#ff5d1e', capR: .5, scale: .03, emis: '#ff3c0a', lim: [1, -3, -3, 0] });
+pipeM.emissiveIntensity = 1.6;
+const pipe = mesh(new THREE.LatheGeometry([[0, -1.72], [.03, -1.66], [.055, -1.3], [.1, -.75], [.17, -.25], [.235, -.02], [.26, .012], [0, .012]].map(([r, y]) => new THREE.Vector2(r, y)), 64), pipeM, e, [PX, 0, BD / 2]);
+pipe.castShadow = false;
+const pipeR = y => y > -.02 ? .25 : y > -.25 ? lerp(.17, .235, (y + .25) / .23) : y > -.75 ? lerp(.1, .17, (y + .75) / .5) : y > -1.3 ? lerp(.055, .1, (y + 1.3) / .55) : .04;
+const NXC = 26, XC = [];
+for (let i = 0; i < NXC; i++) XC.push({ d: .03 + .5 * h3(i, 1, 51), u: h3(i, 2, 51) * 2 - 1, r: TAU * h3(i, 3, 51), s: .7 + .6 * h3(i, 4, 51), fly: h3(i, 5, 51) });
+const xc = inst(new THREE.OctahedronGeometry(.016), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .05, emissive: '#dfe6ff', emissiveIntensity: .9, flatShading: true }), NXC, e);
+const strayM = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .05, emissive: '#dfe6ff', emissiveIntensity: .9, flatShading: true, clearcoat: 1 });
+const stray = mesh(new THREE.OctahedronGeometry(.03), strayM, e); stray.castShadow = false;
+const NPL = 90, PL = [];
+for (let i = 0; i < NPL; i++) PL.push({ t0: 0, a: TAU * h3(i, 1, 52), v: .4 + .9 * h3(i, 2, 52), up: .6 + 1.2 * h3(i, 3, 52), s: .5 + h3(i, 4, 52), hot: h3(i, 5, 52) < .35, dt: .9 * h3(i, 6, 52) });
+const plume = inst(new THREE.IcosahedronGeometry(.03, 1), { color: '#ffffff', rough: .9 }, NPL, e);
+PL.forEach((p, i) => plume.setColorAt(i, C(p.hot ? '#ff7a2a' : '#6d6a66')));
 
-// ── 3 · the enamel surface, magnified: hexagonal rods of mineral; plaque on top, its bacteria, the sugar they eat, the acid they make
-const mg = SCN.mg = grp(scene, [0, YS.mg, 0]);
-const ROD = [], RS = .13, RR = .07;
-for (let j = 0; j < 11; j++) for (let i = 0; i < 17; i++) {
-  const x = -1.04 + i * RS + (j % 2) * RS / 2, z = .42 - j * RS * .866;
-  ROD.push({ x, z, h: h3(i, j, 31), w: (.5 + .5 * h3(i, j, 32)) * (.45 + .55 * Math.exp(-((x / .75) ** 2) - (((z + .12) / .6) ** 2))) });
+// ── 4 · mantle rock (peridotite) magnified, around a diamond that grows in it
+const deep = SCN.deep = grp(scene, [0, YS.deep, 0]);
+const grainG = displace(mergeVertices((() => { const g = new THREE.IcosahedronGeometry(.16, 3); g.deleteAttribute('normal'); g.deleteAttribute('uv'); return g; })()), .03, 9, 2);
+const GR = [];
+for (let i = 0; GR.length < 120 && i < 4000; i++) {
+  const p = V3(h3(i, 1, 61) * 2 - 1, h3(i, 2, 61) * 2 - 1, h3(i, 3, 61) * 2 - 1).multiplyScalar(1.15);
+  if (p.length() < .42 || p.length() > 1.15 || p.z > .18 + .35 * Math.abs(p.x)) continue;
+  if (GR.some(g => g.p.distanceTo(p) < .2)) continue;
+  const k = h3(i, 4, 61); GR.push({ p, s: .75 + .6 * h3(i, 5, 61), r: [TAU * h3(i, 6, 61), TAU * h3(i, 7, 61), 0], col: k < .6 ? '#7d9a35' : k < .78 ? '#8f1d2b' : k < .92 ? '#2d3b2b' : '#5a6a2e' });
 }
-const rodG = new THREE.CylinderGeometry(RR * .97, RR * .97, 1, 6, 1); rodG.translate(0, .5, 0); rodG.rotateY(Math.PI / 6);
-const rods = inst(rodG, { color: '#ffffff', rough: .38, cc: .45, ccr: .2, sheen: .3 }, ROD.length, mg);
-const matrixSlab = mesh(box(2.06, 1, 1.1, .03, -.5, -.19), phys({ color: '#8d8679', rough: .7 }), mg);
-const NCH = 56, BAC = [];
-for (let c = 0; c < NCH; c++) {
-  const n = 4 + Math.floor(5 * h3(c, 1, 33)); let x = (h3(c, 2, 33) - .5) * 1.4, z = -.62 + .86 * h3(c, 3, 33), y = .04 + .11 * h3(c, 4, 33), a = TAU * h3(c, 5, 33);
-  const t0 = 13.4 + 2.2 * h3(c, 6, 33);
-  for (let k = 0; k < n; k++) { BAC.push({ x, y, z, t0, c }); a += .5 * (h3(c, k, 34) - .5); x += Math.cos(a) * .05; z += Math.sin(a) * .05; y += .012 * (h3(c, k, 35) - .5); }
-}
-const bac = inst(new THREE.SphereGeometry(.026, 18, 12), { color: '#ffffff', rough: .35, cc: .5, sheen: .5 }, BAC.length, mg);
-const BCOL = C('#a9c95e');
-const plaque = mesh(lumps(46, .11, [.78, .035, .5], 7), phys({ color: '#d6c896', rough: .5, cc: .35, ccr: .3, sheen: .5, opacity: .5 }), mg, [0, .07, -.2]);
-plaque.material.depthWrite = false; plaque.renderOrder = 2; plaque.castShadow = false;
-const SUG = [], BURST = [18.3, 35.75, 37.05, 38.35];
-for (let i = 0; i < 64; i++) { const b = i < 34 ? 0 : 1 + (i % 3); SUG.push({ b, t0: BURST[b] + (b ? .55 : 1.5) * h3(i, 1, 36), x: (h3(i, 2, 36) - .5) * 1.3, z: -.6 + .75 * h3(i, 3, 36), r: TAU * h3(i, 4, 36) }); }
-const sugar = inst(new RoundedBoxGeometry(.042, .042, .042, 2, .006), { color: '#fbfaf6', rough: .25, cc: 1, ccr: .05 }, SUG.length, mg);
-const glow = (r, g, b) => new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b) });
-const NA = 160, ACID = [];
-for (let i = 0; i < NA; i++) { const late = i >= 110; ACID.push({ s: BAC[(i * 7) % BAC.length], t0: late ? 35.9 + 3.1 * h3(i, 1, 37) : 19.4 + 8.4 * h3(i, 1, 37), rod: (i * 13) % ROD.length }); }
-const acid = inst(new THREE.SphereGeometry(.013, 10, 8), glow(2.6, .55, .2), NA, mg);
-const FRONT = ROD.map((r, i) => i).filter(i => ROD[i].z > -.1);
-const NI = 120, ION = [];
-for (let i = 0; i < NI; i++) ION.push({ rod: FRONT[(i * 11) % FRONT.length], ca: i % 2 === 0, back: h3(i, 1, 38) < .6, t0: 28.6 + 2.6 * h3(i, 2, 38), t1: 32.5 + 2.2 * h3(i, 3, 38), t2: 36.0 + 3.0 * h3(i, 4, 38), a: TAU * h3(i, 5, 38), hgt: .35 + .55 * h3(i, 6, 38) });
-const caI = inst(new THREE.SphereGeometry(.02, 14, 10), glow(2.2, 1.9, .9), NI / 2, mg), poI = inst(new THREE.TetrahedronGeometry(.027), glow(1.7, .75, 2.2), NI / 2, mg);
-const NFL = 60, FL = [];
-for (let i = 0; i < NFL; i++) FL.push({ rod: FRONT[(i * 7) % FRONT.length], t0: 32.3 + 2.0 * h3(i, 1, 39), x: (h3(i, 2, 39) - .5) * .5 });
-const fluo = inst(new THREE.SphereGeometry(.016, 12, 8), glow(.45, 2.3, .95), NFL, mg);
+const grainM = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .45, clearcoat: .6, clearcoatRoughness: .3, emissive: '#ff3a08', emissiveIntensity: 0, transmission: 0 });
+const grains = inst(grainG, grainM, GR.length, deep);
+GR.forEach((g, i) => { setI(grains, i, g.p.x, g.p.y, g.p.z, g.s, ...g.r); grains.setColorAt(i, C(g.col)); });
+const crystal = mesh(new THREE.OctahedronGeometry(.2), gemMat('#fbf7ee', .02), deep); crystal.rotation.set(deg(10), deg(30), deg(8));
+const glowD = new THREE.PointLight('#ff6a2a', 0, 5, 1.4); glowD.position.set(0, -.2, .6); deep.add(glowD);
+const GRL = GR.reduce((b, g, i) => (g.col === '#7d9a35' && g.p.z > GR[b].p.z - .05 && g.p.x < -.2 && g.p.y > 0 ? i : b), 0);
 
 // ───────── the film runs on the narration's clock: t in seconds, 0 … EDIT ─────────
-const R = (t, a, b) => ss(seg(t, a, b));
-const LW0 = TW(LES.x, LES.top, 0);
-// shots: keys are [t, x, y, d, elevation, azimuth, ox, oy]; between two shots the camera travels to the next subject. Depth of field: aperture ∝ distance, so the subject stays sharp
+scene.updateMatrixWorld(true);
+const GW = GEMW(), MID = GW.clone().lerp(TIPW(), .5);
 const SH = [
-  { S: .05, k: [[0, -.004, YS.gm + .0095, .118, 10, 32, 0, -230], [3.1, -.004, YS.gm + .0095, .106, 12, 24, 0, -230]] },
-  { S: 1.1, k: [[3.75, 0, YS.th + .66, 4.5, 8, 20, 0, -40], [8.15, 0, YS.th + .7, 3.9, 7, 6, 0, -40]] },
-  { S: 1.6, k: [[8.75, 0, YS.mg - .36, 2.9, 15, -26, 0, -40], [12.6, 0, YS.mg - .33, 2.55, 15, -15, 0, -40], [13.3, 0, YS.mg - .02, 2.7, 30, -8, 0, -40], [22.4, 0, YS.mg - .02, 2.3, 27, 6, 0, -40],
-    [23.0, .1, YS.mg - .08, 1.95, 14, 10, 0, -40], [35.1, .1, YS.mg - .06, 1.7, 13, 2, 0, -40], [35.7, 0, YS.mg - .02, 2.25, 24, -4, 0, -40], [39.35, 0, YS.mg - .02, 2.05, 24, -10, 0, -40]] },
-  { S: .8, k: [[40.0, LW0.x, LW0.y, 1.75, 42, 12, 0, -40], [43.5, LW0.x, LW0.y, 1.5, 38, 4, 0, -40], [44.2, 0, YS.th + .9, 2.1, 4, 4, 0, -40], [49.0, 0, YS.th + .88, 1.9, 4, 0, 0, -40],
-    [49.6, 0, YS.th + .82, 2.5, 5, 0, 0, -40], [54.0, 0, YS.th + .8, 2.3, 5, -4, 0, -40]] },
-  { S: .05, k: [[55.1, -.004, YS.gm + .013, .1, 40, -40, 0, -40], [EDIT, -.004, YS.gm + .014, .082, 48, -50, 0, -40]] },
+  { S: .03, k: [[0, GW.x, GW.y, .062, 16, 34, 0, -230], [Z('n01', -.1), GW.x, GW.y, .056, 18, 22, 0, -230]] },
+  { S: .05, k: [[A('n02', .35), MID.x, MID.y, .15, 20, 12, 0, -40], [Z('n02', .1), MID.x, MID.y, .14, 22, 2, 0, -40]] },
+  { S: 1.6, k: [[A('n03', -.05), 0, YS.at, 4.4, 20, -22, 0, -40], [Z('n03'), 0, YS.at, 4.1, 18, -8, 0, -40], [Z('n04'), 0, YS.at, 3.7, 16, 12, 0, -40], [Z('n05', .2), 0, YS.at, 3.8, 18, 28, 0, -40]] },
+  { S: 1.9, k: [[A('n06', .1), 0, YS.at, 6.0, 4, 30, 0, -40], [Z('n06', .25), 0, YS.at, 5.6, 4, 38, 0, -40]] },
+  { S: 2.6, k: [[A('n07', .05), 0, YS.e - .5, 7.6, 22, 28, 0, -40], [F('n07', .6), .1, YS.e - 1.1, 6.2, 10, 18, 0, -40], [Z('n07', .2), .1, YS.e - 1.2, 6.0, 8, 14, 0, -40],
+    [A('n08', .1), -.45, YS.e - .8, 5.2, 6, 8, 0, -40], [Z('n08', .2), -.45, YS.e - .8, 4.9, 4, 2, 0, -40]] },
+  { S: 1.4, k: [[A('n09', .05), 0, YS.deep, 3.5, 12, -18, 0, -40], [Z('n09'), 0, YS.deep, 2.9, 10, -6, 0, -40], [Z('n10', .2), 0, YS.deep, 2.5, 8, 6, 0, -40]] },
+  { S: 2.6, k: [[A('n11', .05), .35, YS.e - .85, 6.4, 8, -12, 0, -40], [Z('n11', .2), .35, YS.e - .6, 6.0, 10, -4, 0, -40]] },
+  { S: 1.0, k: [[A('n12', .1), PX, YS.e - 1.15, 2.1, 4, -8, 0, -40], [Z('n12', .3), PX, YS.e - 1.07, 1.7, 4, 2, 0, -40]] },
+  { S: .05, k: [[A('n13', .1), MID.x, MID.y, .14, 26, -16, 0, -40], [EDIT, GW.x, GW.y, .07, 30, -34, 0, -40]] },
 ];
 function camAt(t) {
-  let A, B, u, S;
+  let a, b, u, S;
   for (let i = 0; i < SH.length; i++) {
     const k = SH[i].k, nx = SH[i + 1];
     if (t <= k[k.length - 1][0] || !nx) {
       let j = 0; while (j < k.length - 2 && t > k[j + 1][0]) j++;
-      A = k[j]; B = k[j + 1] ?? k[j]; u = ss(seg(t, A[0], B[0])); S = SH[i].S; break;
+      a = k[j]; b = k[j + 1] ?? k[j]; u = ss(seg(t, a[0], b[0])); S = SH[i].S; break;
     }
-    if (t < nx.k[0][0]) { A = k[k.length - 1]; B = nx.k[0]; u = eio(seg(t, A[0], B[0])); S = Math.exp(lerp(Math.log(SH[i].S), Math.log(nx.S), u)); break; }
+    if (t < nx.k[0][0]) { a = k[k.length - 1]; b = nx.k[0]; u = eio(seg(t, a[0], b[0])); S = Math.exp(lerp(Math.log(SH[i].S), Math.log(nx.S), u)); break; }
   }
-  const v = i => lerp(A[i], B[i], u), tg = V3(v(1), v(2), 0);
-  const d = Math.exp(lerp(Math.log(A[3]), Math.log(B[3]), u));
+  const v = i => lerp(a[i], b[i], u), tg = V3(v(1), v(2), 0);
+  const d = Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), u));
   lights(tg, S, v(5)); setCam(tg, d, v(4), v(5), 26, v(6), v(7), 9 * d);
 }
-const KA = [[23.2, 0], [28.2, .22], [31.7, .3], [32.4, .3], [35.0, .17], [35.9, .17], [36.6, .3], [37.1, .23], [37.8, .37], [38.4, .3], [39.2, .46], [99, .46]];
-const keyed = (K, t) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][1], K[i][1], ss(seg(t, K[i - 1][0], K[i][0]))); return K[K.length - 1][1]; };
-const rodTop = (i, A) => -.004 * ROD[i].h - .55 * A * ROD[i].w * (.75 + .5 * ROD[i].h);
-const _c = new THREE.Color(), RC0 = C('#d9d2c2'), RC1 = C('#ece8de');
+const MORPH0 = F('n04', .3), MORPH1 = F('n04', .58), SLIDE = F('n03', .7);
+const MAGMA0 = F('n11', .1), MAGMA1 = F('n11', .62), BLOW = F('n11', .66);
+const magmaH = t => lerp(-1.75, .03, eio(seg(t, MAGMA0, MAGMA1)));
+const _a = V3(0, 0, 0), _b = V3(0, 0, 0), ATP = Array.from({ length: NAT }, () => V3(0, 0, 0));
 function state(t) {
   TIME.value = t;
-  // 1 · life size: healthy at the start, decayed at the end
-  LESG.value.set(t > 54 ? 1 : 0, t > 54 ? 1 : 0, 0, 0);
-  // 2 · the model is cut open; the decay goes from a white spot to a hole, through the dentin, into the pulp
-  CUTS.th.set(t < 4.4 ? 1e4 : lerp(.5, 0, eio(seg(t, 4.4, 5.3))));
-  LEST.value.set(R(t, 40.3, 41.5), R(t, 41.9, 43.0), .78 * R(t, 44.6, 48.6) + .22 * R(t, 49.8, 51.0), R(t, 51.0, 52.0));
-  // 3 · magnified: the rods lose mineral under the acid, take some back from saliva and fluoride, lose more each time
-  const A = keyed(KA, t);
-  for (let i = 0; i < ROD.length; i++) {
-    const r = ROD[i], top = rodTop(i, A);
-    setI(rods, i, r.x, -1, r.z, 1); rods.instanceMatrix.array[i * 16 + 5] = 1 + top;
-    rods.setColorAt(i, _c.copy(RC0).lerp(RC1, clamp(A * r.w * 2.2)));
+  // 2 · graphite: three sheets, the top and bottom slide apart; then each atom locks onto four others
+  const sl = R(t, SLIDE, SLIDE + 1.1) * (1 - R(t, A('n04', -.2), MORPH0)), mo = eio(seg(t, MORPH0, MORPH1));
+  for (let i = 0; i < NAT; i++) {
+    const s = Math.floor(i / NPER), g = GP[i];
+    _a.copy(g); _a.x += (s - 1) * .45 * sl;
+    ATP[i].lerpVectors(_a, DP[MAP[i]], mo);
+    const sq = 1 - .035 * R(t, F('n06', .2), F('n06', .55));
+    setI(atoms, i, ATP[i].x, ATP[i].y * sq, ATP[i].z, 1 + .25 * (i === CENTRE) * R(t, F('n04', .62), F('n04', .72)));
   }
-  rods.instanceMatrix.needsUpdate = true; rods.instanceColor.needsUpdate = true;
-  { const k = 1 - .3 * A; matrixSlab.scale.y = k; matrixSlab.position.y = k - 1 - .012; }
-  const grow = R(t, 13.3, 15.6); plaque.scale.set(.3 + .7 * grow, grow, .3 + .7 * grow); plaque.visible = grow > .01;
-  const eat = Math.max(R(t, 19.0, 19.6) * (1 - R(t, 22.0, 22.8)), ...BURST.slice(1).map(b => R(t, b + .5, b + .8) * (1 - R(t, b + 1.0, b + 1.3))));
-  BAC.forEach((b, i) => {
-    const s = eo(seg(t, b.t0, b.t0 + .6)), wob = .006 * Math.sin(t * 1.7 + i);
-    setI(bac, i, b.x * (.3 + .7 * grow) + wob, b.y * grow, (b.z + .2) * (.3 + .7 * grow) - .2, s, 0, 0, 0);
-    bac.setColorAt(i, _c.copy(BCOL).multiplyScalar(1 + .9 * eat * (.6 + .4 * Math.sin(t * 6 + b.c))));
+  atoms.instanceMatrix.needsUpdate = true;
+  GB.forEach(([i, j], k) => bond(gb, k, ATP[i], ATP[j], 1, 1 - ss(seg(mo, 0, .35))));
+  gb.instanceMatrix.needsUpdate = true;
+  DB.forEach(([i, j], k) => { const lit = DB4.includes(k); bond(db, k, ATP[MI.get(i)], ATP[MI.get(j)], lit ? 1.25 : 1, ss(seg(mo, .55, 1)) * (lit ? 1 : 1)); });
+  db.instanceMatrix.needsUpdate = true;
+  at.rotation.y = .12 * t - .8 + .4 * R(t, A('n05'), Z('n05'));
+  const pr = eio(seg(t, F('n06', .15), F('n06', .5))) * (1 - R(t, Z('n06', .1), Z('n06', .6)));
+  plates[0].position.y = lerp(2.2, 1.06, pr); plates[1].position.y = -plates[0].position.y; plates.forEach(p => { p.visible = pr > .001; });
+  const ht = R(t, F('n06', .6), F('n06', .9)) * (1 - R(t, Z('n06', .1), Z('n06', .6)));
+  atomM.emissive.set('#ff5a1a'); atomM.emissiveIntensity = .9 * ht; hot.intensity = 6 * ht;
+  // 3 · the block: the 150 km line, the Everests; the eruption
+  deepLine.scale.x = Math.max(.001, eo(seg(t, F('n07', .55), F('n07', .75))));
+  for (let i = 0; i < 17; i++) { const k = eo(seg(t, EVT(i), EVT(i) + .3)); setI(ev, i, -.62 - (i % 2) * .02, -(i + 1) * EH, BD / 2 + .06, k > .001 ? k : 0, 0, .7 * i, 0); }
+  ev.instanceMatrix.needsUpdate = true;
+  const h = magmaH(t); pipeM.userData.U.uLim.value.set(YS.e - 3, YS.e + h, 0, 0); pipe.visible = t > MAGMA0;
+  XC.forEach((c, i) => {
+    let y = h - .06 - c.d * .9, out = 0;
+    if (y > -.01) { out = seg(t, BLOW + .1 * c.fly, BLOW + .9 + .3 * c.fly); y = -.01 + out * (.5 + .5 * c.fly); }
+    const x = PX + c.u * pipeR(Math.min(y, 0)) * .75 + out * Math.cos(c.r) * .25;
+    setI(xc, i, x, y, PZ + .02 + out * .05, t > MAGMA0 && y > -1.7 && out < .98 ? c.s * (1 - ss(seg(out, .7, 1))) : 0, t * 2 + c.r, c.r, 0);
   });
-  bac.instanceMatrix.needsUpdate = true; bac.instanceColor.needsUpdate = true;
-  SUG.forEach((s, i) => {
-    const f = eio(seg(t, s.t0, s.t0 + .9)), gone = R(t, s.t0 + 1.1, s.t0 + 2.4);
-    setI(sugar, i, s.x, lerp(1.3, .16, f), s.z, t > s.t0 ? 1 - gone : 0, s.r + t * .4, s.r * 2, s.r);
+  xc.instanceMatrix.needsUpdate = true;
+  const sy = Math.min(lerp(-1.55, -1.08, seg(t, MAGMA0 + .3, Z('n12', .3))), h - .1);
+  stray.position.set(PX - .02, sy, PZ + .03); stray.rotation.set(t * .7, t * .5, .3); stray.visible = h > -1.5;
+  const dk = R(t, F('n12', .3), F('n12', .8));
+  strayM.color.lerpColors(C('#ffffff'), C('#26272a'), dk); strayM.emissiveIntensity = .9 * (1 - dk); strayM.roughness = .05 + .55 * dk;
+  PL.forEach((p, i) => {
+    const v = seg(t, BLOW + p.dt * .6, BLOW + p.dt * .6 + 2.2), on = v > 0 && v < 1;
+    const r = .05 + p.v * .45 * eo(v), y = .02 + p.up * .9 * eo(v) - .25 * v * v;
+    setI(plume, i, PX + Math.cos(p.a) * r, y, BD / 2 + Math.sin(p.a) * r * .6, on ? p.s * (1 + 1.6 * v) * (1 - ss(seg(v, .75, 1))) : 0, p.a, p.a * 2, 0);
   });
-  sugar.instanceMatrix.needsUpdate = true;
-  ACID.forEach((a, i) => {
-    const v = seg(t, a.t0, a.t0 + 1.3), on = v > 0 && v < 1, r = ROD[a.rod], b = a.s;
-    _p.set(b.x, b.y, b.z).lerp(_v.set(r.x, rodTop(a.rod, A) + .02, r.z), eio(v)); _p.x += .03 * Math.sin(v * 8 + i);
-    setI(acid, i, _p.x, _p.y, _p.z, on ? 1 - .8 * ss(seg(v, .8, 1)) : 0);
-  });
-  acid.instanceMatrix.needsUpdate = true;
-  let ci = 0, pi = 0;
-  ION.forEach((o, i) => {
-    const r = ROD[o.rod], out = o.back ? R(t, o.t0, o.t0 + 1.4) * (1 - R(t, o.t1, o.t1 + 1.3)) + R(t, o.t2, o.t2 + 1.2) : R(t, o.t0, o.t0 + 1.4) + .6 * R(t, o.t0 + 1.4, 35);
-    const y0 = rodTop(o.rod, A), vis = t > o.t0 && !(!o.back && t > 34.2) && out > .002;
-    const x = r.x + .12 * out * Math.cos(o.a), y = y0 + o.hgt * out + .02 * Math.sin(t * 2 + i), z = r.z + .12 * out * Math.sin(o.a);
-    const s = vis ? (o.back ? 1 : 1 - R(t, 33.6, 34.2)) : 0;
-    if (o.ca) setI(caI, ci++, x, y, z, s); else setI(poI, pi++, x, y, z, s, t + i, i, 0);
-  });
-  caI.instanceMatrix.needsUpdate = true; poI.instanceMatrix.needsUpdate = true;
-  FL.forEach((f, i) => {
-    const v = seg(t, f.t0, f.t0 + 1.2), r = ROD[f.rod];
-    setI(fluo, i, r.x + f.x * (1 - v), lerp(.9, rodTop(f.rod, A) + .01, eio(v)), r.z, v > 0 && v < 1 ? 1 - .7 * ss(seg(v, .85, 1)) : 0);
-  });
-  fluo.instanceMatrix.needsUpdate = true;
+  plume.instanceMatrix.needsUpdate = true;
+  // 4 · deep in the mantle: hot rock, a crystal grows and waits
+  const g = eo(seg(t, F('n09', .45), Z('n09', .3)));
+  crystal.scale.setScalar(.04 + .96 * g); crystal.rotation.y = deg(30) + .18 * t; crystal.visible = t > A('n09', -.6);
+  grainM.emissiveIntensity = .22 + .2 * R(t, F('n09', .1), F('n09', .4)); glowD.intensity = 3 + 4 * R(t, F('n09', .1), F('n09', .4));
+  // 1 · the diamond turns a little, catching the light
+  gem.rotation.y = .1 * t;
 }
-const _v = V3(0, 0, 0);
 
 // ───────── text layer: Thin Section (brand.css) ─────────
-const STAIN = '#EE6C8A'; document.documentElement.style.setProperty('--stain', STAIN);
+const STAIN = '#8C8CFF'; document.documentElement.style.setProperty('--stain', STAIN);
 const MARK = `<svg class="mk" viewBox="0 0 132 44" width="66" height="22"><rect x="2" y="2" width="128" height="40" rx="2.5" fill="rgba(241,239,233,.08)" stroke="#F1EFE9" stroke-width="3.6"/><path fill-rule="evenodd" fill="${STAIN}" d="M31.6 22a18.4 12.4 0 1 0 36.8 0a18.4 12.4 0 1 0 -36.8 0zM42 22a8 4.2 0 1 1 16 0a8 4.2 0 1 1 -16 0z"/><rect x="94" y="3.6" width="34.4" height="36.8" fill="#F1EFE9"/><rect x="94" y="3.6" width="5.6" height="36.8" fill="${STAIN}"/></svg>`;
 div('', '', { position: 'absolute', left: 0, top: 0, width: '1080px', height: '460px', background: 'linear-gradient(rgba(11,12,14,.8), rgba(11,12,14,.62) 300px, rgba(11,12,14,0))' });
 const scrim = div('', '', { position: 'absolute', left: 0, top: 0, width: '1080px', height: '820px', background: 'linear-gradient(rgba(11,12,14,.62), rgba(11,12,14,.38) 62%, rgba(11,12,14,0))' });
-div('brand', `${MARK}<span class="wm"><i>Thin</i><b>Section</b></span><span class="no">No. 004</span>`);
+div('brand', `${MARK}<span class="wm"><i>Thin</i><b>Section</b></span><span class="no">No. 005</span>`);
 const hookEl = div('hook', HOOK);
-const KICKS = [[3.7, 8.2, '01', 'A molar · teaching model'], [8.7, 12.7, '02', 'Enamel · magnified'], [13.2, 22.5, '03', 'Plaque on the enamel'], [22.9, 35.2, '04', 'An acid attack'],
-  [35.6, 39.4, '05', 'Again and again'], [39.95, 43.6, '06', 'The fissure, from above'], [44.1, 54.1, '07', 'Decay, cut open']]
+const KICKS = [[A('n02', -.1), Z('n02', .3), '01', 'Diamond and pencil · life size'], [A('n03', -.1), Z('n03', .3), '02', 'Graphite · atom by atom'],
+  [A('n04', -.1), Z('n05', .4), '03', 'Diamond · atom by atom'], [A('n06', 0), Z('n06', .3), '04', 'What it takes'],
+  [A('n07', 0), Z('n08', .3), '05', 'Crust and mantle · schematic'], [A('n09', 0), Z('n10', .3), '06', 'Mantle rock · magnified'],
+  [A('n11', 0), Z('n11', .3), '07', 'A kimberlite eruption'], [A('n12', 0), Z('n12', .4), '08', 'Too slow']]
   .map(([a, b, n, h]) => ({ a, b, d: div('fig', `<b>Fig. ${n}</b>&nbsp;&nbsp;${h}`) }));
-const RODF = FRONT.reduce((b, i) => (ROD[i].z > ROD[b].z + .01 || (Math.abs(ROD[i].z - ROD[b].z) < .01 && Math.abs(ROD[i].x - .25) < Math.abs(ROD[b].x - .25)) ? i : b), FRONT[0]);
-const ionAt = ca => { const i = ION.findIndex(o => o.ca === ca && o.back && o.t0 < 29.0); return () => { const o = ION[i], r = ROD[o.rod], out = R(TIME.value, o.t0, o.t0 + 1.4); return mg.localToWorld(V3(r.x + .12 * out * Math.cos(o.a), rodTop(o.rod, keyed(KA, TIME.value)) + o.hgt * out, r.z + .12 * out * Math.sin(o.a))); }; };
-const BAC0 = BAC.findIndex(b => b.z > 0 && b.x > .15 && b.t0 < 14.6);
+const SHEET = GP.reduce((b, p, i) => (i >= 2 * NPER && p.x > GP[b].x ? i : b), 2 * NPER);
 const LAB = [
-  { id: 'enamel', plate: 1, i: '01', name: 'Enamel', sub: 'covers the crown', on: 5.6, out: 8.0, at: () => TW(-.47, .42, 0), pin: [440, 1180] },
-  { id: 'rods', plate: 1, i: '01', name: 'Enamel rods', sub: 'hydroxyapatite crystals', on: 9.6, out: 12.4, at: () => mg.localToWorld(V3(ROD[RODF].x, -.3, ROD[RODF].z + RR * .8)), pin: [1000, 1180] },
-  { id: 'plaque', i: '01', name: 'Plaque', sub: 'a film of bacteria', on: 14.4, out: 17.6, at: () => mg.localToWorld(V3(-.45, .13, -.05)), pin: [440, 470] },
-  { id: 'smutans', plate: 1, i: '02', name: '<i>Streptococcus mutans</i>', sub: 'turns sugar into lactic acid', on: 18.6, out: 22.2, at: () => mg.localToWorld(V3(BAC[BAC0].x, BAC[BAC0].y, BAC[BAC0].z)), pin: [1000, 1180] },
-  { id: 'ca', i: '01', name: 'Calcium', sub: '', on: 29.2, out: 31.6, at: ionAt(true), pin: [440, 470] },
-  { id: 'po', plate: 1, i: '02', name: 'Phosphate', sub: '', on: 29.6, out: 31.6, at: ionAt(false), pin: [1000, 1180] },
-  { id: 'white', plate: 1, i: '01', name: 'White spot', sub: 'minerals lost', on: 40.6, out: 41.8, at: () => TW(LES.x + .06, LES.top + .02, .08), pin: [1000, 1180] },
-  { id: 'cavity', plate: 1, i: '02', name: 'Cavity', sub: 'permanent damage', on: 42.2, out: 43.4, at: () => TW(LES.x, LES.top, .02), pin: [1000, 1180] },
-  { id: 'dentin', plate: 1, i: '01', name: 'Dentin', sub: 'softer than enamel', on: 45.0, out: 48.7, at: () => TW(-.36, .2, 0), pin: [440, 1180] },
-  { id: 'pulp', i: '02', name: 'Pulp', sub: 'nerves, blood vessels', on: 50.4, out: 53.8, at: () => TW(.1, .2, 0), pin: [1000, 470] },
+  { id: 'diamond', plate: 1, i: '01', name: 'Diamond', sub: 'pure carbon', on: F('n02', .12), out: Z('n02', .1), at: GEMW, pin: [1000, 1180] },
+  { id: 'graphite', i: '02', name: 'Graphite', sub: 'pencil “lead”, pure carbon', on: F('n02', .62), out: Z('n02', .1), at: TIPW, pin: [560, 470] },
+  { id: 'sheet', plate: 1, i: '01', name: 'Sheet of atoms', sub: 'weak bonds between sheets', on: F('n03', .4), out: Z('n03', -.1), at: () => at.localToWorld(ATP[SHEET].clone()), pin: [1000, 1180] },
+  { id: 'atom', plate: 1, i: '01', name: 'Carbon atom', sub: 'four bonds', on: F('n04', .62), out: Z('n04', -.1), at: () => at.localToWorld(ATP[CENTRE].clone()), pin: [1000, 1180] },
+  { id: 'depth', i: '01', name: '150 km', sub: 'diamonds form below this', on: F('n07', .7), out: Z('n07', .2), at: () => e.localToWorld(V3(BW / 2 - .1, -150 * KM, BD / 2)), pin: [1000, 470] },
+  { id: 'mantle', plate: 1, i: '02', name: 'Mantle', sub: 'hot, solid rock', on: F('n07', .85), out: Z('n07', .2), at: () => e.localToWorld(V3(.3, -1.85, BD / 2)), pin: [1000, 1180] },
+  { id: 'olivine', i: '01', name: 'Olivine', sub: 'mantle rock', on: F('n09', .25), out: Z('n09', .1), at: () => deep.localToWorld(GR[GRL].p.clone()), pin: [560, 470] },
+  { id: 'crystal', plate: 1, i: '02', name: 'Diamond crystal', sub: 'magnified', on: F('n09', .75), out: Z('n10', -.1), at: () => deep.localToWorld(V3(0, .2 * crystal.scale.x, 0)), pin: [1000, 1180] },
+  { id: 'pipe', i: '01', name: 'Kimberlite', sub: 'magma from the mantle', on: F('n11', .45), out: Z('n11', -.1), at: () => e.localToWorld(V3(PX, -.7, PZ)), pin: [560, 470] },
+  { id: 'slow', plate: 1, i: '01', name: 'A slow crystal', sub: 'turns back into graphite', on: F('n12', .45), out: Z('n12', .1), at: () => stray.getWorldPosition(V3(0, 0, 0)), pin: [1000, 1180] },
 ].map(l => {
   const box = div('lab r' + (l.plate ? ' p' : ''), `<span class="i">${l.i}</span><div class="n">${l.name}</div>${l.sub ? `<div class="s">${l.sub}</div>` : ''}`);
   const NS = 'http://www.w3.org/2000/svg', ln = document.createElementNS(NS, 'line'), c1 = document.createElementNS(NS, 'circle'), c2 = document.createElementNS(NS, 'circle');
@@ -462,22 +524,25 @@ const LAB = [
   c1.setAttribute('r', 5); c1.setAttribute('fill', '#f1efe9'); c2.setAttribute('fill', 'none'); c2.setAttribute('stroke', STAIN); c2.setAttribute('stroke-width', '1.8');
   svg.append(ln, c1, c2); return { ...l, box, ln, c1, c2 };
 });
-const TAGS = [{ h: '<b>96%</b> mineral', on: 9.0, out: 12.4 }, { h: 'below <b>pH 5.5</b>', on: 23.6, out: 28.0 }, { h: 'saliva + <b>fluoride</b>', on: 32.4, out: 35.0 },
-  { h: 'each <b>sugary snack</b>', on: 36.0, out: 39.2 }].map(g => ({ ...g, d: div('chip', g.h, { left: 'auto', right: '80px', top: '268px' }) }));
+const TAGS = [{ h: 'both pure <b>carbon</b>', on: F('n02', .85), out: Z('n02', .2) }, { h: 'sheets <b>slide</b>', on: SLIDE + .2, out: Z('n03') },
+  { h: '<b>4 bonds</b> per atom', on: F('n04', .7), out: Z('n04', .1) }, { h: 'hardest <b>natural</b> material', on: F('n05', .4), out: Z('n05', .3) },
+  { h: 'not made from <b>coal</b>', on: F('n07', .15), out: F('n07', .6) }, { h: '<b>≈ 17 ×</b> Mount Everest', on: F('n08', .55), out: Z('n08', .2) },
+  { h: 'over <b>1,000 °C</b>', on: F('n09', .3), out: Z('n09', .2) }, { h: 'up to <b>3.5 billion</b> years', on: F('n10', .55), out: Z('n10', .2) },
+  { h: '<b>10 to 45 hours</b> to the surface', on: F('n11', .72), out: Z('n11', .2) }].map(g => ({ ...g, d: div('chip', g.h, { left: 'auto', right: '80px', top: '268px' }) }));
 const capEl = div('cap', '');
 const cover = div('', '', { position: 'absolute', left: 0, top: 0, width: '1080px', height: '1920px', background: '#0B0C0E', opacity: 0 });
 function overlay(t) {
-  const hk = 1 - ss(seg(t, 2.75, 3.1)); hookEl.style.opacity = hk; scrim.style.opacity = hk;
+  const hk = 1 - ss(seg(t, Z('n01', -.45), Z('n01', -.1))); hookEl.style.opacity = hk; scrim.style.opacity = hk;
   for (const k of KICKS) k.d.style.opacity = ss(seg(t, k.a + .1, k.a + .5)) * (1 - ss(seg(t, k.b - .4, k.b)));
   for (const l of LAB) {
     const vis = t >= l.on && t < l.out + .35;
-    if (!vis) { l.box.style.opacity = 0; for (const e of [l.ln, l.c1, l.c2]) e.setAttribute('opacity', 0); continue; }
+    if (!vis) { l.box.style.opacity = 0; for (const el of [l.ln, l.c1, l.c2]) el.setAttribute('opacity', 0); continue; }
     const [ax, ay] = proj(l.at()), grow = eo(seg(t, l.on, l.on + .38)), txt = ss(seg(t, l.on + .18, l.on + .5)), gone = 1 - ss(seg(t, l.out, l.out + .35)), [px, py] = l.pin;
     l.box.style.right = (W - px) + 'px'; l.box.style.top = (py + 10 * (1 - txt)) + 'px'; l.box.style.opacity = txt * gone;
     const r = l.box.getBoundingClientRect(), ex = clamp(ax, r.left - 16, r.right + 16), ey = clamp(ay, r.top - 12, r.bottom + 12);
     l.ln.setAttribute('x1', ax); l.ln.setAttribute('y1', ay); l.ln.setAttribute('x2', ax + (ex - ax) * grow); l.ln.setAttribute('y2', ay + (ey - ay) * grow);
     l.c1.setAttribute('cx', ax); l.c1.setAttribute('cy', ay); l.c2.setAttribute('cx', ax); l.c2.setAttribute('cy', ay); l.c2.setAttribute('r', 5 + 6.5 * grow);
-    for (const e of [l.ln, l.c1, l.c2]) e.setAttribute('opacity', gone);
+    for (const el of [l.ln, l.c1, l.c2]) el.setAttribute('opacity', gone);
   }
   for (const g of TAGS) g.d.style.opacity = ss(seg(t, g.on, g.on + .3)) * (1 - ss(seg(t, g.out, g.out + .3)));
   const c = CAPS.find(c => t >= c.t0 && t < c.t1 && c.t0 < EDIT);
@@ -489,31 +554,33 @@ function overlay(t) {
 function frame(t) {
   state(t); camAt(t);
   for (const k in SCN) SCN[k].visible = Math.abs(camera.position.y - SCN[k].position.y) < 6;     // draw only the scene the camera is at
-  scene.updateMatrixWorld(true); fixInv(gTooth); fixInv(tTooth); post.composer.render(); overlay(t);
+  scene.updateMatrixWorld(true); post.composer.render(); overlay(t);
 }
 const S0 = +(Q.get('s0') || 0), S1 = +(Q.get('s1') || EDIT);          // ?s0=&s1= renders a slice of the film
 window.DUR = S1 - S0;
 window.render = u => frame(S0 + u);
 
-// ───────── sound and cue events, on the film's clock (read by mix_004.py) ─────────
+// ───────── sound and cue events, on the film's clock (read by mix_005.py) ─────────
 {
-  const ev = [], at = (t, type, o = {}) => ev.push({ t: +t.toFixed(3), type, ...o }), rnd = (t, k) => h3(t, k, 1);
-  at(.2, 'bed', { t1: 3.2, lo: 2500, hi: 8000, v: .015 });                                                         // a quiet room
-  for (const a of [3.15, 8.2, 39.4, 54.05]) at(a - .05, 'whoosh', { d: 1.0, v: .7 });                              // the camera moves to the next subject
-  at(4.4, 'cut'); at(4.45, 'slide', { v: .5 });                                                                    // the model is cut open
-  at(8.8, 'bed', { t1: 39.3, lo: 300, hi: 2200, v: .03, mod: .7 });                                                // magnified: a soft wet hiss
-  for (let t = 13.5; t < 15.8; t += .35) at(t + .2 * rnd(t, 1), 'plop', { v: .12 + .12 * rnd(t, 2), pan: (rnd(t, 3) - .5) * .8 });   // the bacteria settle
-  for (const s of SUG) if (s.b === 0 || s.t0 < 39) at(s.t0 + .9, 'tick', { v: .2 + .2 * h3(s.t0, 1, 2), pan: s.x * .5 });          // sugar lands
-  at(19.6, 'bed', { t1: 28.2, lo: 3000, hi: 9000, v: .025, mod: 3.1 });                                           // the acid: a fizz
-  at(35.9, 'bed', { t1: 39.2, lo: 3000, hi: 9000, v: .025, mod: 3.1 });
-  for (let t = 28.7; t < 31.4; t += .3) at(t + .1 * rnd(t, 4), 'plop', { v: .15 + .15 * rnd(t, 5), pan: (rnd(t, 6) - .5) * .7 });  // minerals leave
-  for (let t = 32.5; t < 34.8; t += .28) at(t + .1 * rnd(t, 7), 'tick', { v: .15 + .12 * rnd(t, 8), pan: (rnd(t, 9) - .5) * .7 }); // and some come back
-  at(41.9, 'crack', { v: .6 });                                                                                     // the surface gives way
-  at(44.4, 'bed', { t1: 50.8, lo: 80, hi: 500, v: .04, mod: .5 });                                                // the decay spreads
-  for (let t = 51.2; t < 54.0; t += .62) { at(t, 'beat', { v: .9 }); at(t + .22, 'beat', { v: .55 }); }            // the pulp throbs
-  at(55.2, 'bed', { t1: 59.9, lo: 2500, hi: 8000, v: .015 });
-  for (const l of LAB) at(l.on, 'label', { id: l.id });
-  for (const c of CUES) ev.push({ t: c.t0, type: 'sub', t1: c.t1, text: c.text });
-  window.EV = ev.sort((a, b) => a.t - b.t);
+  const ev2 = [], at2 = (t, type, o = {}) => ev2.push({ t: +t.toFixed(3), type, ...o }), rnd = (t, k) => h3(t, k, 1);
+  at2(.2, 'bed', { t1: Z('n02', .3), lo: 2500, hi: 8000, v: .015 });                                                     // a quiet room
+  for (const id of ['n03', 'n06', 'n07', 'n09', 'n11', 'n12', 'n13']) at2(A(id, -.55), 'whoosh', { d: 1.0, v: .65 });   // the camera moves on
+  at2(SLIDE + .05, 'slide', { v: .45 }); at2(SLIDE + .2, 'slide', { v: .3 });                                             // the sheets slide
+  for (let i = 0; i < 14; i++) { const tt = MORPH0 + (MORPH1 - MORPH0) * (.45 + .55 * i / 13) + .05 * rnd(i, 1); at2(tt, 'tick', { v: .16 + .14 * rnd(i, 2), pan: (rnd(i, 3) - .5) * .8 }); }   // atoms lock
+  at2(F('n04', .64), 'tick', { v: .45 });
+  at2(F('n06', .45), 'land', { v: .9 }); at2(F('n06', .47), 'land', { v: .6 });                                           // the plates press
+  at2(F('n06', .6), 'bed', { t1: Z('n06', .4), lo: 60, hi: 400, v: .035, mod: .6 });                                       // heat
+  at2(A('n07', 0), 'bed', { t1: Z('n08', .3), lo: 50, hi: 260, v: .03, mod: .3 });                                         // deep earth
+  at2(F('n07', .6), 'slide', { v: .3 });
+  for (let i = 0; i < 17; i++) at2(EVT(i) + .05, 'tick', { v: .14 + .05 * (i % 3), pan: -.3 });                           // the Everests stack up
+  at2(A('n09', 0), 'bed', { t1: Z('n10', .3), lo: 70, hi: 500, v: .035, mod: .4 });                                        // hot rock
+  for (let i = 0; i < 6; i++) at2(F('n09', .5) + i * .35, 'tick', { v: .12 + .03 * i, pan: .1 });                          // the crystal grows
+  at2(MAGMA0, 'bed', { t1: Z('n12', .3), lo: 40, hi: 300, v: .05, mod: .8 });                                              // magma rises
+  at2(BLOW, 'boom', { v: 1 }); at2(BLOW + .02, 'crack', { v: .6 }); at2(BLOW + .05, 'beat', { v: 1 }); at2(BLOW + .5, 'beat', { v: .6 });                     // the eruption
+  at2(F('n12', .35), 'beat', { v: .5 });
+  at2(A('n13', 0), 'bed', { t1: EDIT - .3, lo: 2500, hi: 8000, v: .015 });
+  for (const l of LAB) at2(l.on, 'label', { id: l.id });
+  for (const c of CUES) ev2.push({ t: c.t0, type: 'sub', t1: c.t1, text: c.text });
+  window.EV = ev2.sort((a, b) => a.t - b.t);
 }
 Promise.all(['600 100px "Newsreader"', '280 34px "Newsreader"', 'italic 500 100px "Newsreader"', '580 54px "Newsreader"', '600 50px "IBM Plex Sans"', '500 20px "IBM Plex Mono"'].map(f => document.fonts.load(f))).then(() => { frame(S0); window.READY = true; });
