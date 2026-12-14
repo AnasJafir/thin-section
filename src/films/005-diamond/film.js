@@ -281,7 +281,7 @@ const A = (id, dt = 0) => CU[id].t0 + dt, Z = (id, dt = 0) => CU[id].t1 + dt, F 
 const R = (t, a, b) => ss(seg(t, a, b));
 const _v = V3(0, 0, 0), _y = V3(0, 1, 0), _c = new THREE.Color();
 // a jeweller's light box for the cut stone: white strips on black, so its facets flash the way a diamond's do under shop lights
-const GK = +(Q.get('gk') || 1), GI = +(Q.get('gi') || 1), GX = +(Q.get('gx') || 45), GRY = +(Q.get('gb') || .3);   // light-box strength, reflection, tilt, grey of the room
+const GK = +(Q.get('gk') || 1), GI = +(Q.get('gi') || 1), GX = +(Q.get('gx') || 45), GRY = +(Q.get('gb') || .2);   // light-box strength, reflection, tilt, grey of the room
 const gemEnv = (() => {
   const s = new THREE.Scene(); s.background = new THREE.Color('#030304');
   { const b = new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true }));   // a dim grey room, darker below
@@ -314,7 +314,18 @@ const life = SCN.life = grp(scene, [0, YS.life, 0]); floorAt(YS.life, 0, .8);
 const DD = .011;                                                  // the diamond: 11 mm across, a brilliant cut
 const gemG = new THREE.LatheGeometry([[0, -.43], [.24, -.21], [.5, -.008], [.5, .008], [.4, .085], [.285, .16], [0, .16]].map(([r, y]) => new THREE.Vector2(r * DD, y * DD)), 24);
 const gemP = grp(life, [.012, 0, .004]); gemP.rotation.set(deg(GX), deg(20), 0);
-const gem = mesh(gemG, gemMat('#ffffff', 0, { env: gemEnv, mirror: true, envI: GI }), gemP);
+const gemC = gemG.toNonIndexed();                                // light and dark wedges, as the pavilion shows through a real brilliant's table
+{
+  const P = gemC.attributes.position, col = [];
+  for (let f = 0; f < P.count; f += 3) {
+    let x = 0, y = 0, z = 0; for (let k = 0; k < 3; k++) { x += P.getX(f + k) / 3; y += P.getY(f + k) / 3; z += P.getZ(f + k) / 3; }
+    const sg = Math.floor((Math.atan2(z, x) + Math.PI) / TAU * 24 + .5) % 2, v = y > .15 * DD ? (sg ? .3 : .85) : y > 0 ? (sg ? .95 : .72) : (sg ? .55 : .9);
+    for (let k = 0; k < 3; k++) col.push(v, v, v);
+  }
+  gemC.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+}
+const gemM = gemMat('#ffffff', 0, { env: gemEnv, mirror: true, envI: GI }); gemM.vertexColors = true;
+const gem = mesh(gemC, gemM, gemP);
 { gemP.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(gem); gemP.position.y -= b.min.y - .00005; }
 const pen = grp(life, [-.004, 0, .006]); pen.rotation.y = deg(28);          // the pencil, tip toward the diamond
 {
