@@ -1,5 +1,5 @@
 {
- "total": 66.23,
+ "total": 66.26,
  "cues": [
   {
    "id": "n01",
@@ -10,73 +10,73 @@
   {
    "id": "n02",
    "t0": 3.823,
-   "t1": 9.123,
+   "t1": 9.153,
    "text": "A diamond is made of the same element as the lead in a pencil: carbon."
   },
   {
    "id": "n03",
-   "t0": 9.723,
-   "t1": 14.017,
+   "t0": 9.753,
+   "t1": 14.046,
    "text": "In graphite, the atoms lie in flat sheets that slide apart."
   },
   {
    "id": "n04",
-   "t0": 14.517,
-   "t1": 19.488,
+   "t0": 14.546,
+   "t1": 19.517,
    "text": "In a diamond, every atom locks onto four others, in a rigid frame."
   },
   {
    "id": "n05",
-   "t0": 19.938,
-   "t1": 22.62,
+   "t0": 19.967,
+   "t1": 22.65,
    "text": "No natural material is harder."
   },
   {
    "id": "n06",
-   "t0": 23.27,
-   "t1": 28.103,
+   "t0": 23.3,
+   "t1": 28.133,
    "text": "To build that frame, carbon needs crushing pressure and intense heat."
   },
   {
    "id": "n07",
-   "t0": 28.603,
-   "t1": 33.693,
+   "t0": 28.633,
+   "t1": 33.722,
    "text": "It finds them at least a hundred and fifty kilometres down, in the mantle."
   },
   {
    "id": "n08",
-   "t0": 34.143,
-   "t1": 39.295,
+   "t0": 34.172,
+   "t1": 39.325,
    "text": "That's deeper than seventeen Mount Everests, stacked one on top of another."
   },
   {
    "id": "n09",
-   "t0": 39.945,
-   "t1": 44.354,
+   "t0": 39.975,
+   "t1": 44.383,
    "text": "There, at over a thousand degrees, a crystal slowly grows."
   },
   {
    "id": "n10",
-   "t0": 44.854,
-   "t1": 48.853,
+   "t0": 44.883,
+   "t1": 48.883,
    "text": "Some have waited down there for three and a half billion years."
   },
   {
    "id": "n11",
-   "t0": 49.503,
-   "t1": 54.972,
+   "t0": 49.533,
+   "t1": 55.001,
    "text": "Then a rare, deep eruption of kimberlite magma carries them up, in a day or two."
   },
   {
    "id": "n12",
-   "t0": 55.422,
-   "t1": 59.324,
+   "t0": 55.451,
+   "t1": 59.354,
    "text": "Rise too slowly, and they could be destroyed on the way."
   },
   {
    "id": "n13",
-   "t0": 60.024,
-   "t1": 65.633,
+   "t0": 60.054,
+   "t1": 65.662,
    "text": "Pressure, heat and a fast ride up: that's how plain carbon becomes a diamond."
   }
  ]
