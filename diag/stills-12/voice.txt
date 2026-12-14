@@ -1,0 +1,28 @@
+n01 2.923 How does plain carbon become a diamond?
+n02 5.301 A diamond is made of the same element as the lead in a pencil: carbon.
+n03 4.293 In graphite, the atoms lie in flat sheets that slide apart.
+n04 4.971 In a diamond, every atom locks onto four others, in a rigid frame.
+n05 2.682 No natural material is harder.
+n06 4.833 To build that frame, carbon needs crushing pressure and intense heat.
+n07 5.089 It finds them at least a hundred and fifty kilometres down, in the mantle.
+n08 5.152 That's deeper than seventeen Mount Everests, stacked one on top of another.
+n09 4.409 There, at over a thousand degrees, a crystal slowly grows.
+n10 3.999 Some have waited down there for three and a half billion years.
+n11 5.468 Then a rare, deep eruption of kimberlite magma carries them up, in a day or two.
+n12 3.903 Rise too slowly, and they could be destroyed on the way.
+n13 5.609 Pressure, heat and a fast ride up: that's how plain carbon becomes a diamond.
+n01 0.3 3.223 How does plain carbon become a diamond?
+n02 3.823 9.123 A diamond is made of the same element as the lead in a pencil: carbon.
+n03 9.723 14.017 In graphite, the atoms lie in flat sheets that slide apart.
+n04 14.517 19.488 In a diamond, every atom locks onto four others, in a rigid frame.
+n05 19.938 22.62 No natural material is harder.
+n06 23.27 28.103 To build that frame, carbon needs crushing pressure and intense heat.
+n07 28.603 33.693 It finds them at least a hundred and fifty kilometres down, in the mantle.
+n08 34.143 39.295 That's deeper than seventeen Mount Everests, stacked one on top of another.
+n09 39.945 44.354 There, at over a thousand degrees, a crystal slowly grows.
+n10 44.854 48.853 Some have waited down there for three and a half billion years.
+n11 49.503 54.972 Then a rare, deep eruption of kimberlite magma carries them up, in a day or two.
+n12 55.422 59.324 Rise too slowly, and they could be destroyed on the way.
+n13 60.024 65.633 Pressure, heat and a fast ride up: that's how plain carbon becomes a diamond.
+total 66.23 s | words 151 | peak 0.832
+EDIT 66.33333333333333 frames 1592 caps 30 last {'t0': 64.12, 't1': 65.81, 'html': 'becomes a <b>diamond</b>.', 's': 'n13'}
