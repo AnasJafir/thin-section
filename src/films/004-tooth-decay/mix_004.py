@@ -75,7 +75,7 @@ for i, p in enumerate(['F4', 'C5', 'F5']): n(WM + i * .08, 'harp', p, 2.4, .46, 
 n(WM + .08, 'glockenspiel', 'C7', 2.5, .46, 0); n(WM + .1, 'vibraphone', 'F5', 2.0, .4, 0)
 mus = S.render(sc, dur=N / SR, master=False)
 mus = S.room(mus, size=.45, mix=.18)
-mus = mus[:N]
+mus = np.pad(mus, ((0, max(0, N - len(mus))), (0, 0)))[:N]                    # the sampler can come back one sample short of N
 
 # ───────────────── foley ─────────────────
 fx = np.zeros((N, 2), np.float32)

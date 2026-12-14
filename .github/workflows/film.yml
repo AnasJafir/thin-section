@@ -17,9 +17,13 @@ on:
       frames:
         description: "images du film sans la carte de fin (durée EDIT × 24)"
         default: "1650"
+      pieces_run:
+        description: "facultatif : id d'un run précédent dont on réutilise les images (pas de nouveau rendu, seulement son et assemblage)"
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 env:
   LEMO_COMMIT: 439b98af08b04400f8fd8a8dd19cd773c0c96532
@@ -27,6 +31,7 @@ env:
 
 jobs:
   picture:
+    if: ${{ inputs.pieces_run == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     strategy:
@@ -107,6 +112,7 @@ jobs:
 
   assemble:
     needs: picture
+    if: ${{ !cancelled() && (needs.picture.result == 'success' || inputs.pieces_run != '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -162,6 +168,8 @@ jobs:
         with:
           pattern: pieces-*
           merge-multiple: true
+          run-id: ${{ inputs.pieces_run || github.run_id }}
+          github-token: ${{ github.token }}
           path: ${{ github.workspace }}/${{ inputs.target }}/out/pieces
 
       - name: Son, sous-titres, assemblage
