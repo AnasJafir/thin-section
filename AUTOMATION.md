@@ -70,9 +70,11 @@ Metricool n'a pas d'outil qui liste les playlists : un id n'est connu que s'il a
 
 ## 8. Vidéo à une adresse publique : c'est Jafir qui appuie
 - La plateforme interdit à la session de créer, modifier ou supprimer une release (HTTP 403, 12 déc. 2026). La session **ne lance pas** le workflow de release elle-même et ne cherche aucun autre chemin : c'est Jafir qui le lance, depuis GitHub.
-- Règle de Jafir (12 déc., 19h54) : la vidéo ne reste dans la release que le temps que Metricool la copie, puis elle est retirée ; après la sortie, elle est remise (archive).
-- Ce que la session fait : préparer tout le reste (étapes 9 et 10), mettre `ETAT.md` à jour (« en attente : release create par Jafir », avec le run et l'artefact), puis s'arrêter et donner à Jafir, dans le rapport, les valeurs exactes à saisir :
+- **Règle de Jafir (14 déc., 16h49), qui remplace celle du 12 déc. : release = `create` seul.** Plus de `strip` ni de `restore` : la vidéo reste dans la release, qui sert d'archive.
+- Pas de production une semaine à l'avance : un film à la fois, au rythme des créneaux.
+- Ce que la session fait : dès que le film est rendu et vérifié, préparer tout le reste (étapes 9 et 10), mettre `ETAT.md` à jour (« en attente : release create par Jafir », avec le run et l'artefact), puis **le prévenir tout de suite** (message dans le fil du film, qui lui arrive en notification sur son téléphone) avec la liste courte de ses étapes et les valeurs exactes :
   GitHub > thin-section > Actions > « Release d'un film » > Run workflow : `action` = `create`, `tag` = `ts-NNN`, `run_id` = <run du film>, `artifact` = `film-N`, `title` = `Thin Section No. NNN`.
+  Ajouter à la liste ce qu'il a à faire dans Drive, s'il y a quelque chose (par exemple déposer la vidéo dans `pending/TS-NNN-slug/` s'il veut l'y garder).
 - Une session suivante vérifie (lecture seule, permise) que la release existe et contient la vidéo : `gh api repos/AnasJafir/thin-section/releases/tags/ts-NNN --jq '.assets[].name'`, puis passe à l'étape 11.
 - Lien de la vidéo : `https://github.com/AnasJafir/thin-section/releases/download/ts-NNN/thin-section-NNN-slug.mp4` (couverture `TS-NNN-cover.jpg`, sous-titres `.srt`). Le télécharger une fois pour vérifier la taille et regarder la couverture.
 
@@ -94,7 +96,8 @@ Metricool n'a pas d'outil qui liste les playlists : un id n'est connu que s'il a
 - **TikTok** : `tiktokData {privacyOption: "PUBLIC_TO_EVERYONE", title: <titre court>, isAigc: true}`.
 - **Facebook** : `facebookData {type: "REEL"}`, texte court, `firstCommentText` = sources.
 - Relire avec `getScheduledPosts` : 4 posts, `draft: true`, bonne date, média sur `static.metricool.com`.
-- Ensuite, dans le rapport, demander à Jafir de lancer « Release d'un film » avec `action` = `strip` et `tag` = `ts-NNN` (Metricool a sa copie), puis, après la sortie, `action` = `restore` avec le même `run_id` et `artifact` (l'artefact reste 30 jours). Noter les deux dans `ETAT.md`.
+- Compte Metricool gratuit : les posts restent en brouillon. Les passer en programmé seulement sur le oui de Jafir (ou il le fait lui-même dans Metricool).
+- Rien d'autre à demander pour la release : pas de `strip`, pas de `restore` (règle du 14 déc.).
 
 ## 12. Fin (≈ 10 min)
 - `ETAT.md` (repo) : tableau des films, prochaine action (« Jafir relit les brouillons No.NNN »), mesures. Le pousser.
