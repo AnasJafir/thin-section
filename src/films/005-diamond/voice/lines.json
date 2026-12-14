@@ -1,0 +1,105 @@
+[
+ {
+  "id": "n01",
+  "text": "How does plain carbon become a diamond?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "A diamond is made of the same element as the lead in a pencil: carbon.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n03",
+  "text": "In graphite, the atoms lie in flat sheets that slide apart.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n04",
+  "text": "In a diamond, every atom locks onto four others, in a rigid frame.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n05",
+  "text": "No natural material is harder.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.45
+ },
+ {
+  "id": "n06",
+  "text": "To build that frame, carbon needs crushing pressure and intense heat.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.65
+ },
+ {
+  "id": "n07",
+  "text": "It finds them at least a hundred and fifty kilometres down, in the mantle.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n08",
+  "text": "That's deeper than seventeen Mount Everests, stacked one on top of another.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.45
+ },
+ {
+  "id": "n09",
+  "text": "There, at over a thousand degrees, a crystal slowly grows.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.65
+ },
+ {
+  "id": "n10",
+  "text": "Some have waited down there for three and a half billion years.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n11",
+  "text": "Then a rare, deep eruption of kimberlite magma carries them up, in a day or two.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.65
+ },
+ {
+  "id": "n12",
+  "text": "Rise too slowly, and they could be destroyed on the way.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.45
+ },
+ {
+  "id": "n13",
+  "text": "Pressure, heat and a fast ride up: that's how plain carbon becomes a diamond.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ }
+]
