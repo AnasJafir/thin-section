@@ -4,181 +4,181 @@ export const HOOK = 'How does<br>plain carbon<br>become a <em>diamond?</em>';
 export const CAPS = [
  {
   "t0": 3.76,
-  "t1": 5.02,
+  "t1": 5.03,
   "html": "A diamond is made",
   "s": "n02"
  },
  {
-  "t0": 5.06,
-  "t1": 6.46,
+  "t0": 5.07,
+  "t1": 6.49,
   "html": "of the same element",
   "s": "n02"
  },
  {
-  "t0": 6.5,
-  "t1": 9.33,
-  "html": "as the lead in a pencil: <b>carbon</b>.",
+  "t0": 6.53,
+  "t1": 9.31,
+  "html": "as the tip of a pencil: <b>carbon</b>.",
   "s": "n02"
  },
  {
-  "t0": 9.69,
-  "t1": 11.66,
+  "t0": 9.67,
+  "t1": 11.63,
   "html": "In <b>graphite</b>, the atoms lie",
   "s": "n03"
  },
  {
-  "t0": 11.7,
-  "t1": 14.23,
+  "t0": 11.67,
+  "t1": 14.2,
   "html": "in flat sheets that slide apart.",
   "s": "n03"
  },
  {
-  "t0": 14.49,
-  "t1": 16.4,
+  "t0": 14.46,
+  "t1": 16.38,
   "html": "In a <b>diamond</b>, every atom",
   "s": "n04"
  },
  {
-  "t0": 16.44,
-  "t1": 18.14,
+  "t0": 16.42,
+  "t1": 18.11,
   "html": "locks onto four others,",
   "s": "n04"
  },
  {
-  "t0": 18.18,
-  "t1": 19.7,
+  "t0": 18.15,
+  "t1": 19.67,
   "html": "in a rigid frame.",
   "s": "n04"
  },
  {
-  "t0": 19.91,
-  "t1": 22.83,
+  "t0": 19.88,
+  "t1": 22.81,
   "html": "No natural material is <b>harder</b>.",
   "s": "n05"
  },
  {
-  "t0": 23.24,
-  "t1": 24.56,
+  "t0": 23.22,
+  "t1": 24.54,
   "html": "To build that frame,",
   "s": "n06"
  },
  {
-  "t0": 24.6,
-  "t1": 26.74,
+  "t0": 24.58,
+  "t1": 26.72,
   "html": "carbon needs crushing <b>pressure</b>",
   "s": "n06"
  },
  {
-  "t0": 26.78,
-  "t1": 28.31,
+  "t0": 26.76,
+  "t1": 28.29,
   "html": "and intense <b>heat</b>.",
   "s": "n06"
  },
  {
-  "t0": 28.57,
-  "t1": 32.09,
+  "t0": 28.55,
+  "t1": 32.06,
   "html": "It finds them at least <b>150 km</b> down,",
   "s": "n07"
  },
  {
-  "t0": 32.13,
-  "t1": 33.9,
+  "t0": 32.1,
+  "t1": 33.88,
   "html": "in the <b>mantle</b>.",
   "s": "n07"
  },
  {
-  "t0": 34.11,
-  "t1": 35.44,
+  "t0": 34.09,
+  "t1": 35.41,
   "html": "That's deeper than",
   "s": "n08"
  },
  {
-  "t0": 35.48,
-  "t1": 36.95,
+  "t0": 35.45,
+  "t1": 36.93,
   "html": "<b>17 Mount Everests</b>,",
   "s": "n08"
  },
  {
-  "t0": 36.99,
-  "t1": 39.5,
+  "t0": 36.97,
+  "t1": 39.48,
   "html": "stacked one on top of another.",
   "s": "n08"
  },
  {
-  "t0": 39.91,
-  "t1": 42.21,
+  "t0": 39.89,
+  "t1": 42.19,
   "html": "There, at over <b>1,000 °C</b>,",
   "s": "n09"
  },
  {
-  "t0": 42.25,
-  "t1": 44.56,
+  "t0": 42.23,
+  "t1": 44.54,
   "html": "a crystal slowly grows.",
   "s": "n09"
  },
  {
-  "t0": 44.82,
-  "t1": 46.9,
+  "t0": 44.8,
+  "t1": 46.88,
   "html": "Some have waited down there",
   "s": "n10"
  },
  {
-  "t0": 46.94,
-  "t1": 49.06,
+  "t0": 46.92,
+  "t1": 49.04,
   "html": "for <b>3.5 billion years</b>.",
   "s": "n10"
  },
  {
-  "t0": 49.47,
-  "t1": 51.21,
+  "t0": 49.45,
+  "t1": 51.19,
   "html": "Then a rare, deep eruption",
   "s": "n11"
  },
  {
-  "t0": 51.25,
-  "t1": 52.65,
+  "t0": 51.23,
+  "t1": 52.62,
   "html": "of <b>kimberlite</b> magma",
   "s": "n11"
  },
  {
-  "t0": 52.69,
-  "t1": 55.18,
+  "t0": 52.66,
+  "t1": 55.16,
   "html": "carries them up, in a day or two.",
   "s": "n11"
  },
  {
-  "t0": 55.39,
-  "t1": 56.47,
+  "t0": 55.37,
+  "t1": 56.44,
   "html": "Rise too slowly,",
   "s": "n12"
  },
  {
-  "t0": 56.51,
-  "t1": 58.49,
+  "t0": 56.48,
+  "t1": 58.46,
   "html": "and they could be <b>destroyed</b>",
   "s": "n12"
  },
  {
-  "t0": 58.53,
-  "t1": 59.53,
+  "t0": 58.5,
+  "t1": 59.51,
   "html": "on the way.",
   "s": "n12"
  },
  {
-  "t0": 59.99,
-  "t1": 62.43,
+  "t0": 59.97,
+  "t1": 62.41,
   "html": "Pressure, heat and a fast ride up:",
   "s": "n13"
  },
  {
-  "t0": 62.47,
-  "t1": 64.11,
+  "t0": 62.45,
+  "t1": 64.08,
   "html": "that's how plain carbon",
   "s": "n13"
  },
  {
-  "t0": 64.15,
-  "t1": 65.84,
+  "t0": 64.12,
+  "t1": 65.82,
   "html": "becomes a <b>diamond</b>.",
   "s": "n13"
  }
@@ -193,73 +193,73 @@ export const CUES = [
  {
   "id": "n02",
   "t0": 3.823,
-  "t1": 9.153,
-  "text": "A diamond is made of the same element as the lead in a pencil: carbon."
+  "t1": 9.129,
+  "text": "A diamond is made of the same element as the tip of a pencil: carbon."
  },
  {
   "id": "n03",
-  "t0": 9.753,
-  "t1": 14.046,
+  "t0": 9.729,
+  "t1": 14.023,
   "text": "In graphite, the atoms lie in flat sheets that slide apart."
  },
  {
   "id": "n04",
-  "t0": 14.546,
-  "t1": 19.517,
+  "t0": 14.523,
+  "t1": 19.494,
   "text": "In a diamond, every atom locks onto four others, in a rigid frame."
  },
  {
   "id": "n05",
-  "t0": 19.967,
-  "t1": 22.65,
+  "t0": 19.944,
+  "t1": 22.626,
   "text": "No natural material is harder."
  },
  {
   "id": "n06",
-  "t0": 23.3,
-  "t1": 28.133,
+  "t0": 23.276,
+  "t1": 28.11,
   "text": "To build that frame, carbon needs crushing pressure and intense heat."
  },
  {
   "id": "n07",
-  "t0": 28.633,
-  "t1": 33.722,
+  "t0": 28.61,
+  "t1": 33.699,
   "text": "It finds them at least a hundred and fifty kilometres down, in the mantle."
  },
  {
   "id": "n08",
-  "t0": 34.172,
-  "t1": 39.325,
+  "t0": 34.149,
+  "t1": 39.301,
   "text": "That's deeper than seventeen Mount Everests, stacked one on top of another."
  },
  {
   "id": "n09",
-  "t0": 39.975,
-  "t1": 44.383,
+  "t0": 39.951,
+  "t1": 44.36,
   "text": "There, at over a thousand degrees, a crystal slowly grows."
  },
  {
   "id": "n10",
-  "t0": 44.883,
-  "t1": 48.883,
+  "t0": 44.86,
+  "t1": 48.859,
   "text": "Some have waited down there for three and a half billion years."
  },
  {
   "id": "n11",
-  "t0": 49.533,
-  "t1": 55.001,
+  "t0": 49.509,
+  "t1": 54.978,
   "text": "Then a rare, deep eruption of kimberlite magma carries them up, in a day or two."
  },
  {
   "id": "n12",
-  "t0": 55.451,
-  "t1": 59.354,
+  "t0": 55.428,
+  "t1": 59.33,
   "text": "Rise too slowly, and they could be destroyed on the way."
  },
  {
   "id": "n13",
-  "t0": 60.054,
-  "t1": 65.662,
+  "t0": 60.03,
+  "t1": 65.639,
   "text": "Pressure, heat and a fast ride up: that's how plain carbon becomes a diamond."
  }
 ];
