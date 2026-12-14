@@ -1,0 +1,83 @@
+{
+ "total": 60.17,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 3.103,
+   "text": "How does sugar put a hole in a tooth?"
+  },
+  {
+   "id": "n02",
+   "t0": 3.703,
+   "t1": 8.18,
+   "text": "A tooth is wrapped in enamel, the hardest substance in the body."
+  },
+  {
+   "id": "n03",
+   "t0": 8.68,
+   "t1": 12.611,
+   "text": "It's ninety-six percent mineral, packed into tiny rods."
+  },
+  {
+   "id": "n04",
+   "t0": 13.211,
+   "t1": 17.736,
+   "text": "On its surface lives a sticky film of bacteria, called plaque."
+  },
+  {
+   "id": "n05",
+   "t0": 18.236,
+   "t1": 22.391,
+   "text": "When we eat sugar, they feed on it too, and turn it into acid."
+  },
+  {
+   "id": "n06",
+   "t0": 22.891,
+   "t1": 27.971,
+   "text": "Below a pH of about five and a half, the acid dissolves the enamel."
+  },
+  {
+   "id": "n07",
+   "t0": 28.471,
+   "t1": 31.683,
+   "text": "Calcium and phosphate leak out of the rods."
+  },
+  {
+   "id": "n08",
+   "t0": 32.183,
+   "t1": 35.002,
+   "text": "Saliva and fluoride can put them back."
+  },
+  {
+   "id": "n09",
+   "t0": 35.602,
+   "t1": 39.353,
+   "text": "But when sugar comes again and again, the losses win."
+  },
+  {
+   "id": "n10",
+   "t0": 39.953,
+   "t1": 43.51,
+   "text": "First a white spot, then a hole that can't grow back."
+  },
+  {
+   "id": "n11",
+   "t0": 44.11,
+   "t1": 48.991,
+   "text": "Under the enamel, the dentin is softer, so the decay spreads faster."
+  },
+  {
+   "id": "n12",
+   "t0": 49.591,
+   "t1": 54.001,
+   "text": "When it reaches the pulp, where the nerve is, the tooth starts to hurt."
+  },
+  {
+   "id": "n13",
+   "t0": 55.001,
+   "t1": 59.573,
+   "text": "Bacteria, acid and time: that's how sugar makes a cavity."
+  }
+ ]
+}

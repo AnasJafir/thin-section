@@ -1,0 +1,110 @@
+{
+ "no": "005",
+ "name": "Diamond",
+ "series": "The Earth",
+ "video": "thin-section-005-diamond.mp4",
+ "srt": "thin-section-005.en.srt",
+ "cover": "TS-005-cover.jpg",
+ "keyword": "how diamonds are made (vidIQ, 14 déc : ~38 000 recherches/mois, concurrence 39/100, demande +91 %)",
+ "secondary": [
+  "how diamonds are formed",
+  "diamond formation",
+  "kimberlite",
+  "diamond vs graphite",
+  "are diamonds made from coal"
+ ],
+ "title": "How diamonds are made: from pencil carbon to gem, 150 km down, in 3D",
+ "title_alt": [
+  "How does plain carbon become a diamond?",
+  "Diamonds aren't made from coal. Here's where they really come from"
+ ],
+ "tags": [
+  "how diamonds are made",
+  "how diamonds are formed",
+  "diamond formation",
+  "diamond",
+  "graphite",
+  "carbon",
+  "kimberlite",
+  "mantle",
+  "diamonds from coal",
+  "geology",
+  "earth science",
+  "crystal",
+  "3D animation"
+ ],
+ "hashtags": {
+  "youtube": [
+   "#diamond",
+   "#geology",
+   "#science"
+  ],
+  "instagram": [
+   "#diamond",
+   "#geology",
+   "#earthscience",
+   "#science",
+   "#3danimation"
+  ],
+  "tiktok": [
+   "#diamond",
+   "#geology",
+   "#earthscience",
+   "#science",
+   "#3danimation"
+  ],
+  "facebook": [
+   "#diamond",
+   "#geology",
+   "#science"
+  ]
+ },
+ "youtube": "How diamonds are made: they start as plain carbon, the same element as the tip of a pencil. Not coal.\n\nIn graphite, carbon atoms sit in flat sheets that slide over each other, which is why a pencil leaves a mark. In a diamond, every carbon atom is locked to four others in a rigid frame, and no natural material is harder.\n\nTo build that frame, carbon needs huge pressure and heat. It finds them in the mantle, usually 150 to 200 km below the surface. That's deeper than seventeen Mount Everests stacked up. At over 1,000 °C, a crystal grows there, slowly, and some diamonds have waited down there for up to 3.5 billion years.\n\nThen a rare, deep eruption of kimberlite magma brings them up, in about 10 to 45 hours. Speed matters: a diamond that rises too slowly can be destroyed on the way, or turn back into graphite.\n\nThe block of crust and mantle is a diagram (the 150 km depth is to scale, the rest is simplified). Atoms, mantle rock and the growing crystal are shown much larger than life.",
+ "instagram": "Diamonds aren't made from coal. They're made of the same carbon as the tip of your pencil.\n\nThe difference is all in how the atoms hold on.\n1. Graphite: atoms in flat sheets that slide apart. That's the mark a pencil leaves.\n2. Diamond: every atom locked to four others. No natural material is harder.\n3. That takes crushing pressure and over 1,000 °C.\n4. The mantle has both, at least 150 km down. Seventeen Everests deep.\n5. A crystal grows there. Some have waited 3.5 billion years.\n6. A rare kimberlite eruption carries them up in 10 to 45 hours.\n7. Too slow, and a diamond can turn back into graphite.\n\nAtoms and crystals are shown much larger than life, and the earth block is a diagram.",
+ "tiktok": "How diamonds are made, and no, it's not coal. A diamond is the same carbon as a pencil tip, locked into a rigid frame where every atom holds four others.\n\nThat takes crushing pressure and over 1,000 °C, which you only find at least 150 km down in the mantle, seventeen Everests deep. Some crystals wait there for 3.5 billion years, until a kimberlite eruption carries them up in 10 to 45 hours. Too slow, and they can turn back into graphite.",
+ "facebook": "A diamond is the same carbon as the tip of a pencil. Not coal.\n\nIt forms at least 150 km down, deeper than seventeen Everests, then rides up in a kimberlite eruption that takes 10 to 45 hours. Too slow, and it can turn back into graphite.",
+ "sources": [
+  {
+   "what": "Diamond and graphite (pencil lead) are both pure carbon; graphite's atoms are in layers that slide; in diamond each atom bonds to four others; the hardest material known",
+   "ref": "Scientific American, \"How can graphite and diamond be so different if they are both composed of pure carbon?\"",
+   "url": "https://www.scientificamerican.com/article/how-can-graphite-and-diam/"
+  },
+  {
+   "what": "Natural diamonds typically form 150 to 200 km below the surface; they reach it in rare kimberlite eruptions",
+   "ref": "GIA, Gems & Gemology, \"Diamonds from the Deep\" (winter 2018)",
+   "url": "https://gia.edu/gems-gemology/winter-2018-how-do-diamonds-form-in-the-deep-earth"
+  },
+  {
+   "what": "High pressure, at least 1,050 °C, and coal rarely if ever plays a role",
+   "ref": "geology.com, \"Diamonds from coal?\"",
+   "url": "https://geology.com/articles/diamonds-from-coal/"
+  },
+  {
+   "what": "Mount Everest is 8,848.86 m tall (150 km is about 17 of them)",
+   "ref": "NPR, \"Everest Gets A Growth Spurt\" (2020)",
+   "url": "https://www.npr.org/2020/12/08/944152693/everest-gets-a-growth-spurt-as-china-nepal-revise-official-elevation-upward"
+  },
+  {
+   "what": "Some diamonds are up to 3.5 billion years old",
+   "ref": "GIA, \"The Story Behind the Story\"",
+   "url": "https://www.gia.edu/research-news-carnegie-story-behind-story"
+  },
+  {
+   "what": "The magma reaches the surface in about 10 to 45 hours; diamonds that rise too slowly are destroyed",
+   "ref": "National Geographic (2012), on Russell et al., Nature",
+   "url": "https://www.nationalgeographic.com/news/2012/1/120119-diamonds-gems-earth-magma-carbonate-rocks-science/"
+  },
+  {
+   "what": "Slow eruptions can turn diamonds back into graphite",
+   "ref": "GIA, Gems & Gemology, \"What Have Diamond Ages Taught Us?\" (winter 2020)",
+   "url": "https://www.gia.edu/gems-gemology/winter-2020-what-have-diamond-ages-taught-us"
+  }
+ ],
+ "sources_short": [
+  "Scientific American",
+  "GIA",
+  "geology.com",
+  "NPR",
+  "National Geographic"
+ ]
+}
