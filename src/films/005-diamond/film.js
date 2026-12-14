@@ -280,9 +280,22 @@ const CU = Object.fromEntries(CUES.map(c => [c.id, c]));
 const A = (id, dt = 0) => CU[id].t0 + dt, Z = (id, dt = 0) => CU[id].t1 + dt, F = (id, f) => CU[id].t0 + f * (CU[id].t1 - CU[id].t0);
 const R = (t, a, b) => ss(seg(t, a, b));
 const _v = V3(0, 0, 0), _y = V3(0, 1, 0), _c = new THREE.Color();
-function gemMat(tint = '#ffffff', rough = 0) {
-  const m = new THREE.MeshPhysicalMaterial({ color: tint, metalness: 0, roughness: rough, transmission: 1, ior: 2.42, thickness: .6, specularIntensity: 1,
-    envMapIntensity: 2.6, flatShading: true, side: THREE.DoubleSide, attenuationColor: new THREE.Color(tint), attenuationDistance: 3 });
+// a jeweller's light box for the cut stone: white strips on black, so its facets flash the way a diamond's do under shop lights
+const gemEnv = (() => {
+  const s = new THREE.Scene(); s.background = new THREE.Color('#030304');
+  const strip = (w, h, x, y, z, k, tint = '#ffffff') => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+  };
+  strip(6, 1.1, 0, 6, 1.5, 7); strip(1, 5, 5.5, 1.5, 2, 5, '#fff4e6'); strip(1, 5, -5.5, 1, 1.5, 4.5, '#e8f0ff');
+  strip(3, .6, 2, 2.5, 6, 9); strip(3, .6, -2.5, 3.5, 5.5, 6); strip(.5, 3, 0, -1, 6, 3);
+  strip(2, 2, 3, -4, -3, 2.5); strip(2.5, .5, -3, 4, -4, 5); strip(8, .4, 0, -5.5, 0, 1.2, '#ffd9b0');
+  const pm = new THREE.PMREMGenerator(renderer), tx = pm.fromScene(s, .015).texture; pm.dispose(); return tx;
+})();
+function gemMat(tint = '#ffffff', rough = 0, o = {}) {
+  const m = new THREE.MeshPhysicalMaterial({ color: tint, metalness: 0, roughness: rough, transmission: o.trans ?? 1, ior: 2.42, thickness: .6, specularIntensity: 1,
+    envMapIntensity: o.envI ?? 2.6, flatShading: true, side: THREE.DoubleSide, attenuationColor: new THREE.Color(tint), attenuationDistance: 3 });
+  if (o.env) m.envMap = o.env;
   m.dispersion = 5; m.iridescence = .15; return m;
 }
 const bond = (m, i, a, b, r = 1, s = 1) => {                       // a cylinder of height 1 laid from a to b
@@ -294,8 +307,8 @@ const bond = (m, i, a, b, r = 1, s = 1) => {                       // a cylinder
 const life = SCN.life = grp(scene, [0, YS.life, 0]); floorAt(YS.life, 0, .8);
 const DD = .011;                                                  // the diamond: 11 mm across, a brilliant cut
 const gemG = new THREE.LatheGeometry([[0, -.43], [.24, -.21], [.5, -.008], [.5, .008], [.4, .085], [.285, .16], [0, .16]].map(([r, y]) => new THREE.Vector2(r * DD, y * DD)), 16);
-const gemP = grp(life, [.012, 0, .004]); gemP.rotation.set(deg(58), deg(20), 0);
-const gem = mesh(gemG, gemMat(), gemP);
+const gemP = grp(life, [.012, 0, .004]); gemP.rotation.set(deg(32), deg(20), 0);
+const gem = mesh(gemG, gemMat('#ffffff', 0, { env: gemEnv, trans: .3, envI: 1.7 }), gemP);
 { gemP.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(gem); gemP.position.y -= b.min.y - .00005; }
 const pen = grp(life, [-.004, 0, .006]); pen.rotation.y = deg(28);          // the pencil, tip toward the diamond
 {
@@ -411,18 +424,18 @@ const GRL = GR.reduce((b, g, i) => (g.col === '#7d9a35' && g.p.z > GR[b].p.z - .
 
 // ───────── the film runs on the narration's clock: t in seconds, 0 … EDIT ─────────
 scene.updateMatrixWorld(true);
-const GW = GEMW(), MID = GW.clone().lerp(TIPW(), .5);
+const GW = GEMW(), MID = GW.clone().lerp(TIPW(), .5), MIDP = GW.clone().lerp(TIPW(), .72);
 const SH = [
   { S: .03, k: [[0, GW.x, GW.y, .062, 16, 34, 0, -230], [Z('n01', -.1), GW.x, GW.y, .056, 18, 22, 0, -230]] },
-  { S: .05, k: [[A('n02', .35), MID.x, MID.y, .15, 20, 12, 0, -40], [Z('n02', .1), MID.x, MID.y, .14, 22, 2, 0, -40]] },
+  { S: .05, k: [[A('n02', .35), MIDP.x, MIDP.y, .17, 20, 12, 0, -40], [Z('n02', .1), MIDP.x, MIDP.y, .16, 22, 2, 0, -40]] },
   { S: 1.6, k: [[A('n03', -.05), 0, YS.at, 4.4, 20, -22, 0, -40], [Z('n03'), 0, YS.at, 4.1, 18, -8, 0, -40], [Z('n04'), 0, YS.at, 3.7, 16, 12, 0, -40], [Z('n05', .2), 0, YS.at, 3.8, 18, 28, 0, -40]] },
   { S: 1.9, k: [[A('n06', .1), 0, YS.at, 6.0, 4, 30, 0, -40], [Z('n06', .25), 0, YS.at, 5.6, 4, 38, 0, -40]] },
-  { S: 2.6, k: [[A('n07', .05), 0, YS.e - .5, 7.6, 22, 28, 0, -40], [F('n07', .6), .1, YS.e - 1.1, 6.2, 10, 18, 0, -40], [Z('n07', .2), .1, YS.e - 1.2, 6.0, 8, 14, 0, -40],
+  { S: 2.6, k: [[A('n07', .05), 0, YS.e - .6, 8.6, 22, 26, 0, -40], [F('n07', .55), .05, YS.e - 1.05, 10.6, 14, 18, 0, -40], [Z('n07', .2), .05, YS.e - 1.1, 10.4, 12, 14, 0, -40],
     [A('n08', .1), -.45, YS.e - .8, 5.2, 6, 8, 0, -40], [Z('n08', .2), -.45, YS.e - .8, 4.9, 4, 2, 0, -40]] },
   { S: 1.4, k: [[A('n09', .05), 0, YS.deep, 3.5, 12, -18, 0, -40], [Z('n09'), 0, YS.deep, 2.9, 10, -6, 0, -40], [Z('n10', .2), 0, YS.deep, 2.5, 8, 6, 0, -40]] },
   { S: 2.6, k: [[A('n11', .05), .35, YS.e - .85, 6.4, 8, -12, 0, -40], [Z('n11', .2), .35, YS.e - .6, 6.0, 10, -4, 0, -40]] },
   { S: 1.0, k: [[A('n12', .1), PX, YS.e - 1.15, 2.1, 4, -8, 0, -40], [Z('n12', .3), PX, YS.e - 1.07, 1.7, 4, 2, 0, -40]] },
-  { S: .05, k: [[A('n13', .1), MID.x, MID.y, .14, 26, -16, 0, -40], [EDIT, GW.x, GW.y, .07, 30, -34, 0, -40]] },
+  { S: .05, k: [[A('n13', .1), MIDP.x, MIDP.y, .16, 26, -16, 0, -40], [EDIT, GW.x, GW.y, .07, 30, -34, 0, -40]] },
 ];
 function camAt(t) {
   let a, b, u, S;
@@ -488,7 +501,7 @@ function state(t) {
   // 4 · deep in the mantle: hot rock, a crystal grows and waits
   const g = eo(seg(t, F('n09', .45), Z('n09', .3)));
   crystal.scale.setScalar(.04 + .96 * g); crystal.rotation.y = deg(30) + .18 * t; crystal.visible = t > A('n09', -.6);
-  grainM.emissiveIntensity = .22 + .2 * R(t, F('n09', .1), F('n09', .4)); glowD.intensity = 3 + 4 * R(t, F('n09', .1), F('n09', .4));
+  grainM.emissiveIntensity = .03 + .05 * R(t, F('n09', .1), F('n09', .4)); glowD.intensity = 1.2 + 1.6 * R(t, F('n09', .1), F('n09', .4));
   // 1 · the diamond turns a little, catching the light
   gem.rotation.y = .1 * t;
 }
@@ -511,8 +524,8 @@ const LAB = [
   { id: 'graphite', i: '02', name: 'Graphite', sub: 'pencil “lead”, pure carbon', on: F('n02', .62), out: Z('n02', .1), at: TIPW, pin: [560, 470] },
   { id: 'sheet', plate: 1, i: '01', name: 'Sheet of atoms', sub: 'weak bonds between sheets', on: F('n03', .4), out: Z('n03', -.1), at: () => at.localToWorld(ATP[SHEET].clone()), pin: [1000, 1180] },
   { id: 'atom', plate: 1, i: '01', name: 'Carbon atom', sub: 'four bonds', on: F('n04', .62), out: Z('n04', -.1), at: () => at.localToWorld(ATP[CENTRE].clone()), pin: [1000, 1180] },
-  { id: 'depth', i: '01', name: '150 km', sub: 'diamonds form below this', on: F('n07', .7), out: Z('n07', .2), at: () => e.localToWorld(V3(BW / 2 - .1, -150 * KM, BD / 2)), pin: [1000, 470] },
-  { id: 'mantle', plate: 1, i: '02', name: 'Mantle', sub: 'hot, solid rock', on: F('n07', .85), out: Z('n07', .2), at: () => e.localToWorld(V3(.3, -1.85, BD / 2)), pin: [1000, 1180] },
+  { id: 'depth', i: '01', name: '150 km', sub: 'diamonds form below this', on: F('n07', .62), out: A('n08', .7), at: () => e.localToWorld(V3(BW / 2 - .1, -150 * KM, BD / 2)), pin: [1000, 470] },
+  { id: 'mantle', plate: 1, i: '02', name: 'Mantle', sub: 'hot, solid rock', on: F('n07', .8), out: A('n08', .7), at: () => e.localToWorld(V3(.3, -1.85, BD / 2)), pin: [1000, 1180] },
   { id: 'olivine', i: '01', name: 'Olivine', sub: 'mantle rock', on: F('n09', .25), out: Z('n09', .1), at: () => deep.localToWorld(GR[GRL].p.clone()), pin: [560, 470] },
   { id: 'crystal', plate: 1, i: '02', name: 'Diamond crystal', sub: 'magnified', on: F('n09', .75), out: Z('n10', -.1), at: () => deep.localToWorld(V3(0, .2 * crystal.scale.x, 0)), pin: [1000, 1180] },
   { id: 'pipe', i: '01', name: 'Kimberlite', sub: 'magma from the mantle', on: F('n11', .45), out: Z('n11', -.1), at: () => e.localToWorld(V3(PX, -.7, PZ)), pin: [560, 470] },
