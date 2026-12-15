@@ -32,7 +32,7 @@ const WP = ([x, y]) => [Math.round(Math.min(1820, Math.max(440, 960 + (x - 540) 
 """
 LWIDE = r"""
 // ── 16:9 slide for the links of « Field to table » (written by tools/widen.py) ──
-const WK = +(Q.get('wk') || 1.45);
+const WK = +(Q.get('wk') || .95);                    // the slide fills more of the frame than the films' subjects
 const WF = f => 2 * Math.atan(Math.tan(f * Math.PI / 360) * (1080 / 1920) * WK) * 180 / Math.PI;
 const LX = +(Q.get('lx') || -430);                  // the slide sits right of centre, the words on the left
 const WX = ox => ox + LX, WY = oy => oy * .3;
@@ -61,7 +61,8 @@ def film(n):
     else:
         s = sub(s, r'function frame\(t\) \{', 'function frame(t) { WT = t;', 1, regex=True, who=who)
     s = sub(s, r'\[px, py\] = l\.pin', '[px, py] = WP(l.pin)', 1, regex=True, who=who)
-    if n == 3: s = sub(s, 'aper: 35,', 'aper: 140,', 2, who=who)       # the glass of milk stays sharp beside the grass (No. 003 was soft there)
+    if n == 3: s = sub(s, 'aper: 35,', 'aper: 9,', 2, who=who)        # grass and glass both sharp (No. 003 was soft there; CoC = aper × (1/focus − 1/z))
+    if n == 2: s = sub(s, 'aper: 110,', 'aper: 40,', 1, who=who)       # the pod sharp too
     s = sub(s, "width: '1080px', height: '460px', background: 'linear-gradient(rgba(11,12,14,.8), rgba(11,12,14,.62) 300px, rgba(11,12,14,0))'",
             "width: '1920px', height: '250px', background: 'linear-gradient(rgba(11,12,14,.74), rgba(11,12,14,.5) 140px, rgba(11,12,14,0))'", 1, who=who)
     s = sub(s, "width: '1080px', height: '820px', background: 'linear-gradient(rgba(11,12,14,.62), rgba(11,12,14,.38) 62%, rgba(11,12,14,0))'",
