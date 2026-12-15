@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+DIFF n01 | How does a plain, round rock end up full of crystals? → How does a plane, round rock, end up full of crystals? 
+OK   n02 | Every geode starts as nothing at all: an empty hole, inside a rock. → Every geode starts as nothing at all, an empty hole inside a rock. 
+OK   n03 | In lava, that hole is a gas bubble, trapped as the surface cooled into a crust. → In lava, that hole is a gas bubble, trapped as the surface cooled into a crust. 
+OK   n04 | In other rocks, it's the space left by a shell or a root that rotted away. → In other rocks, it's the space left by a shell or a root that rotted away. 
+OK   n05 | Then groundwater seeps in, carrying dissolved silica. → Then groundwater seeps in, carrying dissolved silica. 
+DIFF n06 | Silica is silicon and oxygen, the stuff of quartz. → silico is silicon and oxygen the stuff of quartz 
+OK   n07 | First, it lines the walls with a hard rind, called chalcedony. → First, it lines the walls with a hard rind, called Chalcedony. 
+OK   n08 | Then quartz crystals grow inward, from the walls toward the middle. → Then quartz crystals grow inward from the walls toward the middle. 
+DIFF n09 | Each new flow of water can leave a band of a different colour. → Each new flow of water can leave a band of a different color. 
+OK   n10 | Add a trace of iron, and natural radiation, and the quartz turns purple: amethyst. → Add a trace of iron and natural radiation and the quartz turns purple, amethyst. 
+OK   n11 | That tough rind outlasts the rock around it, so the geode survives. → That tough rind outlasts the rock around it, so the geode survives. 
+DIFF n12 | Some are smaller than a grape. One in Spain is big enough to stand in, with crystals two metres long. → Some are smaller than a grape. One in Spain is big enough to stand in with crystals 2 meters long. 
+DIFF n13 | A hole, a trickle of water, and time: that's how a plain rock fills with crystals. → a hole, a trickle of water and time. That's how a plane rock fills with crystals. 
+mismatches: 5 (lang=en, model=base.en)
