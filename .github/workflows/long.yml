@@ -1,0 +1,16 @@
+# Film long Thin Section (16:9) : voix des liaisons, images fixes, rendu par tranches, assemblage.
+name: Film long
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "voice | stills | render | assemble"
+        required: true
+        default: "stills"
+
+jobs:
+  hello:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "${{ inputs.step }}"
