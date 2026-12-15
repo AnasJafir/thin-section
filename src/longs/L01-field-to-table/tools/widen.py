@@ -61,6 +61,7 @@ def film(n):
     else:
         s = sub(s, r'function frame\(t\) \{', 'function frame(t) { WT = t;', 1, regex=True, who=who)
     s = sub(s, r'\[px, py\] = l\.pin', '[px, py] = WP(l.pin)', 1, regex=True, who=who)
+    if n == 1: s = sub(s, "pin: [430, 440] }", "pin: [330, 440] }", 1, who=who)  # Skin label clear of the olive
     if n == 3: s = sub(s, 'aper: 35,', 'aper: 9,', 2, who=who)        # grass and glass both sharp (No. 003 was soft there; CoC = aper × (1/focus − 1/z))
     if n == 2: s = sub(s, 'aper: 110,', 'aper: 40,', 1, who=who)       # the pod sharp too
     s = sub(s, "width: '1080px', height: '460px', background: 'linear-gradient(rgba(11,12,14,.8), rgba(11,12,14,.62) 300px, rgba(11,12,14,0))'",

@@ -692,7 +692,7 @@ const KICKS = [[3.0, 12.4, '01', 'Inside the olive · life size'], [12.6, 20, '0
 const wp = (g, x, y, z = 0) => g.localToWorld(new THREE.Vector3(x, y, z));
 const GRID_AT = (Q.get('ga') || '.35,.5,-.25').split(',').map(Number), GRID_PIN = (Q.get('gp') || '1000,350').split(',').map(Number);   // tuned on stills
 const LAB = [
-  { id: 'skin', i: '01', name: 'Skin', sub: '1–3% of the fruit', on: 6.9, out: 11.1, at: () => wp(olive, -.0095, .0085, .0002), pin: [430, 440] },
+  { id: 'skin', i: '01', name: 'Skin', sub: '1–3% of the fruit', on: 6.9, out: 11.1, at: () => wp(olive, -.0095, .0085, .0002), pin: [330, 440] },
   { id: 'pulp', i: '02', name: 'Flesh', sub: 'holds the oil', on: 7.3, out: 11.1, at: () => wp(olive, -.0052, -.0072, .0002), pin: [252, 1092] },
   { id: 'pit', i: '03', name: 'Stone', sub: '2–4% of the oil', on: 7.7, out: 11.1, at: () => pitG.localToWorld(V3(.0012, .0015, .0001)), pin: [1000, 440] },
   { id: 'blow', i: '01', name: 'Fan', sub: 'pulls leaves away', on: 15.2, out: 20.2, at: () => wp(wash, -.12, 2.2), pin: [330, 560] },
