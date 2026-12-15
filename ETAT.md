@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 15 déc. 2026, 20h25 (heure du Maroc), repo et copie Drive identiques.
+Dernière mise à jour : 15 déc. 2026, 21h10 (heure du Maroc), repo et copie Drive identiques.
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -12,7 +12,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 | No.003 lait | **Publié le 13 déc. à 17h00** sur les 4 réseaux (Metricool) ; flou du verre accepté par Jafir | Drive `pending/TS-003-milk/` (vidéo déposée par Jafir, textes, .srt) ; release `ts-003` du repo (vidéo remise par Jafir le 13 déc. à 19h32, restore vérifié : vidéo, .srt, couverture) ; sources `src/films/003-milk/` |
 | No.004 carie (The body) | **Programmé puis sorti le 15 déc. à 17h00** sur les 4 réseaux (ids 466899413 YT, 466899422 IG, 466899432 TT, 466899442 FB ; YouTube sans playlist, id The body inconnu ; Facebook sans étiquette IA). Rendu : run 49182519024, artefact `film-3`, 67,29 s, −14,0 LUFS. Release `ts-004` créée par Jafir le 14 déc. à 00h16 ; la vidéo y reste (règle du 14 déc. 16h49) | Drive `pending/TS-004-tooth-decay/` ; sources `src/films/004-tooth-decay/` (branche `claude/project-thread-9b8h44`) |
 | No.005 diamant (The Earth) | **Programmé** pour jeu. 17 déc. à 17h00 sur les 4 réseaux (Metricool, sur l'accord de Jafir le 14 déc. 22h59). Release `ts-005` créée par Jafir (run release n°8). Rendu : run 49368829312, `film-4`, 73,4 s, −14 LUFS | sources `src/films/005-diamond/` |
-| No.006 géode (The Earth) | **Vidéo finie** (15 déc. 20h18 ; run 49633693733, artefact `film-6` ; contrôles `diag/film-6/` : 79,5 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS, 0 clic). Attend la release `create` de Jafir (tag `ts-006`), puis 4 brouillons Metricool pour sam. 19 déc. 17h00 | Drive `pending/TS-006-geode/` (STATUT, FACTS.md, captions/) ; sources `src/films/006-geode/` (branche `claude/project-thread-vsk8dn`) |
+| No.006 géode (The Earth) | **Programmé** pour sam. 19 déc. à 17h00 sur les 4 réseaux (Metricool, sur l'accord de Jafir le 15 déc. 21h04 ; ids 470167523 YT, 470166966 IG, 470167241 TT, 470167260 FB). Release `ts-006` créée par Jafir (run release n°9, vidéo vérifiée). Rendu : run 49633693733, `film-6`, 79,5 s, −14 LUFS. Playlist The Earth effacée par le passage en programmé : Jafir la recoche | Drive `pending/TS-006-geode/` (STATUT, FACTS.md, captions/) ; sources `src/films/006-geode/` (branche `claude/project-thread-vsk8dn`) |
 
 ## No.006 géode : produit dans un thread du chat principal (15 déc., depuis 16h15)
 - Lancé sur le « Vas-y » de Jafir (15 déc. 16h14). Sortie prévue sam. 19 déc. à 17h00 sur les 4 réseaux.
@@ -22,6 +22,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Contrôles : Stills 34 (19 instants, reconnaissance vocale : seulement des homophones, « plain » entendu « plane ») ; Stills 35 (couverture pleine définition à 1,8 s : cristaux d'améthyste nets) ; Stills 36 (carte de fin TS–006 « Geode · agate and amethyst »). Réglages faits après le 1er contrôle : lave moins brûlée, basalte plus clair, couverture recadrée, molécule et plan de Pulpí desserrés.
 - Mot-clé « geode » vérifié dans vidIQ le 15 déc. : ~847 000 recherches/mois, concurrence 57/100. Légendes : `captions.json` (humanizer ; Facebook 257 caractères ; TikTok 350). Playlist The Earth = `PLE2cRXKp0Lkc`.
 - Rendu « Film complet », run 49593007559 : images des tranches 0 à 7 et de la carte de fin (15 déc. 16h44 → 19h48). L'assemblage a échoué (« frames missing ») : `film.yml` ne rendait que 8 × 210 = 1 680 images, le 006 en a 1 740. Corrigé (commit sur la branche du 006) : tranche 8 ajoutée (films jusqu'à 78,75 s) et nouvelle entrée `parts` (ex. `[8]`) qui refait seulement ces tranches et prend les autres dans `pieces_run`. Run 49633693733 (n°6, `parts=[8]`, `pieces_run=49593007559`) : 20 min, assemblage réussi, artefact **`film-6`**. Vérifié : 79,5 s, −14,0 LUFS, crête −1,7 dBFS, 0 clic, planche et couverture correctes.
+- Release `ts-006` créée par Jafir le 15 déc. à 20h44 (vidéo 45 593 273 octets, identique au rendu ; .srt ; couverture). 4 brouillons Metricool créés, programmés le 15 déc. à 21h05 sur son accord. Même en renvoyant `playlistId` dans la mise à jour, Metricool efface la playlist YouTube au passage en programmé (3e fois) : c'est Jafir qui la recoche après, et personne ne touche plus au post YouTube ensuite.
 - Le téléchargement d'ffmpeg (johnvansickle.com) a encore échoué : tranches 1 et 2 au premier passage, tranche 2 encore deux fois ; 3 relances (`rerun-failed-jobs`). La source de secours (BtbN) attend toujours l'accord de Jafir.
 
 ## No.004 carie : produit dans un thread du chat principal (13 déc., 19h25 → 20h10)
@@ -70,9 +71,9 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - La session Claude Duet ne peut pas installer Chromium : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si.
 
 ## Prochaine action
-1. Jafir : GitHub > Actions > « Release d'un film » > Run workflow : action `create`, tag `ts-006`, run_id `49633693733`, artifact `film-6`, titre « Thin Section No. 006 ».
-2. Claude : vérifier la release, puis 4 brouillons Metricool pour sam. 19 déc. 17h00 (playlist The Earth `PLE2cRXKp0Lkc` à la création) ; programmés seulement sur l'accord de Jafir ; Jafir recoche la playlist sur le post YouTube après le passage en programmé.
-3. Jafir : No.005 : recocher la playlist The Earth sur le post YouTube (17 déc.).
+1. Jafir : No.006 : recocher la playlist The Earth sur le post YouTube programmé (sam. 19 déc.), puis ne plus y toucher.
+2. Jafir : No.005 : playlist The Earth recochée (vu le 15 déc.).
+3. Pilotes 004 à 006 terminés. Ensuite : essai du film long « Field to table » ; la routine « film tous les 2 jours » est en pause (prompt à réécrire avant de la rallumer).
 4. `film.yml` (tranche 8, entrée `parts`) et les sources des films 004 à 006 sont sur des branches `claude/…`, pas encore dans `main`.
 
 ## Comment reprendre
