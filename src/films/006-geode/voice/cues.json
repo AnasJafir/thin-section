@@ -1,0 +1,83 @@
+{
+ "total": 72.37,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 4.011,
+   "text": "How does a plain, round rock end up full of crystals?"
+  },
+  {
+   "id": "n02",
+   "t0": 4.611,
+   "t1": 9.889,
+   "text": "Every geode starts as nothing at all: an empty hole, inside a rock."
+  },
+  {
+   "id": "n03",
+   "t0": 10.489,
+   "t1": 16.114,
+   "text": "In lava, that hole is a gas bubble, trapped as the surface cooled into a crust."
+  },
+  {
+   "id": "n04",
+   "t0": 16.614,
+   "t1": 21.787,
+   "text": "In other rocks, it's the space left by a shell or a root that rotted away."
+  },
+  {
+   "id": "n05",
+   "t0": 22.387,
+   "t1": 26.241,
+   "text": "Then groundwater seeps in, carrying dissolved silica."
+  },
+  {
+   "id": "n06",
+   "t0": 26.691,
+   "t1": 30.908,
+   "text": "Silica is silicon and oxygen, the stuff of quartz."
+  },
+  {
+   "id": "n07",
+   "t0": 31.408,
+   "t1": 35.916,
+   "text": "First, it lines the walls with a hard rind, called chalcedony."
+  },
+  {
+   "id": "n08",
+   "t0": 36.416,
+   "t1": 40.948,
+   "text": "Then quartz crystals grow inward, from the walls toward the middle."
+  },
+  {
+   "id": "n09",
+   "t0": 41.398,
+   "t1": 45.711,
+   "text": "Each new flow of water can leave a band of a different colour."
+  },
+  {
+   "id": "n10",
+   "t0": 46.211,
+   "t1": 52.351,
+   "text": "Add a trace of iron, and natural radiation, and the quartz turns purple: amethyst."
+  },
+  {
+   "id": "n11",
+   "t0": 52.901,
+   "t1": 57.764,
+   "text": "That tough rind outlasts the rock around it, so the geode survives."
+  },
+  {
+   "id": "n12",
+   "t0": 58.314,
+   "t1": 65.375,
+   "text": "Some are smaller than a grape. One in Spain is big enough to stand in, with crystals two metres long."
+  },
+  {
+   "id": "n13",
+   "t0": 65.975,
+   "t1": 71.77,
+   "text": "A hole, a trickle of water, and time: that's how a plain rock fills with crystals."
+  }
+ ]
+}
