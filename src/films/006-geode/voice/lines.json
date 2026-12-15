@@ -1,0 +1,105 @@
+[
+ {
+  "id": "n01",
+  "text": "How does a plain, round rock end up full of crystals?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "Every geode starts as nothing at all: an empty hole, inside a rock.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n03",
+  "text": "In lava, that hole is a gas bubble, trapped as the surface cooled into a crust.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n04",
+  "text": "In other rocks, it's the space left by a shell or a root that rotted away.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n05",
+  "text": "Then groundwater seeps in, carrying dissolved silica.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n06",
+  "text": "Silica is silicon and oxygen, the stuff of quartz.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.45
+ },
+ {
+  "id": "n07",
+  "text": "First, it lines the walls with a hard rind, called chalcedony.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n08",
+  "text": "Then quartz crystals grow inward, from the walls toward the middle.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n09",
+  "text": "Each new flow of water can leave a band of a different colour.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.45
+ },
+ {
+  "id": "n10",
+  "text": "Add a trace of iron, and natural radiation, and the quartz turns purple: amethyst.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n11",
+  "text": "That tough rind outlasts the rock around it, so the geode survives.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.55
+ },
+ {
+  "id": "n12",
+  "text": "Some are smaller than a grape. One in Spain is big enough to stand in, with crystals two metres long.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.55
+ },
+ {
+  "id": "n13",
+  "text": "A hole, a trickle of water, and time: that's how a plain rock fills with crystals.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ }
+]

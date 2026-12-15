@@ -20,6 +20,9 @@ on:
       pieces_run:
         description: "facultatif : id d'un run précédent dont on réutilise les images (pas de nouveau rendu, seulement son et assemblage)"
         default: ""
+      parts:
+        description: "facultatif : tranches à rendre seulement, en JSON (ex. [8]) ; avec pieces_run, les autres images viennent de ce run"
+        default: ""
 
 permissions:
   contents: write
@@ -31,13 +34,13 @@ env:
 
 jobs:
   picture:
-    if: ${{ inputs.pieces_run == '' }}
+    if: ${{ inputs.pieces_run == '' || inputs.parts != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, end]
+        part: ${{ fromJSON(inputs.parts != '' && inputs.parts || '[0, 1, 2, 3, 4, 5, 6, 7, 8, "end"]') }}   # 210 images par tranche : jusqu'à 1 890 images (78,75 s)
     env:
       LIB: ${{ github.workspace }}/lemo-opuscar
       WORKERS: "1"
@@ -112,7 +115,7 @@ jobs:
 
   assemble:
     needs: picture
-    if: ${{ !cancelled() && (needs.picture.result == 'success' || inputs.pieces_run != '') }}
+    if: ${{ !cancelled() && (needs.picture.result == 'success' || (inputs.pieces_run != '' && inputs.parts == '')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -170,6 +173,13 @@ jobs:
           merge-multiple: true
           run-id: ${{ inputs.pieces_run || github.run_id }}
           github-token: ${{ github.token }}
+          path: ${{ github.workspace }}/${{ inputs.target }}/out/pieces
+
+      - uses: actions/download-artifact@v4        # tranches refaites dans ce run (entrée parts), en plus de celles de pieces_run
+        if: ${{ inputs.pieces_run != '' && inputs.parts != '' }}
+        with:
+          pattern: pieces-*
+          merge-multiple: true
           path: ${{ github.workspace }}/${{ inputs.target }}/out/pieces
 
       - name: Son, sous-titres, assemblage
