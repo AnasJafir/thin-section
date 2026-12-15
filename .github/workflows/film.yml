@@ -98,7 +98,9 @@ jobs:
           P: ${{ matrix.part }}
         run: |
           F="$GITHUB_WORKSPACE/$T"; OUT="$RUNNER_TEMP/pieces"; mkdir -p "$OUT"; cd "$LIB"
-          if [ "$P" = end ]; then
+          if [ -f "$F/parts.sh" ]; then                  # a film with its own cut into parts (the long films): it says what part P renders
+            sh "$F/parts.sh" "$P" "$OUT"
+          elif [ "$P" = end ]; then
             node "$GITHUB_WORKSPACE/pipeline/render_range.mjs" "$F/endcard" "$OUT" --name end --frames 168 --fps 24 --workers $WORKERS --size 1080x1920 --q 'pr=1.5&ss=1.5'
           else
             A=$(( P * 210 )); B=$(( (P + 1) * 210 )); [ $B -gt $FR ] && B=$FR
@@ -189,15 +191,20 @@ jobs:
         run: |
           F="$GITHUB_WORKSPACE/$T"; cd "$LIB"
           ls "$F/out/pieces" | wc -l
-          node core/render/events.mjs "$F" --size 1080x1920
-          .venv/bin/python "$F"/mix_0*.py
-          .venv/bin/python core/render/srt.py "$F/out/cues.json" "$F/$(echo "$SLUG" | cut -d- -f1-3).en.srt"
-          sh "$F/assemble.sh"
+          if [ -f "$F/ci_assemble.sh" ]; then             # a film with its own sound and assembly (the long films)
+            PY="$LIB/.venv/bin/python" sh "$F/ci_assemble.sh" "$SLUG"
+          else
+            node core/render/events.mjs "$F" --size 1080x1920
+            .venv/bin/python "$F"/mix_0*.py
+            .venv/bin/python core/render/srt.py "$F/out/cues.json" "$F/$(echo "$SLUG" | cut -d- -f1-3).en.srt"
+            sh "$F/assemble.sh"
+          fi
           ffmpeg -loglevel error -y -ss 1.8 -i "$F/$SLUG.mp4" -frames:v 1 -q:v 2 "$F/TS-$(echo "$SLUG" | cut -d- -f3)-cover.jpg"
           D="$RUNNER_TEMP/diag/film-${{ github.run_number }}"; mkdir -p "$D"
           PY="$LIB/.venv/bin/python" sh "$GITHUB_WORKSPACE/pipeline/diag.sh" "$F/$SLUG.mp4" "$D"
-          ffmpeg -loglevel error -y -i "$F"/TS-*-cover.jpg -vf scale=540:960 -q:v 4 "$D/couverture.jpg"
-          cp "$F"/*.en.srt "$F/events.json" "$D/"
+          ffmpeg -loglevel error -y -i "$F"/TS-*-cover.jpg -vf "scale='if(gt(iw,ih),960,540)':-2" -q:v 4 "$D/couverture.jpg"
+          cp "$F"/*.en.srt "$D/"; cp "$F/events.json" "$D/" 2>/dev/null || true
+          [ -d "$F/out/diag" ] && cp -r "$F/out/diag/." "$D/" || true
           ls -la "$F/$SLUG.mp4" | tee "$D/taille.txt"
           mkdir -p "$RUNNER_TEMP/livrable"; cp "$F/$SLUG.mp4" "$F"/*.en.srt "$F"/TS-*-cover.jpg "$RUNNER_TEMP/livrable/"
           echo "D=$D" >> "$GITHUB_ENV"
