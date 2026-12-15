@@ -9,7 +9,7 @@ import { makePost } from '/core/three/post.js';
 const Q = new URLSearchParams(location.search);
 const W = 1920, H = 1080, TAU = Math.PI * 2;
 // ── 16:9 slide for the links of « Field to table » (written by tools/widen.py) ──
-const WK = +(Q.get('wk') || 1.3);
+const WK = +(Q.get('wk') || 1.45);
 const WF = f => 2 * Math.atan(Math.tan(f * Math.PI / 360) * (1080 / 1920) * WK) * 180 / Math.PI;
 const LX = +(Q.get('lx') || -430);                  // the slide sits right of centre, the words on the left
 const WX = ox => ox + LX, WY = oy => oy * .3;

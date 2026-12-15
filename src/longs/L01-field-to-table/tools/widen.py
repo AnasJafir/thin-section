@@ -21,18 +21,18 @@ def sub(s, old, new, n=None, regex=False, who=''):
 # reframing, shared by the films and the slides (the 9:16 values stay in the code, these map them)
 WIDE = r"""
 // ── 16:9 version for the long film « Field to table » (written by tools/widen.py): same scenes, same clock, reframed ──
-const WK = +(Q.get('wk') || 1.3);                   // vertical view = the 9:16 film's horizontal view × WK
+const WK = +(Q.get('wk') || 1.45);                   // vertical view = the 9:16 film's horizontal view × WK
 const WF = f => 2 * Math.atan(Math.tan(f * Math.PI / 360) * (1080 / 1920) * WK) * 180 / Math.PI;
 const _ws = (t, a, b) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 let WT = 0;                                         // the film's clock, set by frame()
 const WHX = +(Q.get('whx') || -380);                // while the question is on screen the subject sits right of centre
-const WX = ox => ox * .6 + WHX * (1 - _ws(WT, 2.7, 3.7));
+const WX = ox => ox * .45 + WHX * (1 - _ws(WT, 2.7, 3.7));
 const WY = oy => oy * .3;
-const WP = ([x, y]) => [Math.round(Math.min(1820, Math.max(440, 960 + (x - 540) * 1.9))), Math.round(Math.min(860, Math.max(170, 540 + (y - 880) * .6)))];
+const WP = ([x, y]) => [Math.round(Math.min(1820, Math.max(440, 960 + (x - 540) * 2.1))), Math.round(Math.min(860, Math.max(170, 540 + (y - 880) * .6)))];
 """
 LWIDE = r"""
 // ── 16:9 slide for the links of « Field to table » (written by tools/widen.py) ──
-const WK = +(Q.get('wk') || 1.3);
+const WK = +(Q.get('wk') || 1.45);
 const WF = f => 2 * Math.atan(Math.tan(f * Math.PI / 360) * (1080 / 1920) * WK) * 180 / Math.PI;
 const LX = +(Q.get('lx') || -430);                  // the slide sits right of centre, the words on the left
 const WX = ox => ox + LX, WY = oy => oy * .3;
@@ -61,6 +61,7 @@ def film(n):
     else:
         s = sub(s, r'function frame\(t\) \{', 'function frame(t) { WT = t;', 1, regex=True, who=who)
     s = sub(s, r'\[px, py\] = l\.pin', '[px, py] = WP(l.pin)', 1, regex=True, who=who)
+    if n == 3: s = sub(s, 'aper: 35,', 'aper: 140,', 2, who=who)       # the glass of milk stays sharp beside the grass (No. 003 was soft there)
     s = sub(s, "width: '1080px', height: '460px', background: 'linear-gradient(rgba(11,12,14,.8), rgba(11,12,14,.62) 300px, rgba(11,12,14,0))'",
             "width: '1920px', height: '250px', background: 'linear-gradient(rgba(11,12,14,.74), rgba(11,12,14,.5) 140px, rgba(11,12,14,0))'", 1, who=who)
     s = sub(s, "width: '1080px', height: '820px', background: 'linear-gradient(rgba(11,12,14,.62), rgba(11,12,14,.38) 62%, rgba(11,12,14,0))'",

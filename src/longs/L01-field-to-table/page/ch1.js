@@ -11,14 +11,14 @@ import { EDIT, HOOK, CAPS, CUES } from './ch1_narration.js';
 const Q = new URLSearchParams(location.search);
 const W = 1920, H = 1080, TAU = Math.PI * 2;
 // ── 16:9 version for the long film « Field to table » (written by tools/widen.py): same scenes, same clock, reframed ──
-const WK = +(Q.get('wk') || 1.3);                   // vertical view = the 9:16 film's horizontal view × WK
+const WK = +(Q.get('wk') || 1.45);                   // vertical view = the 9:16 film's horizontal view × WK
 const WF = f => 2 * Math.atan(Math.tan(f * Math.PI / 360) * (1080 / 1920) * WK) * 180 / Math.PI;
 const _ws = (t, a, b) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 let WT = 0;                                         // the film's clock, set by frame()
 const WHX = +(Q.get('whx') || -380);                // while the question is on screen the subject sits right of centre
-const WX = ox => ox * .6 + WHX * (1 - _ws(WT, 2.7, 3.7));
+const WX = ox => ox * .45 + WHX * (1 - _ws(WT, 2.7, 3.7));
 const WY = oy => oy * .3;
-const WP = ([x, y]) => [Math.round(Math.min(1820, Math.max(440, 960 + (x - 540) * 1.9))), Math.round(Math.min(860, Math.max(170, 540 + (y - 880) * .6)))];
+const WP = ([x, y]) => [Math.round(Math.min(1820, Math.max(440, 960 + (x - 540) * 2.1))), Math.round(Math.min(860, Math.max(170, 540 + (y - 880) * .6)))];
 for (const c of CAPS) c.html = c.html.replace(/<br\s*\/?>/g, ' ');   // a wide line needs no breaks
 
 const deg = d => d * Math.PI / 180;
