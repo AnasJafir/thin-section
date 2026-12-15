@@ -1,0 +1,141 @@
+{
+ "intro": {
+  "len": 22.2917,
+  "frames": 535,
+  "cues": [
+   {
+    "id": "i01",
+    "t0": 0.6,
+    "t1": 3.735,
+    "text": "Olive oil. Chocolate. A glass of milk."
+   },
+   {
+    "id": "i02",
+    "t0": 4.235,
+    "t1": 6.374,
+    "text": "None of them grows that way."
+   },
+   {
+    "id": "i03",
+    "t0": 6.874,
+    "t1": 11.618,
+    "text": "One is hiding inside a fruit. One doesn't exist until it's cooked."
+   },
+   {
+    "id": "i04",
+    "t0": 12.118,
+    "t1": 15.303,
+    "text": "And one is built by an animal, out of grass."
+   },
+   {
+    "id": "i05",
+    "t0": 16.003,
+    "t1": 19.252,
+    "text": "This is Field to table. First, the olive."
+   }
+  ]
+ },
+ "b1": {
+  "len": 17.1667,
+  "frames": 412,
+  "cues": [
+   {
+    "id": "b11",
+    "t0": 0.6,
+    "t1": 6.494,
+    "text": "The olive was the easy one. The oil was already there, and the mill only let it out."
+   },
+   {
+    "id": "b12",
+    "t0": 6.994,
+    "t1": 9.01,
+    "text": "Chocolate is the opposite."
+   },
+   {
+    "id": "b13",
+    "t0": 9.71,
+    "t1": 14.136,
+    "text": "Bite into a fresh cacao bean and you won't taste chocolate at all."
+   }
+  ]
+ },
+ "b2": {
+  "len": 16.5,
+  "frames": 396,
+  "cues": [
+   {
+    "id": "b21",
+    "t0": 0.6,
+    "t1": 4.26,
+    "text": "The oil was let out. Chocolate's taste was cooked in."
+   },
+   {
+    "id": "b22",
+    "t0": 4.76,
+    "t1": 6.369,
+    "text": "Milk goes further."
+   },
+   {
+    "id": "b23",
+    "t0": 7.069,
+    "t1": 13.477,
+    "text": "A cow eats grass, a food it can barely digest on its own, and still makes milk out of it."
+   }
+  ]
+ },
+ "oa": {
+  "len": 8.2917,
+  "frames": 199,
+  "cues": [
+   {
+    "id": "o01",
+    "t0": 0.6,
+    "t1": 2.674,
+    "text": "Three foods, three ways."
+   },
+   {
+    "id": "o02",
+    "t0": 3.174,
+    "t1": 7.572,
+    "text": "The oil was already in the olive. The mill only set it free."
+   }
+  ]
+ },
+ "ob": {
+  "len": 5.8333,
+  "frames": 140,
+  "cues": [
+   {
+    "id": "o03",
+    "t0": 0.6,
+    "t1": 5.109,
+    "text": "Chocolate's taste didn't exist until microbes and heat made it."
+   }
+  ]
+ },
+ "oc": {
+  "len": 21.5833,
+  "frames": 518,
+  "end": 17.05,
+  "cues": [
+   {
+    "id": "o04",
+    "t0": 0.6,
+    "t1": 5.183,
+    "text": "And milk was built by cells in the udder, from what the blood brought them."
+   },
+   {
+    "id": "o05",
+    "t0": 5.683,
+    "t1": 12.089,
+    "text": "Next time you sit down to eat, look at your plate. Most of what's on it took a trip like one of these."
+   },
+   {
+    "id": "o06",
+    "t0": 12.789,
+    "t1": 16.554,
+    "text": "Which food should we cut open next? Tell us in the comments."
+   }
+  ]
+ }
+}
