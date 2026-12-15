@@ -421,15 +421,15 @@ function lavaMat(tex, rep = .55) {
         float cool = smoothstep(uCrust - .06, uCrust + .06, vWP2.y);
         float glow = uHeat * (1. - cool);
         float vein = .75 + .25 * sin(vWP2.x * 9. + sin(vWP2.y * 7.) * 2.) * sin(vWP2.y * 11. - vWP2.x * 3.);
-        totalEmissiveRadiance += vec3(1., .36, .07) * glow * 2.2 * vein;
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.16, .05, .02), glow * .8);
+        totalEmissiveRadiance += vec3(1., .3, .05) * glow * .75 * vein;
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.12, .03, .01), glow * .9);
         if (!gl_FrontFacing) diffuseColor.rgb = vec3(.15, .15, .16) * vein;`)
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif (!gl_FrontFacing) { normal = normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz); nonPerturbedNormal = normal; }');
   };
   m.customProgramCacheKey = () => 'lava'; return m;
 }
 const ERO = new THREE.Plane(V3(0, -1, 0), 99);                    // erosion: the rock above this height is gone
-const basalt = lavaMat(rockTex('#3a3b3d', ['#2a2b2d', '#4b4c4e', '#55524c', '#1c1d1f', '#6a6660'], 9000, 1), .5); basalt.clippingPlanes = [ERO];
+const basalt = lavaMat(rockTex('#58595c', ['#45464a', '#6b6c6f', '#77736b', '#38393c', '#8a857d'], 9000, 1), .5); basalt.clippingPlanes = [ERO];
 const slab = mesh(extr(slabShape(SL.x0, SL.x1, SL.y0, SL.y1, outline(GC)), SL.d), basalt, cav);
 const lavaCap = mesh(new THREE.ShapeGeometry((() => { const s = new THREE.Shape(); outline(GC, 1.001).getPoints(200).forEach((p, i) => i ? s.lineTo(p.x, p.y) : s.moveTo(p.x, p.y)); return s; })(), 96), lavaMat(rockTex('#3a3b3d', ['#2a2b2d'], 10, 2), .5), cav, [0, 0, .002]);
 lavaCap.castShadow = false;
@@ -478,7 +478,7 @@ floorAt(YS.cav + SL.y0, 0, 14);
 // ── 3 · to scale: a person beside the gypsum crystals of the Pulpí geode, Spain (crystals up to 2 m)
 const big = SCN.big = grp(scene, [0, YS.big, 0]);
 const manM = new THREE.MeshStandardMaterial({ color: '#a7abb2', roughness: .6 });
-const man = grp(big, [-.55, 0, .25]); man.rotation.y = deg(15);
+const man = grp(big, [-.45, 0, .45]); man.rotation.y = deg(15);
 {
   const cap = (r, h, x, y, z, rz = 0) => { const m = mesh(new THREE.CapsuleGeometry(r, h, 8, 24), manM, man, [x, y, z]); m.rotation.z = rz; return m; };
   cap(.065, .72, -.09, .44, 0); cap(.065, .72, .09, .44, 0);              // legs
@@ -487,8 +487,8 @@ const man = grp(big, [-.55, 0, .25]); man.rotation.y = deg(15);
   mesh(new THREE.SphereGeometry(.11, 32, 24), manM, man, [0, 1.62, 0]);     // head: 1.75 m in all
 }
 const gypM = new THREE.MeshPhysicalMaterial({ color: '#f2f4f6', roughness: .06, clearcoat: 1, transparent: true, opacity: .62, envMapIntensity: 2, flatShading: true, emissive: '#c9d4e6', emissiveIntensity: .12 });
-const blade = L => { const g = new THREE.CylinderGeometry(.5, .5, 1, 6, 1).scale(.16, L, .07).translate(0, L / 2, 0), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > L * .99) p.setXYZ(i, p.getX(i) * .4, p.getY(i), p.getZ(i) * .4); g.computeVertexNormals(); return g; };
-const GYP = [[2.0, .55, .0, -.1, -28, 8], [1.6, .8, -.35, -.35, -46, -20], [1.25, .2, -.45, .3, -18, 30], [1.8, 1.05, .1, .35, -38, 12], [.9, .35, .35, .6, -55, -10]]
+const blade = L => { const g = new THREE.CylinderGeometry(.5, .5, 1, 6, 1).scale(.34, L, .16).translate(0, L / 2, 0), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > L * .99) p.setXYZ(i, p.getX(i) * .4, p.getY(i), p.getZ(i) * .4); g.computeVertexNormals(); return g; };
+const GYP = [[2.0, .45, .05, -.1, -22, 8], [1.7, .95, -.5, -.3, -40, -20], [1.3, .1, -.7, .3, 14, 30], [1.8, 1.35, -.1, .35, -52, 12], [1.1, .7, .4, .6, -62, -10], [1.5, -1.2, -.6, .2, 30, 20], [1.0, -.9, .1, -.4, 55, -15]]
   .map(([L, x, z, rx, rz, ry]) => { const m = mesh(blade(L), gypM, big, [x, 0, z]); m.rotation.set(deg(rx * 10), deg(ry), deg(rz)); return m; });
 const wall = mesh(displace(mergeVertices((() => { const g = new THREE.SphereGeometry(3.2, 64, 32, Math.PI, Math.PI); g.deleteAttribute('normal'); g.deleteAttribute('uv'); return g; })()), .25, .9, 4), new THREE.MeshStandardMaterial({ color: '#6c6258', roughness: .95, side: THREE.DoubleSide }), big, [0, 0, -.4]);
 wall.scale.set(1, .8, .5);
@@ -500,18 +500,18 @@ GA.set(); GB.set(); GS.set();
 const GAP = GAW();
 const SM = small.localToWorld(V3(0, .009, 0));
 const SH = [
-  { S: .2, k: [[0, GAP.x - .01, GAP.y + .002, .5, 14, 22, 0, -150], [Z('n01', -.1), GAP.x - .01, GAP.y + .002, .44, 12, 12, 0, -150]] },
+  { S: .2, k: [[0, GAP.x - .015, GAP.y + .004, .66, 14, 20, 0, -300], [Z('n01', -.1), GAP.x - .015, GAP.y + .004, .6, 12, 12, 0, -300]] },
   { S: 2.4, k: [[A('n02', .1), 0, YS.cav + .1, 6.4, 6, -8, 0, -40], [Z('n02', .2), 0, YS.cav + .05, 5.9, 5, -2, 0, -40]] },
   { S: 2.4, k: [[A('n03', .2), 0, YS.cav + .1, 6.2, 4, -4, 0, -40], [Z('n03', .1), 0, YS.cav + .05, 5.8, 4, 2, 0, -40]] },
   { S: 2.2, k: [[A('n04', .1), 3.4, YS.cav + .1, 5.2, 5, -6, 0, -40], [Z('n04', .1), 3.4, YS.cav + .05, 4.6, 4, 4, 0, -40]] },
   { S: 2.4, k: [[A('n05', .1), .0, YS.cav + .35, 6.0, 6, 6, 0, -40], [Z('n05', .1), 0, YS.cav + .35, 5.4, 5, 0, 0, -40]] },
-  { S: .6, k: [[A('n06', .15), MOLP.x, YS.cav + MOLP.y, 1.15, 6, -10, 0, -40], [Z('n06', .1), MOLP.x, YS.cav + MOLP.y, 1.0, 4, 8, 0, -40]] },
+  { S: .6, k: [[A('n06', .15), MOLP.x, YS.cav + MOLP.y, 1.7, 6, -10, 0, -40], [Z('n06', .1), MOLP.x, YS.cav + MOLP.y, 1.5, 4, 8, 0, -40]] },
   { S: 1.6, k: [[A('n07', .15), 0, YS.cav, 3.4, 6, -12, 0, -40], [Z('n07'), 0, YS.cav, 3.0, 5, -4, 0, -40], [Z('n08'), 0, YS.cav, 2.6, 4, 6, 0, -40]] },
-  { S: 1.4, k: [[A('n09', .1), -.25, YS.cav - .05, 2.3, 4, 10, 0, -40], [Z('n09'), -.25, YS.cav - .05, 2.15, 3, 4, 0, -40], [Z('n10', .1), 0, YS.cav, 2.5, 4, -6, 0, -40]] },
+  { S: 1.4, k: [[A('n09', .1), -.2, YS.cav - .05, 2.7, 4, 10, 0, -40], [Z('n09'), -.2, YS.cav - .05, 2.5, 3, 4, 0, -40], [Z('n10', .1), 0, YS.cav, 2.8, 4, -6, 0, -40]] },
   { S: 2.6, k: [[A('n11', .1), 0, YS.cav + .1, 6.2, 8, -6, 0, -40], [Z('n11', .1), 0, YS.cav - .1, 4.6, 14, 30, 0, -40]] },
   { S: .04, k: [[A('n12', .05), SM.x, SM.y, .16, 14, -6, 0, -40], [F('n12', .3), SM.x, SM.y, .14, 12, 4, 0, -40]] },
-  { S: 2.2, k: [[F('n12', .36), .0, YS.big + 1.05, 6.2, 4, 8, 0, -40], [Z('n12', .2), .0, YS.big + 1.0, 5.7, 5, 0, 0, -40]] },
-  { S: .2, k: [[A('n13', .1), GAP.x - .03, GAP.y, .62, 18, -20, 0, -150], [EDIT, GAP.x - .01, GAP.y + .002, .45, 14, 8, 0, -150]] },
+  { S: 2.4, k: [[F('n12', .36), .2, YS.big + 1.1, 7.4, 5, 8, 0, -60], [Z('n12', .2), .2, YS.big + 1.05, 6.8, 6, 0, 0, -60]] },
+  { S: .2, k: [[A('n13', .1), GAP.x - .03, GAP.y, .78, 18, -20, 0, -150], [EDIT, GAP.x - .015, GAP.y + .004, .6, 13, 10, 0, -150]] },
 ];
 const CUTSET = new Set([1, 3, 4, 5, 8, 9, 10, 11]);              // shots that open on a cut, not a move
 function camAt(t) {
