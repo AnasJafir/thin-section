@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 14 déc. 2026, 22h05 (heure du Maroc), repo et copie Drive identiques.
+Dernière mise à jour : 15 déc. 2026, 20h25 (heure du Maroc), repo et copie Drive identiques.
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -10,9 +10,19 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 | No.001 huile d'olive | Publié le 9 déc. (à la main) | Drive `published/TS-001-olive-oil/`, sources `src/films/001-olive-oil/` |
 | No.002 chocolat | Publié le 11 déc. à 17h (Metricool) | Drive `pending/TS-002-chocolate/` (à déplacer dans `published/` par Jafir), sources `src/films/002-chocolate/` |
 | No.003 lait | **Publié le 13 déc. à 17h00** sur les 4 réseaux (Metricool) ; flou du verre accepté par Jafir | Drive `pending/TS-003-milk/` (vidéo déposée par Jafir, textes, .srt) ; release `ts-003` du repo (vidéo remise par Jafir le 13 déc. à 19h32, restore vérifié : vidéo, .srt, couverture) ; sources `src/films/003-milk/` |
-| No.004 carie (The body) | **Vidéo finie** (run 49182519024, artefact `film-3`, 14 déc. 00h06 ; contrôles `diag/film-3/` : 67,29 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS) ; release `ts-004` créée par Jafir le 14 déc. à 00h16 (vérifiée : vidéo, .srt, couverture) ; **4 posts Metricool programmés** pour le mar. 15 déc. à 17h00 (sur l'accord de Jafir, 14 déc. 00h22 ; ids 466899413 YT, 466899422 IG, 466899432 TT, 466899442 FB, vérifiés draft:false ; vidéo copiée sur static.metricool.com ; YouTube sans playlist, id The body inconnu ; Facebook sans étiquette IA, Metricool ne la propose pas) ; la vidéo reste dans la release (règle du 14 déc. 16h49) | Drive `pending/TS-004-tooth-decay/` (STATUT, narration, sources, captions/, .srt, aperçu de couverture) ; sources `src/films/004-tooth-decay/` (branche `claude/project-thread-9b8h44`) |
-| No.005 diamant (The Earth) | **En production** depuis le 14 déc. 17h40 (thread du chat principal) ; sortie prévue jeu. 17 déc. à 17h00. **Rendu terminé** (run 49368829312, artefact `film-4`, 73,4 s, −14 LUFS) ; attend la release `create` de Jafir, puis brouillons Metricool | sources `src/films/005-diamond/` (branche `claude/project-thread-9pxvyn`) |
-| No.006 géode | Sujet prévu, rien de produit | — |
+| No.004 carie (The body) | **Programmé puis sorti le 15 déc. à 17h00** sur les 4 réseaux (ids 466899413 YT, 466899422 IG, 466899432 TT, 466899442 FB ; YouTube sans playlist, id The body inconnu ; Facebook sans étiquette IA). Rendu : run 49182519024, artefact `film-3`, 67,29 s, −14,0 LUFS. Release `ts-004` créée par Jafir le 14 déc. à 00h16 ; la vidéo y reste (règle du 14 déc. 16h49) | Drive `pending/TS-004-tooth-decay/` ; sources `src/films/004-tooth-decay/` (branche `claude/project-thread-9b8h44`) |
+| No.005 diamant (The Earth) | **Programmé** pour jeu. 17 déc. à 17h00 sur les 4 réseaux (Metricool, sur l'accord de Jafir le 14 déc. 22h59). Release `ts-005` créée par Jafir (run release n°8). Rendu : run 49368829312, `film-4`, 73,4 s, −14 LUFS | sources `src/films/005-diamond/` |
+| No.006 géode (The Earth) | **Vidéo finie** (15 déc. 20h18 ; run 49633693733, artefact `film-6` ; contrôles `diag/film-6/` : 79,5 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS, 0 clic). Attend la release `create` de Jafir (tag `ts-006`), puis 4 brouillons Metricool pour sam. 19 déc. 17h00 | Drive `pending/TS-006-geode/` (STATUT, FACTS.md, captions/) ; sources `src/films/006-geode/` (branche `claude/project-thread-vsk8dn`) |
+
+## No.006 géode : produit dans un thread du chat principal (15 déc., depuis 16h15)
+- Lancé sur le « Vas-y » de Jafir (15 déc. 16h14). Sortie prévue sam. 19 déc. à 17h00 sur les 4 réseaux.
+- Sujet « How does a plain rock fill up with crystals? », série The Earth (couleur #8C8CFF), 13 phrases, 72,5 s + carte de fin 7 s = 79,5 s (1 740 images de film). Voix George.
+- Parcours : géodes à taille réelle (une plus petite qu'un raisin) → bulle de gaz piégée dans la lave sous la croûte → trou laissé par une coquille ou une racine dans une roche tendre → eau chargée de silice (molécule SiO₂) → rind de calcédoine → quartz qui pousse vers le centre → bandes de couleur → améthyste (fer + radioactivité naturelle) → érosion : la géode reste → Pulpí (Espagne), une personne à l'échelle au milieu des lames de gypse → retour à la géode.
+- Faits et sources : `src/films/006-geode/FACTS.md` (geology.com, Kentucky Geological Survey 2012, Smithsonian NMNH, Scientific American, GSA 2019). La longueur de la géode de Pulpí n'est pas donnée (sources différentes) ; seuls les cristaux « jusqu'à 2 m ».
+- Contrôles : Stills 34 (19 instants, reconnaissance vocale : seulement des homophones, « plain » entendu « plane ») ; Stills 35 (couverture pleine définition à 1,8 s : cristaux d'améthyste nets) ; Stills 36 (carte de fin TS–006 « Geode · agate and amethyst »). Réglages faits après le 1er contrôle : lave moins brûlée, basalte plus clair, couverture recadrée, molécule et plan de Pulpí desserrés.
+- Mot-clé « geode » vérifié dans vidIQ le 15 déc. : ~847 000 recherches/mois, concurrence 57/100. Légendes : `captions.json` (humanizer ; Facebook 257 caractères ; TikTok 350). Playlist The Earth = `PLE2cRXKp0Lkc`.
+- Rendu « Film complet », run 49593007559 : images des tranches 0 à 7 et de la carte de fin (15 déc. 16h44 → 19h48). L'assemblage a échoué (« frames missing ») : `film.yml` ne rendait que 8 × 210 = 1 680 images, le 006 en a 1 740. Corrigé (commit sur la branche du 006) : tranche 8 ajoutée (films jusqu'à 78,75 s) et nouvelle entrée `parts` (ex. `[8]`) qui refait seulement ces tranches et prend les autres dans `pieces_run`. Run 49633693733 (n°6, `parts=[8]`, `pieces_run=49593007559`) : 20 min, assemblage réussi, artefact **`film-6`**. Vérifié : 79,5 s, −14,0 LUFS, crête −1,7 dBFS, 0 clic, planche et couverture correctes.
+- Le téléchargement d'ffmpeg (johnvansickle.com) a encore échoué : tranches 1 et 2 au premier passage, tranche 2 encore deux fois ; 3 relances (`rerun-failed-jobs`). La source de secours (BtbN) attend toujours l'accord de Jafir.
 
 ## No.004 carie : produit dans un thread du chat principal (13 déc., 19h25 → 20h10)
 - Les sessions automatiques (routine) n'ont pas l'accès en écriture au repo (08h42 et 19h23 : proxy git 403, API 403). Le No.004 a donc été produit dans un thread du chat principal, qui a l'accès.
@@ -25,7 +35,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Workflows : le téléchargement de ffmpeg échouait parfois (le site renvoie une page au lieu de l'archive) ; il est maintenant réessayé 6 fois (stills.yml, film.yml, render.yml). Même avec 6 essais, certaines machines GitHub sont refusées : le 13 déc. la tranche 0 a dû être relancée 1 fois et la tranche 7 3 fois (« Re-run failed jobs »). Une source de secours pour ffmpeg (build BtbN sur GitHub) a été écartée : la plateforme a bloqué cette modification, elle attend l'accord de Jafir.
 - Rendu : images du run 49157499192 (13 déc. 20h07 → 14 déc. 00h00, tranches lentes 2 et 3 : ~2 h 30). L'assemblage y a échoué (musique plus courte d'un échantillon) : corrigé dans `mix_004.py` (commit 28a3f0a). `film.yml` a une nouvelle entrée facultative `pieces_run` : avec l'id d'un run précédent, il réutilise ses images (gardées 3 jours) et refait seulement son, sous-titres et assemblage (run 49182519024, 4 min). Ces changements sont sur la branche `claude/project-thread-9b8h44`, pas encore dans `main`.
 
-## No.005 diamant : en cours (thread du chat principal, depuis le 14 déc. 17h40)
+## No.005 diamant : programmé (sortie jeu. 17 déc. 17h)
 - Sujet « How does plain carbon become a diamond? » (même atome que la mine de crayon), série The Earth (couleur #8C8CFF), 13 phrases, 151 mots, ≈ 66,4 s + carte de fin 7 s. Voix George.
 - Parcours : diamant et crayon à taille réelle → graphite atome par atome (feuillets qui glissent) → diamant atome par atome (4 liaisons) → presse et chaleur → bloc croûte/manteau (ligne des 150 km, 17 Everest empilés) → grains du manteau, cristal qui pousse → éruption de kimberlite (10 à 45 h) → cristal trop lent qui redevient graphite → retour au diamant.
 - Faits et sources : `src/films/005-diamond/FACTS.md` (Scientific American, GIA 2018, geology.com, NPR, Nat Geo). « Pas fait à partir de charbon » à l'écran.
@@ -35,11 +45,13 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Diamant taillé : miroir (métal) sur une boîte à lumière de bijoutier, facettes claires et sombres par couleur de sommet, inclinaison 45° (paramètres d'essai `gx`, `gb`, `gk`, `gi` dans l'adresse ; défauts gardés). La transmission (verre) donnait un diamant brun ou laiteux.
 - Rendu « Film complet » n°4, run 49368829312, artefact `film-4` : 1080×1920, 73,375 s, −14,0 LUFS, crête −1,7 dBTP, 0 clic. Le téléchargement d'ffmpeg (johnvansickle.com) a échoué sur 4 tranches puis encore sur la 7 : trois relances (`rerun-failed-jobs`) ont suffi.
 - Drive : `pending/TS-005-diamond` (STATUT, VIDEO, narration, sources, .srt, légendes, aperçu de couverture).
+- Metricool (17 déc. 17h, programmés) : YT 468586668, IG 468586689, TT 468586707, FB 468586722. Média static.metricool, couverture à 1 800 ms.
+- Playlist The Earth = `PLE2cRXKp0Lkc` (Jafir l'a cochée sur le brouillon YouTube). La mise à jour Metricool par l'API l'a encore effacée : à recocher par Jafir dans Metricool. Règle : ne plus jamais modifier par l'API un post YouTube qui porte une playlist ; mettre la playlist à la création.
 
 ## Ce qui tourne
-- No.004 : release `ts-004` créée (artefact `film-3` du run 49182519024, gardé jusqu'au 13 janv.) ; la vidéo y reste (archive). 4 posts programmés pour le 15 déc. 17h.
-- No.005 diamant : voir la section ci-dessous.
-- Le rendu complet du No.003 (run 48926064650, workflow « Film complet ») a réussi : lancé à 03h36, fini à 06h11 (tranche la plus lente : les alvéoles, 2 h 30). Contrôles dans `diag/film-1/` : 34 Mo, −14,0 LUFS, crête −1,7 dBFS, aucun clic.
+- No.006 géode : voir la section ci-dessus.
+- No.005 diamant : programmé pour le 17 déc. 17h.
+- No.004 : sorti le 15 déc. 17h ; release `ts-004` (artefact `film-3` du run 49182519024, gardé jusqu'au 13 janv.) ; la vidéo y reste (archive).
 
 ## No.003 (lait) : choix faits sans Jafir (à valider)
 - Sujet « How does a cow turn grass into milk? », série Animals (couleur #35BFA9), 13 phrases, 68,75 s + carte de fin 7 s = 75,75 s ; voix George (Kokoro bm_george, vitesse 0,9).
@@ -52,38 +64,34 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Défauts vus sur le rendu : le verre de lait est flou dans le plan d'ouverture et le retour final (mise au point) ; l'étiquette « Muscle cells » est peu lisible sur les alvéoles. Jafir a accepté le flou cette fois (12 déc., 18h49) : « ne le répète pas la prochaine fois ». D'où le contrôle de netteté obligatoire avant tout rendu complet (`WORKFLOW.md`, étape 4).
 
 ## Ce qui bloque ou attend
-- Release GitHub : **nouvelle règle de Jafir (14 déc. 16h49) : `create` seulement, plus de `strip` ni de `restore`** ; la vidéo reste dans la release (archive). Pas de production une semaine à l'avance. Dès qu'un film est rendu, la session écrit à Jafir dans le fil du film la liste courte de ses étapes (GitHub `create` avec les valeurs exactes, Drive si besoin), puis prépare les brouillons Metricool. (Ancienne règle, jusqu'au 14 déc. : la vidéo ne restait dans la release que le temps que Metricool la copie.) La plateforme interdit à la session de toucher aux releases (HTTP 403, 12 déc.), donc la session ne lance pas le workflow « Release d'un film » (`release.yml` : actions `create`, `strip`, `restore`) : c'est Jafir qui le lance depuis GitHub > Actions. **No.003 : vidéo retirée de la release `ts-003`** par Jafir le 13 déc. à 01h08 (strip réussi ; restent la couverture et le .srt). Restore fait par Jafir le 13 déc. à 19h32 (vérifié).
+- Release GitHub : **règle de Jafir (14 déc. 16h49) : `create` seulement, plus de `strip` ni de `restore`** ; la vidéo reste dans la release (archive). Pas de production une semaine à l'avance. Dès qu'un film est rendu, la session écrit à Jafir dans le fil du film la liste courte de ses étapes (GitHub `create` avec les valeurs exactes, Drive si besoin), puis prépare les brouillons Metricool. La plateforme interdit à la session de toucher aux releases (HTTP 403, 12 déc.), donc la session ne lance pas le workflow « Release d'un film » (`release.yml`) : c'est Jafir qui le lance depuis GitHub > Actions. Attention aux cases : `artifact` n'est jamais `film-1` par défaut, c'est le nom donné par le rendu.
 - Drive : le connecteur refuse les fichiers de plus de ~7 Mo (testé le 12 déc.). La vidéo finale reste dans la release GitHub du film ; Jafir la dépose dans Drive s'il veut.
-- Metricool : le compte est gratuit, donc pas de mode « envoyer en révision ». Les posts sont créés en **brouillons** ; Jafir les relit et les passe en programmé dans Metricool.
-- La session Claude Duet ne peut pas installer Chromium : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si (workflow « Publier une release »).
+- Metricool : le compte est gratuit, donc pas de mode « envoyer en révision ». Les posts sont créés en **brouillons** ; ils passent en programmé seulement sur l'accord de Jafir.
+- La session Claude Duet ne peut pas installer Chromium : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si.
 
 ## Prochaine action
-1. Fait : rendu No.004 vérifié (`diag/film-3/`).
-2. Fait : release `ts-004` (Jafir, 14 déc. 00h16) ; 4 posts Metricool créés en brouillons (Claude, 00h17) puis programmés pour le 15 déc. 17h sur l'accord de Jafir (00h23).
-3. Jafir : placer le Short No.004 dans la playlist The body à la main après la sortie du 15 déc. (plus de strip ni de restore).
-4. No.005 diamant : Jafir lance `create` (tag `ts-005`, run 49368829312, artefact `film-4`, titre « Thin Section No. 005 ») ; puis brouillons Metricool pour le jeu. 17 déc. 17h, programmés seulement sur son accord ; YouTube sans playlist (id The Earth inconnu).
-5. Routine « film tous les 2 jours » : elle ne peut pas produire (pas d'accès en écriture au repo). Les prochains films (005 diamant, 006 géode) se font dans un thread du chat principal. Il manque toujours les ids des playlists The body, The Earth et Field to table (Animals = `PLO5hOz7CFI2Q`).
+1. Jafir : GitHub > Actions > « Release d'un film » > Run workflow : action `create`, tag `ts-006`, run_id `49633693733`, artifact `film-6`, titre « Thin Section No. 006 ».
+2. Claude : vérifier la release, puis 4 brouillons Metricool pour sam. 19 déc. 17h00 (playlist The Earth `PLE2cRXKp0Lkc` à la création) ; programmés seulement sur l'accord de Jafir ; Jafir recoche la playlist sur le post YouTube après le passage en programmé.
+3. Jafir : No.005 : recocher la playlist The Earth sur le post YouTube (17 déc.).
+4. `film.yml` (tranche 8, entrée `parts`) et les sources des films 004 à 006 sont sur des branches `claude/…`, pas encore dans `main`.
 
 ## Comment reprendre
-- Film complet : GitHub > Actions > « Film complet » > Run workflow (`target`, `slug`, `frames` = durée × 24). En ligne de commande : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/film.yml/dispatches -f ref=main -f 'inputs[target]=src/films/003-milk' -f 'inputs[slug]=thin-section-003-milk' -f 'inputs[frames]=1650'`
+- Film complet : GitHub > Actions > « Film complet » > Run workflow (`target`, `slug`, `frames` = durée × 24). En ligne de commande : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/film.yml/dispatches -f ref=main -f 'inputs[target]=src/films/003-milk' -f 'inputs[slug]=thin-section-003-milk' -f 'inputs[frames]=1650'` (pour un film qui n'est pas encore dans `main`, `ref` = sa branche).
 - Images test d'un film : « Stills » (`target`, `times` en secondes) ; résultat dans `diag/stills-N/`.
-- Extrait : GitHub > Actions > « Render film » > Run workflow, avec `target` = `src/films/002-chocolate`, `t0`/`t1` en secondes (ou `t1` = `fin` pour le film complet, encore limité par les 6 h).
-  En ligne de commande : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/render.yml/dispatches -f ref=main -f 'inputs[target]=src/films/002-chocolate' -f 'inputs[t0]=30' -f 'inputs[t1]=33'`
-- Produire un film de bout en bout (session automatique) : suivre `AUTOMATION.md`.
-- Vidéo à une adresse publique : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/release.yml/dispatches -f ref=main -f 'inputs[run_id]=<run>' -f 'inputs[artifact]=film-1' -f 'inputs[tag]=ts-00X' -f 'inputs[title]=Thin Section No. 00X'` ; lien : `https://github.com/AnasJafir/thin-section/releases/download/ts-00X/<slug>.mp4`.
-- Lire le résultat sans télécharger la vidéo : branche `diag`, dossier `diag/run-N/` (planche d'images, spectre, volume, clics, durées).
+- Extrait : GitHub > Actions > « Render film » > Run workflow, avec `target` = `src/films/002-chocolate`, `t0`/`t1` en secondes.
+- Produire un film de bout en bout : suivre `AUTOMATION.md`.
+- Vidéo à une adresse publique : release `create` lancée par Jafir ; lien : `https://github.com/AnasJafir/thin-section/releases/download/ts-00X/<slug>.mp4`.
+- Lire le résultat sans télécharger la vidéo : branche `diag`, dossier `diag/film-N/` (planche d'images, spectre, volume, clics, durées).
 - Rendu sur le PC de Jafir : voir `src/LISEZ-MOI-SOURCES.md` (lemo-opuscar commit `439b98a`, `LEMO_ANGLE=swiftshader`, `sh src/films/00X-sujet/build.sh`).
-- Son seul, sans navigateur : `LIB=<lemo-opuscar> <lemo-opuscar>/.venv/bin/python src/films/002-chocolate/mix_002.py` (écrit `out/mix.wav`).
 
 ## Mesures et vérifications
 - 12 déc. : extrait No.002 30–33 s rendu sur GitHub en qualité finale : 16 s par image (run 4), image nette.
 - 12 déc. : son publié du No.002 comparé au mix refait depuis les sources : identiques (corrélation 1,0 ; −14,0 LUFS ; aucun clic ni coupure).
-- 12 déc. : le son « saccadé » du premier essai (démo marker-paper) est le bruitage du feutre de la démo, pas un défaut.
 
 ## Règles à respecter
 - Contrôle de netteté (sujet principal et couverture) avant tout rendu complet.
-- Rien publié ni programmé dans Metricool sans la validation de Jafir : brouillons seulement.
+- Rien publié ni programmé dans Metricool sans la validation de Jafir.
 - Réponses en français ; aucun e-mail envoyé à la place de Jafir ; toute action risquée signalée avant.
-- Pas de vidéos dans git (elles vont dans Drive `Thin Section/pending/` puis `published/`).
-- Crédit Claude Duet : à 95 % des 500 $ de la semaine, s'arrêter, mettre cette fiche à jour et laisser la suite à la conversation Claude habituelle de Jafir.
+- Pas de vidéos dans git (elles vont dans la release du film, et dans Drive si Jafir le veut).
+- Crédit Claude Duet : à 95 % des 500 $ de la semaine, s'arrêter, mettre cette fiche à jour et demander l'accord de Jafir avant de continuer sur son quota Max.
 - Textes publiés : passés au « humanizer » ; légende Facebook sous 500 caractères.
