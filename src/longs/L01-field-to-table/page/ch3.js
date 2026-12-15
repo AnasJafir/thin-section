@@ -337,7 +337,7 @@ const gm = SCN.gm = grp(scene, [0, YS.gm, 0]); floorAt(YS.gm, 0, 3);
   mesh(mergeGeometries(blades[1]), phys({ color: '#6b8f34', rough: .5, cc: .3, ccr: .3, sheen: .3 }), gm, [-.058, 0, 0]);
   mesh(lumps(26, .007, [.026, .004, .026], 3), phys({ color: '#4a3626', rough: .92 }), gm, [-.058, .004, 0]);
   const glass = mesh(shell([[.031, .0], [.034, .12]], .0022, 96), phys({ color: '#ffffff', rough: .04, cc: 1, ccr: .02, opacity: .2 }), gm, [.052, 0, 0]); glass.material.depthWrite = true;
-  glass.material.depthWrite = false; glass.renderOrder = 2; glass.castShadow = false;
+  glass.material.depthWrite = true; glass.renderOrder = 2; glass.castShadow = false;
   mesh(cylY(.0305, 0, .006, 64), phys({ color: '#ffffff', rough: .05, cc: 1, opacity: .3 }), gm, [.052, 0, 0]).renderOrder = 2;
   mesh(lathe([[0, .006], [.0292, .006], [.0315, .092], [.0305, .0935], [0, .0935]], 96), phys({ color: '#f4f1e9', rough: .28, sheen: .5, cc: .5, ccr: .2, emis: '#151412' }), gm, [.052, 0, 0]);
 }

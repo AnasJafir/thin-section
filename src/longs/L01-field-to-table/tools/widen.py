@@ -63,6 +63,7 @@ def film(n):
     s = sub(s, r'\[px, py\] = l\.pin', '[px, py] = WP(l.pin)', 1, regex=True, who=who)
     if n == 1: s = sub(s, "pin: [430, 440] }", "pin: [330, 440] }", 1, who=who)  # Skin label clear of the olive
     if n == 3: s = sub(s, 'aper: 35,', 'aper: 9,', 2, who=who)        # grass and glass both sharp (No. 003 was soft there; CoC = aper × (1/focus − 1/z))
+    if n == 3: s = sub(s, 'glass.material.depthWrite = false;', 'glass.material.depthWrite = true;', 1, who=who)  # the glass in the depth pass, so DOF keeps it as sharp as the milk
     if n == 2: s = sub(s, 'aper: 110,', 'aper: 40,', 1, who=who)       # the pod sharp too
     s = sub(s, "width: '1080px', height: '460px', background: 'linear-gradient(rgba(11,12,14,.8), rgba(11,12,14,.62) 300px, rgba(11,12,14,0))'",
             "width: '1920px', height: '250px', background: 'linear-gradient(rgba(11,12,14,.74), rgba(11,12,14,.5) 140px, rgba(11,12,14,0))'", 1, who=who)
