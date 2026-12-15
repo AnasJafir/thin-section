@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 15 déc. 2026, 21h10 (heure du Maroc), repo et copie Drive identiques.
+Dernière mise à jour : 15 déc. 2026, 21h20 (heure du Maroc), repo et copie Drive identiques.
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -12,7 +12,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 | No.003 lait | **Publié le 13 déc. à 17h00** sur les 4 réseaux (Metricool) ; flou du verre accepté par Jafir | Drive `pending/TS-003-milk/` (vidéo déposée par Jafir, textes, .srt) ; release `ts-003` du repo (vidéo remise par Jafir le 13 déc. à 19h32, restore vérifié : vidéo, .srt, couverture) ; sources `src/films/003-milk/` |
 | No.004 carie (The body) | **Programmé puis sorti le 15 déc. à 17h00** sur les 4 réseaux (ids 466899413 YT, 466899422 IG, 466899432 TT, 466899442 FB ; YouTube sans playlist, id The body inconnu ; Facebook sans étiquette IA). Rendu : run 49182519024, artefact `film-3`, 67,29 s, −14,0 LUFS. Release `ts-004` créée par Jafir le 14 déc. à 00h16 ; la vidéo y reste (règle du 14 déc. 16h49) | Drive `pending/TS-004-tooth-decay/` ; sources `src/films/004-tooth-decay/` (branche `claude/project-thread-9b8h44`) |
 | No.005 diamant (The Earth) | **Programmé** pour jeu. 17 déc. à 17h00 sur les 4 réseaux (Metricool, sur l'accord de Jafir le 14 déc. 22h59). Release `ts-005` créée par Jafir (run release n°8). Rendu : run 49368829312, `film-4`, 73,4 s, −14 LUFS | sources `src/films/005-diamond/` |
-| No.006 géode (The Earth) | **Programmé** pour sam. 19 déc. à 17h00 sur les 4 réseaux (Metricool, sur l'accord de Jafir le 15 déc. 21h04 ; ids 470167523 YT, 470166966 IG, 470167241 TT, 470167260 FB). Release `ts-006` créée par Jafir (run release n°9, vidéo vérifiée). Rendu : run 49633693733, `film-6`, 79,5 s, −14 LUFS. Playlist The Earth effacée par le passage en programmé : Jafir la recoche | Drive `pending/TS-006-geode/` (STATUT, FACTS.md, captions/) ; sources `src/films/006-geode/` (branche `claude/project-thread-vsk8dn`) |
+| No.006 géode (The Earth) | **Programmé** pour sam. 19 déc. à 17h00 sur les 4 réseaux (Metricool, sur l'accord de Jafir le 15 déc. 21h04 ; ids 470183784 YT, 470166966 IG, 470167241 TT, 470167260 FB). Release `ts-006` créée par Jafir (run release n°9, vidéo vérifiée). Rendu : run 49633693733, `film-6`, 79,5 s, −14 LUFS. Playlist The Earth effacée par le passage en programmé, recochée par Jafir à 21h17 (vérifiée) | Drive `pending/TS-006-geode/` (STATUT, FACTS.md, captions/) ; sources `src/films/006-geode/` (branche `claude/project-thread-vsk8dn`) |
 
 ## No.006 géode : produit dans un thread du chat principal (15 déc., depuis 16h15)
 - Lancé sur le « Vas-y » de Jafir (15 déc. 16h14). Sortie prévue sam. 19 déc. à 17h00 sur les 4 réseaux.
@@ -71,7 +71,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - La session Claude Duet ne peut pas installer Chromium : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si.
 
 ## Prochaine action
-1. Jafir : No.006 : recocher la playlist The Earth sur le post YouTube programmé (sam. 19 déc.), puis ne plus y toucher.
+1. No.006 : rien à faire avant la sortie (playlist The Earth recochée et vérifiée le 15 déc. à 21h20). Ne plus toucher au post YouTube.
 2. Jafir : No.005 : playlist The Earth recochée (vu le 15 déc.).
 3. Pilotes 004 à 006 terminés. Ensuite : essai du film long « Field to table » ; la routine « film tous les 2 jours » est en pause (prompt à réécrire avant de la rallumer).
 4. `film.yml` (tranche 8, entrée `parts`) et les sources des films 004 à 006 sont sur des branches `claude/…`, pas encore dans `main`.
