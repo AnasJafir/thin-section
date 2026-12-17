@@ -1,0 +1,207 @@
+1
+00:00:00,600 --> 00:00:03,735
+Olive oil. Chocolate. A glass of milk.
+
+2
+00:00:04,235 --> 00:00:06,374
+None of them grows that way.
+
+3
+00:00:06,874 --> 00:00:11,618
+One is hiding inside a fruit. One doesn't exist until it's cooked.
+
+4
+00:00:12,118 --> 00:00:15,303
+And one is built by an animal, out of grass.
+
+5
+00:00:16,003 --> 00:00:19,252
+This is Field to table. First, the olive.
+
+6
+00:00:22,592 --> 00:00:25,082
+Where does an olive keep its oil?
+
+7
+00:00:25,582 --> 00:00:30,812
+Almost all of it is in the flesh, in tiny droplets inside the cells.
+
+8
+00:00:31,262 --> 00:00:33,838
+Getting it out takes six machines.
+
+9
+00:00:34,588 --> 00:00:38,103
+The fruit is washed, then hammers crush it to a paste.
+
+10
+00:00:38,742 --> 00:00:42,496
+The holes in the grid decide how fine it will be.
+
+11
+00:00:43,703 --> 00:00:51,632
+The paste is stirred slowly, never above twenty-seven degrees Celsius, and the small droplets join into bigger ones.
+
+12
+00:00:52,382 --> 00:00:56,858
+A centrifuge spins it at three thousand turns a minute or more.
+
+13
+00:00:57,258 --> 00:01:02,599
+The solids are thrown to the wall. The oil, the lightest, stays at the centre.
+
+14
+00:01:03,349 --> 00:01:08,055
+A second, faster centrifuge takes out the last of the water.
+
+15
+00:01:08,805 --> 00:01:14,358
+The oil rests in a steel tank, then goes into dark glass, away from the light.
+
+16
+00:01:15,392 --> 00:01:21,286
+The olive was the easy one. The oil was already there, and the mill only let it out.
+
+17
+00:01:21,786 --> 00:01:23,802
+Chocolate is the opposite.
+
+18
+00:01:24,502 --> 00:01:28,928
+Bite into a fresh cacao bean and you won't taste chocolate at all.
+
+19
+00:01:32,258 --> 00:01:34,811
+Where does chocolate get its taste?
+
+20
+00:01:35,361 --> 00:01:40,195
+A cacao pod holds twenty to sixty beans in sweet white pulp.
+
+21
+00:01:40,695 --> 00:01:44,859
+Fresh, they are bitter. The taste of chocolate is not there yet.
+
+22
+00:01:45,559 --> 00:01:49,358
+So they ferment in their pulp for five to seven days.
+
+23
+00:01:49,858 --> 00:01:57,828
+The heap heats itself up to fifty degrees Celsius. The seed dies, and the makings of flavour form inside it.
+
+24
+00:01:58,578 --> 00:02:02,031
+The beans dry in the sun, then they are roasted.
+
+25
+00:02:02,531 --> 00:02:06,932
+Roasting brings out the taste of chocolate and loosens the shell.
+
+26
+00:02:07,632 --> 00:02:11,362
+A winnower cracks the beans and blows the shells away.
+
+27
+00:02:11,862 --> 00:02:16,452
+What stays is the nib. About half of it is fat: cocoa butter.
+
+28
+00:02:17,152 --> 00:02:21,833
+Grinding breaks the cells open, and the nibs turn into a thick liquid.
+
+29
+00:02:22,533 --> 00:02:28,414
+Sugar goes in. The mix is ground finer and stirred warm, for hours or for days.
+
+30
+00:02:29,164 --> 00:02:36,178
+Last, it is cooled and warmed again, so the butter sets in the one crystal form that shines and snaps.
+
+31
+00:02:37,558 --> 00:02:41,218
+The oil was let out. Chocolate's taste was cooked in.
+
+32
+00:02:41,718 --> 00:02:43,327
+Milk goes further.
+
+33
+00:02:44,027 --> 00:02:50,435
+A cow eats grass, a food it can barely digest on its own, and still makes milk out of it.
+
+34
+00:02:53,758 --> 00:02:56,477
+How does a cow turn grass into milk?
+
+35
+00:02:57,077 --> 00:03:00,171
+It starts in one stomach with four chambers.
+
+36
+00:03:00,671 --> 00:03:04,460
+The first, the rumen, holds about a hundred litres.
+
+37
+00:03:04,960 --> 00:03:10,712
+Microbes live in it. They break down the fibre the cow can't digest on its own.
+
+38
+00:03:11,312 --> 00:03:15,899
+Their acids feed the cow: up to seventy percent of its energy.
+
+39
+00:03:16,499 --> 00:03:21,673
+Then the cow brings the grass back up and chews it again, eight hours a day.
+
+40
+00:03:22,273 --> 00:03:26,479
+The reticulum sorts it. The omasum squeezes out the water.
+
+41
+00:03:27,079 --> 00:03:31,728
+Only the fourth chamber digests with acid, like our own stomach.
+
+42
+00:03:32,428 --> 00:03:35,696
+What the cow digests passes into the blood.
+
+43
+00:03:36,296 --> 00:03:41,765
+For every litre of milk, about five hundred litres of blood flow through the udder.
+
+44
+00:03:42,365 --> 00:03:48,489
+Inside are tiny sacs, the alveoli. Their cells build milk from what the blood carries.
+
+45
+00:03:49,089 --> 00:03:54,769
+At milking, a hormone makes the sacs squeeze, and the milk runs down to the teat.
+
+46
+00:03:55,769 --> 00:04:00,973
+That's how a cow turns grass into milk: microbes first, then the udder.
+
+47
+00:04:02,808 --> 00:04:04,882
+Three foods, three ways.
+
+48
+00:04:05,382 --> 00:04:09,780
+The oil was already in the olive. The mill only set it free.
+
+49
+00:04:11,100 --> 00:04:15,609
+Chocolate's taste didn't exist until microbes and heat made it.
+
+50
+00:04:16,933 --> 00:04:21,516
+And milk was built by cells in the udder, from what the blood brought them.
+
+51
+00:04:22,016 --> 00:04:28,422
+Next time you sit down to eat, look at your plate. Most of what's on it took a trip like one of these.
+
+52
+00:04:29,122 --> 00:04:32,887
+Which food should we cut open next? Tell us in the comments.
