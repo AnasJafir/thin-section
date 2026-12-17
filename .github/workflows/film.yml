@@ -67,8 +67,10 @@ jobs:
             tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$FF" --strip-components=1
           else
             # 2) backup approved by Jafir on 17 Dec: the BtbN build of ffmpeg 7.1 hosted on GitHub
-            for i in 1 2 3 4; do
-              curl -sSfL --max-time 300 -o "$RUNNER_TEMP/ff.tar.xz" https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n7.1-latest-linux64-gpl-7.1.tar.xz && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && break
+            for i in 1 2 3; do
+              for a in ffmpeg-n7.1-latest-linux64-gpl-7.1 ffmpeg-n8.0-latest-linux64-gpl-8.0 ffmpeg-master-latest-linux64-gpl; do   # the newest release series moves; master is always there
+                curl -sSfL --max-time 300 -o "$RUNNER_TEMP/ff.tar.xz" "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/$a.tar.xz" && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && OK=btbn && echo "BtbN: $a" && break 2
+              done
               echo "BtbN download $i failed, waiting"; sleep $((15 * i))
             done
             tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$FF" --strip-components=2 --wildcards '*/bin/*'
@@ -155,8 +157,10 @@ jobs:
             tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$FF" --strip-components=1
           else
             # 2) backup approved by Jafir on 17 Dec: the BtbN build of ffmpeg 7.1 hosted on GitHub
-            for i in 1 2 3 4; do
-              curl -sSfL --max-time 300 -o "$RUNNER_TEMP/ff.tar.xz" https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n7.1-latest-linux64-gpl-7.1.tar.xz && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && break
+            for i in 1 2 3; do
+              for a in ffmpeg-n7.1-latest-linux64-gpl-7.1 ffmpeg-n8.0-latest-linux64-gpl-8.0 ffmpeg-master-latest-linux64-gpl; do   # the newest release series moves; master is always there
+                curl -sSfL --max-time 300 -o "$RUNNER_TEMP/ff.tar.xz" "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/$a.tar.xz" && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && OK=btbn && echo "BtbN: $a" && break 2
+              done
               echo "BtbN download $i failed, waiting"; sleep $((15 * i))
             done
             tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$FF" --strip-components=2 --wildcards '*/bin/*'
