@@ -14,7 +14,7 @@ done
 "$PY" "$L/tools/join_audio.py" "$W"
 "$PY" core/render/srt.py "$L/out/cues.json" "$L/$(echo "$SLUG" | cut -d- -f1-3).en.srt"
 cd "$L/out"
-python3 - "$L/plan.json" <<'PYX'
+python3 - "$L/links/plan.json" <<'PYX'
 import json, os, sys, subprocess
 plan = json.load(open(sys.argv[1])); names = sorted(os.listdir('pieces'))
 lst = open('film.txt', 'w')
@@ -28,7 +28,7 @@ lst.close(); print('pieces ok:', plan['frames'], 'frames')
 PYX
 ffmpeg -loglevel error -y -f concat -safe 0 -i film.txt -c copy film.mp4
 N=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 film.mp4)
-FR=$(python3 -c "import json; print(json.load(open('$L/plan.json'))['frames'])"); [ "$N" = "$FR" ] || { echo "frames: $N of $FR"; exit 1; }
+FR=$(python3 -c "import json; print(json.load(open('$L/links/plan.json'))['frames'])"); [ "$N" = "$FR" ] || { echo "frames: $N of $FR"; exit 1; }
 J=$(ffmpeg -hide_banner -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 set -- $(echo "$J" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['input_i'], d['input_tp'], d['input_lra'], d['input_thresh'], d['target_offset'])")
 ffmpeg -loglevel error -y -i mix.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$1:measured_TP=$2:measured_LRA=$3:measured_thresh=$4:offset=$5:linear=true,aresample=192000,alimiter=limit=0.82:attack=1:release=60:level=false,aresample=48000" -ar 48000 master.wav

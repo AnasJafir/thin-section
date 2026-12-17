@@ -8,7 +8,7 @@ SR = 48000
 FILM = dict(ch1='001-olive-oil', ch2='002-chocolate', ch3='003-milk')
 NAME = dict(intro='Three foods', b1='Chocolate', b2='Milk', oa='Three foods, three ways')
 NAME1 = 'Olive oil'
-plan = json.load(open(os.path.join(L, 'plan.json'))); links = json.load(open(os.path.join(L, 'links', 'voice', 'cues.json'), encoding='utf-8'))
+plan = json.load(open(os.path.join(L, 'links', 'plan.json'))); links = json.load(open(os.path.join(L, 'links', 'voice', 'cues.json'), encoding='utf-8'))
 parts, cues, chaps, t = [], [], [], 0.
 for it in plan['items']:
     dur = it['frames'] / 24; n = int(round(dur * SR)); s = it['seg']
