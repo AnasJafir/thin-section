@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+OK   n01 | Why does ice cream make one tooth hurt? → Why does ice cream make one tooth hurt? 
+OK   n02 | Under the enamel, a tooth is built of dentin. → Under the enamel, a tooth is built of dentin. 
+OK   n03 | And dentin is riddled with tiny tubes. → And dentin is riddled with tiny tubes. 
+DIFF n04 | Near the pulp, over forty thousand fit in one square millimetre. → near the pulp over 40,000 feet in one square millimeter. 
+OK   n05 | Each tube holds fluid, and leads to the pulp, where the nerve is. → Each tube holds fluid and leads to the pulp where the nerve is. 
+OK   n06 | Enamel and gum normally keep these tubes covered. → Enamel and gum normally keep these tubes covered. 
+OK   n07 | But when enamel wears thin, or the gum pulls back, their ends lie open. → But when enamel wears thin, or the gum pulls back, their ends lie open. 
+OK   n08 | Then comes a cold bite. → Then comes a cold bite. 
+DIFF n09 | The fluid in the open tubes shifts, just a little. → The fluid in the open tube shifts just a little. 
+OK   n10 | That flow tugs on nerve endings at the edge of the pulp. → That flow tugs on nerve endings at the edge of the pulp. 
+OK   n11 | They fire: a short, sharp sting. → They fire a short, sharp sting. 
+DIFF n12 | Toothpastes for sensitive teeth can plug the open tubes. → Tooth-baseds for sensitive teeth can plug the open tubes. 
+OK   n13 | Open tubes, moving fluid, a nerve on edge: that's why ice cream bites back. → open tubes moving fluid a nerve on edge that's why ice cream bites back 
+mismatches: 3 (lang=en, model=base.en)
