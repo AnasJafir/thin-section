@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 19 déc. 2026, 14h50 (heure du Maroc), sur la branche `claude/project-thread-2su9rd` (No.007) ; copie Drive à refaire.
+Dernière mise à jour : 19 déc. 2026, 12h45 (heure du Maroc), sur la branche `claude/project-thread-2su9rd` (No.007) ; copie Drive à refaire.
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -25,6 +25,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Contrôles : Stills 61 à 64 (couverture à 1,8 s nette : molaire et glace ; reconnaissance vocale : seulement l'orthographe des nombres et « tube(s) ») ; mix vérifié (Stills 64) : −14,0 LUFS, crête −1,2 dBTP avant mastering, 0 clic.
 - `stills.yml` reçoit le même téléchargement d'ffmpeg de secours (BtbN) que `film.yml`. La branche contient aussi le travail du L01 et `skills/youtube-agent-skill/`.
 - Légendes : `captions.json` (mot-clé « sensitive teeth » non vérifié dans vidIQ, qui coûte des crédits).
+- Drive `pending/TS-007-tooth-sensitivity/` (id 1fF9qBnf8uPsHdIwrYK7xNrHwFyeir0t4) : STATUT, narration, sources, captions/ (4 .txt). Le .srt après le rendu.
 - Metricool : il restait 5 publications gratuites jusqu'au 1er janv. (mail du 17 déc.) ; Jafir publie lui-même ce qui dépasse.
 ## No.006 géode : produit dans un thread du chat principal (15 déc., depuis 16h15)
 - Lancé sur le « Vas-y » de Jafir (15 déc. 16h14). Sortie prévue sam. 19 déc. à 17h00 sur les 4 réseaux.
