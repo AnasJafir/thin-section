@@ -1,0 +1,22 @@
+[note] WebGL runs on software rendering (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh): 3D/CRT demos will be slow. macOS: LEMO_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.
+/home/runner/work/_temp/st/t_1.8.jpg 6062ms
+/home/runner/work/_temp/st/t_3.0.jpg 5028ms
+/home/runner/work/_temp/st/t_5.2.jpg 6219ms
+/home/runner/work/_temp/st/t_9.5.jpg 12958ms
+/home/runner/work/_temp/st/t_13.5.jpg 13022ms
+/home/runner/work/_temp/st/t_18.jpg 14169ms
+/home/runner/work/_temp/st/t_20.jpg 15535ms
+/home/runner/work/_temp/st/t_23.5.jpg 5907ms
+/home/runner/work/_temp/st/t_28.jpg 6722ms
+/home/runner/work/_temp/st/t_30.5.jpg 6951ms
+/home/runner/work/_temp/st/t_33.jpg 13767ms
+/home/runner/work/_temp/st/t_36.5.jpg 14750ms
+/home/runner/work/_temp/st/t_40.5.jpg 15658ms
+/home/runner/work/_temp/st/t_43.2.jpg 15903ms
+/home/runner/work/_temp/st/t_48.5.jpg 13716ms
+/home/runner/work/_temp/st/t_50.jpg 13590ms
+/home/runner/work/_temp/st/t_54.jpg 5743ms
+/home/runner/work/_temp/st/t_57.3.jpg 5940ms
+Durée : 201 s
+[note] WebGL runs on software rendering (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftSh): 3D/CRT demos will be slow. macOS: LEMO_ANGLE=metal; Linux: needs GPU drivers. See core/README.md.
+events 220 dur 57.5417 → /home/runner/work/thin-section/thin-section/src/films/007-tooth-sensitivity/events.json
