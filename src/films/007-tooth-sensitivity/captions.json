@@ -1,0 +1,118 @@
+{
+ "no": "004",
+ "name": "Tooth decay",
+ "series": "The body",
+ "video": "thin-section-004-tooth-decay.mp4",
+ "srt": "thin-section-004.en.srt",
+ "cover": "TS-004-cover.jpg",
+ "keyword": "tooth decay (vidIQ, 13 déc : ~76 000 recherches/mois, concurrence 32/100, score 71)",
+ "secondary": [
+  "cavity",
+  "tooth cavity",
+  "how cavities form",
+  "stages of tooth decay"
+ ],
+ "title": "Tooth decay: how sugar puts a hole in a tooth, cut open in 3D",
+ "title_alt": [
+  "How does sugar put a hole in a tooth?",
+  "How a cavity forms, inside a molar in 3D"
+ ],
+ "tags": [
+  "tooth decay",
+  "cavity",
+  "cavities",
+  "tooth cavity",
+  "how cavities form",
+  "stages of tooth decay",
+  "enamel",
+  "dentin",
+  "tooth pulp",
+  "plaque",
+  "streptococcus mutans",
+  "fluoride",
+  "dental health",
+  "biology",
+  "3D animation"
+ ],
+ "hashtags": {
+  "youtube": [
+   "#toothdecay",
+   "#cavity",
+   "#biology"
+  ],
+  "instagram": [
+   "#toothdecay",
+   "#cavity",
+   "#teeth",
+   "#biology",
+   "#3danimation"
+  ],
+  "tiktok": [
+   "#toothdecay",
+   "#cavity",
+   "#teeth",
+   "#biology",
+   "#3danimation"
+  ],
+  "facebook": [
+   "#toothdecay",
+   "#cavity",
+   "#biology"
+  ]
+ },
+ "youtube": "Tooth decay starts with sugar, but sugar doesn't do the damage itself. Bacteria do.\n\nA tooth's crown is covered in enamel, the hardest substance in the body. Enamel is 96% mineral, packed into tiny hexagonal rods. On its surface lives plaque, a sticky film of bacteria, mainly Streptococcus mutans. When we eat sugar, they feed on it and turn it into acid, mostly lactic acid.\n\nBelow a pH of about 5.5, that acid dissolves the enamel, and calcium and phosphate leak out of the rods. Saliva and fluoride can put those minerals back. But when sugar comes again and again, the acid attacks keep winning.\n\nThe first sign is a white spot, where minerals have been lost. Then comes a hole, a cavity, which is permanent and has to be repaired by a dentist. Under the enamel, the dentin is softer, so the decay spreads faster there. When it reaches the pulp, where the nerves and blood vessels are, the tooth starts to hurt.\n\nAbout 2.5 billion people have tooth decay, according to the WHO.\n\nThe molar is a simplified teaching model, and the plaque, bacteria and enamel rods are shown much larger than life.",
+ "instagram": "How does sugar put a hole in a tooth? The bacteria on your teeth do the work.\n\nHere it is, step by step.\n1. Enamel covers the crown. It's the hardest substance in the body, and 96% mineral.\n2. Plaque is a sticky film of bacteria living on the enamel.\n3. They feed on sugar and turn it into acid.\n4. Below a pH of about 5.5, the acid dissolves the enamel.\n5. Calcium and phosphate leak out. Saliva and fluoride can put them back.\n6. Sugar again and again, and the losses win.\n7. First a white spot, then a cavity that can't grow back.\n8. The dentin under the enamel is softer, so the decay spreads faster.\n9. When it reaches the pulp, with its nerves, the tooth hurts.\n\nThe molar is a simplified model. Plaque, bacteria and enamel rods are shown much larger than life.",
+ "tiktok": "Tooth decay: how sugar puts a hole in a tooth. The bacteria in plaque feed on sugar and turn it into acid.\n\nBelow a pH of about 5.5, that acid dissolves enamel, the hardest substance in the body. Calcium and phosphate leak out. Saliva and fluoride can put them back, but sugar again and again wins. First a white spot, then a cavity that can't grow back. The dentin underneath is softer, so the decay speeds up, and when it reaches the pulp and its nerves, it hurts.",
+ "facebook": "How does sugar put a hole in a tooth? Bacteria in plaque turn it into acid.\n\nBelow a pH of about 5.5, the acid dissolves the enamel. Saliva and fluoride can repair the early damage, but a cavity is permanent.",
+ "sources": [
+  {
+   "what": "Enamel: the hardest substance in the body, 96% mineral, hexagonal rods",
+   "ref": "Royal Veterinary College, Dentistry basics, \"Enamel\"",
+   "url": "https://www.rvc.ac.uk/review/Dentistry/Basics/anatomy/enamel.html"
+  },
+  {
+   "what": "Plaque bacteria turn sugar into acid; dentin is softer; the tooth hurts when decay reaches the pulp",
+   "ref": "Cleveland Clinic, \"Cavities\"",
+   "url": "https://my.clevelandclinic.org/health/diseases/10946-cavities"
+  },
+  {
+   "what": "Streptococcus mutans and lactic acid",
+   "ref": "StatPearls, \"Dental Caries\"",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK551699/"
+  },
+  {
+   "what": "Critical pH of about 5.5",
+   "ref": "dentalcare.com, CE714 \"The role of critical pH\"",
+   "url": "https://dentalcare.com/en-us/ce-courses/ce714/the-role-of-critical-ph"
+  },
+  {
+   "what": "Acid dissolves the mineral; saliva and fluoride can reverse early decay",
+   "ref": "Featherstone, JADA 2000",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10916327/"
+  },
+  {
+   "what": "Repeated acid attacks, the white spot, a cavity is permanent",
+   "ref": "NIDCR, \"The tooth decay process\"",
+   "url": "https://nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process"
+  },
+  {
+   "what": "The pulp: nerves and blood vessels",
+   "ref": "Cleveland Clinic, \"Tooth pulp\"",
+   "url": "https://my.clevelandclinic.org/health/body/24659-tooth-pulp"
+  },
+  {
+   "what": "About 2.5 billion people with tooth decay",
+   "ref": "WHO, \"Sugars and dental caries\"",
+   "url": "https://who.int/news-room/fact-sheets/detail/sugars-and-dental-caries"
+  }
+ ],
+ "sources_short": [
+  "Royal Veterinary College",
+  "Cleveland Clinic",
+  "StatPearls",
+  "dentalcare.com",
+  "Featherstone, JADA 2000",
+  "NIDCR",
+  "WHO"
+ ]
+}

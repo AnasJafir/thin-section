@@ -1,0 +1,105 @@
+[
+ {
+  "id": "n01",
+  "text": "Why does ice cream make one tooth hurt?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "Under the enamel, a tooth is built of dentin.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n03",
+  "text": "And dentin is riddled with tiny tubes.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n04",
+  "text": "Near the pulp, over forty thousand fit in one square millimetre.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.4
+ },
+ {
+  "id": "n05",
+  "text": "Each tube holds fluid, and leads to the pulp, where the nerve is.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n06",
+  "text": "Enamel and gum normally keep these tubes covered.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n07",
+  "text": "But when enamel wears thin, or the gum pulls back, their ends lie open.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n08",
+  "text": "Then comes a cold bite.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n09",
+  "text": "The fluid in the open tubes shifts, just a little.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n10",
+  "text": "That flow tugs on nerve endings at the edge of the pulp.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n11",
+  "text": "They fire: a short, sharp sting.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n12",
+  "text": "Toothpastes for sensitive teeth can plug the open tubes.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n13",
+  "text": "Open tubes, moving fluid, a nerve on edge: that's why ice cream bites back.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.8
+ }
+]
