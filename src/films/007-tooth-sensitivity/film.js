@@ -387,8 +387,8 @@ const NP = 18, pulses = inst(new THREE.SphereGeometry(.03, 12, 8), glowM(3.2, 2.
 // cold: ice crystals falling on the open ends; toothpaste: mineral grains that settle into them and plug them
 const NI = 70, ICE = []; for (let i = 0; i < NI; i++) ICE.push({ x: (h3(i, 1, 52) - .5) * 1.05, z: (h3(i, 2, 52) - .5) * .65, t0: 31.95 + 1.4 * h3(i, 3, 52), r: TAU * h3(i, 4, 52) });
 const ice = inst(new THREE.OctahedronGeometry(.03, 0), { color: '#ffffff', rough: .05, cc: 1, ccr: .02, emis: '#5f8fb8' }, NI, mg);
-const plugG = new THREE.CylinderGeometry(TR * 1.02, TR * .95, 1, 18, 1); plugG.translate(0, -1, 0);
-const plugs = inst(plugG, { color: '#e6fff3', rough: .5, sheen: .4, emis: '#2a4a3c' }, NF + NH, mg);
+const plugG = new THREE.CylinderGeometry(TR * 1.0, TR * .95, 1, 18, 1); plugG.translate(0, -.5, 0);
+const plugs = inst(plugG, { color: '#fbfdf9', rough: .55, sheen: .4, emis: '#3c4642' }, NF + NH, mg);
 const NG = 120, GR = []; for (let i = 0; i < NG; i++) { const k = i % (NF + NH), [x, z] = k < NF ? [FRONT[k], BD - TR * .3] : [HOLES[k - NF][0], -HOLES[k - NF][1]]; GR.push({ k, x, z, t0: 46.4 + 2.2 * h3(i, 1, 53), a: TAU * h3(i, 2, 53) }); }
 const grains = inst(new THREE.IcosahedronGeometry(.016, 1), { color: '#ffffff', rough: .5, emis: '#4c6a5c' }, NG, mg);
 for (const m of [beads, tips, pulses, ice, grains, odo, proc, branch]) m.castShadow = false;
@@ -397,7 +397,7 @@ for (const m of [beads, tips, pulses, ice, grains, odo, proc, branch]) m.castSha
 const R = (t, a, b) => ss(seg(t, a, b));
 // shots: [t, x, y, d, elevation, azimuth, ox, oy]
 const SH = [
-  { S: .06, k: [[0, .008, YS.gm + .012, .17, 9, 24, 0, -260], [3.2, .008, YS.gm + .012, .155, 11, 16, 0, -260]] },
+  { S: .06, k: [[0, .0105, YS.gm + .012, .19, 9, 24, 0, -260], [3.2, .0105, YS.gm + .012, .175, 11, 16, 0, -260]] },
   { S: 1.1, k: [[3.9, 0, YS.th + .66, 4.4, 8, 18, 0, -40], [7.1, 0, YS.th + .7, 3.9, 7, 6, 0, -40]] },
   { S: 1.6, k: [[7.7, 0, YS.mg - .9, 6.4, 20, -24, 0, -40], [11.0, 0, YS.mg - .85, 5.9, 20, -14, 0, -40], [16.4, 0, YS.mg - .9, 5.5, 13, -6, 0, -40], [21.2, 0, YS.mg - 1.2, 4.9, 9, 4, 0, -40]] },
   { S: 1.1, k: [[21.9, 0, YS.th + .64, 3.6, 6, -12, 0, -40], [25.5, 0, YS.th + .62, 3.3, 5, -4, 0, -40], [26.0, 0, YS.th + .6, 3.1, 4, -4, 0, -40], [31.2, 0, YS.th + .58, 2.9, 4, 4, 0, -40]] },
@@ -458,7 +458,7 @@ function state(t) {
   });
   beads.instanceMatrix.needsUpdate = true;
   const fire = Math.max(0, ...FIRE.map(f => (t > f ? Math.exp(-(t - f) * 5) : 0))) * (t < 46 ? 1 : 0);
-  nerveMat.emissive.setRGB(1.6 * fire, 1.0 * fire, .3 * fire);
+  nerveMat.emissive.setRGB(4.5 * fire, 2.6 * fire, .7 * fire);
   for (let i = 0; i < NP; i++) {                                                         // signals running along the nerve toward the brain
     const f = FIRE[i % FIRE.length], u = (t - f) * .9 - .06 * Math.floor(i / FIRE.length);
     const on = t > f && u > 0 && u < 1 && t < 46.5; const p = nerveCurve.getPointAt(clamp(1 - u));
