@@ -6,7 +6,7 @@ HOOK = "Why does<br><em>ice cream</em><br>make one<br>tooth hurt?"
 CH = {
  'n02': ["Under the <b>enamel</b>,", "a tooth is built of <b>dentin</b>."],
  'n03': ["And dentin is riddled", "with tiny <b>tubes</b>."],
- 'n04': ["Near the pulp, over <b>40,000</b>", "fit in one square millimetre."],
+ 'n04': ["Near the pulp, over <b>40,000</b> of them", "share one square millimetre."],
  'n05': ["Each tube holds <b>fluid</b>,", "and leads to the <b>pulp</b>,", "where the nerve is."],
  'n06': ["<b>Enamel</b> and <b>gum</b> normally", "keep these tubes covered."],
  'n07': ["But when enamel wears thin,", "or the gum pulls back,", "their ends lie <b>open</b>."],
@@ -14,7 +14,7 @@ CH = {
  'n09': ["The fluid in the open tubes", "<b>shifts</b>, just a little."],
  'n10': ["That flow tugs on <b>nerve endings</b>", "at the edge of the pulp."],
  'n11': ["They fire:", "a short, sharp <b>sting</b>."],
- 'n12': ["Toothpastes for sensitive teeth", "can <b>plug</b> the open tubes."],
+ 'n12': ["Toothpaste for sensitive teeth", "can <b>plug</b> the open tubes."],
  'n13': ["Open tubes, moving fluid,", "a nerve on edge:", "that's why ice cream <b>bites back</b>."],
 }
 cj = json.load(open('voice/cues.json', encoding='utf-8')); cues = cj['cues']

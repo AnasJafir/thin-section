@@ -306,14 +306,14 @@ const SCOOP = { x: .021, z: -.014, r: .0135 };
     p.setXYZ(i, v.x, v.y + R * .58, v.z);
   }
   g.computeVertexNormals();
-  const ice = phys({ color: '#f3e6cc', rough: .62, sheen: .7, sheenRoughness: .5, cc: .2, ccr: .5 });
+  const ice = phys({ color: '#fbf4e4', rough: .58, sheen: .8, sheenRoughness: .45, cc: .25, ccr: .45 });
   mesh(g, ice, gm, [SCOOP.x, 0, SCOOP.z]);
-  const pud = new THREE.CylinderGeometry(R * 1.32, R * 1.38, .0007, 64, 1); displace(pud, R * .06, 300, 5);
-  mesh(pud, phys({ color: '#f1e5cb', rough: .12, cc: 1, ccr: .05 }), gm, [SCOOP.x + .001, .00035, SCOOP.z + .001]);
-  const NSD = 90, seeds = inst(new THREE.SphereGeometry(1, 6, 4), { color: '#2a1c12', rough: .5 }, NSD, gm);
+  const pud = lathe([[0, .00055], [R * .9, .0005], [R * 1.22, .00032], [R * 1.3, .00008], [R * 1.3, 0], [0, 0]], 96);
+  mesh(pud, phys({ color: '#f7eedb', rough: .1, cc: 1, ccr: .04 }), gm, [SCOOP.x + .0008, 0, SCOOP.z + .0008]);
+  const NSD = 70, seeds = inst(new THREE.SphereGeometry(1, 6, 4), { color: '#4a3220', rough: .5 }, NSD, gm);
   for (let i = 0; i < NSD; i++) {                                                                          // vanilla seeds on the surface
     const a = TAU * h3(i, 1, 41), yy = -.3 + 1.2 * h3(i, 2, 41), rr = Math.sqrt(Math.max(0, 1 - Math.min(yy, .98) ** 2)) * 1.02;
-    setI(seeds, i, SCOOP.x + Math.cos(a) * rr * R, R * .58 + yy * R * 1.0, SCOOP.z + Math.sin(a) * rr * R, .00018 + .00012 * h3(i, 3, 41));
+    setI(seeds, i, SCOOP.x + Math.cos(a) * rr * R, R * .58 + yy * R * 1.0, SCOOP.z + Math.sin(a) * rr * R, .00007 + .00006 * h3(i, 3, 41));
   }
 }
 
@@ -352,7 +352,7 @@ const gum = mesh(gumGeo, gumMat, th); gum.scale.setScalar(KT); gum.position.copy
 
 // ── 3 · dentin, magnified: a block cut on its front face, tubules running down to the pulp; their fluid; odontoblasts and nerve endings below
 const mg = SCN.mg = grp(scene, [0, YS.mg, 0]);
-const BW = .82, BD = .45, BH = 1.6, TR = .038, TS = .13;           // half width, half depth, height; tubule radius and spacing
+const BW = .56, BD = .36, BH = 1.6, TR = .038, TS = .13;           // half width, half depth, height; tubule radius and spacing
 const FRONT = [], HOLES = [];
 for (let x = -BW + .1; x <= BW - .09; x += TS) FRONT.push(x);
 for (let j = 1; ; j++) { const zz = -BD + j * TS * .866; if (zz > BD - .07) break; for (let x = -BW + .1 + (j % 2) * TS / 2; x <= BW - .07; x += TS) HOLES.push([x, zz]); }
@@ -366,42 +366,44 @@ const blockGeo = (() => {
 // shape y → world −z: the notched edge (shape y = −BD) is the front face at z = +BD
 const dentinMat = phys({ color: '#ead6ad', rough: .58, sheen: .35, cc: .15, ccr: .5 });
 const block = mesh(blockGeo, dentinMat, mg);
-const fluidMat = phys({ color: '#8fc7e3', rough: .08, cc: 1, ccr: .03, opacity: .82, emis: '#0a2230' }); fluidMat.depthWrite = false;
+const fluidMat = phys({ color: '#8fc7e3', rough: .1, cc: 1, ccr: .03, emis: '#08202c' });
 const colG = new THREE.CylinderGeometry(1, 1, 1, 20, 1); colG.translate(0, .5, 0);
 const NF = FRONT.length, NH = HOLES.length;
 const fcol = inst(colG, fluidMat, NF, mg), hcol = inst(colG, fluidMat, NH, mg);
-fcol.renderOrder = hcol.renderOrder = 2; fcol.castShadow = hcol.castShadow = false;
+fcol.castShadow = hcol.castShadow = false;
 const NB = NF * 7, BEADS = []; for (let i = 0; i < NB; i++) BEADS.push({ f: i % NF, y0: -BH + .1 + (BH - .3) * h3(i, 1, 51), s: .7 + .6 * h3(i, 2, 51) });
 const beads = inst(new THREE.SphereGeometry(.011, 10, 8), glowM(.9, 2.0, 2.6), NB, mg);
-const pulp = mesh(lumps(40, .16, [.95, .2, .55], 9), phys({ color: '#c55a6c', rough: .45, cc: .4, ccr: .3, sheen: .5 }), mg, [0, -BH - .3, -.05]);
+const pulpG = displace(mergeVertices((() => { const g = new THREE.SphereGeometry(1, 72, 40); g.deleteAttribute('normal'); g.deleteAttribute('uv'); g.scale(BW + .12, .22, BD + .1); return g; })()), .035, 5, 9);
+const pulp = mesh(pulpG, phys({ color: '#c55a6c', rough: .45, cc: .4, ccr: .3, sheen: .5 }), mg, [0, -BH - .2, -.02]);
 const odo = inst(new THREE.SphereGeometry(1, 20, 14), { color: '#c995b4', rough: .4, cc: .4, sheen: .5 }, NF + NH, mg);
 const proc = inst(colG, { color: '#d8b0c8', rough: .4 }, NF, mg);
 // the nerve: a trunk along the front under the block, a fine branch up into each front tubule
-const nerveCurve = new THREE.CatmullRomCurve3([-1.1, -.7, -.3, .1, .5, .9, 1.2].map((x, i) => V3(x, -BH - .2 + .05 * Math.sin(i * 1.7), -BD + .12 + .05 * Math.cos(i * 2.1))));
+const nerveCurve = new THREE.CatmullRomCurve3([-.8, -.5, -.2, .1, .4, .7, .85].map((x, i) => V3(x, -BH - .2 + .05 * Math.sin(i * 1.7), -BD + .12 + .05 * Math.cos(i * 2.1))));
 const nerveMat = phys({ color: '#efcf74', rough: .35, cc: .5, emis: '#000000' });
 mesh(new THREE.TubeGeometry(nerveCurve, 120, .028, 14, false), nerveMat, mg);
 const branch = inst(colG, nerveMat, NF, mg);
 const tipMat = glowM(1, 1, 1); const tips = inst(new THREE.SphereGeometry(.016, 12, 8), tipMat, NF, mg);
 const NP = 18, pulses = inst(new THREE.SphereGeometry(.03, 12, 8), glowM(3.2, 2.4, 1.1), NP, mg);
 // cold: ice crystals falling on the open ends; toothpaste: mineral grains that settle into them and plug them
-const NI = 70, ICE = []; for (let i = 0; i < NI; i++) ICE.push({ x: (h3(i, 1, 52) - .5) * 1.5, z: (h3(i, 2, 52) - .5) * .8, t0: 31.95 + 1.4 * h3(i, 3, 52), r: TAU * h3(i, 4, 52) });
+const NI = 70, ICE = []; for (let i = 0; i < NI; i++) ICE.push({ x: (h3(i, 1, 52) - .5) * 1.05, z: (h3(i, 2, 52) - .5) * .65, t0: 31.95 + 1.4 * h3(i, 3, 52), r: TAU * h3(i, 4, 52) });
 const ice = inst(new THREE.OctahedronGeometry(.03, 0), { color: '#eaf6ff', rough: .05, cc: 1, ccr: .02, emis: '#1d3b52' }, NI, mg);
 const plugG = new THREE.CylinderGeometry(TR * 1.02, TR * .95, 1, 18, 1); plugG.translate(0, -1, 0);
 const plugs = inst(plugG, { color: '#f4f7f2', rough: .55, sheen: .4 }, NF + NH, mg);
 const NG = 120, GR = []; for (let i = 0; i < NG; i++) { const k = i % (NF + NH), [x, z] = k < NF ? [FRONT[k], BD - TR * .3] : [HOLES[k - NF][0], -HOLES[k - NF][1]]; GR.push({ k, x, z, t0: 46.4 + 2.2 * h3(i, 1, 53), a: TAU * h3(i, 2, 53) }); }
 const grains = inst(new THREE.IcosahedronGeometry(.018, 1), { color: '#ffffff', rough: .5 }, NG, mg);
+for (const m of [beads, tips, pulses, ice, grains, odo, proc, branch]) m.castShadow = false;
 
 // ───────── the film runs on the narration's clock ─────────
 const R = (t, a, b) => ss(seg(t, a, b));
 // shots: [t, x, y, d, elevation, azimuth, ox, oy]
 const SH = [
-  { S: .05, k: [[0, .006, YS.gm + .011, .125, 9, 28, 0, -230], [3.2, .006, YS.gm + .011, .112, 11, 20, 0, -230]] },
+  { S: .06, k: [[0, .008, YS.gm + .012, .17, 9, 24, 0, -260], [3.2, .008, YS.gm + .012, .155, 11, 16, 0, -260]] },
   { S: 1.1, k: [[3.9, 0, YS.th + .66, 4.4, 8, 18, 0, -40], [7.1, 0, YS.th + .7, 3.9, 7, 6, 0, -40]] },
-  { S: 1.6, k: [[7.7, 0, YS.mg - .55, 4.4, 22, -22, 0, -40], [11.0, 0, YS.mg - .55, 3.8, 20, -12, 0, -40], [16.0, 0, YS.mg - .75, 3.6, 12, -6, 0, -40], [21.2, 0, YS.mg - 1.0, 3.3, 8, 4, 0, -40]] },
+  { S: 1.6, k: [[7.7, 0, YS.mg - .9, 6.4, 20, -24, 0, -40], [11.0, 0, YS.mg - .85, 5.9, 20, -14, 0, -40], [16.4, 0, YS.mg - .9, 5.5, 13, -6, 0, -40], [21.2, 0, YS.mg - 1.2, 4.9, 9, 4, 0, -40]] },
   { S: 1.1, k: [[21.9, 0, YS.th + .64, 3.6, 6, -12, 0, -40], [25.5, 0, YS.th + .62, 3.3, 5, -4, 0, -40], [26.0, 0, YS.th + .55, 2.6, 4, -4, 0, -40], [31.2, 0, YS.th + .5, 2.35, 4, 4, 0, -40]] },
-  { S: 1.6, k: [[32.0, 0, YS.mg - .25, 3.1, 30, -14, 0, -40], [34.2, 0, YS.mg - .3, 2.9, 26, -8, 0, -40], [38.1, 0, YS.mg - .6, 3.2, 14, 0, 0, -40], [38.6, 0, YS.mg - 1.45, 2.6, 6, 6, 0, -40],
-    [45.5, 0, YS.mg - 1.4, 2.4, 5, 0, 0, -40], [46.2, 0, YS.mg - .15, 2.7, 34, -10, 0, -40], [50.4, 0, YS.mg - .12, 2.45, 34, 2, 0, -40]] },
-  { S: .05, k: [[51.2, .006, YS.gm + .012, .1, 30, -30, 0, -40], [EDIT, .006, YS.gm + .012, .086, 36, -42, 0, -40]] },
+  { S: 1.6, k: [[32.0, 0, YS.mg - .35, 4.4, 30, -14, 0, -40], [34.2, 0, YS.mg - .45, 4.6, 24, -8, 0, -40], [38.0, 0, YS.mg - .8, 5.2, 14, 0, 0, -40], [38.6, 0, YS.mg - 1.5, 3.0, 6, 6, 0, -40],
+    [45.5, 0, YS.mg - 1.45, 2.8, 5, 0, 0, -40], [46.2, 0, YS.mg - .25, 4.0, 34, -10, 0, -40], [50.3, 0, YS.mg - .22, 3.6, 34, 2, 0, -40]] },
+  { S: .06, k: [[51.1, .008, YS.gm + .011, .13, 26, -28, 0, -40], [EDIT, .008, YS.gm + .011, .112, 32, -40, 0, -40]] },
 ];
 function camAt(t) {
   let A, B, u, S;
@@ -431,12 +433,12 @@ function state(t) {
   const plugK = k => R(t, 46.6 + 1.6 * h3(k, 9, 54), 47.4 + 1.6 * h3(k, 9, 54));
   for (let i = 0; i < NF; i++) {
     const top = -.035 + .025 * flow * (.7 + .3 * Math.sin(t * 3 + i));
-    setIQ(fcol, i, _p.set(FRONT[i], -BH, BD - TR * .1), _q.identity(), TR * .78, BH + top, TR * .78);
+    setIQ(fcol, i, _p.set(FRONT[i], -BH, BD - TR * .5), _q.identity(), TR * .62, BH + top, TR * .62);
     const pk = plugK(i); setIQ(plugs, i, _p.set(FRONT[i], .002, BD - TR * .05), _q.identity(), pk > .01 ? 1 : 0, .09 * pk, pk > .01 ? 1 : 0);
     odo.setMatrixAt(i, _m.compose(_p.set(FRONT[i], -BH - .1, BD - .1), _q.identity(), _s.set(.045, .1, .045)));
     setIQ(proc, i, _p.set(FRONT[i], -BH - .05, BD - TR * .1), _q.identity(), .011, .55, .011);
     // a nerve branch from the trunk up into the tubule's inner end; the flow pulls its tip outward
-    const base = nerveCurve.getPointAt(clamp((FRONT[i] + 1.1) / 2.3)), tipY = -BH + .16 + .1 * tug * (.6 + .4 * Math.sin(t * 9 + i * 1.3)), tip = V3(FRONT[i] + .012 * Math.sin(t * 7 + i) * tug, tipY, BD - TR * .1);
+    const base = nerveCurve.getPointAt(clamp((FRONT[i] + .8) / 1.65)), tipY = -BH + .16 + .1 * tug * (.6 + .4 * Math.sin(t * 9 + i * 1.3)), tip = V3(FRONT[i] + .012 * Math.sin(t * 7 + i) * tug, tipY, BD - TR * .1);
     const dir = tip.clone().sub(base), L = dir.length(); _q.setFromUnitVectors(V3(0, 1, 0), dir.normalize());
     setIQ(branch, i, base, _q, .009, L, .009); setI(tips, i, tip.x, tip.y, tip.z, 1);
     const fire = Math.max(0, ...FIRE.map(f => Math.exp(-Math.max(0, t - f) * 6) * (t > f ? 1 : 0))) * (t < 46 ? 1 : 0);
@@ -452,7 +454,7 @@ function state(t) {
   tips.instanceColor.needsUpdate = true;
   BEADS.forEach((b, i) => {                                                               // the fluid's movement, made visible: specks that drift toward the open end
     const y = b.y0 + .45 * flow * b.s + .01 * Math.sin(t * 2 + i);
-    setI(beads, i, FRONT[b.f] + .008 * Math.sin(i * 3.1), Math.min(y, -.05), BD - TR * .1 + .02, t > 16.4 ? 1 : 0);
+    setI(beads, i, FRONT[b.f] + .008 * Math.sin(i * 3.1), Math.min(y, -.05), BD - TR * .5 + .018, t > 16.4 ? 1 : 0);
   });
   beads.instanceMatrix.needsUpdate = true;
   const fire = Math.max(0, ...FIRE.map(f => (t > f ? Math.exp(-(t - f) * 5) : 0))) * (t < 46 ? 1 : 0);

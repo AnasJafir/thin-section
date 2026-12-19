@@ -1,4 +1,4 @@
-"""Sound for Thin Section No. 007 — Why does ice cream make one tooth hurt? (64.63 s)
+"""Sound for Thin Section No. 007 — Why does ice cream make one tooth hurt? (64.54 s)
 George's narration (voice/narration.wav) over a quiet score in F, 24 bars of film, and the foley of each step, all on the film's clock.
 
 Reads events.json (window.EV exported by events.mjs). Writes out/mix.wav, out/bed.wav and out/cues.json.

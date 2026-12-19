@@ -1,5 +1,5 @@
 #!/bin/sh
-# Thin Section No. 007 — Why does ice cream make one tooth hurt? (1080×1920, 64.63 s, English narration by George)
+# Thin Section No. 007 — Why does ice cream make one tooth hurt? (1080×1920, 64.54 s, English narration by George)
 #   LIB=<Lemo-Opuscar library> sh build.sh     (software GL: LEMO_ANGLE=swiftshader)
 # The picture is rendered in short pieces by render.sh, which can be run again after an interruption; assemble.sh joins them.
 set -e
