@@ -1,0 +1,16 @@
+[Parsed_ebur128_0 @ 0x7fa31c002000] Summary:
+
+  Integrated loudness:
+    I:         -14.0 LUFS
+    Threshold: -24.6 LUFS
+
+  Loudness range:
+    LRA:         3.4 LU
+    Threshold: -34.5 LUFS
+    LRA low:   -16.8 LUFS
+    LRA high:  -13.4 LUFS
+
+  True peak:
+    Peak:       -1.7 dBFS
+[out#0/null @ 0x3e94c900] video:666KiB audio:12104KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 1550 fps=476 q=-0.0 Lsize=N/A time=00:01:04.55 bitrate=N/A speed=19.8x    
