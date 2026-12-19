@@ -486,7 +486,7 @@ const scrim = div('', '', { position: 'absolute', left: 0, top: 0, width: '1080p
 div('brand', `${MARK}<span class="wm"><i>Thin</i><b>Section</b></span><span class="no">No. 007</span>`);
 const hookEl = div('hook', HOOK);
 const KICKS = [[3.8, 7.2, '01', 'A molar · teaching model'], [7.6, 21.3, '02', 'Dentin · magnified'], [21.8, 31.3, '03', 'Enamel and gum'],
-  [31.9, 45.6, '04', 'A cold bite · magnified'], [46.1, 50.4, '05', 'Toothpaste for sensitive teeth']]
+  [31.9, 45.6, '04', 'A cold bite · magnified'], [46.1, 50.4, '05', 'Sensitive toothpaste']]
   .map(([a, b, n, h]) => ({ a, b, d: div('fig', `<b>Fig. ${n}</b>&nbsp;&nbsp;${h}`) }));
 const MID = FRONT.length >> 1;
 const LAB = [
