@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 17 déc. 2026, 02h55 (heure du Maroc), repo et copie Drive identiques.
+Dernière mise à jour : 19 déc. 2026, 14h50 (heure du Maroc), sur la branche `claude/project-thread-2su9rd` (No.007) ; copie Drive à refaire.
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -14,7 +14,18 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 | No.005 diamant (The Earth) | **Programmé** pour jeu. 17 déc. à 17h00 sur les 4 réseaux (Metricool, sur l'accord de Jafir le 14 déc. 22h59). Release `ts-005` créée par Jafir (run release n°8). Rendu : run 49368829312, `film-4`, 73,4 s, −14 LUFS | sources `src/films/005-diamond/` |
 | No.006 géode (The Earth) | **Vidéo finie** (15 déc. 20h18 ; run 49633693733, artefact `film-6` ; contrôles `diag/film-6/` : 79,5 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS, 0 clic). Attend la release `create` de Jafir (tag `ts-006`), puis 4 brouillons Metricool pour sam. 19 déc. 17h00 | Drive `pending/TS-006-geode/` (STATUT, FACTS.md, captions/) ; sources `src/films/006-geode/` (branche `claude/project-thread-vsk8dn`) |
 | L01 « Field to table » (film long 16:9, YouTube + Facebook) | **Vidéo finie** le 17 déc. à 02h31 (run 49955214393, artefact **`film-10`**, 22 tranches reprises du run 49940344312). Contrôles `diag/film-10/` : 277,9 s, 1920×1080, 24 i/s, −14,0 LUFS, crête −1,7 dBFS, 0 clic, chapitres OK. Release `ts-L01` créée par Jafir le 17 déc. à 02h47 (3 fichiers vérifiés). **Programmé** pour dim. 20 déc. à 17h00 sur l'accord de Jafir (17 déc. 02h53) : YouTube id 472188247 (vidéo longue, Éducation, chapitres, 16 sources), Facebook id 472188267 (post vidéo, sources en 1er commentaire). Playlist Field to table `PLYYFGfSeIW2A` à cocher par Jafir sur le post YouTube ; ne plus toucher ce post | sources et légendes `src/longs/L01-field-to-table/` (branche `claude/project-thread-008hv9`) |
+| No.007 sensibilité au froid (The body) | **Rendu complet lancé** le 19 déc. (film.yml run 50489006754, n°11). Sortie visée lun. 21 déc. 17h00 | sources `src/films/007-tooth-sensitivity/` (branche `claude/project-thread-2su9rd`) |
 
+
+## No.007 sensibilité (glace et dent) : produit dans un thread du chat principal (19 déc., depuis 12h15)
+- Semaine du 21 déc. validée par Jafir le 17 déc. (21 glace et dent, 23 dévitalisation, 25 miel, 27 long « Inside a tooth ») ; oui de production le 19 déc. 12h10.
+- Sujet « Why does ice cream make one tooth hurt? », série The body (#EE6C8A, playlist `PLV9mtwfmqDY0`), 13 phrases, 57,54 s + carte de fin 7 s = 64,54 s (1 381 images de film). Voix George.
+- Parcours : molaire et boule de glace à taille réelle → modèle coupé (émail, dentine) → bloc de dentine agrandi (tubules, fluide, pulpe, odontoblastes) → gencive qui recule sur le modèle (racine exposée) → cristaux de glace sur les tubules ouverts, le fluide monte, les terminaisons nerveuses tirées puis qui s'allument → grains qui bouchent les tubules → retour à la molaire et à la glace.
+- Faits : `src/films/007-tooth-sensitivity/FACTS.md` (Cleveland Clinic, Lo Giudice 2015, Liu BMC Oral Health 2020, Mayo Clinic). Pas de « le potassium calme le nerf » (non prouvé selon la revue BMC).
+- Contrôles : Stills 61 à 64 (couverture à 1,8 s nette : molaire et glace ; reconnaissance vocale : seulement l'orthographe des nombres et « tube(s) ») ; mix vérifié (Stills 64) : −14,0 LUFS, crête −1,2 dBTP avant mastering, 0 clic.
+- `stills.yml` reçoit le même téléchargement d'ffmpeg de secours (BtbN) que `film.yml`. La branche contient aussi le travail du L01 et `skills/youtube-agent-skill/`.
+- Légendes : `captions.json` (mot-clé « sensitive teeth » non vérifié dans vidIQ, qui coûte des crédits).
+- Metricool : il restait 5 publications gratuites jusqu'au 1er janv. (mail du 17 déc.) ; Jafir publie lui-même ce qui dépasse.
 ## No.006 géode : produit dans un thread du chat principal (15 déc., depuis 16h15)
 - Lancé sur le « Vas-y » de Jafir (15 déc. 16h14). Sortie prévue sam. 19 déc. à 17h00 sur les 4 réseaux.
 - Sujet « How does a plain rock fill up with crystals? », série The Earth (couleur #8C8CFF), 13 phrases, 72,5 s + carte de fin 7 s = 79,5 s (1 740 images de film). Voix George.
