@@ -1,0 +1,25 @@
+/* ───────── 16:9 (1920×1080): the long film « Field to table » (added by tools/widen.py) ───────── */
+:root{--safe-l:96px;--safe-t:60px;--safe-b:58px}
+.brand{top:60px}
+.fig{top:112px;font-size:18px}
+.hook{top:250px;width:800px;font-size:96px}
+.lab .i{font-size:17px;margin-bottom:7px}
+.lab .n{font-size:46px}
+.lab .s{font-size:21px}
+.chip{font-size:25px}
+.cap{left:300px;right:300px;font-size:41px}
+/* the links: title, chapter card, end card, on the left of the slide */
+.lt{position:absolute;left:96px;top:300px;width:900px}
+.lt .k,.chap .k{font:500 22px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--stain)}
+.lt .t{margin-top:22px;font-family:var(--serif);font-weight:600;font-size:132px;line-height:.98;letter-spacing:-.024em;font-variation-settings:"opsz" 72;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.lt .t em{font-style:italic;font-weight:400;color:var(--stain)}
+.lt .s{margin-top:26px;font:450 34px/1.2 var(--sans);color:var(--glass-2)}
+.chap{position:absolute;left:96px;top:380px;width:900px}
+.chap .t{margin-top:18px;font-family:var(--serif);font-weight:600;font-size:120px;line-height:1;letter-spacing:-.022em;font-variation-settings:"opsz" 72;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.endw{position:absolute;left:96px;top:300px;width:900px}
+.endw .wm{font-size:120px;font-variation-settings:"opsz" 72;letter-spacing:-.022em}
+.endw .wm i{font-weight:230}
+.endw .tl{margin-top:16px;font:450 36px/1.2 var(--sans);color:var(--glass-2)}
+.endw .hd{margin-top:20px;font:500 28px/1 var(--mono);letter-spacing:.03em;color:var(--glass)}
+.endw .so{margin-top:64px;font:500 20px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--glass-3)}
+.endw .so b{font-weight:500;color:var(--stain)}

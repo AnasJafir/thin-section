@@ -15,6 +15,9 @@ on:
       q:
         description: "qualité (pr, ss)"
         default: "pr=1&ss=1"
+      size:
+        description: "taille de l'image (1920x1080 pour un film long horizontal)"
+        default: "1080x1920"
       extra:
         description: "voice (refaire la voix et la pousser sur la branche), asr (vérifier la voix), events (événements son), mix (son complet et contrôles), full (images aussi en pleine définition, pour la netteté), séparés par des espaces"
         default: "events"
@@ -88,6 +91,7 @@ jobs:
           TIMES: ${{ inputs.times }}
           QQ: ${{ inputs.q }}
           X: ${{ inputs.extra }}
+          SZ: ${{ inputs.size }}
         run: |
           D="$RUNNER_TEMP/diag/stills-${{ github.run_number }}"; mkdir -p "$D"
           F="$GITHUB_WORKSPACE/$T"; cd "$LIB"
@@ -98,9 +102,10 @@ jobs:
             cp "$F/voice/cues.json" "$D/";;
           esac
           START=$(date +%s)
-          [ -n "$TIMES" ] && node core/render/still.mjs "$F" $TIMES --size 1080x1920 --q "$QQ" --out "$RUNNER_TEMP/st" 2>&1 | tee "$D/log.txt"
+          PG="$F"; [ -f "$F/../page/index.html" ] && [ ! -f "$F/index.html" ] && PG="$F/../page"     # a long film: the voice lives in links/, the pictures in page/
+          [ -n "$TIMES" ] && node core/render/still.mjs "$PG" $TIMES --size "$SZ" --q "$QQ" --out "$RUNNER_TEMP/st" 2>&1 | tee "$D/log.txt"
           echo "Durée : $(( $(date +%s) - START )) s" | tee -a "$D/log.txt"
-          for f in "$RUNNER_TEMP"/st/*.jpg; do [ -f "$f" ] || continue; ffmpeg -loglevel error -y -i "$f" -vf scale=720:1280 -q:v 4 "$D/$(basename "$f")"; case " $X " in *" full "*) cp "$f" "$D/full_$(basename "$f")";; esac; done
+          for f in "$RUNNER_TEMP"/st/*.jpg; do [ -f "$f" ] || continue; ffmpeg -loglevel error -y -i "$f" -vf "scale='if(gt(iw,ih),1280,720)':-2" -q:v 4 "$D/$(basename "$f")"; case " $X " in *" full "*) cp "$f" "$D/full_$(basename "$f")";; esac; done
           case " $X " in *" events "*) node core/render/events.mjs "$F" --size 1080x1920 2>&1 | tail -3 | tee -a "$D/log.txt"; cp "$F/events.json" "$D/" || true;; esac
           case " $X " in *" mix "*)
             [ -f "$F/events.json" ] || node core/render/events.mjs "$F" --size 1080x1920
@@ -124,7 +129,8 @@ jobs:
           T: ${{ inputs.target }}
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f "$T/voice/narration.wav" "$T/voice/cues.json" "$T/voice/wav/dur.json" "$T/narration.js" "$T/endcard/narration.js"
+          for f in "$T/voice/narration.wav" "$T/voice/cues.json" "$T/voice/wav/dur.json" "$T/narration.js" "$T/endcard/narration.js" "$T"/voice/seg_*.wav; do [ -e "$f" ] && git add -f "$f"; done
+          [ -f "$T/voice/commit.list" ] && sed "s|^|$T/|" "$T/voice/commit.list" | xargs -r git add -f     # other files the voice step made (a long film: its page clock, its plan)
           git commit -qm "Voix ${{ inputs.target }} (Stills ${{ github.run_number }})" && git push -q origin "HEAD:${{ github.ref_name }}"
 
       - name: Dépôt sur la branche diag
@@ -134,4 +140,5 @@ jobs:
           git fetch --depth=1 origin diag 2>/dev/null && git checkout -B diag FETCH_HEAD || git checkout --orphan diag
           git rm -rq --cached . 2>/dev/null || true
           mkdir -p diag && cp -r "$D" diag/
-          git add diag && git commit -qm "Images fixes ${{ github.run_number }}" && git push -q origin diag
+          git add diag && git commit -qm "Images fixes ${{ github.run_number }}"
+          for i in 1 2 3 4 5 6; do git push -q origin diag && break; sleep $((i * 7)); git fetch -q --depth=20 origin diag && git rebase -q FETCH_HEAD; done     # runs that end together take turns
