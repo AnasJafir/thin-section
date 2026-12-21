@@ -358,7 +358,7 @@ tCrownMat.clippingPlanes = [CUTS.th.pl, crownClipT];
 const tCrown = mesh(TG, tCrownMat, th); tCrown.scale.set(KT * 1.035, KT * 1.03, KT * 1.035); tCrown.position.copy(TO);
 // the abscess: a pocket of pus at the tip of a root
 const absG = displace(mergeVertices((() => { const g = new THREE.SphereGeometry(1, 48, 32); g.deleteAttribute('normal'); g.deleteAttribute('uv'); return g; })()), .12, 2.5, 4);
-const abscess = mesh(absG, phys({ color: '#d8b04a', rough: .4, cc: .6, ccr: .2, sheen: .5, emis: '#2a0d04' }), scene);   // world coordinates (TW), so not under th abscess.position.copy(TW(-.37, -1.31, 0)); abscess.castShadow = false;
+const abscess = mesh(absG, phys({ color: '#d8b04a', rough: .4, cc: .6, ccr: .2, sheen: .5, emis: '#2a0d04' }), scene); abscess.position.copy(TW(-.37, -1.31, 0)); abscess.castShadow = false;   // in world coordinates (TW), so not under th
 // instruments, in metres along each canal: files, then gutta-percha points
 const CAN = [[V3(-.25, .12, 0), V3(-.34, -1.17, 0)], [V3(.25, .12, 0), V3(.225, -1.15, 0)]].map(([a, b]) => ({ a: TW(a.x, a.y, 0), b: TW(b.x, b.y, 0) }));
 const FL = CAN.map(() => { const [s, h] = fileGeo(1.05, .014, .004, .045), g = grp(scene); mesh(s, steel, g); mesh(h, phys({ color: '#e7c23b', rough: .4, cc: .5 }), g); g.visible = false; return g; });
