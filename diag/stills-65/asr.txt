@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+OK   n01 | What actually happens inside your tooth during a root canal? → What actually happens inside your tooth during a root canal? 
+OK   n02 | Under the enamel and the dentin lies a soft tissue: the pulp. → Under the enamel and the dentin lies a soft tissue, the pulp. 
+OK   n03 | It runs from the crown down to the tip of every root. → It runs from the crown down to the tip of every root. 
+OK   n04 | Deep decay, a crack or an injury can leave it inflamed or infected. → Deep decay, a crack, or an injury can leave it inflamed or infected. 
+OK   n05 | Left alone, that can cause pain, or an abscess at the root. → Left alone that can cause pain or an abscess at the root. 
+OK   n06 | First, the tooth is numbed, and a small opening is made in the crown. → First, the tooth is numbed and a small opening is made in the crown. 
+OK   n07 | Tiny files remove the pulp and shape each canal. → Tiny files remove the pulp and shape each canal. 
+OK   n08 | The inside is cleaned and disinfected. → The inside is cleaned and disinfected. 
+DIFF n09 | Then the canals are filled with gutta-percha, a rubber-like material. → Then the canals are filled with gutter patcher, a rubber-like material. 
+OK   n10 | A filling closes the opening, and later a crown protects the tooth. → A filling closes the opening, and later a crown protects the tooth. 
+OK   n11 | The nerve is gone, but the tooth lives on, fed by the tissues around it. → The nerve is gone, but the tooth lives on, fed by the tissues around it. 
+OK   n12 | With good care, it can last a lifetime. → With good care, it can last a lifetime. 
+OK   n13 | Clean, fill, seal: that's how a root canal saves a tooth. → Clean, fill, seal. That's how a root canal saves a tooth. 
+mismatches: 1 (lang=en, model=base.en)
