@@ -121,7 +121,7 @@ jobs:
           case " $X " in *" events "*) node core/render/events.mjs "$F" --size 1080x1920 2>&1 | tail -3 | tee -a "$D/log.txt"; cp "$F/events.json" "$D/" || true;; esac
           case " $X " in *" mix "*)
             [ -f "$F/events.json" ] || node core/render/events.mjs "$F" --size 1080x1920
-            .venv/bin/python "$F"/mix_0*.py 2>&1 | tail -6 | tee "$D/mix.txt"
+            .venv/bin/python "$F"/mix_*.py 2>&1 | tail -6 | tee "$D/mix.txt"
             M="$F/out"; ffmpeg -hide_banner -i "$M/mix.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=summary -f null - 2>&1 | tail -14 >> "$D/mix.txt"
             ffmpeg -loglevel error -y -i "$M/mix.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a pcm_s16le "$M/check.wav"
             .venv/bin/python "$GITHUB_WORKSPACE/pipeline/audio_check.py" "$M/check.wav" >> "$D/mix.txt" 2>&1 || true

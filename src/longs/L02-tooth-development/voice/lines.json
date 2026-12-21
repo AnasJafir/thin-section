@@ -1,0 +1,385 @@
+[
+ {
+  "id": "n01",
+  "text": "Your teeth were being built before you were born.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "Long before they bit into anything, they grew in the dark, inside your jaw, one thin layer at a time.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n03",
+  "text": "This is how a tooth is made: from a fold of cells, to the first bite.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n04",
+  "text": "About five weeks into development, the future jaws are little more than soft tissue.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.6
+ },
+ {
+  "id": "n05",
+  "text": "Along each one, the lining of the mouth thickens into a ridge: the dental lamina.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n06",
+  "text": "The ridge sinks into the tissue below it, like a fold pressed into cloth.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n07",
+  "text": "At points along it, cells start to multiply faster than their neighbours.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n08",
+  "text": "Each of those points will become one tooth.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.4
+ },
+ {
+  "id": "n09",
+  "text": "For now, that's all a tooth is: a small knot of cells.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n10",
+  "text": "First comes the bud stage, a round cluster named after the bud of a plant.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.6
+ },
+ {
+  "id": "n11",
+  "text": "Beneath it, other cells crowd together and press up into it. They are the dental papilla.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n12",
+  "text": "By around week ten, the bud has folded over them, like a cap. This is the cap stage.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n13",
+  "text": "The cap is the enamel organ. It will make the enamel.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n14",
+  "text": "The papilla inside it will become the dentin, and the pulp.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.4
+ },
+ {
+  "id": "n15",
+  "text": "And a third layer wraps around both, like a sac. It will build everything that holds the tooth in place.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n16",
+  "text": "Together, these three are called the tooth germ.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n17",
+  "text": "The cap keeps growing and deepening, until it looks like a bell. This is the bell stage.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n18",
+  "text": "Inside the bell, the outline of the crown is already drawn, cusps and all.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n19",
+  "text": "Now the building starts, at the tips of the future cusps.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.6
+ },
+ {
+  "id": "n20",
+  "text": "On one side of the border, cells called odontoblasts begin to lay down dentin.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n21",
+  "text": "Dentin comes first, and dentin gives the signal.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n22",
+  "text": "Only then do the cells on the other side, the ameloblasts, start to lay down enamel.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n23",
+  "text": "The two sheets of cells move apart, each one leaving its layer behind.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n24",
+  "text": "Layer after layer, the crown grows down from the tips of the cusps.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n25",
+  "text": "Because dentin starts first, it ends up much thicker than the enamel over it.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n26",
+  "text": "But when the crown is complete, the tooth still has no root.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n27",
+  "text": "The root is drawn by a sleeve of cells, growing down from the rim of the crown.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.6
+ },
+ {
+  "id": "n28",
+  "text": "It's called Hertwig's epithelial root sheath.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.4
+ },
+ {
+  "id": "n29",
+  "text": "The way it grows decides the shape of the roots: one, two or three.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n30",
+  "text": "There's no enamel down here. The root dentin is covered with cementum instead.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n31",
+  "text": "And the sac around the tooth builds the cementum, the ligament, and the bone of the socket.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n32",
+  "text": "Everything that will anchor the tooth comes from that sac.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n33",
+  "text": "Then the tooth has to come out.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.6
+ },
+ {
+  "id": "n34",
+  "text": "Bone above the crown is cleared away, while new bone is laid down below.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n35",
+  "text": "And slowly, the tooth rises.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n36",
+  "text": "Scientists still debate exactly what drives that movement.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n37",
+  "text": "The crown breaks through the gum, and the gum reshapes itself around the neck of the tooth.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n38",
+  "text": "The first baby teeth usually appear at about six months old. There are twenty of them.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n38b",
+  "text": "The lower front teeth usually come first, somewhere between five and ten months.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n38c",
+  "text": "The last baby molars can take until about two and a half years.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n39",
+  "text": "The first permanent molars usually arrive between five and seven years old.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n39b",
+  "text": "The second molars follow, usually between ten and thirteen.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n39c",
+  "text": "And the third molars, the wisdom teeth, come last of all, from about seventeen.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n40",
+  "text": "And by around twenty-one, all thirty-two permanent teeth have usually come in.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n41",
+  "text": "Even then, a tooth isn't finished. Its roots keep mineralizing for years after it erupts.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n42",
+  "text": "So a tooth doesn't simply push out of the gum.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 1.4
+ },
+ {
+  "id": "n43",
+  "text": "It's built in the dark, layer by layer, long before you ever see it.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n44",
+  "text": "Dentin first, enamel second, roots last: that's how a tooth is built.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ }
+]
