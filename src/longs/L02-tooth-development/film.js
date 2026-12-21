@@ -294,7 +294,7 @@ const gTooth = mesh(TG, toothMat(null, { value: new THREE.Vector4() }, 1, TIME),
 
 // ── 2 · the section slab
 const YB = -20, K = .42;                                              // world y of the slab group, metres per tooth unit
-const XW = 3.4, YT = .12, YBOT = -3.0, ZD = 2.6;                       // half width, top (the mouth's surface) and bottom (tooth units), depth (m)
+const XW = 3.4, YT = .12, YBOT = -3.0, ZD = 2.6, ZSL = .12;                       // half width, top (the mouth's surface) and bottom (tooth units), depth (m)
 const sl = SCN.sl = grp(scene, [0, YB, 0]); floorAt(YB + YBOT * K, 0, 14);
 cutPlane('sl', -.002);
 const U = {
@@ -313,9 +313,10 @@ float nuc(vec2 p, float d, float s){          // cell nuclei: dark ovals, d per 
   return m;
 }
 float sdE(vec2 p, vec2 c, vec2 r){ vec2 q = (p - c) / r; return (length(q) - 1.) * min(r.x, r.y); }
-float tooth2(vec2 q){ return toothSDF(vec3(q, 0.)); }
-float dej2(vec2 q){ return toothSDF(vec3(q, 0.)) + enamelT(q.y); }       // < 0 inside the dentin (and the pulp)
-float pulp2(vec2 q){ return pulpSDF(vec3(q, 0.)); }
+float zs(float y){ return ZSL * smoothstep(-.1, .2, y); }               // the section passes through two cusps in the crown, through the canals in the roots
+float tooth2(vec2 q){ return toothSDF(vec3(q, zs(q.y))); }
+float dej2(vec2 q){ return toothSDF(vec3(q, zs(q.y))) + enamelT(q.y); }       // < 0 inside the dentin (and the pulp)
+float pulp2(vec2 q){ return pulpSDF(vec3(q, zs(q.y))); }
 vec3 SEC(vec2 f, out float rgh){
   // f: face point (tooth units). The tooth's own frame q moves up as it erupts (uC.w = its offset dy, −1.15 … 0).
   float dy = uC.w; vec2 q = f - vec2(0., dy);
@@ -329,8 +330,8 @@ vec3 SEC(vec2 f, out float rgh){
   float marg = .06 + .3 * smoothstep(-.1, .5, q.y) * (1. - uD.x);       // a wide crypt around the crown until it is out
   float bone = uC.y * step(f.y, crest - .02 * fb2(f * 6.)) * smoothstep(0., .03, td - marg) * step(YBOT_ + .02, f.y);
   if (bone > 0.){
-    float tr = fb2(f * 5.5 + 3.); vec3 bc = mix(vec3(.85, .4, .52), vec3(.97, .86, .88), smoothstep(.5, .62, tr));   // trabeculae, marrow between them
-    bc = mix(bc, vec3(.4, .12, .3), .7 * nuc(f + 9., 26., .14) * (1. - smoothstep(.5, .62, tr)));
+    float tr = fb2(f * 11. + 3.); vec3 bc = mix(vec3(.84, .42, .54), vec3(.96, .84, .87), smoothstep(.56, .64, tr));   // trabeculae, marrow between them
+    bc = mix(bc, vec3(.4, .12, .3), .7 * nuc(f + 9., 26., .14) * (1. - smoothstep(.56, .64, tr)));
     c = mix(c, bc, bone); rgh = mix(rgh, .7, bone);
   }
   // ── the mouth's lining (oral epithelium) and, in chapter 1, the dental lamina growing down from it
@@ -353,18 +354,19 @@ vec3 SEC(vec2 f, out float rgh){
   if (germ > 0.){
     // the sac: fibrous rings around enamel organ and papilla
     float out_ = min(eo, pap + .03);
-    float sac = (1. - smoothstep(.12, .16, out_)) * step(0., out_) * uA.z * (1. - uC.y * smoothstep(-.1, .3, -q.y));
-    vec3 sc = mix(vec3(.93, .66, .72), vec3(.7, .32, .46), .5 + .5 * sin(out_ * 160. + fb2(q * 9.) * 3.));
-    c = mix(c, sc, .85 * sac);
+    float sac = (1. - smoothstep(.08, .11, out_)) * step(0., out_) * uA.z * (1. - uC.y * smoothstep(-.1, .3, -q.y)) * (1. - uD.x);
+    vec3 sc = mix(vec3(.92, .68, .74), vec3(.76, .42, .56), .35 + .2 * sin(out_ * 260. + fb2(q * 9.) * 4.));
+    c = mix(c, sc, .7 * sac);
     // the papilla: crowded cells
     float pp = 1. - smoothstep(0., .015, pap);
     vec3 pc = mix(vec3(.86, .6, .74), vec3(.45, .14, .4), .9 * nuc(q, 40., .32));
-    c = mix(c, pc, pp * smoothstep(-.4, -.1, q.y + .3 * uA.w));
+    c = mix(c, pc, pp * uD.w * smoothstep(-.4, -.1, q.y + .3 * uA.w) * (1. - uC.y * step(q.y, -.05)));
     // the enamel organ: pale star-shaped cells inside, a darker cell layer at its rims
     float e_in = 1. - smoothstep(0., .012, eo);
-    vec3 eoc = mix(vec3(.9, .82, .93), vec3(.62, .4, .7), .45 * nuc(q + 3., 20., .18));
+    vec3 eoc = mix(vec3(.84, .74, .92), vec3(.58, .38, .7), .45 * nuc(q + 3., 20., .18));
+    eoc = mix(mix(vec3(.66, .34, .6), vec3(.4, .14, .4), .8 * nuc(q, 34., .3)), eoc, smoothstep(.15, .7, uA.z));
     eoc = mix(eoc, vec3(.5, .2, .5), (1. - smoothstep(.0, .03, abs(eo + .015))) * .85);        // outer and inner enamel epithelium
-    c = mix(c, eoc, e_in);
+    c = mix(c, eoc, e_in * (1. - uD.x));
   }
   // ── hard tissue: dentin first (from the cusp tips down), then enamel; then the roots (uC.x)
   float yR = mix(-.05, -1.32, uC.x);
@@ -376,7 +378,7 @@ vec3 SEC(vec2 f, out float rgh){
   bool ena = crownZ && dj >= 0. && td < 0. && dj < enamelT(q.y) * gE;
   if (den){ c = vec3(.9, .76, .5) * (.95 + .06 * sin(atan(q.y - .2, q.x) * 160.)); rgh = .45;
     c = mix(c, vec3(.97, .9, .72), (1. - smoothstep(0., .025, abs(-dj - fD + .012))) * step(.01, gD) * (crownZ ? 1. : 0.)); }      // predentin at the front
-  if (ena){ c = vec3(.97, .95, .9) * (.96 + .05 * vn2(q * 120.)); rgh = .22; }
+  if (ena){ c = vec3(1.02, 1.01, .98) * (.95 + .06 * vn2(q * 120.)); rgh = .18; }
   // the cell layers that build them: odontoblasts on the dentin's inner front, ameloblasts on the enamel's outer front
   float showC = uB.z;
   float od = (1. - smoothstep(.0, .022, abs(-dj - fD - .022))) * step(0., -dj) * (crownZ ? 1. : 0.) * step(.0, pd);
@@ -408,7 +410,7 @@ vec3 SEC(vec2 f, out float rgh){
   c = mix(c, c * .62, uD.z * (1. - hl) * .5);
   return c;
 }
-`.replace('YBOT_', YBOT.toFixed(2));
+`.replace('YBOT_', YBOT.toFixed(2)).replace('ZSL', ZSL.toFixed(3));
 function sectionMat() {
   const m = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .55, sheen: .3, sheenRoughness: .6, clearcoat: .25, clearcoatRoughness: .4 });
   m.onBeforeCompile = sh => {
@@ -421,11 +423,11 @@ function sectionMat() {
           vec3 cc;
           if (vLN.y > .5){                                   // the top: the mouth's surface, with the ridge along the arch and its knots
             float z = vLP.z / ${K.toFixed(3)}, x = f.x;
-            cc = mix(vec3(.86, .52, .6), vec3(.72, .38, .52), .4 * fb2(vec2(x, z) * 2.));
+            cc = mix(vec3(.62, .34, .42), vec3(.5, .26, .36), .5 * fb2(vec2(x, z) * 2.));
             float ridge = (1. - smoothstep(.04, .12, abs(x))) * uA.x;
             float knot = (1. - smoothstep(.12, .26, length(vec2(x, mod(z + .9, 1.8) - .9)))) * uA.y;
-            cc = mix(cc, vec3(.55, .2, .45), max(ridge * .7, knot));
-            rg = .4;
+            cc = mix(cc, vec3(.42, .12, .36), max(ridge * .8, knot));
+            rg = .8;
           } else if (abs(vLN.z) > .5) { cc = SEC(f, rg); if (rg < 0.) discard; }
           else { cc = SEC(vec2(sign(f.x) * ${XW.toFixed(2)}, f.y), rg); if (rg < 0.) rg = .5; }
           diffuseColor.rgb = cc; roughnessFactor = rg; }`);
@@ -438,7 +440,7 @@ function sectionMat() {
   const slab = mesh(g, sectionMat(), sl); slab.receiveShadow = true;
 }
 // the erupting crown above the gum: the molar cut on the face plane, moved by the same dy
-const tTooth = mesh(TG, toothMat(CUTS.sl, { value: new THREE.Vector4() }, 1, TIME), sl); tTooth.scale.setScalar(K); tTooth.visible = false;
+const tTooth = mesh(TG, toothMat(CUTS.sl, { value: new THREE.Vector4() }, 1, TIME), sl); tTooth.scale.setScalar(K); tTooth.visible = false; tTooth.castShadow = false; tTooth.position.z = -ZSL * K;
 const F = (x, y) => V3(x * K, y * K + YB, .004);                          // a face point (tooth units) in the world
 const FQ = (x, y) => F(x, y + U.uC.value.w);                             // a point of the tooth's own frame
 
@@ -455,9 +457,9 @@ function state(t) {
   U.uB.value.set(r('den') * .92, r('ena') * .92, R(t, D.den[0] - 1, D.den[0]) * (1 - R(t, D.root[0] + 2, D.root[0] + 4)), r('bell') * .8 + .2 * r('den'));
   const rootK = lerp(.55 * r('root'), 1, r('rootEnd'));               // the roots are not finished when the tooth comes out
   U.uC.value.set(rootK, r('bone'), R(t, D.root[0] - .5, D.root[0] + .5) * (1 - R(t, D.erupt[1], D.erupt[1] + 2)) * (1 - r('rootEnd') * .9), lerp(-1.15, 0, eio(r('erupt'))));
-  U.uD.value.x = R(t, D.erupt[0], D.erupt[0] + 4);
+  U.uD.value.x = R(t, D.erupt[0], D.erupt[0] + 4); U.uD.value.w = R(t, tt('n11'), tt('n11') + 2.5);
   // the crown above the gum, as a solid
-  const dy = U.uC.value.w; tTooth.visible = dy > -.5 && t < EDIT; tTooth.position.set(0, dy * K, 0);
+  const dy = U.uC.value.w; tTooth.visible = dy > -.5 && t < EDIT; tTooth.position.y = dy * K;
   // highlight: which part is named now
   const HL = [[1, tt('n05'), tt('n06', 1)], [2, tt('n13'), tt('n13', 1)], [3, tt('n14'), tt('n14', 1)], [4, tt('n15'), tt('n15', 1)], [5, tt('n20'), tt('n21', 1)],
     [6, tt('n22'), tt('n22', 1)], [7, tt('n27'), tt('n29', 1)], [8, tt('n31'), tt('n32', 1)]];
@@ -468,7 +470,7 @@ function state(t) {
 // ───────── camera: [t, x, y, d, elevation, azimuth, offset x, offset y] (x, y in tooth units on the face for the slab; metres for the molar)
 const TS = (k) => [tt(k)];
 const SHOTS = [
-  { S: .06, at: 'gm', k: [[0, -.004, .011, .15, 12, 30, -380, 0], [tt('n03', 1), -.004, .011, .12, 16, -10, -380, 0]] },
+  { S: .06, at: 'gm', k: [[0, -.003, .011, .105, 12, 30, -330, 0], [tt('n03', 1), -.003, .011, .09, 16, -10, -330, 0]] },
   { S: 2.2, at: 'sl', k: [[tt('n04') - 3.6, 0, -.6, 9.5, 30, 34, 0, 0], [tt('n04', 1), 0, -.5, 8.2, 26, 26, 0, 0], [tt('n05'), 0, -.4, 5.2, 12, 14, 0, 0],
     [tt('n06', 1), 0, -.55, 4.6, 8, 6, 0, 0], [tt('n07'), 0, -.2, 6.6, 34, 30, 0, 0], [tt('n08', 1), 0, -.2, 6.0, 30, 22, 0, 0], [tt('n09'), 0, -.7, 3.6, 6, 6, 0, 0], [tt('n09', 1), 0, -.72, 3.3, 5, 2, 0, 0]] },
   { S: 1.3, at: 'sl', k: [[tt('n10') - 3.6, 0, -.7, 3.8, 8, -6, 0, 0], [tt('n10', 1), 0, -.72, 2.9, 5, -2, 0, 0], [tt('n12', 1), 0, -.85, 3.1, 4, 4, 0, 0],
