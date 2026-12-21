@@ -10,5 +10,7 @@ ls pieces/end_*_*.mp4 | grep -v '\.part\.' | sort | sed "s/.*/file '&'/" > endca
 ffmpeg -loglevel error -y -f concat -safe 0 -i film.txt -c copy film.mp4
 ffmpeg -loglevel error -y -f concat -safe 0 -i endcard.txt -c copy endcard.mp4
 count() { ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$1"; }
+for p in pieces/*.mp4; do echo "$p $(count "$p")"; done
+echo "film $(count film.mp4) / 1528, endcard $(count endcard.mp4) / 168"
 [ "$(count film.mp4)" = 1528 ] && [ "$(count endcard.mp4)" = 168 ] || { echo "frames missing: run render.sh again"; exit 1; }
 ffmpeg -loglevel error -y -i film.mp4 -i endcard.mp4 -i master.wav -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0,format=yuv420p[v]" -map "[v]" -map 2:a -c:v libx264 -preset slow -crf 17 -r 24 -c:a aac -b:a 256k -t 70.6667 -movflags +faststart ../thin-section-008-root-canal.mp4
