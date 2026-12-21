@@ -1,0 +1,81 @@
+{
+ "no": "008",
+ "name": "Root canal",
+ "series": "The body",
+ "video": "thin-section-008-root-canal.mp4",
+ "srt": "thin-section-008.en.srt",
+ "cover": "TS-008-cover.jpg",
+ "keyword": "root canal (volume non vérifié : vidIQ coûte des crédits, pas utilisé sans l'accord de Jafir)",
+ "secondary": [
+  "root canal treatment",
+  "what happens during a root canal",
+  "root canal procedure",
+  "gutta percha",
+  "tooth pulp infection"
+ ],
+ "title": "What actually happens during a root canal, cut open in 3D",
+ "title_alt": [
+  "What happens inside your tooth during a root canal?",
+  "Root canal explained: clean, fill, seal"
+ ],
+ "tags": [
+  "root canal",
+  "root canal treatment",
+  "root canal procedure",
+  "endodontics",
+  "tooth pulp",
+  "pulp infection",
+  "tooth abscess",
+  "gutta-percha",
+  "dental crown",
+  "dental health",
+  "biology",
+  "3D animation"
+ ],
+ "hashtags": {
+  "youtube": [
+   "#rootcanal",
+   "#teeth",
+   "#biology"
+  ],
+  "instagram": [
+   "#rootcanal",
+   "#teeth",
+   "#dentist",
+   "#biology",
+   "#3danimation"
+  ],
+  "tiktok": [
+   "#rootcanal",
+   "#teeth",
+   "#dentist",
+   "#biology",
+   "#3danimation"
+  ],
+  "facebook": [
+   "#rootcanal",
+   "#teeth",
+   "#biology"
+  ]
+ },
+ "youtube": "A root canal doesn't kill your tooth. It empties it, cleans it and seals it.\n\nUnder the enamel and the dentin sits the pulp, a soft tissue that runs from the crown to the tip of every root. Deep decay, a crack or an injury can leave it inflamed or infected, and left alone that can mean pain or an abscess at the root.\n\nThe tooth is numbed and a small opening is made in the crown. Tiny files remove the pulp and shape each canal, the inside is cleaned and disinfected, and the canals are filled with gutta-percha, a rubber-like material. A filling closes the opening, and later a crown protects the tooth. A mature tooth can live without its pulp, fed by the tissues around it, and with good care it can last a lifetime.\n\nIf a tooth aches or the gum swells near it, a dentist can check whether it needs a root canal.\n\nThe molar is a simplified teaching model, and the files, gutta-percha and crown are simplified too.",
+ "instagram": "A root canal doesn't kill your tooth. Here's what actually happens inside it.\n\n1. Under the enamel and dentin sits the pulp, running from the crown to every root tip.\n2. Deep decay, a crack or an injury can infect it. Left alone: pain, or an abscess.\n3. The tooth is numbed and a small opening is made in the crown.\n4. Tiny files remove the pulp and shape each canal.\n5. The inside is cleaned and disinfected.\n6. The canals are filled with gutta-percha, a rubber-like material.\n7. A filling seals it, and later a crown protects it.\n\nThe tooth lives on, fed by the tissues around it.\n\nSend this to someone who's dreading their root canal.\n\nSimplified model, instruments shown simplified.",
+ "tiktok": "What actually happens during a root canal. The pulp inside your tooth gets infected, so it's taken out through a small opening, the canals are cleaned and disinfected, then filled with gutta-percha and sealed. The tooth lives on. #rootcanal #teeth #dentist #biology #3danimation",
+ "facebook": "What actually happens inside your tooth during a root canal? The infected pulp comes out through a small opening, each canal is cleaned and disinfected, then filled with gutta-percha and sealed under a crown.\n\nThe tooth lives on, fed by the tissues around it.\n\n#rootcanal #teeth #biology",
+ "sources": [
+  {
+   "what": "Pulp under enamel and dentin, from crown to root tips; causes of infection; pain or abscess; opening, cleaning, gutta-percha, filling, crown; tooth nourished by surrounding tissues",
+   "ref": "American Association of Endodontists, \"Root Canal Explained\"",
+   "url": "https://www.aae.org/patients/root-canal-treatment/what-is-a-root-canal/root-canal-explained"
+  },
+  {
+   "what": "Numbing, small hole in the crown, tiny tools, clean and disinfect, rubbery filling, later a crown; usually no more painful than a filling; often lasts a lifetime",
+   "ref": "Cleveland Clinic, \"Root Canal\"",
+   "url": "https://my.clevelandclinic.org/health/treatments/21759-root-canal"
+  }
+ ],
+ "sources_short": [
+  "American Association of Endodontists",
+  "Cleveland Clinic"
+ ]
+}
