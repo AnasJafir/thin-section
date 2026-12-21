@@ -165,8 +165,8 @@ const TCOL = `
     float yClean = mix(.55, -1.32, uRC.y), yFill = mix(-1.32, .3, uRC.z);
     if ((canal || (pd < 0. && q.y > .1)) && q.y > yClean && uRC.y > 0.) { c = mix(vec3(.07, .06, .055), vec3(.36, .64, .8), uRC2.x); rgh = .2; }
     if (canal && q.y < yFill && uRC.z > 0.) { c = vec3(.9, .46, .28) * (.95 + .06 * vn(q.xy * 50.)); rgh = .45; }
-    if (pd < 0. && q.y >= .12 && uRC.w > 0. && q.y < mix(.1, .5, uRC.w)) { c = vec3(.84, .82, .78) * (.97 + .04 * vn(q.xy * 80.)); rgh = .5; }
-    if (inAcc) { float yS = mix(.2, .9, uRC.w); c = (uRC.w > 0. && q.y < yS) ? vec3(.84, .82, .78) * (.97 + .04 * vn(q.xy * 80.)) : mix(vec3(.06, .05, .045), vec3(.36, .64, .8), uRC2.x * step(q.y, .5)); rgh = .5; }
+    if (pd < 0. && q.y >= .12 && uRC.w > 0. && q.y < mix(.1, .5, uRC.w)) { c = vec3(.8, .86, .92) * (.97 + .04 * vn(q.xy * 80.)); rgh = .5; }
+    if (inAcc) { float yS = mix(.2, .9, uRC.w); c = (uRC.w > 0. && q.y < yS) ? vec3(.8, .86, .92) * (.97 + .04 * vn(q.xy * 80.)) : mix(vec3(.06, .05, .045), vec3(.36, .64, .8), uRC2.x * step(q.y, .5)); rgh = .5; }
     diffuseColor.rgb = c; roughnessFactor = rgh; metalnessFactor = 0.;
     vec4 cc = projectionMatrix * viewMatrix * vec4(hp, 1.); gl_FragDepth = mix(clamp(cc.z / cc.w * .5 + .5, 0., 1.), gl_FragCoord.z, .002);
   }

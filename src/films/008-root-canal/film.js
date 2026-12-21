@@ -358,7 +358,7 @@ tCrownMat.clippingPlanes = [CUTS.th.pl, crownClipT];
 const tCrown = mesh(TG, tCrownMat, th); tCrown.scale.set(KT * 1.035, KT * 1.03, KT * 1.035); tCrown.position.copy(TO);
 // the abscess: a pocket of pus at the tip of a root
 const absG = displace(mergeVertices((() => { const g = new THREE.SphereGeometry(1, 48, 32); g.deleteAttribute('normal'); g.deleteAttribute('uv'); return g; })()), .12, 2.5, 4);
-const abscess = mesh(absG, phys({ color: '#d8b04a', rough: .4, cc: .6, ccr: .2, sheen: .5, emis: '#2a0d04' }), th); abscess.position.copy(TW(-.37, -1.31, 0)); abscess.castShadow = false;
+const abscess = mesh(absG, phys({ color: '#d8b04a', rough: .4, cc: .6, ccr: .2, sheen: .5, emis: '#2a0d04' }), scene);   // world coordinates (TW), so not under th abscess.position.copy(TW(-.37, -1.31, 0)); abscess.castShadow = false;
 // instruments, in metres along each canal: files, then gutta-percha points
 const CAN = [[V3(-.25, .12, 0), V3(-.34, -1.17, 0)], [V3(.25, .12, 0), V3(.225, -1.15, 0)]].map(([a, b]) => ({ a: TW(a.x, a.y, 0), b: TW(b.x, b.y, 0) }));
 const FL = CAN.map(() => { const [s, h] = fileGeo(1.05, .014, .004, .045), g = grp(scene); mesh(s, steel, g); mesh(h, phys({ color: '#e7c23b', rough: .4, cc: .5 }), g); g.visible = false; return g; });
@@ -373,7 +373,7 @@ function along(g, k, depth, lift = 0) {           // place an instrument with it
 const R = (t, a, b) => ss(seg(t, a, b));
 // shots: [t, x, y, d, elevation, azimuth, ox, oy]
 const SH = [
-  { S: .06, k: [[0, .002, YS.gm + .011, .17, 10, 22, 0, -250], [4.4, .002, YS.gm + .011, .15, 12, 14, 0, -250]] },
+  { S: .06, k: [[0, .001, YS.gm + .01, .14, 12, 22, 0, -250], [4.4, .001, YS.gm + .01, .125, 14, 14, 0, -250]] },
   { S: 1.1, k: [[5.0, 0, YS.th + .66, 4.4, 8, 16, 0, -40], [9.5, 0, YS.th + .7, 3.9, 7, 6, 0, -40], [10.0, 0, YS.th + .55, 3.6, 4, 4, 0, -40], [13.9, 0, YS.th + .3, 3.3, 0, -2, 0, -40],
     [14.5, 0, YS.th + .76, 1.9, 6, -4, 0, -40], [19.9, 0, YS.th + .76, 1.7, 6, 4, 0, -40], [20.4, -.1, YS.th + .1, 2.0, 2, 4, 0, -40], [24.7, -.12, YS.th + .08, 1.8, 2, -2, 0, -40],
     [25.4, 0, YS.th + .82, 2.0, 22, -6, 0, -40], [30.1, 0, YS.th + .8, 1.8, 20, 4, 0, -40], [30.6, 0, YS.th + .5, 3.4, 6, -4, 0, -40], [38.0, 0, YS.th + .5, 3.2, 6, 4, 0, -40],
@@ -400,7 +400,7 @@ function state(t) {
   RCT2.value.set(R(t, 34.9, 35.8) * (1 - R(t, 37.6, 38.4)), R(t, 14.8, 17.0), 0, 0);
   const dk = R(t, 14.6, 16.2) * (t < 25.3 ? 1 : 0);                                                  // deep decay reaches the pulp (n04), gone once the tooth is opened
   LEST.value.set(dk, dk, R(t, 15.0, 17.2) * (t < 25.3 ? 1 : 0), t > 20.6 && t < 24.8 ? 1 : 0);
-  RCT.value.set(R(t, 26.6, 29.8), R(t, 30.8, 34.3), R(t, 39.8, 42.8), R(t, 44.3, 46.2));
+  RCT.value.set(R(t, 26.0, 29.0), R(t, 30.8, 34.3), R(t, 39.8, 42.8), R(t, 44.3, 46.2));
   abscess.visible = t > 20.5 && t < 25.3; abscess.scale.setScalar(.075 * eo(seg(t, 20.6, 21.6)) * (1 + .04 * Math.sin(t * 5)));
   // files: canal 1, then canal 2, with a small in-and-out stroke
   const f1 = seg(t, 30.7, 32.6), f2 = seg(t, 32.4, 34.3);
@@ -435,11 +435,11 @@ const LAB = [
   { id: 'abscess', plate: 1, i: '01', name: 'Abscess', sub: 'at the tip of the root', on: 21.4, out: 24.5, at: () => abscess.position.clone(), pin: [1000, 1180] },
   { id: 'opening', i: '01', name: 'Access opening', sub: 'through the crown', on: 27.2, out: 29.9, at: () => TW(.02, .7, 0), pin: [1000, 470] },
   { id: 'file', plate: 1, i: '01', name: 'Endodontic file', sub: 'removes the pulp', on: 31.2, out: 34.1, at: () => FL[FL[0].visible ? 0 : 1].position.clone().add(V3(0, .25, 0)), pin: [1000, 1180] },
-  { id: 'rinse', plate: 1, i: '01', name: 'Disinfecting rinse', sub: '', on: 35.4, out: 37.8, at: () => TW(-.28, -.3, 0), pin: [440, 1180] },
+  { id: 'rinse', plate: 1, i: '01', name: 'Disinfecting rinse', sub: '', on: 35.4, out: 37.8, at: () => TW(.24, -.3, 0), pin: [1000, 1180] },
   { id: 'gp', plate: 1, i: '01', name: 'Gutta-percha', sub: 'a rubber-like filling', on: 40.0, out: 43.2, at: () => TW(.24, -.6, 0), pin: [1000, 1180] },
   { id: 'filling', i: '01', name: 'Filling', sub: 'closes the opening', on: 45.0, out: 46.8, at: () => TW(.02, .55, 0), pin: [1000, 470] },
   { id: 'crown', i: '02', name: 'Crown', sub: 'protects the tooth', on: 47.6, out: 48.8, at: () => TW(.4, .55, .2), pin: [1000, 470] },
-  { id: 'tissues', plate: 1, i: '01', name: 'Surrounding tissues', sub: 'keep the root alive', on: 51.6, out: 54.4, at: () => TW(-.52, -.35, .1), pin: [440, 1180] },
+  { id: 'tissues', plate: 1, i: '01', name: 'Surrounding tissues', sub: 'keep the root alive', on: 51.6, out: 54.4, at: () => TW(.5, -.35, .1), pin: [1000, 1180] },
 ].map(l => {
   const box = div('lab r' + (l.plate ? ' p' : ''), `<span class="i">${l.i}</span><div class="n">${l.name}</div>${l.sub ? `<div class="s">${l.sub}</div>` : ''}`);
   const NS = 'http://www.w3.org/2000/svg', ln = document.createElementNS(NS, 'line'), c1 = document.createElementNS(NS, 'circle'), c2 = document.createElementNS(NS, 'circle');
