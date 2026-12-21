@@ -539,7 +539,7 @@ const CHIPS = [
   ['Week <b>5</b>', 'n04', 'n05'], ['Week <b>10</b>', 'n12', 'n12'], ['~<b>6 months</b> · first baby teeth', 'n38', 'n38'], ['<b>20</b> baby teeth', 'n38', 'n38c'],
   ['<b>5–7 years</b> · first permanent molars', 'n39', 'n39'], ['<b>10–13</b> · second molars', 'n39b', 'n39b'], ['<b>17+</b> · wisdom teeth', 'n39c', 'n39c'],
   ['<b>32</b> permanent teeth, usually by <b>21</b>', 'n40', 'n40'], ['ages vary a lot', 'n38', 'n40'],
-].map(([h, a, b], i) => ({ on: tt(a) + .3, out: tt(b, 1) + .3, top: h === 'ages vary a lot' ? 214 : 152, d: div('chip', h, { left: 'auto', right: '96px', top: '152px' }) }));
+].map(([h, a, b], i) => ({ on: tt(a) + .3, out: tt(b, 1) + .3, top: h === 'ages vary a lot' ? 276 : h.includes('baby teeth') && !h.includes('first') ? 214 : 152, d: div('chip', h, { left: 'auto', right: '96px', top: '152px' }) }));
 for (const c of CHIPS) c.d.style.top = c.top + 'px';
 const capEl = div('cap', '');
 const endW = div('endw', `${WMK}<div class="tl">The natural world, cut open.</div><div class="hd">@thinsectionfilms</div><div class="so"><b>How a tooth is built</b>&nbsp;·&nbsp;Sources in the description</div>`);
