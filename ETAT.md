@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 21 déc. 2026, 16h55 (heure du Maroc), sur la branche `claude/project-thread-2su9rd` (No.008) ; copie Drive à refaire.
+Dernière mise à jour : 21 déc. 2026, 19h05 (heure du Maroc), sur la branche `claude/project-thread-2su9rd` (No.008) ; copie Drive à refaire.
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -16,7 +16,13 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 | L01 « Field to table » (film long 16:9, YouTube + Facebook) | **Vidéo finie** le 17 déc. à 02h31 (run 49955214393, artefact **`film-10`**, 22 tranches reprises du run 49940344312). Contrôles `diag/film-10/` : 277,9 s, 1920×1080, 24 i/s, −14,0 LUFS, crête −1,7 dBFS, 0 clic, chapitres OK. Release `ts-L01` créée par Jafir le 17 déc. à 02h47 (3 fichiers vérifiés). **Programmé** pour dim. 20 déc. à 17h00 sur l'accord de Jafir (17 déc. 02h53) : YouTube id 472188247 (vidéo longue, Éducation, chapitres, 16 sources), Facebook id 472188267 (post vidéo, sources en 1er commentaire). Playlist Field to table `PLYYFGfSeIW2A` à cocher par Jafir sur le post YouTube ; ne plus toucher ce post | sources et légendes `src/longs/L01-field-to-table/` (branche `claude/project-thread-008hv9`) |
 | No.007 sensibilité au froid (The body) | **Vidéo finie** le 19 déc. à 14h41 (film.yml run 50489006754, artefact **`film-11`** ; contrôles `diag/film-11/` : 64,58 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS, 0 clic). Attend la release `create` de Jafir (tag `ts-007`), puis brouillons Metricool pour lun. 21 déc. 17h00 | sources `src/films/007-tooth-sensitivity/` (branche `claude/project-thread-2su9rd`) |
 | No.008 dévitalisation / root canal (The body) | **Vidéo finie** le 21 déc. à 09h28 (film.yml run 50769508213, artefact **`film-13`**, images reprises du run 50759897383 ; contrôles `diag/film-13/` : 70,71 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,8 dBFS, 0 clic, couverture nette). Attend la release `create` de Jafir (tag `ts-008`), puis publication mer. 23 déc. 17h00 (Metricool gratuit à sa limite : publication à la main) | Drive `pending/TS-008-root-canal/` (id 1EjVfcn-mowItliRCNNeGe42liC5xHfli) ; sources `src/films/008-root-canal/` (branche `claude/project-thread-2su9rd`) |
+| L02 « How a tooth is built » (film long 16:9, The body, YouTube + Facebook) | **Vidéo finie** le 21 déc. à 18h58 (film.yml run 50859635039, artefact **`film-14`**, 33 tranches ; contrôles `diag/film-14/` : 283,67 s, 1920×1080, 24 i/s, −14,0 LUFS, crête −1,6 dBFS, 0 clic, 6 chapitres). Release `create` à lancer par Jafir (tag `ts-L02`), sortie dim. 27 déc. 17h00 à la main | Drive `pending/TS-L02-tooth-development/` (id 1BTqNraYUV9zNaIoQyWa7eQI26vHWdceF) ; storyboard Drive `production/` ; sources `src/longs/L02-tooth-development/` |
 
+
+## L02 « How a tooth is built » : produit le 21 déc. (storyboard validé par Jafir à 17h15)
+- Plan des films longs validé le 21 déc. : 27 déc. dent, 3 janv. volcan, 10 janv. fromage, 17 janv. os, 24 janv. grotte, 31 janv. pain, 7 févr. cœur (dimanche 17h). Pas de long qui recolle des Shorts.
+- Une seule page 16:9 (`film.js`) : la face avant d'un bloc de tissu est une coupe colorée calculée dans le shader à partir des formes de `tooth.js` (lame dentaire, bourgeon, cupule, cloche, dentine puis émail, gaine de Hertwig, os, sortie) ; molaire 3D au début et à la fin ; carte de fin incluse. `parts.sh` : tranches de 210 images ; `ci_assemble.sh` : son, sous-titres, fichier. Lancer `film.yml` avec `parts` = [0..32].
+- Voix George 48 phrases ; sources `FACTS.md` (OpenOregon ch. 8, ADA MouthHealthy, MSD) ; textes `captions.json` (YouTube avec chapitres, Facebook + 1er commentaire).
 
 ## No.008 dévitalisation (root canal) : produit dans le fil des films de la semaine du 21 (21 déc., depuis 8h)
 - Sujet « What actually happens inside your tooth during a root canal? », série The body (playlist `PLV9mtwfmqDY0`), 13 phrases, 63,67 s + carte de fin 7 s = 70,67 s (1 528 images de film). Voix George.
@@ -95,7 +101,8 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 1. Releases `ts-007` et `ts-008` créées par Jafir le 21 déc. vers 14h06 (fichiers vérifiés).
 2. —
 3. Publication (décision de Jafir, 21 déc. 16h53) : **Instagram et TikTok abandonnés, YouTube et Facebook seulement**. Jafir publie à la main : No.007 le 21, L01 le 22, No.008 le 23 (17h00, playlist The body). Plus de brouillon Metricool : pour chaque film, légendes YouTube et Facebook complètes dans le rapport du fil, que le chat principal lui relaie. Rythme : un Short tous les 2 jours, un long par semaine, bilan le dimanche.
-4. Suite de la semaine : No.009 miel (Animals, production 23, sortie 25), L02 « Inside a tooth » (production 24-25, sortie dim. 27).
+4. Jafir : release du L02 : action `create`, tag `ts-L02`, run_id `50859635039`, artifact `film-14`, titre « Thin Section L02 ». Sortie dim. 27 déc. 17h, YouTube (playlist The body, chapitres dans la description) et Facebook.
+5. Suite : No.009 miel (Animals, production 23, sortie 25) ; prochain long : volcan (3 janv.).
 
 ## Comment reprendre
 - Film complet : GitHub > Actions > « Film complet » > Run workflow (`target`, `slug`, `frames` = durée × 24). En ligne de commande : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/film.yml/dispatches -f ref=main -f 'inputs[target]=src/films/003-milk' -f 'inputs[slug]=thin-section-003-milk' -f 'inputs[frames]=1650'` (pour un film qui n'est pas encore dans `main`, `ref` = sa branche).
