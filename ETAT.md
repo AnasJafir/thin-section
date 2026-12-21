@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 21 déc. 2026, 09h35 (heure du Maroc), sur la branche `claude/project-thread-2su9rd` (No.008) ; copie Drive à refaire.
+Dernière mise à jour : 21 déc. 2026, 16h55 (heure du Maroc), sur la branche `claude/project-thread-2su9rd` (No.008) ; copie Drive à refaire.
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Films
@@ -92,9 +92,9 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - La session Claude Duet ne peut pas installer Chromium : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si.
 
 ## Prochaine action
-1. Jafir : GitHub > Actions > « Release d'un film » > Run workflow : action `create`, tag `ts-007`, run_id `50489006754`, artifact `film-11`, titre « Thin Section No. 007 » (pas encore fait le 21 déc. à 9h35).
-2. Jafir : même chose pour le No.008 : action `create`, tag `ts-008`, run_id `50769508213`, artifact `film-13`, titre « Thin Section No. 008 ».
-3. Publication : Metricool gratuit à sa limite jusqu'en janvier (mail du 20 déc.) → Jafir publie à la main avec les textes du dossier Drive de chaque film ; No.008 prévu mer. 23 déc. 17h00, playlist The body.
+1. Releases `ts-007` et `ts-008` créées par Jafir le 21 déc. vers 14h06 (fichiers vérifiés).
+2. —
+3. Publication (décision de Jafir, 21 déc. 16h53) : **Instagram et TikTok abandonnés, YouTube et Facebook seulement**. Jafir publie à la main : No.007 le 21, L01 le 22, No.008 le 23 (17h00, playlist The body). Plus de brouillon Metricool : pour chaque film, légendes YouTube et Facebook complètes dans le rapport du fil, que le chat principal lui relaie. Rythme : un Short tous les 2 jours, un long par semaine, bilan le dimanche.
 4. Suite de la semaine : No.009 miel (Animals, production 23, sortie 25), L02 « Inside a tooth » (production 24-25, sortie dim. 27).
 
 ## Comment reprendre
