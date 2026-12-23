@@ -1,6 +1,6 @@
 """Charte « Thin Section », variante « couleurs » : la même, avec deux règles de Jafir (23 déc. 2026).
 1. Le sous-titre du bas suit la voix en grand (Bricolage Grotesque), sans encadré ; une ombre douce le tient lisible sur fond clair comme sur fond sombre.
-2. Un mot qui nomme une chose visible prend la couleur de cette chose, partout : sous-titres, étiquettes (nom et anneau), puces.
+2. Un mot qui nomme une chose visible prend la couleur de cette chose, partout : sous-titres, nom des étiquettes, puces.
 Les couleurs se donnent dans film.json : "couleurs": {"calcium": "#FFE07A", "plaque|bacteria": "#4FD3B4"}. Avec « couleurs », les <b> ne colorent plus rien. Sans « couleurs », le <b> garde la teinte de la série.
 Tout le reste (marque, FIG., titre, carte de fin) vient de habillage/thin-section. Même usage que lui."""
 import importlib.util, os, re
@@ -20,7 +20,6 @@ class Couleurs(B.Habillage):
         return [(q, s.mots.get(q.lower())) for q in s.re.split(re.sub(r'</?b>', '', html)) if q]
     def runs(s, html, f, ls, bal='b', f2=None):
         return super().runs(html, f, ls, bal, f2) if bal != 'b' else [(q, f, ls, c or B.GLASS, 1) for q, c in s.teintes(html)]
-    def couleur_repere(s, q): return s.mots.get(q['nom'].lower(), s.teinte)
     def dessine_etiquette(s, i, name, sub, it=False):      # l'étiquette de base, son nom repeint dans la couleur de la chose
         im = super().dessine_etiquette(i, name, sub, it); c = s.mots.get(name.lower())
         if not c: return im

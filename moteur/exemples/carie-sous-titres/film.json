@@ -1,5 +1,5 @@
 {
- "no": "004", "slug": "carie-v2-sous-titres", "habillage": "thin-section-couleurs", "serie": "The body", "format": "9:16",
+ "no": "004", "slug": "carie-v2-sous-titres", "habillage": "thin-section-couleurs", "caler": true, "serie": "The body", "format": "9:16",
  "couleurs": {
    "enamel|enamel rods|rods|96%|96% mineral": "#FFE9BC",
    "plaque|bacteria|Streptococcus mutans": "#4FD3B4",

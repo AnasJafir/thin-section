@@ -20,13 +20,13 @@ Changer de style : copier `habillage/thin-section` sous un autre nom, modifier l
 
 Même image, mêmes étiquettes, même carte de fin que `thin-section` ; deux règles en plus, demandées par Jafir le 23 déc. :
 
-1. **Le sous-titre du bas** suit la voix en grand : Bricolage Grotesque gras, corps 66 en 1080×1920, ligne de base à y = 1478, sans encadré. Une ombre douce presque noire le tient lisible sur fond clair comme sur fond sombre. Une ligne trop longue se réduit toute seule. Le minutage ne change pas.
-2. **Un mot qui nomme une chose visible prend la couleur de cette chose**, partout où il apparaît : sous-titre, nom et anneau de l'étiquette, puce. Une chose = une couleur pour tout le film ; ses autres noms (plaque, bacteria) partagent la sienne.
+1. **Le sous-titre du bas** suit la voix en grand : Bricolage Grotesque gras, corps 66 en 1080×1920, ligne de base à y = 1478, sans encadré. Une ombre douce presque noire le tient lisible sur fond clair comme sur fond sombre. Une ligne trop longue se réduit toute seule. Mettre aussi `"caler": true` dans `film.json` : chaque ligne arrive alors sur la pause de la voix (sans cela, la coupure est estimée à la longueur du texte et peut tomber jusqu'à 0,7 s trop tôt).
+2. **Un mot qui nomme une chose visible prend la couleur de cette chose**, partout où il apparaît : sous-titre, nom de l'étiquette, puce. L'anneau de l'étiquette garde la teinte de la série (de la couleur de l'objet, il s'y perdrait). Une chose = une couleur pour tout le film ; ses autres noms (plaque, bacteria) partagent la sienne.
 
 Dans `film.json` :
 
 ```json
-"habillage": "thin-section-couleurs",
+"habillage": "thin-section-couleurs", "caler": true,
 "couleurs": {"calcium": "#FFE07A", "phosphate": "#FF9A8C", "plaque|bacteria|Streptococcus mutans": "#4FD3B4"}
 ```
 
