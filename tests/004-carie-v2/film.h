@@ -10,7 +10,7 @@ struct CK { F t; V tg; F d, el, az, oy; };
 inline Cam camKeys(const std::vector<CK> &K, F t, F ap = .005f, F fov = 26) { size_t i = 0; while (i + 2 < K.size() && t > K[i + 1].t) i++; const CK &a = K[i], &b = K[min(i + 1, K.size() - 1)]; F u = sst(0, 1, seg01(t, a.t, b.t)); if (K.size() == 2) u = seg01(t, a.t, b.t) * .6f + u * .4f; F d = expf(mix(logf(a.d), logf(b.d), u)); return lookCam(mix(a.tg, b.tg, u), d, mix(a.el, b.el, u), mix(a.az, b.az, u), fov, 0, mix(a.oy, b.oy, u), ap * d); }
 inline void jawLights(JawScene &S, int kind) {
   S.L.clear(); S.lsum = 0; V T(0, .3f, 0);
-  if (kind == 0) { S.light(quad(V(-3.6f, 4.6f, 2.6f), T, 2.6f, 2.0f, V(1.f, .92f, .80f) * 22)); S.light(quad(V(4.6f, 2.8f, -2.8f), T, .8f, 3.4f, V(.72f, .86f, 1.f) * 15)); S.light(quad(V(1.4f, 3.4f, 6.f), T, 1.6f, 1.6f, V(1.f, .94f, .86f) * 3.f)); S.amb = V(.115f, .112f, .12f); }
+  if (kind == 0) { S.light(quad(V(-3.6f, 4.6f, 2.6f), T, 2.6f, 2.0f, V(1.f, .92f, .80f) * 19)); S.light(quad(V(4.6f, 2.8f, -2.8f), T, .8f, 3.4f, V(.72f, .86f, 1.f) * 15)); S.light(quad(V(1.4f, 3.4f, 6.f), T, 1.6f, 1.6f, V(1.f, .94f, .86f) * 3.f)); S.amb = V(.115f, .112f, .12f); }
   else { S.light(quad(V(-3.4f, 3.0f, 5.4f), T, 2.6f, 2.6f, V(1.f, .94f, .85f) * 14)); S.light(quad(V(4.4f, 3.2f, -1.6f), T, .9f, 3.4f, V(.72f, .86f, 1.f) * 13)); S.light(quad(V(3.8f, 0.4f, 5.f), T, 1.6f, 2.4f, V(1.f, .93f, .86f) * 3.2f)); S.amb = V(.10f, .10f, .115f); }
 }
 struct Layer { std::unique_ptr<Scene> s; std::function<Cam(F)> cam; F w; F bg = 1; V bgt = V(0); std::vector<std::pair<std::string, V>> an; };
@@ -20,12 +20,12 @@ inline F hz(F x) { return x; }
 inline Cam camOf(int sh, F t) {
   V P(PX, JD.ytop + .02f, PZ);
   switch (sh) {
-    case 0: return camKeys({{0, P + V(.03f, 0, 0), 3.9f, 63, 12, -.15f}, {3.6f, P + V(.05f, -.04f, 0), 5.6f, 56, 24, -.15f}}, t, .0035f);
+    case 0: return camKeys({{0, P + V(.03f, 0, 0), 4.5f, 63, 12, -.172f}, {3.6f, P + V(.05f, -.04f, 0), 5.8f, 57, 24, -.165f}}, t, .0035f);
     case 1: return camKeys({{3.1f, V(0, -.12f, .1f), 9.4f, 13, 26, -.02f}, {4.4f, V(0, -.10f, .1f), 9.0f, 9, 15, -.02f}, {7.9f, V(0, -.06f, .1f), 8.2f, 5, 4, -.02f}, {8.75f, V(-.665f, .46f, PZ), .5f, 2, 0, 0}}, t, .003f);
     case 2: return camKeys({{8.2f, V(.3f, -1.6f, 0), 15.f, 12, -34, -.02f}, {12.7f, V(.2f, -1.2f, 0), 20.f, 21, -20, -.02f}, {13.5f, V(0, -.3f, -1.2f), 21.f, 33, -12, -.02f}, {17.9f, V(0, -.1f, -1.2f), 19.f, 29, -4, -.02f}, {18.8f, V(.2f, .2f, -.8f), 17.5f, 24, 2, -.02f}, {22.6f, V(.4f, .25f, -.8f), 13.5f, 20, 9, -.02f}, {24.0f, V(.2f, -.15f, -.5f), 13.f, 17, 8, -.02f}, {28.2f, V(.1f, -.3f, -.5f), 11.6f, 19, 2, -.02f}, {31.9f, V(0, -.3f, -.4f), 12.2f, 20, -3, -.02f}, {35.2f, V(0, -.3f, -.4f), 11.8f, 19, -6, -.02f}, {36.4f, V(.1f, -.5f, -.7f), 15.5f, 27, -4, -.02f}, {40.2f, V(.1f, -1.0f, -.7f), 13.5f, 30, 6, -.02f}}, t, .0035f);
     case 3: return camKeys({{39.4f, P + V(.02f, 0, 0), 4.5f, 68, -8, -.02f}, {44.f, P + V(.02f, -.03f, 0), 3.5f, 60, 10, -.02f}}, t, .0035f);
     case 4: return camKeys({{43.5f, V(PX + .06f, .36f, PZ), 6.2f, 5, 7, -.02f}, {49.1f, V(PX + .06f, .34f, PZ), 5.3f, 3, 1, -.02f}, {50.2f, V(-.03f, .06f, PZ), 6.6f, 3, 0, -.02f}, {54.4f, V(-.03f, .04f, PZ), 6.0f, 3, -4, -.02f}}, t, .003f);
-    case 5: return camKeys({{53.8f, V(.1f, .2f, 0), 12.5f, 27, -36, -.02f}, {57.f, V(.02f, .3f, 0), 8.2f, 45, -10, -.03f}, {60.3f, P + V(.03f, 0, 0), 3.9f, 63, 12, -.06f}}, t, .0035f);
+    case 5: return camKeys({{53.8f, V(.1f, .2f, 0), 12.5f, 27, -36, -.02f}, {57.f, V(.02f, .3f, 0), 8.2f, 45, -10, -.03f}, {60.3f, P + V(.03f, 0, 0), 4.3f, 63, 12, -.06f}}, t, .0035f);
     default: { F u = t - EDIT; F k = eout(clampf(u / 7)); return lookCam(V(0, 0, 0), 28.8f - 1.5f * k, 2, 0, 26, 0, 0.f, .02f); }
   }
 }
@@ -44,7 +44,7 @@ inline void addLayer(std::vector<Layer> &O, int sh, F t, F w) {
     auto m = std::make_unique<JawScene>(); JawScene &S = *m;
     if (sh == 0) { S.D = {1, 1, 1, 0, 0}; jawLights(S, 0); sugarOn(S, 460, t, .2f, 3.6f, 21); }
     if (sh == 1) { S.zc = mix(1.35f, PZ, eio(seg01(t, 4.4f, 5.5f))); if (t < 4.4f) S.zc = 9; S.tint = R01(t, 5.5f, 6.1f) * (1 - R01(t, 7.6f, 8.1f)); S.fine = true; jawLights(S, 1); l.an.push_back({"enamel", V(-.545f, .55f, PZ)}); }
-    if (sh == 3) { S.D.ws = R01(t, 40.0f, 41.3f); S.D.hole = t < 41.88f ? 0 : .55f * eout(seg01(t, 41.88f, 42.05f)) + .45f * R01(t, 42.05f, 43.2f); jawLights(S, 0); for (auto &q : S.L) q.e = q.e * .86f, q.pw *= .86f; S.lsum *= .86f; l.an.push_back({"white", V(PX + .11f, JD.ytop + .10f, PZ - .02f)}); l.an.push_back({"cavity", V(PX, JD.ytop, PZ - .03f)}); }
+    if (sh == 3) { S.D.ws = R01(t, 40.0f, 41.3f); S.D.hole = t < 41.88f ? 0 : .55f * eout(seg01(t, 41.88f, 42.05f)) + .45f * R01(t, 42.05f, 43.2f); jawLights(S, 0); S.ivory = .62f; for (auto &q : S.L) q.e = q.e * .85f, q.pw *= .85f; S.lsum *= .85f; l.an.push_back({"white", V(PX + .11f, JD.ytop + .10f, PZ - .02f)}); l.an.push_back({"cavity", V(PX, JD.ytop, PZ - .03f)}); }
     if (sh == 4) { S.zc = PZ; F k = R01(t, 44.4f, 48.9f); S.D = {1, 1, mix(.12f, 1.f, k), R01(t, 49.7f, 51.1f), 0}; S.D.pain = R01(t, 51.0f, 51.6f) * (.30f + .9f * beat(t)); jawLights(S, 1); l.an.push_back({"dentin", V(.47f, .12f, PZ)}); l.an.push_back({"pulp", V(.12f, .02f, PZ)}); }
     if (sh == 5) { S.D = {1, 1, 1, 1, 0}; jawLights(S, 0); sugarOn(S, 460, t - 60.2917f, -.0f, .0f, 21); }
     S.prep(); l.s = std::move(m);

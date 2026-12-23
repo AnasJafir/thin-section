@@ -69,7 +69,7 @@ struct JawScene : Scene {
   Decay D; Grid HG; bool hg = false;
   void prep() { if (D.hole > 0 && !LITE) { HG.build(V(PX - .56f, -.02f, PZ - .5f), V(PX + .60f, .95f, PZ + .5f), .0075f, [&](V p) { return holeD(p, D); }); hg = true; } }
   F hd(V p) const { if (!hg) return holeD(p, D); V a = p - HG.o; if (a.x < 0 || a.y < 0 || a.z < 0 || a.x > 1.16f || a.y > .97f || a.z > 1.f) return .15f; return HG(p); }
-  F zc = 9; Bvh B; F wet = 1; bool fine = true; F glowE = 0; bool onlyTooth = false; F zmin = -9; F tint = 0;
+  F zc = 9; Bvh B; F wet = 1; bool fine = true; F glowE = 0; bool onlyTooth = false; F zmin = -9; F tint = 0, ivory = .35f;
   F solid(V p) const { if (onlyTooth) return p.y > .42f && p.y < 1.19f && fabsf(p.x) < .85f && fabsf(p.z) < .85f ? min(JD.crown(p), JD.tooth(p)) : (fabsf(p.x) > .75f ? max(JD.tooth(p), fabsf(p.x) - .75f) : JD.tooth(p)); if (fine && fabsf(p.x) < .85f && p.y > .3f && p.y < 1.19f && fabsf(p.z) < .85f) return JD.crown(p); return JD.solid(p); }
   F map(V p, int &w) const { F d = solid(p); w = 0; F c = p.z - zc; if (c > d) d = c, w = 1; c = zmin - p.z; if (c > d) d = c, w = 3; if (D.hole > 0) { F h = -hd(p); if (h > d) d = h, w = 2; } return d; }
   F sdf(int obj, int sub, V p, F time) override { if (obj == 1) return B.sdf(sub, p, time); int w; return map(p, w); }
@@ -116,7 +116,7 @@ struct JawScene : Scene {
     F t = JD.tooth(p); int kt; V q = toothLocal(p, kt);
     if (t < .006f + (p.y > .3f ? .05f : 0)) {
       F cj = -.02f - .07f * cosf(2 * atan2f(q.z, q.x)); F e = sst(cj - .03f, cj + .02f, q.y);
-      F cut = p.y > .3f ? grooves(q.x, q.z) * sst(1.f, .9f, len(V(q.x, 0, q.z)) / .62f) : 0; V en = mix(hex(0xEBCF9C), hex(0xF6EBD2), sst(-.02f, .55f, q.y)); en = mix(en, hex(0xEFF1EE), .55f * sst(.72f, 1.f, q.y)); en = en * (.86f + .05f * fbm(p * 4.f, 3)); en = mix(en, hex(0xA97B48), .5f * cut * cut * (.6f + .8f * (.5f + .5f * vnoise(p * 9.f))));
+      F cut = p.y > .3f ? grooves(q.x, q.z) * sst(1.f, .9f, len(V(q.x, 0, q.z)) / .62f) : 0; V en = mix(hex(0xEBCF9C), hex(0xF6EBD2), sst(-.02f, .55f, q.y)); en = mix(en, hex(0xEFF1EE), .55f * sst(.72f, 1.f, q.y)); en = en * (.90f + .05f * fbm(p * 4.f, 3)) * mix(V(1), V(.92f, .80f, .65f), ivory); en = mix(en, hex(0xA97B48), .5f * cut * cut * (.6f + .8f * (.5f + .5f * vnoise(p * 9.f))));
       m.alb = mix(hex(0xD9B378), en, e); m.rough = mix(.35f, .17f, e); m.mfp = .055f; m.f0 = .05f; V n = h.n; n = bumpN(n, V(p.x, p.y * 3, p.z), 22, .014f * e + .1f * (1 - e)); n = bumpN(n, p, 5, .018f); if (e > .5f) { F pk = sinf(q.y * 190 + 3 * vnoise(p * 3.f)) * sst(.85f, .3f, q.y) * (.6f + .4f * vnoise(p * 6.f)); n = norm(n + V(0, .022f * pk, 0)); }
       if (kt == 0 && D.ws > 0) { F u; F r0 = len(V(p.x - PX, 0, p.z - PZ)), r1 = segd(p.x, p.z, -.28f, .05f, .14f, .05f, u); F dd = min(r0, r1 + .03f) + .07f * fbm(p * 7.f, 3); F w = D.ws * sst(.29f, .20f, dd); m.alb = mix(m.alb, V(.975f, .975f, .965f), w); m.emis += V(1.f, .99f, .95f) * (.045f * w); m.rough = mix(m.rough, .6f, w); m.mfp = mix(m.mfp, .012f, w); n = bumpN(n, p, 60, .25f * w, 1); }
       m.nb = n; if (kt == 0) stain(p, m, 0); if (tint > 0 && kt == 0) m.emis += V(.75f, .85f, .95f) * (.03f * tint * e); return; }
