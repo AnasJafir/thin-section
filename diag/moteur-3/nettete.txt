@@ -1,0 +1,5 @@
+   1.79 s  centre        0.36  ok
+   5.38 s  centre        0.31  ok
+   8.79 s  anneau        0.31  ok
+   9.67 s  centre        0.43  ok
+  15.08 s  centre        0.30  ok
