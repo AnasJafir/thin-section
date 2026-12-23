@@ -246,7 +246,7 @@ async function frameSlide() {
     let T;
     if (h < .22) { T = mixc([.93, .84, .6], [.86, .74, .48], m); }                                        // capped: a layer of wax over the honey
     else if (h < .3) { T = mixc([.97, .93, .78], [.9, .86, .7], m); }                                      // an empty cell: light straight through
-    else { const deep = .5 + .5 * h; T = mixc([.98, .7, .2], [.78, .38, .06], deep * (.55 + .45 * m));     // honey, darker where it is deeper
+    else { const deep = .5 + .5 * h; T = mixc([.88, .52, .1], [.6, .25, .03], deep * (.55 + .45 * m));     // honey, darker where it is deeper
       const bub = hsh(Math.floor(x * 2.2), Math.floor(y * 2.2)); if (bub > .985) { const bx = (Math.floor(x * 2.2) + .5) / 2.2, by = (Math.floor(y * 2.2) + .5) / 2.2, br = Math.hypot(x - bx, y - by); T = mixc(T, [1, .9, .6], .7 * sst(.07, .03, Math.abs(br - .12))); }
       const cr = vn(x * 9 + ci, y * 9 + cj); T = mixc(T, [1, .86, .5], .25 * sst(.86, .95, cr)); }       // a few sugar crystals
     T = mixc(T, [1, .95, .76], wall); T = T.map(v => v * (1 - .3 * sst(.3, 1, 1 - Math.abs(hd - (AP - WT * .5)) / .09) * (wall > .02 && wall < .98 ? 1 : 0)));
@@ -284,7 +284,7 @@ async function frameSlide() {
   const piece = () => {
     const shp = new THREE.Shape(), N = 48; for (let i = 0; i <= N; i++) { const a = i / N * TAU, r = 1 + .04 * Math.sin(a * 5 + 1); const x = 12 * r * Math.cos(a) * mm, y = 17 * r * Math.sin(a) * mm; i ? shp.lineTo(x, y) : shp.moveTo(x, y); }
     const cells = [];
-    for (let c = -5; c <= 5; c++) for (let r = -5; r <= 5; r++) { const X = c * 1.5 * RC, Y = (r + (c & 1 ? .5 : 0)) * Math.sqrt(3) * RC; if ((X / 10.5) ** 2 + (Y / 15.5) ** 2 > 1) continue;
+    for (let c = -5; c <= 5; c++) for (let r = -5; r <= 5; r++) { const X = c * 1.5 * RC, Y = (r + (c & 1 ? .5 : 0)) * Math.sqrt(3) * RC; if ((X / 9) ** 2 + (Y / 13.5) ** 2 > 1) continue;
       const hp = new THREE.Path(); for (let q = 0; q <= 6; q++) { const a = q / 6 * TAU; const px = (X + (RC - .2) * Math.cos(a)) * mm, py = (Y + (RC - .2) * Math.sin(a)) * mm; q ? hp.lineTo(px, py) : hp.moveTo(px, py); } shp.holes.push(hp); cells.push([X, Y, hsh(c + 2, r + 5)]); }
     const g = grp(scene);
     const wax = new THREE.MeshPhysicalMaterial({ color: '#e5c062', roughness: .42, sheen: .5, sheenColor: new THREE.Color('#fff0b0'), clearcoat: .25 });
@@ -296,8 +296,8 @@ async function frameSlide() {
     return g;
   };
   const HL = piece(), HR = piece();
-  HL.position.set(-.031, YC + .006, -.034); HL.rotation.set(.05, .98, .14);
-  HR.position.set(.031, YC + .002, -.038); HR.rotation.set(-.04, -.94, -.12);
+  HL.position.set(-.031, YC + .006, -.034); HL.rotation.set(.05, .5, .14);
+  HR.position.set(.031, YC + .002, -.038); HR.rotation.set(-.04, -.46, -.12);
   scene.remove(studio(new THREE.Vector3(0, YC, 0), .06, 0));
   post.bloom.strength = .42; post.bloom.radius = .6; post.bloom.threshold = 1.22;
   const bc = document.createElement('canvas'); bc.width = W; bc.height = H; const bg = bc.getContext('2d');
@@ -312,7 +312,7 @@ async function frameSlide() {
     const on = ss(seg(u, .35, 1.7)), push = eo(seg(u, 0, END)), settle = 1 - eo(seg(u, 0, 1.6));
     sec.material.emissiveIntensity = .05 + .62 * on;
     sl.position.y = YC - .006 * settle; sl.rotation.y = -.34 - .12 * settle;
-    HL.rotation.y = .98 + .14 * (1 - push); HR.rotation.y = -.94 - .14 * (1 - push);
+    HL.rotation.y = .5 + .14 * (1 - push); HR.rotation.y = -.46 - .14 * (1 - push);
     setCam(TGT, .352 - .024 * push, 3, 0, 26, 0, -14, 7, 18);
     camera.near = .2; camera.far = 1.5; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); scene.updateMatrixWorld(true);
     const p = sl.localToWorld(new THREE.Vector3(0, 10 * mm, 0)).project(camera), gx = (p.x + 1) / 2 * W, gy = (1 - p.y) / 2 * H;

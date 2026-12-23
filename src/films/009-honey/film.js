@@ -298,7 +298,7 @@ const wingTex = (() => {
   const m = new THREE.CanvasTexture(c2); m.colorSpace = THREE.SRGBColorSpace; return [m, a];
 })();
 const wingMat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', map: wingTex[0], alphaMap: wingTex[1], transparent: true, opacity: .42, roughness: .08, clearcoat: 1, clearcoatRoughness: .05, iridescence: .7, iridescenceIOR: 1.35, side: THREE.DoubleSide, depthWrite: false });
-const hairGeo = new THREE.ConeGeometry(.0045, .034, 4).translate(0, .017, 0);
+const hairGeo = new THREE.ConeGeometry(.003, .03, 4).translate(0, .017, 0);
 // the honeybee, body length 1 (head toward +x, back toward +y); o.cut opens the abdomen to show the honey stomach
 function makeBee(K, o = {}) {
   const g = grp(scene), b = grp(g); b.scale.setScalar(K);
@@ -314,7 +314,7 @@ function makeBee(K, o = {}) {
   for (const s of [-1, 1]) mesh(ellip(.06, .1, .045), eyeM, b, [.43, .03, s * .11], [0, s * .25, 0]);
   const antM = phys({ color: '#1d140d', rough: .5 });
   for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([V3(.5, .07, s * .04), V3(.57, .2, s * .07), V3(.6, .26, s * .09), V3(.7, .25, s * .12)]); mesh(new THREE.TubeGeometry(c, 24, .009, 8), antM, b); }
-  const prob = grp(b, [.5, -.1, 0]); prob.rotation.z = deg(-62);
+  const prob = grp(b, [.5, -.1, 0]); prob.rotation.z = deg(-72);
   mesh(new THREE.CylinderGeometry(.006, .014, 1, 12).translate(0, .5, 0).rotateZ(-Math.PI / 2), phys({ color: '#3a2716', rough: .35, cc: .6 }), prob).scale.set(.38, 1, 1);
   const abdM = phys({ color: '#ffffff', rough: .5, sheen: .5, cc: .25, cut, cap: '#eedcc0', capR: .6 });
   abdM.vertexColors = true; abdM.sheenColor = C('#ffcf80');
@@ -332,7 +332,7 @@ function makeBee(K, o = {}) {
   }
   const out = { g, b, prob, wings, K, head, abd };
   if (o.cut) {     // inside the opened abdomen: the gullet, the honey stomach (crop), the valve, the midgut
-    out.crop = mesh(ellip(.11, .09, .095, 48), phys({ color: '#f1dfae', rough: .2, cc: .8, cut, cap: '#f0a52a', capR: .12, mode: 4 }), b, [-.06, -.02, 0]);
+    out.crop = mesh(ellip(1, .85, .88, 48), phys({ color: '#f1dfae', rough: .2, cc: .8, cut, cap: '#f0a52a', capR: .12, mode: 4 }), b, [-.06, -.02, 0]);
     mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(.42, -.05, 0), V3(.25, .0, 0), V3(.08, -.01, 0), V3(.0, -.02, 0)]), 32, .016, 12), phys({ color: '#e7c08f', rough: .5, cut, cap: '#c98b62' }), b);
     mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(-.15, -.03, 0), V3(-.27, .04, 0), V3(-.37, -.06, 0), V3(-.3, -.12, 0), V3(-.45, -.1, 0), V3(-.55, -.06, 0)]), 64, .026, 14), phys({ color: '#c98673', rough: .55, cut, cap: '#b0705c' }), b);
     out.valve = mesh(ellip(.03, .035, .035), phys({ color: '#9a5a44', rough: .5, cut, cap: '#7a3e30' }), b, [-.17, -.025, 0]);
@@ -359,7 +359,7 @@ petM.vertexColors = true; petM.color.set('#ffffff');
 for (let i = 0; i < 15; i++) { const p = mesh(petG, petM, fl, [0, FY - .002, 0]); p.rotation.set(0, i / 15 * TAU + .1 * h3(i, 1, 1), deg(-18 - 8 * h3(i, 2, 1)), 'YXZ'); p.rotation.order = 'YZX'; }
 const nectarM = new THREE.MeshPhysicalMaterial({ color: '#fff2c4', roughness: .02, clearcoat: 1, transparent: true, opacity: .75, ior: 1.36 });
 const nDrop = mesh(new THREE.SphereGeometry(1, 32, 24), nectarM, fl, [.0042, FY + DISC * .5 - .0002, .001]); nDrop.scale.set(.0011, .0008, .0011);
-const KF = .013, beeF = makeBee(KF); fl.add(beeF.g); beeF.g.position.set(-.0035, FY + DISC * .5 + .4 * KF, 0); beeF.g.rotation.set(0, deg(-8), deg(-14));
+const KF = .013, beeF = makeBee(KF); fl.add(beeF.g); beeF.g.position.set(-.0035, FY + DISC * .5 + .4 * KF, 0); beeF.g.rotation.set(0, deg(-8), deg(-7));
 flap(beeF, 0, 0, 0);
 
 // ── 2 · the teaching model, ≈ 0.9 m long, the abdomen opened; then a second bee, mouth to mouth
@@ -399,7 +399,7 @@ const watG = mergeGeometries([vcol(new THREE.SphereGeometry(.12, 16, 12), (x, y,
 const watM = phys({ color: '#ffffff', rough: .3, cc: .6 }); watM.vertexColors = true;
 const NW = 140, WAT = inst(watG, watM, NW, mo);
 const enzM = phys({ color: '#35BFA9', rough: .55, sheen: .8, cc: .2 }); enzM.sheenColor = C('#b8fff0');
-const enz = mesh(displace(new THREE.IcosahedronGeometry(1, 5), .14, 1.6, 7), enzM, mo); enz.scale.set(1.1, .9, .95);
+const enz = mesh(displace(mergeVertices(new THREE.IcosahedronGeometry(1, 6).deleteAttribute('normal').deleteAttribute('uv')), .12, 1.6, 7), enzM, mo); enz.scale.set(.8, .66, .7);
 const spark = mesh(SPH, new THREE.MeshBasicMaterial({ color: '#fff3c0', transparent: true, opacity: 0, depthWrite: false }), mo); spark.renderOrder = 6;
 
 // ── 4 · the comb: wax cells, ripening nectar, fanning bees, caps (≈ 30 ×)
@@ -447,7 +447,7 @@ const SH = [
   { S: 1.0, k: [[8.9, 0, BC, 5.4, 8, 0, 0, -40], [14.2, -.05, BC, 5.0, 6, -6, 0, -40], [14.8, -.2, BC - .02, 2.5, 4, -2, 0, -40], [20.2, -.2, BC - .02, 2.3, 4, 4, 0, -40],
     [20.9, .6, BC + .06, 4.6, 8, 12, 0, -40], [26.1, .6, BC + .06, 4.2, 8, 20, 0, -40]] },
   { S: 2.4, k: [[26.8, 0, MC + .3, 11.5, 4, 0, 0, -40], [31.9, 0, MC + .3, 10.2, 4, 10, 0, -40], [32.4, 0, MC, 9.4, 5, 10, 0, -40], [38.2, 0, MC, 9.8, 6, -8, 0, -40]] },
-  { S: 1.2, k: [[38.9, .3, CBC, 1.7, 10, 38, 0, -40], [43.5, .28, CBC, 1.45, 10, 30, 0, -40], [44.1, 0, CBC, 3.5, 8, 14, 0, -40], [48.8, 0, CBC, 3.2, 8, 4, 0, -40],
+  { S: 1.2, k: [[38.9, .3, CBC, 2.3, 10, 38, 0, -40], [43.5, .28, CBC, 2.0, 10, 30, 0, -40], [44.1, 0, CBC, 3.5, 8, 14, 0, -40], [48.8, 0, CBC, 3.2, 8, 4, 0, -40],
     [49.3, -.15, CBC - .2, 1.6, 8, -8, 0, -40], [54.3, -.15, CBC - .2, 1.4, 8, -2, 0, -40], [54.9, .15, CBC - .1, 1.05, 14, 10, 0, -40], [57.6, .15, CBC - .1, .95, 14, 16, 0, -40],
     [58.2, 0, CBC, 2.0, 8, -6, 0, -40], [62.0, 0, CBC, 1.8, 8, 4, 0, -40], [62.7, 0, CBC, 3.8, 10, 14, 0, -40], [EDIT, 0, CBC, 4.3, 12, 20, 0, -40]] },
 ];
@@ -483,7 +483,7 @@ function state(t) {
     setI(WAT, i, x, y, z, 1, t * .8 + i, t * .6 + i * 2, i); }
   WAT.instanceMatrix.needsUpdate = true;
   const ez = eo(seg(t, 27.6, 30.6)), go = R(t, 36.0, 38.4);
-  enz.position.set(lerp(-3.6, -.05, ez) + 2.6 * go, lerp(3.2, 1.25, ez) + 1.4 * go, lerp(-1.2, .1, ez)); enz.rotation.set(t * .15, t * .2, 0);
+  enz.position.set(lerp(-3.6, -.05, ez) + 2.6 * go, lerp(3.2, .95, ez) + 1.4 * go, lerp(-1.2, .1, ez)); enz.rotation.set(t * .15, t * .2, 0);
   SUC.forEach((s, k) => {
     const sp = k === 0 ? R(t, 33.4, 35.2) : R(t, 35.2 + .5 * k, 37.0 + .5 * k);
     s.glu.position.copy(s.gp).add(V3(-.35 * sp, .6 * sp, .2 * sp)); s.fru.position.copy(s.fp).add(V3(.35 * sp, -.5 * sp, -.2 * sp));
