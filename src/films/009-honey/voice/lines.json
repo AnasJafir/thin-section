@@ -1,0 +1,105 @@
+[
+ {
+  "id": "n01",
+  "text": "How do bees turn nectar into honey?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "It starts at a flower. A bee sips nectar through its tube-like tongue.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n03",
+  "text": "Nectar is mostly water, about seventy percent, with sugar dissolved in it.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n04",
+  "text": "The bee doesn't digest it. It carries it in a special crop: the honey stomach.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n05",
+  "text": "Back at the hive, it passes the nectar, mouth to mouth, to a processor bee.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n06",
+  "text": "Each time the nectar is passed on, the bees add an enzyme: invertase.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n07",
+  "text": "It splits sucrose, a big sugar, into two smaller ones: glucose and fructose.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n08",
+  "text": "The processor bee puts the nectar into a six-sided wax cell.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n09",
+  "text": "Then the bees fan their wings, and the moving air carries water away.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n10",
+  "text": "Slowly, the water drops, from about seventy percent to about eighteen.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n11",
+  "text": "Now it's thick and sweet. That's honey.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n12",
+  "text": "Finally, the bees seal each cell with a cap of wax.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n13",
+  "text": "Sip, split, dry, seal: that's how nectar becomes honey.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.8
+ }
+]
