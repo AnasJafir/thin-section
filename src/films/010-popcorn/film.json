@@ -48,6 +48,8 @@
  "musique": {"styles": "air slow*4 air*2 walk*4 drone*3 spin*3 walk*3 spin*3 still*3"},
  "sons": [
   {"t": 0.2, "type": "bed", "t1": 3.0, "lo": 2500, "hi": 8000, "v": 0.015},
+  {"t": 2.05, "type": "snap", "v": 0.6},
+  {"t": 2.12, "type": "plop", "v": 0.5},
   {"t": "n02-0.4", "type": "whoosh", "d": 1, "v": 0.7},
   {"t": "n02+0.7", "type": "cut"},
   {"t": "n02+0.8", "type": "slide", "v": 0.5},
