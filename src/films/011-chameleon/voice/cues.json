@@ -1,5 +1,5 @@
 {
- "total": 70.18,
+ "total": 70.06,
  "cues": [
   {
    "id": "n01",
@@ -34,49 +34,49 @@
   {
    "id": "n06",
    "t0": 25.024,
-   "t1": 31.017,
+   "t1": 30.898,
    "text": "Below them are iridophores, packed with tiny crystals of guanine, in a neat grid."
   },
   {
    "id": "n07",
-   "t0": 31.517,
-   "t1": 36.308,
+   "t0": 31.398,
+   "t1": 36.19,
    "text": "The spacing of that grid decides which color of light bounces back."
   },
   {
    "id": "n08",
-   "t0": 37.008,
-   "t1": 41.588,
+   "t0": 36.89,
+   "t1": 41.47,
    "text": "When he's calm, the crystals sit close together, and they reflect blue."
   },
   {
    "id": "n09",
-   "t0": 42.088,
-   "t1": 45.343,
+   "t0": 41.97,
+   "t1": 45.225,
    "text": "Blue, mixed with the yellow pigment, makes green."
   },
   {
    "id": "n10",
-   "t0": 46.043,
-   "t1": 52.836,
+   "t0": 45.925,
+   "t1": 52.718,
    "text": "When he's excited, he loosens the grid. The crystals spread apart, and they reflect yellow and red."
   },
   {
    "id": "n11",
-   "t0": 53.536,
-   "t1": 60.116,
+   "t0": 53.418,
+   "t1": 59.998,
    "text": "Deeper down, a second layer of bigger, messier crystals reflects much of the sun's infrared."
   },
   {
    "id": "n12",
-   "t0": 60.516,
-   "t1": 62.353,
+   "t0": 60.398,
+   "t1": 62.235,
    "text": "It works like a heat shield."
   },
   {
    "id": "n13",
-   "t0": 63.153,
-   "t1": 69.58,
+   "t0": 63.035,
+   "t1": 69.462,
    "text": "Crystals close: green. Crystals apart: orange. That's how a chameleon changes color."
   }
  ]
