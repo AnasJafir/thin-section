@@ -15,6 +15,7 @@
   "n12": ["It works like a <b>heat shield</b>."],
   "n13": ["Crystals close: <b>green</b>.", "Crystals apart: <b>orange</b>.", "That's how a chameleon changes color."]
  },
+ "couleurs": {"green": "#5CCB4E", "yellow pigment": "#FFC21E", "yellow": "#FFD83A", "orange": "#FF8C2E", "blue": "#4DA3FF", "red": "#FF5A3C", "iridophores": "#6FA8F7", "crystals": "#C2CBF5", "guanine": "#C2CBF5", "infrared": "#FF4B2B"},
  "figs": [
   {"de": 3.1, "a": 9.0, "n": "01", "texte": "A male panther chameleon · model"},
   {"de": 9.3, "a": 18.6, "n": "02", "texte": "Color change · sped up"},

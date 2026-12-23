@@ -36,6 +36,6 @@ inline V cone_(V p, F s, F &rel) {
 // le terrain vu de dehors
 inline void terrain(V p, V n, const Relief &R, F y, F neige, F volcan, Mat &m) {      // volcan : 1 sur l'édifice, 0 dans la plaine
   m.kind = DIFF; m.rough = .95f; m.f0 = 0; m.ras = 0; F g = fbm(p * 5.f, 3), g2 = fbm(p * 21.f, 2), veg = R.lit(R.veg, p.x, p.z), er = R.lit(R.E, p.x, p.z); V roc = mix(hex(0x4D4845), hex(0x8B8177), clampf(.45f + .28f * g + .55f * g2)); { F i1, i2, w1 = worley(p * 30.f, i1), w2 = worley(p * 71.f, i2); roc = roc * ((.74f + .42f * i1 * i2 + .10f * i1) * (.70f + .30f * sst(0.f, .16f, w1)) * (.80f + .20f * sst(0.f, .2f, w2))); } roc = mix(roc, hex(0x9A8C7C), .5f * sst(-.02f, -.35f, er)); roc = mix(roc, hex(0x6A4234), .35f * sst(.1f, .5f, fbm(p * 1.7f + V(8), 2)));
-  V pre = mix(hex(0x62654A), hex(0x8C8763), clampf(.5f + g)); V c = mix(pre, roc, clampf(volcan * 1.2f + sst(.86f, .66f, n.y) * .8f)); if (veg > .02f) { F v = h1((int)floorf(p.x * 28), (int)floorf(p.z * 28), 5); c = mix(hex(0x171C15), mix(hex(0x353F30), hex(0x5C624C), v), sst(.05f, .75f, veg)); }
+  V pre = mix(hex(0x4A5034), hex(0x716F4C), clampf(.5f + g)); V c = mix(pre, roc, clampf(volcan * 1.2f + sst(.86f, .66f, n.y) * .8f)); if (veg > .02f) { F v = h1((int)floorf(p.x * 28), (int)floorf(p.z * 28), 5); c = mix(hex(0x171C15), mix(hex(0x353F30), hex(0x5C624C), v), sst(.05f, .75f, veg)); }
   if (neige > 0) { F s = sst(-.04f, .10f, y - neige + .22f * g + .05f * g2) * sst(.38f, .62f, n.y); c = mix(c, V(.88f, .90f, .93f), s); }
   m.alb = c; m.nb = bumpN(n, p, 30, .24f, 3); }

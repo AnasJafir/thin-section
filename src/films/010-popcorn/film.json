@@ -16,6 +16,7 @@
   "n13": ["All of it takes", "a few <b>hundredths of a second</b>."],
   "n14": ["Water, steam, pressure, burst:", "that's how a kernel turns itself <b>inside out</b>."]
  },
+ "couleurs": {"hull": "#F0A030", "germ": "#E8D29A", "starch": "#FFF4DC", "water": "#5BB6F5", "steam": "#C9DDEB", "gel": "#FFD37A", "foam": "#FFF9EC"},
  "figs": [
   {"de": "n02", "a": "n04-0.3", "n": "01", "texte": "A popcorn kernel, cut · model"},
   {"de": "n04", "a": "n05-0.3", "n": "02", "texte": "Water in the starch · simplified"},
