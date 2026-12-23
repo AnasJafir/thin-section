@@ -16,6 +16,26 @@ Tous les films commencés après cette date se font ici. L'image est calculée p
 
 Changer de style : copier `habillage/thin-section` sous un autre nom, modifier la copie, et mettre `"habillage": "<nom>"` dans le `film.json`. Les scènes ne changent pas. Ce que `fin.h` et `look.h` doivent fournir est écrit en tête de `coeur/film.h`.
 
+### Sous-titres et mots en couleur (habillage `thin-section-couleurs`)
+
+Même image, mêmes étiquettes, même carte de fin que `thin-section` ; deux règles en plus, demandées par Jafir le 23 déc. :
+
+1. **Le sous-titre du bas** suit la voix en grand : Bricolage Grotesque gras, corps 66 en 1080×1920, ligne de base à y = 1478, sans encadré. Une ombre douce presque noire le tient lisible sur fond clair comme sur fond sombre. Une ligne trop longue se réduit toute seule. Le minutage ne change pas.
+2. **Un mot qui nomme une chose visible prend la couleur de cette chose**, partout où il apparaît : sous-titre, nom et anneau de l'étiquette, puce. Une chose = une couleur pour tout le film ; ses autres noms (plaque, bacteria) partagent la sienne.
+
+Dans `film.json` :
+
+```json
+"habillage": "thin-section-couleurs",
+"couleurs": {"calcium": "#FFE07A", "phosphate": "#FF9A8C", "plaque|bacteria|Streptococcus mutans": "#4FD3B4"}
+```
+
+- Relever la couleur sur l'image rendue, puis l'éclaircir jusqu'à ce qu'elle se lise sur fond noir et sur fond clair (regarder les deux à 100 %).
+- Deux choses citées ensemble doivent se distinguer d'un coup d'œil. Sinon, changer la couleur de l'objet dans la scène, pas celle du mot seul.
+- Ne pas colorer un mot dont la chose n'est pas à l'écran, ni un mot trop général (« tooth »). Une chose blanche (sucre) garde un mot blanc.
+- Écrire chaque forme utilisée (« rods », « enamel rods »). Avec `couleurs`, les `<b>` ne colorent plus rien. La question du début garde la teinte de la série.
+- Exemple complet : `exemples/carie-sous-titres/film.json`.
+
 ## Faire un film
 
 1. `python3 moteur/outils/nouveau.py 010 volcano "The Earth"` crée `src/films/010-volcano/` (numéro `L03` : film long 16:9 dans `src/longs/`).

@@ -1,0 +1,32 @@
+# Carie v2 avec les sous-titres et les mots en couleur : reprend les images déjà calculées de la v2, ne refait que les textes. Ne sert qu'à la branche de l'essai. Rien n'est publié.
+name: Carie v2, sous-titres (essai)
+on:
+  push:
+    branches: [claude/project-thread-9qhera]
+    paths: [moteur/exemples/carie-sous-titres/textes.json]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  montage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/ffmpeg
+      - run: python3 -m pip install --quiet --break-system-packages pillow
+      - name: Images de la v2
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: mkdir seg; for r in $(jq -r .runs moteur/exemples/carie-sous-titres/textes.json); do gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'carie-seg-*' -D "dl_$r"; find "dl_$r" -name 'seg_*.mkv' -exec mv {} seg/ \;; done; ls seg; gh release download ts-004 -R "$GITHUB_REPOSITORY" -p '*.mp4' -O ancien.mp4
+      - name: Textes et son
+        run: |
+          set -eo pipefail
+          F=moteur/exemples/carie-sous-titres; python3 moteur/outils/preparer.py $F; sh moteur/outils/compiler.sh $F; (cd $F/construit && ./film anchors > ancres.json); mkdir -p $F/out
+          for f in seg/seg_*.mkv; do echo "file '$PWD/$f'"; done > list.txt
+          ffmpeg -loglevel error -f concat -safe 0 -i list.txt -vf "scale=1080:1920:flags=lanczos,format=yuv444p,removegrain=4:4:4,atadenoise=0a=0.05:0b=0.10:1a=0.05:1b=0.10:2a=0.05:2b=0.10:s=5" -f rawvideo -pix_fmt rgb24 - | python3 moteur/habillage/thin-section-couleurs/textes.py film $F/construit 0 \
+            | ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 24 -i - -i ancien.mp4 -map 0:v -map 1:a -c:v libx264 -preset slow -crf 19 -maxrate 8M -bufsize 16M -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart $F/out/carie-v2-sous-titres.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of csv $F/out/carie-v2-sous-titres.mp4
+      - name: Dépôt sur la branche de l'essai
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f moteur/exemples/carie-sous-titres/out && git commit -qm "Carie v2, sous-titres : film (run ${{ github.run_number }})" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"

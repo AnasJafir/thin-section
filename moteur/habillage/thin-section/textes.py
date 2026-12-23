@@ -43,6 +43,8 @@ class Habillage:
         for n in ('marque', 'fig', 'hook', 'cap', 'puce', 'etiquette', 'nom_fin', 'sources', 'voile', 'chapitre'): setattr(s, '_' + n, lru_cache(None)(getattr(s, 'dessine_' + n)))
     def runs(s, html, f, ls, bal='b', f2=None):      # <b>…</b> ou <em>…</em> : le mot teinté
         return [(q[len(bal) + 2:-len(bal) - 3], f2 or f, ls, s.teinte, 1) if q.startswith('<' + bal) else (q, f, ls, GLASS, 1) for q in re.split(rf'(<{bal}>.*?</{bal}>)', html) if q]
+    def couleur_repere(s, q): return s.teinte                                                            # anneau du point montré par une étiquette
+    def haut_cap(s, l): return s.H - s.p['legende_bas'] - 72 * s.p['legende_taille'] / 48                  # haut du calque d'un sous-titre
     # ── les pièces
     def dessine_marque(s):
         t = T(560, 60); t.rr((1, 12, 65, 34), 1.6, fill=GLASS + (20,), outline=GLASS + (255,), w=1.8); d = t.d; q = s.teinte
@@ -90,10 +92,10 @@ class Habillage:
             if not (on <= t < out + .3) or q['repere'] not in ancres: continue
             ax, ay = ancres[q['repere']]; L = s._etiquette(q['indice'], q['nom'], q.get('detail', ''), q.get('italique', False)); px, py = q.get('place') or p['gauche' if q['cote'] == 'gauche' else 'droite']; g = eo(seg(t, on, on + .38)); tx = ss(seg(t, on + .12, on + .42)); gone = 1 - ss(seg(t, out, out + .3)); x = px if q['cote'] == 'gauche' else px - L.width; y = py + 10 * (1 - tx)
             ex, ey = clamp(ax, x + 24, x + L.width - 24), (y + L.height if ay > y else y); bx = [int(v) for v in (min(ax, ex) - 16, min(ay, ey) - 16, max(ax, ex) + 16, max(ay, ey) + 16)]; qi = Image.new('RGBA', ((bx[2] - bx[0]) * 2, (bx[3] - bx[1]) * 2), GLASS + (0,)); d = ImageDraw.Draw(qi); P = lambda u, v: ((u - bx[0]) * 2, (v - bx[1]) * 2)
-            d.line([P(ax, ay), P(ax + (ex - ax) * g, ay + (ey - ay) * g)], fill=GLASS + (225,), width=4); r = 5 + 7 * g; c = P(ax, ay); d.ellipse([c[0] - 2 * r, c[1] - 2 * r, c[0] + 2 * r, c[1] + 2 * r], outline=s.teinte + (255,), width=5); d.ellipse([c[0] - 10, c[1] - 10, c[0] + 10, c[1] + 10], fill=GLASS + (255,)); put(im, qi.resize((qi.width // 2, qi.height // 2), Image.LANCZOS), bx[0], bx[1], gone); put(im, L, x, y, tx * gone)
+            d.line([P(ax, ay), P(ax + (ex - ax) * g, ay + (ey - ay) * g)], fill=GLASS + (225,), width=4); r = 5 + 7 * g; c = P(ax, ay); d.ellipse([c[0] - 2 * r, c[1] - 2 * r, c[0] + 2 * r, c[1] + 2 * r], outline=s.couleur_repere(q) + (255,), width=5); d.ellipse([c[0] - 10, c[1] - 10, c[0] + 10, c[1] + 10], fill=GLASS + (255,)); put(im, qi.resize((qi.width // 2, qi.height // 2), Image.LANCZOS), bx[0], bx[1], gone); put(im, L, x, y, tx * gone)
         for q in f['puces']: c = s._puce(q['texte']); put(im, c, p['puce'][0] - c.width, p['puce'][1], ss(seg(t, q['de'], q['de'] + .3)) * (1 - ss(seg(t, q['a'], q['a'] + .3))))
         for c in f['legendes']:
-            if c['t0'] <= t < c['t1']: l = s._cap(c['html']); put(im, l, (s.W - l.width) / 2, s.H - p['legende_bas'] - 72 * p['legende_taille'] / 48, ss(seg(t, c['t0'], c['t0'] + .1)) * (1 - ss(seg(t, c['t1'] - .1, c['t1']))))
+            if c['t0'] <= t < c['t1']: l = s._cap(c['html']); put(im, l, (s.W - l.width) / 2, s.haut_cap(l), ss(seg(t, c['t0'], c['t0'] + .1)) * (1 - ss(seg(t, c['t1'] - .1, c['t1']))))
         return im
     def lame(s, out):      # l'étiquette imprimée de la lame
         global S; q = s.f['lame']; w, h = 820, 575; k = S; S = 1; font.cache_clear(); im = Image.new('RGB', (w, h), PAPER); t = T(w, h)
@@ -104,8 +106,8 @@ class Habillage:
         t.text(40, 256, [(q['nom'], tient(q['nom'], 'serif', 160, 640, 72, -3), -3, INK, 1)]); t.text(44, 336, [(q['latin'], tient(q['latin'], 'ital' if q.get('italique', True) else 'serif', 72, 480, 60, 0), 0, INK, 1)]); t.text(44, 448, [(q['piece'].upper(), tient(q['piece'].upper(), 'mono', 34, None, None, 2), 2, INK, .8)]); t.text(44, 502, [(s.f['serie'].upper(), font('mono', 34), 2, INK, .8)])
         im.paste(t.im, (0, 0), t.im); im.save(out); S = k; font.cache_clear()
 
-if __name__ == '__main__':
-    mode, D = sys.argv[1:3]; h = Habillage(json.load(open(f'{D}/film.json', encoding='utf-8')))
+def principal(Classe):
+    mode, D = sys.argv[1:3]; h = Classe(json.load(open(f'{D}/film.json', encoding='utf-8')))
     if mode == 'lame': h.lame(f'{D}/label.ppm'); sys.exit()
     A = json.load(open(f'{D}/ancres.json')); FPS = h.f['fps']
     if mode == 'still':
@@ -117,3 +119,4 @@ if __name__ == '__main__':
             b = sys.stdin.buffer.read(n)
             if len(b) < n: break
             sys.stdout.buffer.write(h.pose(Image.frombytes('RGB', (h.W, h.H), b), f / FPS, A[str(f)]).tobytes()); f += 1
+if __name__ == '__main__': principal(Habillage)
