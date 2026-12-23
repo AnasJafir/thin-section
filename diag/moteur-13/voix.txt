@@ -1,0 +1,27 @@
+n01 2.314 How does a chameleon change color?
+n02 5.449 This is a male panther chameleon, from Madagascar. When he's calm, he's green.
+n03 5.448 Facing a rival, or a female, he turns yellow and orange in a minute or two.
+n04 3.323 The secret isn't a new paint. It's crystals.
+n05 5.091 Cut the skin open. Near the surface, some cells hold a yellow pigment.
+n06 5.874 Below them are iridophores, packed with tiny crystals of guaneen, in a neat grid.
+n07 4.791 The spacing of that grid decides which color of light bounces back.
+n08 4.58 When he's calm, the crystals sit close together, and they reflect blue.
+n09 3.254 Blue, mixed with the yellow pigment, makes green.
+n10 6.793 When he's excited, he loosens the grid. The crystals spread apart, and they reflect yellow and red.
+n11 6.58 Deeper down, a second layer of bigger, messier crystals reflects much of the sun's infrared.
+n12 1.837 It works like a heat shield.
+n13 6.427 Crystals close: green. Crystals apart: orange. That's how a chameleon changes color.
+n01 0.3 2.614 How does a chameleon change color?
+n02 3.314 8.763 This is a male panther chameleon, from Madagascar. When he's calm, he's green.
+n03 9.263 14.711 Facing a rival, or a female, he turns yellow and orange in a minute or two.
+n04 15.311 18.633 The secret isn't a new paint. It's crystals.
+n05 19.333 24.424 Cut the skin open. Near the surface, some cells hold a yellow pigment.
+n06 25.024 30.898 Below them are iridophores, packed with tiny crystals of guanine, in a neat grid.
+n07 31.398 36.19 The spacing of that grid decides which color of light bounces back.
+n08 36.89 41.47 When he's calm, the crystals sit close together, and they reflect blue.
+n09 41.97 45.225 Blue, mixed with the yellow pigment, makes green.
+n10 45.925 52.718 When he's excited, he loosens the grid. The crystals spread apart, and they reflect yellow and red.
+n11 53.418 59.998 Deeper down, a second layer of bigger, messier crystals reflects much of the sun's infrared.
+n12 60.398 62.235 It works like a heat shield.
+n13 63.035 69.462 Crystals close: green. Crystals apart: orange. That's how a chameleon changes color.
+total 70.06 s | words 152 | peak 0.832
