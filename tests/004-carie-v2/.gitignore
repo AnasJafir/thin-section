@@ -1,6 +1,2 @@
-carie
-seg_*
-temps_*
-anch.json
-log.txt
-__pycache__/
+tests/004-carie-v2/out/*.mp4
+tests/004-carie-v2/carie
