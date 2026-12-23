@@ -1,0 +1,7 @@
+n01 2.14 What hides inside a pebble?
+n02 2.516 Cut it open, and you find layers.
+n03 3.224 Each ring is a moment when the stone grew.
+n01 0.3 2.44 What hides inside a pebble?
+n02 3.04 5.556 Cut it open, and you find layers.
+n03 6.156 9.381 Each ring is a moment when the stone grew.
+total 9.98 s | words 21 | peak 0.832
