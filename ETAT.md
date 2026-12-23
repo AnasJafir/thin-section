@@ -18,6 +18,12 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 | No.008 dévitalisation / root canal (The body) | **Vidéo finie** le 21 déc. à 09h28 (film.yml run 50769508213, artefact **`film-13`**, images reprises du run 50759897383 ; contrôles `diag/film-13/` : 70,71 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,8 dBFS, 0 clic, couverture nette). Attend la release `create` de Jafir (tag `ts-008`), puis publication mer. 23 déc. 17h00 (Metricool gratuit à sa limite : publication à la main) | Drive `pending/TS-008-root-canal/` (id 1EjVfcn-mowItliRCNNeGe42liC5xHfli) ; sources `src/films/008-root-canal/` (branche `claude/project-thread-2su9rd`) |
 | L02 « How a tooth is built » (film long 16:9, The body, YouTube + Facebook) | **Vidéo finie** le 21 déc. à 18h58 (film.yml run 50859635039, artefact **`film-14`**, 33 tranches ; contrôles `diag/film-14/` : 283,67 s, 1920×1080, 24 i/s, −14,0 LUFS, crête −1,6 dBFS, 0 clic, 6 chapitres). Release `create` à lancer par Jafir (tag `ts-L02`), sortie dim. 27 déc. 17h00 à la main | Drive `pending/TS-L02-tooth-development/` (id 1BTqNraYUV9zNaIoQyWa7eQI26vHWdceF) ; storyboard Drive `production/` ; sources `src/longs/L02-tooth-development/` |
 
+| No.009 miel (Animals) | **En rendu** le 23 déc. (film.yml run 51286705038, n° 15, artefact attendu `film-15`) ; sortie ven. 25 déc. 17h00 à la main, YouTube (playlist Animals `PLO5hOz7CFI2Q`) + Facebook | Drive `pending/TS-009-honey/` (id 1ylSSJCnZYIQGDXAnQ5lxUgvYyCyd8dr7) ; sources `src/films/009-honey/` (branche `claude/project-thread-2su9rd`) |
+
+## No.009 miel : produit dans le fil des films de la semaine du 21 (23 déc., depuis 8h, réveil planifié)
+- Sujet « How do bees turn nectar into honey? », série Animals (#35BFA9), 13 phrases, 67,54 s + carte de fin 7 s = 74,54 s (1 621 images de film). Voix George.
+- Parcours : abeille sur une fleur (taille réelle, langue dans le cœur) → abeille modèle coupée (jabot qui se remplit, intestin moyen) → seconde abeille, goutte de bouche à bouche → molécules (saccharose, eau, invertase ; la liaison casse : glucose + fructose) → rayon de cire : l'abeille dépose la goutte, 3 abeilles ventilent, vapeur, eau 70 % → 18 %, miel ambré, opercules → plan large. Carte de fin : coupe transversale d'un rayon sur lame (`TS–009 Honeycomb, Apis mellifera`).
+- Sources `FACTS.md` : NC State University News (2013), Natural History Museum de Londres. Textes `captions.json`.
 
 ## L02 « How a tooth is built » : produit le 21 déc. (storyboard validé par Jafir à 17h15)
 - Plan des films longs validé le 21 déc. : 27 déc. dent, 3 janv. volcan, 10 janv. fromage, 17 janv. os, 24 janv. grotte, 31 janv. pain, 7 févr. cœur (dimanche 17h). Pas de long qui recolle des Shorts.
@@ -102,7 +108,8 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 2. —
 3. Publication (décision de Jafir, 21 déc. 16h53) : **Instagram et TikTok abandonnés, YouTube et Facebook seulement**. Jafir publie à la main : No.007 le 21, L01 le 22, No.008 le 23 (17h00, playlist The body). Plus de brouillon Metricool : pour chaque film, légendes YouTube et Facebook complètes dans le rapport du fil, que le chat principal lui relaie. Rythme : un Short tous les 2 jours, un long par semaine, bilan le dimanche.
 4. Jafir : release du L02 : action `create`, tag `ts-L02`, run_id `50859635039`, artifact `film-14`, titre « Thin Section L02 ». Sortie dim. 27 déc. 17h, YouTube (playlist The body, chapitres dans la description) et Facebook.
-5. Suite : No.009 miel (Animals, production 23, sortie 25) ; prochain long : volcan (3 janv.).
+5. No.009 miel en rendu le 23 déc. (run 51286705038) ; release à lancer par Jafir : `create`, tag `ts-009`, run_id `51286705038`, artifact `film-15`, titre « Thin Section No. 009 ». Sortie ven. 25 déc. 17h, YouTube (playlist Animals) + Facebook, textes dans Drive `pending/TS-009-honey/`.
+6. Suite : L02 dim. 27 ; prochain long : volcan (3 janv.).
 
 ## Comment reprendre
 - Film complet : GitHub > Actions > « Film complet » > Run workflow (`target`, `slug`, `frames` = durée × 24). En ligne de commande : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/film.yml/dispatches -f ref=main -f 'inputs[target]=src/films/003-milk' -f 'inputs[slug]=thin-section-003-milk' -f 'inputs[frames]=1650'` (pour un film qui n'est pas encore dans `main`, `ref` = sa branche).

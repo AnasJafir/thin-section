@@ -9,7 +9,7 @@ ls pieces/film_*_*.mp4 | grep -v '\.part\.' | sort | sed "s/.*/file '&'/" > film
 ls pieces/end_*_*.mp4 | grep -v '\.part\.' | sort | sed "s/.*/file '&'/" > endcard.txt
 ffmpeg -loglevel error -y -f concat -safe 0 -i film.txt -c copy film.mp4
 ffmpeg -loglevel error -y -f concat -safe 0 -i endcard.txt -c copy endcard.mp4
-count() { ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$1"; }
+count() { ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$1" | tr -dc 0-9; }
 for p in pieces/*.mp4; do echo "$p $(count "$p")"; done
 echo "film $(count film.mp4) / 1621, endcard $(count endcard.mp4) / 168"
 [ "$(count film.mp4)" = 1621 ] && [ "$(count endcard.mp4)" = 168 ] || { echo "frames missing: run render.sh again"; exit 1; }
