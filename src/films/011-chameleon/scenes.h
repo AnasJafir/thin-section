@@ -66,10 +66,10 @@ struct Reseau : Scene {
     cristal = V(a * -1.5f + (CY > 0), CY + a * .866f * 1, RC * .9f);
     if (nappe > .01f) { Prim p; p.type = POLY; p.shape = 0; p.r = 1; p.sc = V(4.2f, (Y1 - Y0) / 2 * nappe, .9f); p.c = V(0, (Y0 + Y1) / 2, 0); p.mat = JAUNE; B.P.push_back(p); }
     F on = sst(voix::n07, voix::n07 + .4f, t); if (on > 0) {            // l'onde blanche arrive ; une onde de couleur repart de chacune des trois premières rangées, en phase
-      F lam = mix(.62f, .90f, ex), v = 3.0f, f = (t - voix::n07) * v, ph = t * 7; V I(0, haut() + .10f, ZR), A(-3.5f, haut() + 6.0f, ZR); F L1 = len(I - A); onde(B, A, I, .74f, .15f, ph, .055f * on, PT, 0, L1 - (YT - I.y) / ((A.y - I.y) / L1), f, V(0, 0, 1), 1.1f);
-      for (int k = 0; k < 3; k++) { F y = haut() + .10f - k * a * .866f; V D(0, y, ZR), E(3.6f, y + 6.2f, ZR); F g = f - L1 - .5f * k, L2 = len(E - D), cy = (E.y - D.y) / L2, sa = (Y0 - y) / cy, sb = (Y1 - y) / cy, st = (YT - y) / cy; if (g <= 0) continue; F r = .046f * on; bool n = nappe > .5f; onde(B, D, E, lam, .13f, ph, r, PT, 1, 0, n ? min(g, sa) : min(g, st), V(0, 0, 1), .25f, n ? .25f : clampf(1.1f + (st - g), .25f, 1.1f)); if (n) onde(B, D, E, lam, .13f, ph, r, PT, 2, sb, min(g, st), V(0, 0, 1), .25f, clampf(1.1f + (st - g), .25f, 1.1f)); } }
+      F lam = mix(.62f, .90f, ex), v = 3.0f, f = (t - voix::n07) * v, ph = t * 7; V I(.62f, haut() + .10f, ZR), A(-.40f, haut() + 6.0f, ZR);      /* le rayon blanc arrive presque droit : il passe à droite de l'étiquette « Yellow pigment » */ F L1 = len(I - A); onde(B, A, I, .74f, .15f, ph, .055f * on, PT, 0, L1 - (YT - I.y) / ((A.y - I.y) / L1), f, V(0, 0, 1), 1.1f);
+      for (int k = 0; k < 3; k++) { F y = haut() + .10f - k * a * .866f; V D(.70f + .30f * k, y, ZR), E(2.95f + .30f * k, y + 6.2f, ZR); F g = f - L1 - .5f * k, L2 = len(E - D), cy = (E.y - D.y) / L2, sa = (Y0 - y) / cy, sb = (Y1 - y) / cy, st = (YT - y) / cy; if (g <= 0) continue; F r = .046f * on; bool n = nappe > .5f; onde(B, D, E, lam, .13f, ph, r, PT, 1, 0, n ? min(g, sa) : min(g, st), V(0, 0, 1), .25f, n ? .25f : clampf(1.1f + (st - g), .25f, 1.1f)); if (n) onde(B, D, E, lam, .13f, ph, r, PT, 2, sb, min(g, st), V(0, 0, 1), .25f, clampf(1.1f + (st - g), .25f, 1.1f)); } }
     B.build(); }
-  V milieu() const { F y = haut() + .1f; return mix(V(0, y, ZR), V(3.6f, y + 6.2f, ZR), .30f); }
+  V milieu() const { F y = haut() + .1f; return mix(V(.70f, y, ZR), V(2.95f, y + 6.2f, ZR), .30f); }
 };
 
 // ══ le film
