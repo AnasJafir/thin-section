@@ -1,0 +1,67 @@
+{
+ "no": "009",
+ "name": "Honey",
+ "series": "Animals",
+ "playlist": "PLO5hOz7CFI2Q",
+ "video": "thin-section-009-honey.mp4",
+ "srt": "thin-section-009.en.srt",
+ "cover": "TS-009-cover.jpg",
+ "keyword": "how bees make honey (volume non vérifié : vidIQ coûte des crédits, pas utilisé sans l'accord de Jafir)",
+ "secondary": [
+  "how is honey made",
+  "nectar to honey",
+  "honey stomach",
+  "invertase",
+  "honeycomb"
+ ],
+ "title": "How bees turn nectar into honey, cut open in 3D",
+ "title_alt": [
+  "How do bees turn nectar into honey?",
+  "Sip, split, dry, seal: how honey is made"
+ ],
+ "tags": [
+  "how bees make honey",
+  "how is honey made",
+  "honey",
+  "honeybee",
+  "nectar",
+  "honey stomach",
+  "invertase",
+  "honeycomb",
+  "beekeeping",
+  "bees",
+  "biology",
+  "3D animation"
+ ],
+ "hashtags": {
+  "youtube": [
+   "#honey",
+   "#bees",
+   "#biology"
+  ],
+  "facebook": [
+   "#honey",
+   "#bees",
+   "#biology"
+  ]
+ },
+ "youtube": "Honey starts as nectar, which is mostly water. Most of the work is getting rid of that water.\n\nA forager bee sips nectar from a flower through its proboscis, a tube-like tongue, and carries it home in its crop, the honey stomach. That stomach only stores; the bee doesn't digest the nectar. Back at the hive, the forager passes the nectar mouth to mouth to a processor bee. Each time it is passed on, the bees add an enzyme, invertase, which splits sucrose into two smaller sugars, glucose and fructose.\n\nThe processor bee puts the nectar into a six-sided wax cell. Bees fan their wings over the comb, and the moving air carries water away, from about 70 percent down to about 18. Honey, by definition, has less than 18.6 percent water. Then the bees seal each ripe cell with a cap of wax.\n\nSources\nNC State University News, \"How do bees make honey?\" (2013): https://news.ncsu.edu/2013/06/how-do-bees-make-honey\nNatural History Museum, London, \"What is honey?\": https://www.nhm.ac.uk/discover/what-is-honey.html\n\nThe bee, the comb and the molecules are simplified teaching models. 3D animation rendered in code, voice by an AI narrator.\n\nWhat should we cut open next?\n\n#honey #bees #biology",
+ "facebook": "Honey starts as nectar, and nectar is about 70% water. Bees carry it in a honey stomach, add an enzyme that splits the sugar, and fan their wings over the comb until the water drops to about 18%. Then they seal each cell with wax.\n\nSources in the comments.\n\n#honey #bees #biology",
+ "facebook_first_comment": "Sources: NC State University News, \"How do bees make honey?\" (2013); Natural History Museum, London, \"What is honey?\". Simplified 3D model, AI narrator.",
+ "sources": [
+  {
+   "what": "nectar about 70% water; crop (honey stomach) stores, does not digest; mouth to mouth to a processor bee; invertase splits sucrose into glucose and fructose; hexagonal wax cell; fanning; honey under 18.6% water; wax cap",
+   "ref": "NC State University News, \"How do bees make honey?\" (2013)",
+   "url": "https://news.ncsu.edu/2013/06/how-do-bees-make-honey"
+  },
+  {
+   "what": "proboscis, a tube-like tongue; honey stomach; fanning for hours; about 70% water at the comb stage down to around 18%; wax cap",
+   "ref": "Natural History Museum, London, \"What is honey?\"",
+   "url": "https://www.nhm.ac.uk/discover/what-is-honey.html"
+  }
+ ],
+ "sources_short": [
+  "NC State University",
+  "Natural History Museum, London"
+ ]
+}

@@ -1,0 +1,106 @@
+[
+ {
+  "id": "n01",
+  "text": "What actually happens inside your tooth during a root canal?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "Under the enamel and the dentin lies a soft tissue: the pulp.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n03",
+  "text": "It runs from the crown down to the tip of every root.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n04",
+  "text": "Deep decay, a crack or an injury can leave it inflamed or infected.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n05",
+  "text": "Left alone, that can cause pain, or an abscess at the root.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n06",
+  "text": "First, the tooth is numbed, and a small opening is made in the crown.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n07",
+  "text": "Tiny files remove the pulp and shape each canal.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n08",
+  "text": "The inside is cleaned and disinfected.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n09",
+  "text": "Then the canals are filled with gutta-percha, a rubber-like material.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6,
+  "say": "Then the canals are filled with gutta percha, a rubber-like material."
+ },
+ {
+  "id": "n10",
+  "text": "A filling closes the opening, and later a crown protects the tooth.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n11",
+  "text": "The nerve is gone, but the tooth lives on, fed by the tissues around it.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n12",
+  "text": "With good care, it can last a lifetime.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n13",
+  "text": "Clean, fill, seal: that's how a root canal saves a tooth.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.8
+ }
+]

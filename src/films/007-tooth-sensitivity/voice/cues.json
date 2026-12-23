@@ -1,0 +1,83 @@
+{
+ "total": 57.44,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 3.243,
+   "text": "Why does ice cream make one tooth hurt?"
+  },
+  {
+   "id": "n02",
+   "t0": 3.843,
+   "t1": 7.074,
+   "text": "Under the enamel, a tooth is built of dentin."
+  },
+  {
+   "id": "n03",
+   "t0": 7.574,
+   "t1": 10.86,
+   "text": "And dentin is riddled with tiny tubes."
+  },
+  {
+   "id": "n04",
+   "t0": 11.26,
+   "t1": 15.935,
+   "text": "Near the pulp, over forty thousand of them share one square millimetre."
+  },
+  {
+   "id": "n05",
+   "t0": 16.535,
+   "t1": 21.151,
+   "text": "Each tube holds fluid, and leads to the pulp, where the nerve is."
+  },
+  {
+   "id": "n06",
+   "t0": 21.751,
+   "t1": 25.481,
+   "text": "Enamel and gum normally keep these tubes covered."
+  },
+  {
+   "id": "n07",
+   "t0": 25.981,
+   "t1": 31.19,
+   "text": "But when enamel wears thin, or the gum pulls back, their ends lie open."
+  },
+  {
+   "id": "n08",
+   "t0": 31.89,
+   "t1": 33.981,
+   "text": "Then comes a cold bite."
+  },
+  {
+   "id": "n09",
+   "t0": 34.481,
+   "t1": 38.022,
+   "text": "The fluid in the open tubes shifts, just a little."
+  },
+  {
+   "id": "n10",
+   "t0": 38.522,
+   "t1": 42.525,
+   "text": "That flow tugs on nerve endings at the edge of the pulp."
+  },
+  {
+   "id": "n11",
+   "t0": 43.025,
+   "t1": 45.381,
+   "text": "They fire: a short, sharp sting."
+  },
+  {
+   "id": "n12",
+   "t0": 46.081,
+   "t1": 50.246,
+   "text": "Toothpaste for sensitive teeth can plug the open tubes."
+  },
+  {
+   "id": "n13",
+   "t0": 51.046,
+   "t1": 56.841,
+   "text": "Open tubes, moving fluid, a nerve on edge: that's why ice cream bites back."
+  }
+ ]
+}

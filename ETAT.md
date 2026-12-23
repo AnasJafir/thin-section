@@ -1,8 +1,17 @@
 # Thin Section : état du travail (passation)
 
-Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`.
-Dernière mise à jour : 15 déc. 2026, 20h25 (heure du Maroc), repo et copie Drive identiques.
+Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`, puis `moteur/LISEZ-MOI.md`.
+Dernière mise à jour : 23 déc. 2026, 14h23 (heure du Maroc), sur la branche `claude/project-thread-svd6yc`, qui contient aussi tout le travail de `claude/project-thread-2su9rd` (No.007 à 009, L01, L02). **Partir de cette branche pour le prochain film** tant qu'elle n'est pas dans `main`.
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
+
+## Nouveau moteur : adopté le 23 déc. (décision de Jafir, 13h50)
+- Après comparaison de la carie refaite (`thin-section/carie-cote-a-cote.mp4` dans les fichiers du projet), Jafir adopte notre propre moteur pour **tous les films à venir** ; lemo-opuscar est mis de côté et ne sert plus que de secours. Le No.009 (25 déc.) et le L02 (27 déc.), déjà rendus, ne changent pas.
+- Tout est dans `moteur/` : mode d'emploi `moteur/LISEZ-MOI.md`. Un film = `film.json` + `scenes.h` dans `src/films/NNN-sujet/` ; calcul par le workflow « Moteur » (pousser `moteur/rendre.json`). La charte est à part (`moteur/habillage/`), parce qu'un nouveau style est à l'essai dans un autre fil : le choix revient à Jafir.
+- Vérifié : la carie recalculée avec le moteur séparé redonne l'original (18 instants comparés : 16 identiques, 2 avec au plus 6 points à peine différents ; textes et repères identiques) ; un mini-film neuf (17 s, `moteur/modele`) est sorti de bout en bout sur GitHub (voix, 6 tranches, son, montage : run 51351804793), la reprise d'images après panne marche (run 51353986156), et le son refait pour la carie est le même que celui du No.004 publié (corrélation 0,998). Pas encore fait : un film complet neuf en pleine définition ; ce sera le Short d'après le miel.
+- La voix George et les instruments passent encore par deux fichiers de lemo-opuscar (son seulement), pour garder exactement le même son.
+- À sourcer avant de publier la carie v2 : la gencive, l'os et la façon dont l'émail se creuse ne sont pas dans la fiche FACTS du No.004.
+- `tests/004-carie-v2/` : l'essai d'origine, gardé comme archive.
+- Fusion dans `main` : pas faite, à décider par Jafir. Choisir « Squash and merge » : l'historique de cette branche contient deux grosses vidéos d'essai, qu'une fusion simple ferait entrer dans `main`.
 
 ## Films
 | Film | État | Où |
@@ -13,7 +22,41 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 | No.004 carie (The body) | **Programmé puis sorti le 15 déc. à 17h00** sur les 4 réseaux (ids 466899413 YT, 466899422 IG, 466899432 TT, 466899442 FB ; YouTube sans playlist, id The body inconnu ; Facebook sans étiquette IA). Rendu : run 49182519024, artefact `film-3`, 67,29 s, −14,0 LUFS. Release `ts-004` créée par Jafir le 14 déc. à 00h16 ; la vidéo y reste (règle du 14 déc. 16h49) | Drive `pending/TS-004-tooth-decay/` ; sources `src/films/004-tooth-decay/` (branche `claude/project-thread-9b8h44`) |
 | No.005 diamant (The Earth) | **Programmé** pour jeu. 17 déc. à 17h00 sur les 4 réseaux (Metricool, sur l'accord de Jafir le 14 déc. 22h59). Release `ts-005` créée par Jafir (run release n°8). Rendu : run 49368829312, `film-4`, 73,4 s, −14 LUFS | sources `src/films/005-diamond/` |
 | No.006 géode (The Earth) | **Vidéo finie** (15 déc. 20h18 ; run 49633693733, artefact `film-6` ; contrôles `diag/film-6/` : 79,5 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS, 0 clic). Attend la release `create` de Jafir (tag `ts-006`), puis 4 brouillons Metricool pour sam. 19 déc. 17h00 | Drive `pending/TS-006-geode/` (STATUT, FACTS.md, captions/) ; sources `src/films/006-geode/` (branche `claude/project-thread-vsk8dn`) |
+| L01 « Field to table » (film long 16:9, YouTube + Facebook) | **Vidéo finie** le 17 déc. à 02h31 (run 49955214393, artefact **`film-10`**, 22 tranches reprises du run 49940344312). Contrôles `diag/film-10/` : 277,9 s, 1920×1080, 24 i/s, −14,0 LUFS, crête −1,7 dBFS, 0 clic, chapitres OK. Release `ts-L01` créée par Jafir le 17 déc. à 02h47 (3 fichiers vérifiés). **Programmé** pour dim. 20 déc. à 17h00 sur l'accord de Jafir (17 déc. 02h53) : YouTube id 472188247 (vidéo longue, Éducation, chapitres, 16 sources), Facebook id 472188267 (post vidéo, sources en 1er commentaire). Playlist Field to table `PLYYFGfSeIW2A` à cocher par Jafir sur le post YouTube ; ne plus toucher ce post | sources et légendes `src/longs/L01-field-to-table/` (branche `claude/project-thread-008hv9`) |
+| No.007 sensibilité au froid (The body) | **Vidéo finie** le 19 déc. à 14h41 (film.yml run 50489006754, artefact **`film-11`** ; contrôles `diag/film-11/` : 64,58 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS, 0 clic). Release `ts-007` en place ; publié à la main par Jafir le 21 déc. | sources `src/films/007-tooth-sensitivity/` (branche `claude/project-thread-2su9rd`) |
+| No.008 dévitalisation / root canal (The body) | **Vidéo finie** le 21 déc. à 09h28 (film.yml run 50769508213, artefact **`film-13`**, images reprises du run 50759897383 ; contrôles `diag/film-13/` : 70,71 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,8 dBFS, 0 clic, couverture nette). Release `ts-008` en place ; publication à la main mer. 23 déc. 17h00 | Drive `pending/TS-008-root-canal/` (id 1EjVfcn-mowItliRCNNeGe42liC5xHfli) ; sources `src/films/008-root-canal/` (branche `claude/project-thread-2su9rd`) |
+| L02 « How a tooth is built » (film long 16:9, The body, YouTube + Facebook) | **Vidéo finie** le 21 déc. à 18h58 (film.yml run 50859635039, artefact **`film-14`**, 33 tranches ; contrôles `diag/film-14/` : 283,67 s, 1920×1080, 24 i/s, −14,0 LUFS, crête −1,6 dBFS, 0 clic, 6 chapitres). Release `ts-L02` en place ; sortie dim. 27 déc. 17h00 à la main | Drive `pending/TS-L02-tooth-development/` (id 1BTqNraYUV9zNaIoQyWa7eQI26vHWdceF) ; storyboard Drive `production/` ; sources `src/longs/L02-tooth-development/` |
 
+| No.009 miel (Animals) | **Vidéo finie** le 23 déc. à 10h41 (images : film.yml run 51286705038 ; assemblage : run 51311024074, artefact **`film-16`** ; contrôles `diag/film-16/` : 74,54 s, 1080×1920, 24 i/s, −14,0 LUFS, crête −1,7 dBFS, 0 clic, couverture nette). Release `ts-009` créée par Jafir le 23 déc. à 14h08 ; sortie ven. 25 déc. 17h00 à la main, YouTube (playlist Animals `PLO5hOz7CFI2Q`) + Facebook | Drive `pending/TS-009-honey/` (id 1ylSSJCnZYIQGDXAnQ5lxUgvYyCyd8dr7) ; sources `src/films/009-honey/` (branche `claude/project-thread-2su9rd`) |
+
+## No.009 miel : produit dans le fil des films de la semaine du 21 (23 déc., depuis 8h, réveil planifié)
+- Sujet « How do bees turn nectar into honey? », série Animals (#35BFA9), 13 phrases, 67,54 s + carte de fin 7 s = 74,54 s (1 621 images de film). Voix George.
+- Parcours : abeille sur une fleur (taille réelle, langue dans le cœur) → abeille modèle coupée (jabot qui se remplit, intestin moyen) → seconde abeille, goutte de bouche à bouche → molécules (saccharose, eau, invertase ; la liaison casse : glucose + fructose) → rayon de cire : l'abeille dépose la goutte, 3 abeilles ventilent, vapeur, eau 70 % → 18 %, miel ambré, opercules → plan large. Carte de fin : coupe transversale d'un rayon sur lame (`TS–009 Honeycomb, Apis mellifera`).
+- Sources `FACTS.md` : NC State University News (2013), Natural History Museum de Londres. Textes `captions.json`.
+
+## L02 « How a tooth is built » : produit le 21 déc. (storyboard validé par Jafir à 17h15)
+- Plan des films longs validé le 21 déc. : 27 déc. dent, 3 janv. volcan, 10 janv. fromage, 17 janv. os, 24 janv. grotte, 31 janv. pain, 7 févr. cœur (dimanche 17h). Pas de long qui recolle des Shorts.
+- Une seule page 16:9 (`film.js`) : la face avant d'un bloc de tissu est une coupe colorée calculée dans le shader à partir des formes de `tooth.js` (lame dentaire, bourgeon, cupule, cloche, dentine puis émail, gaine de Hertwig, os, sortie) ; molaire 3D au début et à la fin ; carte de fin incluse. `parts.sh` : tranches de 210 images ; `ci_assemble.sh` : son, sous-titres, fichier. Lancer `film.yml` avec `parts` = [0..32].
+- Voix George 48 phrases ; sources `FACTS.md` (OpenOregon ch. 8, ADA MouthHealthy, MSD) ; textes `captions.json` (YouTube avec chapitres, Facebook + 1er commentaire).
+
+## No.008 dévitalisation (root canal) : produit dans le fil des films de la semaine du 21 (21 déc., depuis 8h)
+- Sujet « What actually happens inside your tooth during a root canal? », série The body (playlist `PLV9mtwfmqDY0`), 13 phrases, 63,67 s + carte de fin 7 s = 70,67 s (1 528 images de film). Voix George.
+- Parcours : molaire à taille réelle avec une lime et un cône de gutta-percha → modèle coupé (émail, dentine, pulpe, canaux) → carie profonde, pulpe infectée, abcès à l'apex → anesthésie, ouverture → limes dans chaque canal → rinçage désinfectant → cônes de gutta-percha → obturation, couronne → dent entière, tissus autour → molaire couronnée à taille réelle.
+- `tooth.js` étendu (uniformes `uRC` et `uRC2` : ouverture, nettoyage, gutta-percha, obturation, rinçage, pulpe infectée).
+- Faits : `FACTS.md` (AAE « Root Canal Explained », Cleveland Clinic « Root Canal »). Légendes : `captions.json` (mot-clé non vérifié dans vidIQ).
+- Contrôles : Stills 65 à 67 ; reconnaissance vocale : seul « gutta-percha » mal transcrit (prononciation correcte). Le 1er assemblage (run 50759897383) a refusé le compte d'images alors que tous les morceaux étaient là ; le 2e (run 50769508213, mêmes images) passe : 1 528 + 168.
+- Drive `pending/TS-008-root-canal/` : narration, sources, légendes (4 réseaux) ; le .srt est dans la release.
+
+## No.007 sensibilité (glace et dent) : produit dans un thread du chat principal (19 déc., depuis 12h15)
+- Semaine du 21 déc. validée par Jafir le 17 déc. (21 glace et dent, 23 dévitalisation, 25 miel, 27 long « Inside a tooth ») ; oui de production le 19 déc. 12h10.
+- Sujet « Why does ice cream make one tooth hurt? », série The body (#EE6C8A, playlist `PLV9mtwfmqDY0`), 13 phrases, 57,54 s + carte de fin 7 s = 64,54 s (1 381 images de film). Voix George.
+- Parcours : molaire et boule de glace à taille réelle → modèle coupé (émail, dentine) → bloc de dentine agrandi (tubules, fluide, pulpe, odontoblastes) → gencive qui recule sur le modèle (racine exposée) → cristaux de glace sur les tubules ouverts, le fluide monte, les terminaisons nerveuses tirées puis qui s'allument → grains qui bouchent les tubules → retour à la molaire et à la glace.
+- Faits : `src/films/007-tooth-sensitivity/FACTS.md` (Cleveland Clinic, Lo Giudice 2015, Liu BMC Oral Health 2020, Mayo Clinic). Pas de « le potassium calme le nerf » (non prouvé selon la revue BMC).
+- Contrôles : Stills 61 à 64 (couverture à 1,8 s nette : molaire et glace ; reconnaissance vocale : seulement l'orthographe des nombres et « tube(s) ») ; mix vérifié (Stills 64) : −14,0 LUFS, crête −1,2 dBTP avant mastering, 0 clic.
+- `stills.yml` reçoit le même téléchargement d'ffmpeg de secours (BtbN) que `film.yml`. La branche contient aussi le travail du L01 et `skills/youtube-agent-skill/`.
+- Légendes : `captions.json` (mot-clé « sensitive teeth » non vérifié dans vidIQ, qui coûte des crédits).
+- Drive `pending/TS-007-tooth-sensitivity/` (id 1fF9qBnf8uPsHdIwrYK7xNrHwFyeir0t4) : STATUT, narration, sources, captions/ (4 .txt). Le .srt après le rendu.
+- Metricool : il restait 5 publications gratuites jusqu'au 1er janv. (mail du 17 déc.) ; Jafir publie lui-même ce qui dépasse.
 ## No.006 géode : produit dans un thread du chat principal (15 déc., depuis 16h15)
 - Lancé sur le « Vas-y » de Jafir (15 déc. 16h14). Sortie prévue sam. 19 déc. à 17h00 sur les 4 réseaux.
 - Sujet « How does a plain rock fill up with crystals? », série The Earth (couleur #8C8CFF), 13 phrases, 72,5 s + carte de fin 7 s = 79,5 s (1 740 images de film). Voix George.
@@ -67,19 +110,21 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - Release GitHub : **règle de Jafir (14 déc. 16h49) : `create` seulement, plus de `strip` ni de `restore`** ; la vidéo reste dans la release (archive). Pas de production une semaine à l'avance. Dès qu'un film est rendu, la session écrit à Jafir dans le fil du film la liste courte de ses étapes (GitHub `create` avec les valeurs exactes, Drive si besoin), puis prépare les brouillons Metricool. La plateforme interdit à la session de toucher aux releases (HTTP 403, 12 déc.), donc la session ne lance pas le workflow « Release d'un film » (`release.yml`) : c'est Jafir qui le lance depuis GitHub > Actions. Attention aux cases : `artifact` n'est jamais `film-1` par défaut, c'est le nom donné par le rendu.
 - Drive : le connecteur refuse les fichiers de plus de ~7 Mo (testé le 12 déc.). La vidéo finale reste dans la release GitHub du film ; Jafir la dépose dans Drive s'il veut.
 - Metricool : le compte est gratuit, donc pas de mode « envoyer en révision ». Les posts sont créés en **brouillons** ; ils passent en programmé seulement sur l'accord de Jafir.
-- La session Claude Duet ne peut pas installer Chromium : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si.
+- La session Claude Duet ne peut pas installer Chromium (l'ancienne chaîne seulement en a besoin) : tout rendu passe par GitHub Actions, et les contrôles se lisent sur la branche `diag`. Les artefacts GitHub ne se téléchargent pas d'ici, mais une **release** du repo public, si.
 
 ## Prochaine action
-1. Jafir : GitHub > Actions > « Release d'un film » > Run workflow : action `create`, tag `ts-006`, run_id `49633693733`, artifact `film-6`, titre « Thin Section No. 006 ».
-2. Claude : vérifier la release, puis 4 brouillons Metricool pour sam. 19 déc. 17h00 (playlist The Earth `PLE2cRXKp0Lkc` à la création) ; programmés seulement sur l'accord de Jafir ; Jafir recoche la playlist sur le post YouTube après le passage en programmé.
-3. Jafir : No.005 : recocher la playlist The Earth sur le post YouTube (17 déc.).
-4. `film.yml` (tranche 8, entrée `parts`) et les sources des films 004 à 006 sont sur des branches `claude/…`, pas encore dans `main`.
+1. Jafir : No.008 à publier le 23 déc. à 17h, YouTube (playlist The body) et Facebook.
+2. No.009 miel : release `ts-009` en place (créée par Jafir le 23 déc.) ; sortie ven. 25 déc. 17h, YouTube (playlist Animals) et Facebook, textes dans Drive `pending/TS-009-honey/`.
+3. L02 « How a tooth is built » : release `ts-L02` en place ; sortie dim. 27 déc. 17h.
+4. Prochain Short (après le miel) : sujet à choisir par Jafir, premier film neuf sur le nouveau moteur.
+5. Prochain long : volcan, dim. 3 janv. Compter 7 h ou plus de rendu : le lancer la veille au plus tard.
 
 ## Comment reprendre
+- **Films à partir du 23 déc. : `moteur/LISEZ-MOI.md`.** Les lignes suivantes concernent l'ancienne chaîne (secours).
 - Film complet : GitHub > Actions > « Film complet » > Run workflow (`target`, `slug`, `frames` = durée × 24). En ligne de commande : `gh api -X POST repos/AnasJafir/thin-section/actions/workflows/film.yml/dispatches -f ref=main -f 'inputs[target]=src/films/003-milk' -f 'inputs[slug]=thin-section-003-milk' -f 'inputs[frames]=1650'` (pour un film qui n'est pas encore dans `main`, `ref` = sa branche).
 - Images test d'un film : « Stills » (`target`, `times` en secondes) ; résultat dans `diag/stills-N/`.
 - Extrait : GitHub > Actions > « Render film » > Run workflow, avec `target` = `src/films/002-chocolate`, `t0`/`t1` en secondes.
-- Produire un film de bout en bout : suivre `AUTOMATION.md`.
+- Produire un film de bout en bout : suivre `AUTOMATION.md` (à jour pour le nouveau moteur).
 - Vidéo à une adresse publique : release `create` lancée par Jafir ; lien : `https://github.com/AnasJafir/thin-section/releases/download/ts-00X/<slug>.mp4`.
 - Lire le résultat sans télécharger la vidéo : branche `diag`, dossier `diag/film-N/` (planche d'images, spectre, volume, clics, durées).
 - Rendu sur le PC de Jafir : voir `src/LISEZ-MOI-SOURCES.md` (lemo-opuscar commit `439b98a`, `LEMO_ANGLE=swiftshader`, `sh src/films/00X-sujet/build.sh`).
@@ -90,7 +135,7 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 
 ## Règles à respecter
 - Contrôle de netteté (sujet principal et couverture) avant tout rendu complet.
-- Rien publié ni programmé dans Metricool sans la validation de Jafir.
+- Rien publié sans Jafir : il publie lui-même, à la main, sur YouTube et Facebook.
 - Réponses en français ; aucun e-mail envoyé à la place de Jafir ; toute action risquée signalée avant.
 - Pas de vidéos dans git (elles vont dans la release du film, et dans Drive si Jafir le veut).
 - Crédit Claude Duet : à 95 % des 500 $ de la semaine, s'arrêter, mettre cette fiche à jour et demander l'accord de Jafir avant de continuer sur son quota Max.

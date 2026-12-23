@@ -1,0 +1,83 @@
+{
+ "total": 67.42,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 3.065,
+   "text": "How do bees turn nectar into honey?"
+  },
+  {
+   "id": "n02",
+   "t0": 3.765,
+   "t1": 8.351,
+   "text": "It starts at a flower. A bee sips nectar through its tube-like tongue."
+  },
+  {
+   "id": "n03",
+   "t0": 8.851,
+   "t1": 14.279,
+   "text": "Nectar is mostly water, about seventy percent, with sugar dissolved in it."
+  },
+  {
+   "id": "n04",
+   "t0": 14.879,
+   "t1": 20.19,
+   "text": "The bee doesn't digest it. It carries it in a special crop: the honey stomach."
+  },
+  {
+   "id": "n05",
+   "t0": 20.89,
+   "t1": 26.064,
+   "text": "Back at the hive, it passes the nectar, mouth to mouth, to a processor bee."
+  },
+  {
+   "id": "n06",
+   "t0": 26.664,
+   "t1": 31.97,
+   "text": "Each time the nectar is passed on, the bees add an enzyme: invertase."
+  },
+  {
+   "id": "n07",
+   "t0": 32.47,
+   "t1": 38.223,
+   "text": "It splits sucrose, a big sugar, into two smaller ones: glucose and fructose."
+  },
+  {
+   "id": "n08",
+   "t0": 38.923,
+   "t1": 43.552,
+   "text": "The processor bee puts the nectar into a six-sided wax cell."
+  },
+  {
+   "id": "n09",
+   "t0": 44.152,
+   "t1": 48.871,
+   "text": "Then the bees fan their wings, and the moving air carries water away."
+  },
+  {
+   "id": "n10",
+   "t0": 49.371,
+   "t1": 54.292,
+   "text": "Slowly, the water drops, from about seventy percent to about eighteen."
+  },
+  {
+   "id": "n11",
+   "t0": 54.892,
+   "t1": 57.685,
+   "text": "Now it's thick and sweet. That's honey."
+  },
+  {
+   "id": "n12",
+   "t0": 58.285,
+   "t1": 62.044,
+   "text": "Finally, the bees seal each cell with a cap of wax."
+  },
+  {
+   "id": "n13",
+   "t0": 62.844,
+   "t1": 66.82,
+   "text": "Sip, split, dry, seal: that's how nectar becomes honey."
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "nom": ["Thin", "Section"],
+ "devise": "The natural world, cut open.",
+ "compte": "@thinsectionfilms",
+ "sources": "SOURCES IN THE CAPTION",
+ "clair": "#F1EFE9", "scene": "#0B0C0E", "encre": "#17181A", "papier": "#ECE6D8",
+ "series": {"Field to table": "#F2B441", "The body": "#EE6C8A", "Animals": "#35BFA9", "The Earth": "#8C8CFF"},
+ "polices": {"serif": "Newsreader-VF.ttf", "ital": "Newsreader-Italic-VF.ttf", "sans": "IBMPlexSans-VF.ttf", "mono": "IBMPlexMono-Medium.ttf"},
+ "mise_en_page": {
+  "9:16": {"marque": [64, 222], "fig": [64, 278], "hook": [60, 322], "hook_taille": 108, "puce": [1010, 214], "legende_bas": 430, "legende_taille": 48, "gauche": [64, 388], "droite": [1010, 388], "voile": [440, 860], "etiquette": 1.0, "fin": "centre"},
+  "16:9": {"marque": [96, 54], "fig": [96, 106], "hook": [92, 236], "hook_taille": 96, "puce": [1824, 60], "legende_bas": 58, "legende_taille": 41, "gauche": [96, 190], "droite": [1824, 190], "voile": [200, 0], "etiquette": 0.86, "fin": "gauche"}
+ }
+}

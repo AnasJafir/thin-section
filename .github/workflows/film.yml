@@ -57,14 +57,26 @@ jobs:
 
       - name: ffmpeg 7 (binaire statique)
         run: |
-          mkdir -p "$RUNNER_TEMP/ffmpeg"
-          for i in 1 2 3 4 5 6; do                       # the site sometimes answers with a page instead of the archive: try again
-            curl -sSfL --retry 3 -o "$RUNNER_TEMP/ff.tar.xz" https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && break
-            echo "ffmpeg download $i failed, waiting"; sleep $((15 * i))
+          mkdir -p "$RUNNER_TEMP/ffmpeg"; FF="$RUNNER_TEMP/ffmpeg"
+          # 1) the usual static build (johnvansickle.com), two short tries
+          for i in 1 2; do
+            curl -sSfL --max-time 180 -o "$RUNNER_TEMP/ff.tar.xz" https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && OK=jvs && break
+            echo "johnvansickle download $i failed"; sleep 10
           done
-          tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
-          echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/ffmpeg/ffmpeg" -version | head -1
+          if [ "$OK" = jvs ]; then
+            tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$FF" --strip-components=1
+          else
+            # 2) backup approved by Jafir on 17 Dec: the BtbN build of ffmpeg 7.1 hosted on GitHub
+            for i in 1 2 3; do
+              for a in ffmpeg-n7.1-latest-linux64-gpl-7.1 ffmpeg-n8.0-latest-linux64-gpl-8.0 ffmpeg-master-latest-linux64-gpl; do   # the newest release series moves; master is always there
+                curl -sSfL --max-time 300 -o "$RUNNER_TEMP/ff.tar.xz" "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/$a.tar.xz" && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && OK=btbn && echo "BtbN: $a" && break 2
+              done
+              echo "BtbN download $i failed, waiting"; sleep $((15 * i))
+            done
+            tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$FF" --strip-components=2 --wildcards '*/bin/*'
+          fi
+          echo "$FF" >> "$GITHUB_PATH"
+          "$FF/ffmpeg" -version | head -1
 
       - name: lemo-opuscar (version figée)
         run: |
@@ -98,7 +110,9 @@ jobs:
           P: ${{ matrix.part }}
         run: |
           F="$GITHUB_WORKSPACE/$T"; OUT="$RUNNER_TEMP/pieces"; mkdir -p "$OUT"; cd "$LIB"
-          if [ "$P" = end ]; then
+          if [ -f "$F/parts.sh" ]; then                  # a film with its own cut into parts (the long films): it says what part P renders
+            sh "$F/parts.sh" "$P" "$OUT"
+          elif [ "$P" = end ]; then
             node "$GITHUB_WORKSPACE/pipeline/render_range.mjs" "$F/endcard" "$OUT" --name end --frames 168 --fps 24 --workers $WORKERS --size 1080x1920 --q 'pr=1.5&ss=1.5'
           else
             A=$(( P * 210 )); B=$(( (P + 1) * 210 )); [ $B -gt $FR ] && B=$FR
@@ -133,14 +147,26 @@ jobs:
 
       - name: ffmpeg 7 (binaire statique)
         run: |
-          mkdir -p "$RUNNER_TEMP/ffmpeg"
-          for i in 1 2 3 4 5 6; do                       # the site sometimes answers with a page instead of the archive: try again
-            curl -sSfL --retry 3 -o "$RUNNER_TEMP/ff.tar.xz" https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && break
-            echo "ffmpeg download $i failed, waiting"; sleep $((15 * i))
+          mkdir -p "$RUNNER_TEMP/ffmpeg"; FF="$RUNNER_TEMP/ffmpeg"
+          # 1) the usual static build (johnvansickle.com), two short tries
+          for i in 1 2; do
+            curl -sSfL --max-time 180 -o "$RUNNER_TEMP/ff.tar.xz" https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && OK=jvs && break
+            echo "johnvansickle download $i failed"; sleep 10
           done
-          tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$RUNNER_TEMP/ffmpeg" --strip-components=1
-          echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/ffmpeg/ffmpeg" -version | head -1
+          if [ "$OK" = jvs ]; then
+            tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$FF" --strip-components=1
+          else
+            # 2) backup approved by Jafir on 17 Dec: the BtbN build of ffmpeg 7.1 hosted on GitHub
+            for i in 1 2 3; do
+              for a in ffmpeg-n7.1-latest-linux64-gpl-7.1 ffmpeg-n8.0-latest-linux64-gpl-8.0 ffmpeg-master-latest-linux64-gpl; do   # the newest release series moves; master is always there
+                curl -sSfL --max-time 300 -o "$RUNNER_TEMP/ff.tar.xz" "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/$a.tar.xz" && xz -t "$RUNNER_TEMP/ff.tar.xz" 2>/dev/null && OK=btbn && echo "BtbN: $a" && break 2
+              done
+              echo "BtbN download $i failed, waiting"; sleep $((15 * i))
+            done
+            tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$FF" --strip-components=2 --wildcards '*/bin/*'
+          fi
+          echo "$FF" >> "$GITHUB_PATH"
+          "$FF/ffmpeg" -version | head -1
 
       - name: lemo-opuscar (version figée)
         run: |
@@ -189,15 +215,20 @@ jobs:
         run: |
           F="$GITHUB_WORKSPACE/$T"; cd "$LIB"
           ls "$F/out/pieces" | wc -l
-          node core/render/events.mjs "$F" --size 1080x1920
-          .venv/bin/python "$F"/mix_0*.py
-          .venv/bin/python core/render/srt.py "$F/out/cues.json" "$F/$(echo "$SLUG" | cut -d- -f1-3).en.srt"
-          sh "$F/assemble.sh"
+          if [ -f "$F/ci_assemble.sh" ]; then             # a film with its own sound and assembly (the long films)
+            PY="$LIB/.venv/bin/python" sh "$F/ci_assemble.sh" "$SLUG"
+          else
+            node core/render/events.mjs "$F" --size 1080x1920
+            .venv/bin/python "$F"/mix_0*.py
+            .venv/bin/python core/render/srt.py "$F/out/cues.json" "$F/$(echo "$SLUG" | cut -d- -f1-3).en.srt"
+            sh "$F/assemble.sh"
+          fi
           ffmpeg -loglevel error -y -ss 1.8 -i "$F/$SLUG.mp4" -frames:v 1 -q:v 2 "$F/TS-$(echo "$SLUG" | cut -d- -f3)-cover.jpg"
           D="$RUNNER_TEMP/diag/film-${{ github.run_number }}"; mkdir -p "$D"
           PY="$LIB/.venv/bin/python" sh "$GITHUB_WORKSPACE/pipeline/diag.sh" "$F/$SLUG.mp4" "$D"
-          ffmpeg -loglevel error -y -i "$F"/TS-*-cover.jpg -vf scale=540:960 -q:v 4 "$D/couverture.jpg"
-          cp "$F"/*.en.srt "$F/events.json" "$D/"
+          ffmpeg -loglevel error -y -i "$F"/TS-*-cover.jpg -vf "scale='if(gt(iw,ih),960,540)':-2" -q:v 4 "$D/couverture.jpg"
+          cp "$F"/*.en.srt "$D/"; cp "$F/events.json" "$D/" 2>/dev/null || true
+          [ -d "$F/out/diag" ] && cp -r "$F/out/diag/." "$D/" || true
           ls -la "$F/$SLUG.mp4" | tee "$D/taille.txt"
           mkdir -p "$RUNNER_TEMP/livrable"; cp "$F/$SLUG.mp4" "$F"/*.en.srt "$F"/TS-*-cover.jpg "$RUNNER_TEMP/livrable/"
           echo "D=$D" >> "$GITHUB_ENV"
@@ -216,4 +247,5 @@ jobs:
           git fetch --depth=1 origin diag 2>/dev/null && git checkout -B diag FETCH_HEAD || git checkout --orphan diag
           git rm -rq --cached . 2>/dev/null || true
           mkdir -p diag && cp -r "$D" diag/
-          git add diag && git commit -qm "Film complet ${{ github.run_number }}" && git push -q origin diag
+          git add diag && git commit -qm "Film complet ${{ github.run_number }}"
+          for i in 1 2 3 4 5 6; do git push -q origin diag && break; sleep $((i * 7)); git fetch -q --depth=20 origin diag && git rebase -q FETCH_HEAD; done     # runs that end together take turns

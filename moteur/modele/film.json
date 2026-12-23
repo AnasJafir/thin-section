@@ -1,0 +1,16 @@
+{
+ "no": "000", "slug": "thin-section-000-model", "serie": "The Earth", "format": "9:16",
+ "hook": ["What hides", "inside a", "<em>pebble?</em>"],
+ "legendes": {
+  "n02": ["Cut it open,", "and you find <b>layers</b>."],
+  "n03": ["Each ring is a moment", "when the stone <b>grew</b>."]
+ },
+ "figs": [{"de": "n02", "a": "n02f", "n": "01", "texte": "A pebble · model"}, {"de": "n03", "a": "n03f", "n": "02", "texte": "The rings, closer"}],
+ "etiquettes": [{"repere": "anneau", "indice": "01", "nom": "Ring", "detail": "one layer", "de": "n03+0.4", "a": "n03f-0.3", "cote": "droite"}],
+ "puces": [{"texte": "cut at <b>z = 0</b>", "de": "n02+0.8", "a": "n02f"}],
+ "chapitres": [],
+ "musique": {"styles": "air slow*2 still"},
+ "sons": [{"type": "cut", "t": "n02+0.3"}, {"type": "whoosh", "t": "n03-0.4", "d": 0.8, "v": 0.5}],
+ "lame": {"nom": "Pebble", "latin": "agate", "piece": "Rock, thin section", "coupe": "T.S."},
+ "controle": [1.8, {"t": "n02f-0.2"}, {"t": "n03f-0.6", "sujet": "anneau"}, "fin-0.4", "fin+5"]
+}
