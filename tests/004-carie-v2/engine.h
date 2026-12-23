@@ -105,11 +105,11 @@ inline V direct(Scene &S, V p, V n, F time, Smp &s, F eps) {
   return l.e * (c * cl / (D * D) * l.area / PI * S.lsum / l.pw);
 }
 
-inline void trace(Scene &S, Ray r, Smp &s, Px &o, F eps, int maxB = 5) {
+inline void trace(Scene &S, Ray r, Smp &s, Px &o, F eps, int maxB = 4) {
   V T(1); bool spec = true, first = true; int chan = 0; V Lc(0); V A(0); bool aov = false; F gz = 0; V gn(0, 1, 0);
   auto addL = [&](V c) { F m = mxc(c); if (!(m >= 0 && m < 1e9f)) return; F lim = first ? 40.f : 10.f; if (m > lim) c = c * (lim / m); if (chan == 0) o.spc += c; else o.dif += c; };
   for (int b = 0; b < maxB; b++) {
-    Hit h; S.hit(r, h); F tl = INF; int li = -1; for (size_t i = 0; i < S.L.size(); i++) { F t = hitLight(S.L[i], r); if (t < tl) tl = t, li = i; }
+    if (!(dot(r.d, r.d) > .5f && dot(r.d, r.d) < 2 && dot(r.o, r.o) < 1e8f)) break; Hit h; S.hit(r, h); F tl = INF; int li = -1; for (size_t i = 0; i < S.L.size(); i++) { F t = hitLight(S.L[i], r); if (t < tl) tl = t, li = i; }
     if (S.fogOn > 0 && b == 0) { F tr = 1; V e = S.fog(r, min(h.t, 60.f), tr, s); addL(e); T = T * tr; }
     if (li >= 0 && tl < h.t && b > 0) { if (spec) addL(T * S.L[li].e); break; }
     if (h.obj < 0) { if (b == 0) { o.alb += V(1); o.z += 1e3f; } else addL(T * S.env(r.d)); break; }
@@ -125,14 +125,16 @@ inline void trace(Scene &S, Ray r, Smp &s, Px &o, F eps, int maxB = 5) {
     }
     if (m.kind == GEL) {                                     // voile humide : reflet, un peu de brume, sinon on traverse
       if (b == 0) { gz = h.t; gn = h.n; o.spc += T * m.alb * (direct(S, h.p, n, r.time, s, eps) + S.env(n)) * m.tr; T = T * (1 - m.tr); }      // la brume du voile, sans tirage au sort
-      F Fr = r.d.y < 0 ? fres(.03f, dot(n, wo)) : 0; if (s.one() < Fr) { r.d = r.d + n * (2 * dot(n, wo)); r.o = h.p + h.n * eps; spec = true; first = false; continue; }
+      F Fr = dot(r.d, h.n) < 0 ? fres(.03f, dot(n, wo)) : 0;
+      if (b == 0) { Ray q{h.p + h.n * eps, r.d + n * (2 * dot(n, wo)), r.time}; F tl = INF; int li = -1; for (size_t i = 0; i < S.L.size(); i++) { F t = hitLight(S.L[i], q); if (t < tl) tl = t, li = i; } o.spc += T * Fr * (li >= 0 ? V(min(S.L[li].e.x, 9.f), min(S.L[li].e.y, 9.f), min(S.L[li].e.z, 9.f)) * (S.occ(q, tl) ? 0.f : 1.f) : S.env(q.d)); T = T * (1 - Fr); }      // le reflet du voile, sans tirage au sort
+      else if (s.one() < Fr) { r.d = r.d + n * (2 * dot(n, wo)); r.o = h.p + h.n * eps; spec = true; first = false; continue; }
       if (b > 0) T *= mix(V(1), m.alb, m.tr);
       r.o = h.p + r.d * (eps * 3); continue; }
     F Fr = fres(m.f0, dot(n, wo)), ps = clampf(Fr * 1.6f + .06f, .06f, .9f); if (m.f0 <= 0) ps = 0, Fr = 0;
     if (s.one() < ps) { F u, v, w; s.two(u, v); F a = max(m.rough * m.rough, .002f); V d = ggx(wo, n, a, u, v, w); if (w <= 0 || dot(d, h.n) <= 0) break; T = T * (Fr * w / ps); r.o = h.p + h.n * eps; r.d = d; spec = true; first = false; if (b > 1 && mxc(T) < .02f) break; continue; }
     T = T * ((1 - Fr) / (1 - ps)); if (chan == 0 && first) chan = 1; first = false;
     V p = h.p, nn = h.n;
-    if (m.kind == SSS && b < 3) {                                   // marche aléatoire sous la surface
+    if (m.kind == SSS && b < 2) {                                   // marche aléatoire sous la surface
       V a = m.alb, al(1 - expf(-5.09406f * a.x + 2.61188f * a.x * a.x - 4.31805f * a.x * a.x * a.x), 1 - expf(-5.09406f * a.y + 2.61188f * a.y * a.y - 4.31805f * a.y * a.y * a.y), 1 - expf(-5.09406f * a.z + 2.61188f * a.z * a.z - 4.31805f * a.z * a.z * a.z));
       F u, v; s.two(u, v); V d = cosDir(-nn, u, v); p = p - nn * (eps * 1.5f); bool out = false; V W(1);
       for (int k = 0; k < 40 && !out; k++) {
@@ -158,7 +160,7 @@ struct Grid {
     std::atomic<int> k{0}; std::vector<std::thread> T; for (unsigned t = 0; t < std::thread::hardware_concurrency(); t++) T.emplace_back([&] { int z; while ((z = k++) < nz) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) d[((size_t)z * ny + y) * nx + x] = f(o + V(x, y, z) * h); }); for (auto &t : T) t.join();
   }
   F operator()(V p) const {
-    V q = (p - o) / h; F ex = 0; for (int i = 0; i < 3; i++) { F m = (i == 0 ? nx : i == 1 ? ny : nz) - 1.001f; if (q[i] < 0) { ex += q[i] * q[i]; q[i] = 0; } else if (q[i] > m) { ex += (q[i] - m) * (q[i] - m); q[i] = m; } }
+    if (!(dot(p, p) < 1e6f)) return 1; V q = (p - o) / h; F ex = 0; for (int i = 0; i < 3; i++) { F m = (i == 0 ? nx : i == 1 ? ny : nz) - 1.001f; if (q[i] < 0) { ex += q[i] * q[i]; q[i] = 0; } else if (q[i] > m) { ex += (q[i] - m) * (q[i] - m); q[i] = m; } }
     int x = q.x, y = q.y, z = q.z; F u = q.x - x, v = q.y - y, w = q.z - z; const F *a = &d[((size_t)z * ny + y) * nx + x], *b = a + (size_t)nx * ny;
     F r = mix(mix(mix(a[0], a[1], u), mix(a[nx], a[nx + 1], u), v), mix(mix(b[0], b[1], u), mix(b[nx], b[nx + 1], u), v), w); return ex > 0 ? max(r, 0.f) + sqrtf(ex) * h : r;
   }
