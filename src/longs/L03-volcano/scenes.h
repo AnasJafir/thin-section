@@ -219,10 +219,14 @@ struct Ponce : SdfScene {
 // ── le film
 struct Volcano : Film {
   void prepare() override { Volcan::prepare(); Duo::prepare(); Ponce::prepare(); }
-  std::vector<Coupe> coupes() override { return {{0, 0}, {voix::n05 - .25f, .6f}, {voix::n18 - 1.7f, .5f}, {voix::n33 - 1.7f, .5f}, {voix::n43 - 1.7f, .5f}, {voix::n52 - 1.3f, .5f}}; }
+  // false : le film s'ouvre sur la bouteille (storyboard validé) ; true : sur le volcan qui fume, puis la bouteille à la phrase n02 (proposition)
+  static bool volcanDabord() { static bool v = getenv("VOLCAN_DABORD") != nullptr; return v; }
+  static int n_(int k) { return volcanDabord() ? (k == 0 ? 6 : k - 1) : k; }
+  std::vector<Coupe> coupes() override { auto C = std::vector<Coupe>{{0, 0}, {voix::n05 - .25f, .6f}, {voix::n18 - 1.7f, .5f}, {voix::n33 - 1.7f, .5f}, {voix::n43 - 1.7f, .5f}, {voix::n52 - 1.3f, .5f}}; if (volcanDabord()) C.insert(C.begin() + 1, {voix::n02 - .35f, .5f}); return C; }
   Cam cam(int k, F t) override {
-    using namespace voix;
+    using namespace voix; k = n_(k);
     switch (k) {
+      case 6: return camO({{0, V(0, .55f, 0), 12.6f, 15, 24, -.01f}, {n02 + .3f, V(0, .62f, 0), 11.2f, 13, 8, -.01f}}, t, .17f);
       case 0: return camO({{0, V(0, .02f, 0), 7.6f, 12, 32, -.01f}, {n02, V(0, .0f, 0), 7.3f, 10, 22, -.01f}, {n03, V(0, -.05f, 0), 7.2f, 6, 6, -.01f}, {n04, V(0, .45f, 0), 7.8f, 6, 2, -.01f}, {n05, V(0, 1.1f, 0), 8.6f, 4, -2, -.01f}}, t, .17f * (1 - sst(n03 - 1.f, n03, t)) + .02f);
       case 1: return camO({{n05 - .6f, V(0, -.55f, 0), 15.f, 16, 30, -.02f}, {n06, V(0, -.7f, 0), 14.f, 12, 12, -.02f}, {n06f + .4f, V(0, -.85f, 0), 13.2f, 8, 3, -.02f}, {n07, V(0, -2.35f, 0), 6.2f, 3, 0, -.02f}, {n10, V(0, -2.2f, 0), 6.6f, 3, -2, -.02f},
                           {n11 - 1.f, V(0, -1.6f, 0), 7.6f, 4, -2, -.02f}, {n12, V(0, -.35f, 0), 12.f, 14, 6, -.02f}, {n13, V(0, -1.0f, 0), 9.4f, 8, 2, -.02f}, {n14, V(0, -.3f, 0), 12.f, 14, 6, -.02f}, {n15, V(0, -.25f, 0), 11.4f, 10, 2, -.02f}, {n16, V(0, 1.12f, 0), 6.0f, 15, 4, -.02f}, {n17f, V(0, .9f, 0), 6.6f, 17, 8, -.02f}}, t, 0);
@@ -236,7 +240,8 @@ struct Volcano : Film {
     }
   }
   void plan(int k, F t, Layer &l) override {
-    using namespace voix;
+    using namespace voix; k = n_(k);
+    if (k == 6) { auto s = std::make_unique<Volcan>(); s->zc = 9; s->gas = 1; s->setup(t); lumieres(*s, 2.6f, 1.f); l.s = std::move(s); return; }
     if (k == 0) { auto s = std::make_unique<Bouteille>(); s->zc = n03 - .3f > t ? 9.f : mix(1.2f, 0.f, eio(seg01(t, n03 - .3f, n03 + .6f))); s->setup(t); studio(*s, 1.5f, 1.15f); l.an.push_back({"bulles", V(.12f, -.2f, 0)}); l.s = std::move(s); return; }
     if (k == 2) { auto s = std::make_unique<Bulles>(); s->setup(t); lumieres(*s, 3.f, .75f); l.bg = .8f;
       l.an.push_back({"dissous", V(-1.55f, -.3f, 0)}); l.an.push_back({"bulle", s->heroB[0]}); l.an.push_back({"fluide", V(-1.35f, 1.2f, 0)}); l.an.push_back({"collant", V(1.35f, -.6f, 0)}); l.an.push_back({"chaine", s->heroC}); l.an.push_back({"bulleC", s->heroB[1]}); l.s = std::move(s); return; }
