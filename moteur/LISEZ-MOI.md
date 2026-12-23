@@ -55,6 +55,15 @@ python3 ../../../../moteur/habillage/thin-section/textes.py still . f_*.ppm
 
 Il faut `g++`, Python et Pillow. En 270 de large, quelques secondes par image ; en 1080, une à deux minutes. Pas de film complet ici.
 
+## Outils de réalisme (ajoutés le 23 déc.)
+
+- `coeur/maillage.h` : un maillage libre de droits devient un volume qu'on peut couper (corps du No.012) ; `Plat` : formes dessinées à plat pour les faces coupées.
+- `coeur/nuee.h` : cendres, fumée, mousse. Des bouffées boursouflées versées dans une grille à chaque image, éclairées de l'intérieur (L03, plan 3).
+- `coeur/relief.h` : terrain raviné par des gouttes d'eau, forêt en option (L03).
+- `Mat::ras` adoucit les reflets rasants ; un voile ou un nuage laisse voir le fond à travers lui (`Px::vu`).
+- `"couleurs"` dans `film.json` : mot du sous-titre → couleur de la chose à l'image. Lu par l'habillage seulement, jamais par le calcul 3D.
+- Prononciation : le module `kokoro_onnx.tokenizer` donne les phonèmes d'un mot sans le modèle de voix. Corriger avec `dit` (« pummice », « guaneen »).
+
 ## Temps de calcul
 
 - Un Short (67 s, 1 615 images, 1080×1920, 16 échantillons) : 31 h de machine, soit environ 2 h 20 avec 20 machines GitHub à la fois. L'ancienne chaîne : 45 h de machine pour le même film.
