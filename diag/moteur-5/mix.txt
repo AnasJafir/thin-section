@@ -1,0 +1,16 @@
+sampler: the score needs sample libraries that are not downloaded yet: vcsl, vsco2ce (about 699 MB). Downloading them now into core/audio/instruments/ with tools/fetch.sh, from the "assets" release of the library on GitHub (LEMO_FETCH=0 turns this off).
+↓ instruments-vcsl.tar (285 MB)
+#=#=#                                                                          #########                                                                 12.8%###############                                                           21.4%##########################                                                37.0%########################################                                  56.3%###################################################                       71.0%#############################################################             86.0%######################################################################## 100.0%
+✓ instruments-vcsl
+↓ instruments-vsco2ce.tar (414 MB)
+#=#=#                                                                          #####                                                                      8.2%###########                                                               16.5%################                                                          23.5%########################                                                  33.5%##############################                                            42.3%#######################################                                   55.3%##############################################                            64.9%######################################################                    75.2%#############################################################             85.9%######################################################################    98.6%######################################################################## 100.0%
+✓ instruments-vsco2ce
+instruments: ['cellos', 'cellos_pizz', 'glockenspiel', 'harp', 'vibraphone']
+Samples (CC0): VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)
+bed gain 0.37 | voice rms -14.5 dB | bed rms under speech -27.0 dB
+mix ok 17.583291666666668 s
+durée 17.08 s | crête 0.76
+clics possibles 0 []
+coupures isolées []
+niveau dB p10/p50/p90 [-37.3, -23.6, -14.2]
+niveau dB par seconde [-11.7, -11.7, -15.3, -13.4, -12.4, -14.2, -12.6, -13.2, -13.4, -16.3, -19.8, -17.8, -30.1, -29.8, -26.9, -15.0, -16.6, -28.4]
