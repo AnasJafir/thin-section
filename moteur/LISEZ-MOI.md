@@ -32,7 +32,7 @@ Dans `film.json` :
 
 - Relever la couleur sur l'image rendue, puis l'éclaircir jusqu'à ce qu'elle se lise sur fond noir et sur fond clair (regarder les deux à 100 %).
 - Deux choses citées ensemble doivent se distinguer d'un coup d'œil. Sinon, changer la couleur de l'objet dans la scène, pas celle du mot seul.
-- Ne pas colorer un mot dont la chose n'est pas à l'écran, ni un mot trop général (« tooth »). Une chose blanche (sucre) garde un mot blanc.
+- Ne pas colorer un mot dont la chose n'apparaît jamais à l'image, ni un mot trop général (« tooth »). Une chose blanche (sucre) garde un mot blanc.
 - Écrire chaque forme utilisée (« rods », « enamel rods »). Avec `couleurs`, les `<b>` ne colorent plus rien. La question du début garde la teinte de la série.
 - Exemple complet : `exemples/carie-sous-titres/film.json`.
 
