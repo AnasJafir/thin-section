@@ -130,7 +130,7 @@ jobs:
           "$PY" -m pip install --quiet faster-whisper || true; (cd "$LIB" && "$PY" core/tts/asr_check.py "$GITHUB_WORKSPACE/$F/voice/lines.json" "$GITHUB_WORKSPACE/$F/voice/wav" --lang en) > "$D/reconnaissance.txt" 2>&1 || true
           ffmpeg -loglevel error -y -i "$F/voice/narration.wav" -c:a libmp3lame -b:a 96k "$D/voix.mp3"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f "$F/voice/narration.wav" "$F/voice/cues.json" && git commit -qm "Voix : $F (Moteur ${{ github.run_number }})" && for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+          git add -f "$F/voice/narration.wav" "$F/voice/cues.json" && git commit -qm "Voix : $F (Moteur ${{ github.run_number }})" && for i in 1 2 3; do git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
       - name: Préparation
         if: env.MODE != 'voix'
         run: python3 moteur/outils/preparer.py "$F" | tee "$D/preparation.txt" && sh moteur/outils/compiler.sh "$F" && (cd "$F/construit" && ./film anchors > ancres.json)

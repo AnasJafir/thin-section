@@ -160,7 +160,7 @@ struct Grid {
     std::atomic<int> k{0}; std::vector<std::thread> T; for (unsigned t = 0; t < std::thread::hardware_concurrency(); t++) T.emplace_back([&] { int z; while ((z = k++) < nz) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) d[((size_t)z * ny + y) * nx + x] = f(o + V(x, y, z) * h); }); for (auto &t : T) t.join();
   }
   F operator()(V p) const {
-    if (!(dot(p, p) < 1e6f)) return 1; V q = (p - o) / h; F ex = 0; for (int i = 0; i < 3; i++) { F m = (i == 0 ? nx : i == 1 ? ny : nz) - 1.001f; if (q[i] < 0) { ex += q[i] * q[i]; q[i] = 0; } else if (q[i] > m) { ex += (q[i] - m) * (q[i] - m); q[i] = m; } }
+    if (d.empty() || !(dot(p, p) < 1e6f)) return 1; V q = (p - o) / h; F ex = 0; for (int i = 0; i < 3; i++) { F m = (i == 0 ? nx : i == 1 ? ny : nz) - 1.001f; if (q[i] < 0) { ex += q[i] * q[i]; q[i] = 0; } else if (q[i] > m) { ex += (q[i] - m) * (q[i] - m); q[i] = m; } }
     int x = q.x, y = q.y, z = q.z; F u = q.x - x, v = q.y - y, w = q.z - z; const F *a = &d[((size_t)z * ny + y) * nx + x], *b = a + (size_t)nx * ny;
     F r = mix(mix(mix(a[0], a[1], u), mix(a[nx], a[nx + 1], u), v), mix(mix(b[0], b[1], u), mix(b[nx], b[nx + 1], u), v), w); return ex > 0 ? max(r, 0.f) + sqrtf(ex) * h : r;
   }
