@@ -7,10 +7,11 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 ## Nouveau moteur : adopté le 23 déc. (décision de Jafir, 13h50)
 - Après comparaison de la carie refaite (`thin-section/carie-cote-a-cote.mp4` dans les fichiers du projet), Jafir adopte notre propre moteur pour **tous les films à venir** ; lemo-opuscar est mis de côté et ne sert plus que de secours. Le No.009 (25 déc.) et le L02 (27 déc.), déjà rendus, ne changent pas.
 - Tout est dans `moteur/` : mode d'emploi `moteur/LISEZ-MOI.md`. Un film = `film.json` + `scenes.h` dans `src/films/NNN-sujet/` ; calcul par le workflow « Moteur » (pousser `moteur/rendre.json`). La charte est à part (`moteur/habillage/`), parce qu'un nouveau style est à l'essai dans un autre fil : le choix revient à Jafir.
-- Vérifié : la carie recalculée avec le moteur séparé est identique à l'original (18 instants, textes et repères) ; un mini-film neuf (17 s, `moteur/modele`) est sorti de bout en bout sur GitHub (voix, 6 tranches, son, montage : run 51351804793), la reprise d'images après panne marche (run 51353986156), et le son refait pour la carie est le même que celui du No.004 publié (corrélation 0,998). Pas encore fait : un film complet neuf en pleine définition ; ce sera le Short d'après le miel.
+- Vérifié : la carie recalculée avec le moteur séparé redonne l'original (18 instants comparés : 16 identiques, 2 avec au plus 6 points à peine différents ; textes et repères identiques) ; un mini-film neuf (17 s, `moteur/modele`) est sorti de bout en bout sur GitHub (voix, 6 tranches, son, montage : run 51351804793), la reprise d'images après panne marche (run 51353986156), et le son refait pour la carie est le même que celui du No.004 publié (corrélation 0,998). Pas encore fait : un film complet neuf en pleine définition ; ce sera le Short d'après le miel.
 - La voix George et les instruments passent encore par deux fichiers de lemo-opuscar (son seulement), pour garder exactement le même son.
 - À sourcer avant de publier la carie v2 : la gencive, l'os et la façon dont l'émail se creuse ne sont pas dans la fiche FACTS du No.004.
 - `tests/004-carie-v2/` : l'essai d'origine, gardé comme archive.
+- Fusion dans `main` : pas faite, à décider par Jafir. Choisir « Squash and merge » : l'historique de cette branche contient deux grosses vidéos d'essai, qu'une fusion simple ferait entrer dans `main`.
 
 ## Films
 | Film | État | Où |
