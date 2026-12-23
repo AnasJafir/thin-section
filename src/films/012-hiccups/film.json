@@ -17,7 +17,7 @@
   "n14": ["A <b>jerk</b> below, a <b>snap</b> above.", "That's a hiccup."]
  },
  "figs": [
-  {"de": "n02", "a": 12.9, "n": "01", "texte": "The chest, cut open · model"},
+  {"de": "n02", "a": 12.9, "n": "01", "texte": "The chest, cut open · heart not shown"},
   {"de": 13.3, "a": 21.9, "n": "02", "texte": "Breathing in"},
   {"de": 22.2, "a": 27.85, "n": "03", "texte": "A hiccup"},
   {"de": 28.3, "a": 32.85, "n": "04", "texte": "The vocal cords, from above"},
@@ -49,6 +49,8 @@
  "musique": {"styles": "air slow*2 air*2 walk*5 spin*5 walk*4 slow*4 still*4"},
  "sons": [
   {"t": 0.2, "type": "bed", "t1": 3.2, "lo": 2500, "hi": 8000, "v": 0.015},
+  {"t": 3.02, "type": "beat", "v": 0.8},
+  {"t": 3.06, "type": "snap", "v": 0.5},
   {"t": "n02-0.3", "type": "whoosh", "d": 1, "v": 0.7},
   {"t": "n02+0.3", "type": "cut"},
   {"t": "n02+0.35", "type": "slide", "v": 0.5},
