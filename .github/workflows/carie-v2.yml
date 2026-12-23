@@ -1,0 +1,77 @@
+# Essai "carie v2" (le modèle seul, sans skill). Ne sert qu'à la branche de l'essai : part quand tests/004-carie-v2/render.json change.
+# render.json : width et spp (qualité), from_run (réutiliser les images d'un run précédent et ne refaire que textes, son et montage).
+name: Carie v2 (essai)
+on:
+  push:
+    branches: [claude/project-thread-svd6yc]
+    paths: [tests/004-carie-v2/render.json]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: carie-v2
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      seg: ${{ steps.p.outputs.seg }}
+      width: ${{ steps.p.outputs.width }}
+      spp: ${{ steps.p.outputs.spp }}
+      from_run: ${{ steps.p.outputs.from_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        working-directory: tests/004-carie-v2
+        run: |
+          echo "seg=$(python3 plan.py 20)" >> "$GITHUB_OUTPUT"
+          for k in width spp from_run; do echo "$k=$(jq -r .$k render.json)" >> "$GITHUB_OUTPUT"; done
+  images:
+    needs: plan
+    if: needs.plan.outputs.from_run == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        s: ${{ fromJson(needs.plan.outputs.seg) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: for i in 1 2 3 4 5; do timeout -k 5 120 sudo sh -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg' > /dev/null && break; echo "essai $i raté"; sleep 10; sudo killall apt-get dpkg 2>/dev/null || true; sudo dpkg --configure -a || true; done; ffmpeg -version | head -1
+      - name: Images ${{ matrix.s.a }} à ${{ matrix.s.b }}
+        working-directory: tests/004-carie-v2
+        env: { W: "${{ needs.plan.outputs.width }}", SPP: "${{ needs.plan.outputs.spp }}", A: "${{ matrix.s.a }}", B: "${{ matrix.s.b }}", K: "${{ matrix.s.k }}" }
+        run: |
+          set -eo pipefail
+          lscpu | grep 'Model name'; ./build.sh carie; S=$(date +%s)
+          ./carie film "$W" "$SPP" "$A" "$B" 2> log.txt | ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s "${W}x$((W*16/9))" -r 24 -i - -c:v libx264rgb -preset veryfast -crf 6 "seg_$(printf %02d "$K").mkv"
+          echo "tranche $K : $(( $(date +%s) - S )) s" | tee "temps_$(printf %02d "$K").txt"; tail -3 log.txt; ls -la seg_*
+      - uses: actions/upload-artifact@v4
+        with: { name: "carie-seg-${{ matrix.s.k }}", path: "tests/004-carie-v2/seg_*.mkv\ntests/004-carie-v2/temps_*.txt", retention-days: 14, compression-level: 0 }
+  montage:
+    needs: [plan, images]
+    if: always() && (needs.images.result == 'success' || needs.plan.outputs.from_run != '')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg et Pillow
+        run: for i in 1 2 3 4 5; do timeout -k 5 120 sudo sh -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg' > /dev/null && break; echo "essai $i raté"; sleep 10; sudo killall apt-get dpkg 2>/dev/null || true; sudo dpkg --configure -a || true; done; ffmpeg -version | head -1; python3 -m pip install --quiet --break-system-packages pillow
+      - name: Tranches (un ou plusieurs runs)
+        env: { GH_TOKEN: "${{ github.token }}", RUNS: "${{ needs.plan.outputs.from_run || github.run_id }}" }
+        run: mkdir seg; for r in $RUNS; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'carie-seg-*' -D "dl_$r"; find "dl_$r" -type f -exec mv {} seg/ \;; done; ls seg
+      - name: Textes, son, montage
+        env: { GH_TOKEN: "${{ github.token }}", W: "${{ needs.plan.outputs.width }}" }
+        run: |
+          set -eo pipefail
+          D=tests/004-carie-v2; ls -la seg; gh release download ts-004 -R "$GITHUB_REPOSITORY" -p '*.mp4' -O ancien.mp4
+          (cd $D && ./build.sh carie && ./carie anchors > anch.json && python3 text.py label)
+          for f in seg/seg_*.mkv; do echo "file '$PWD/$f'"; done > list.txt; mkdir -p $D/out
+          ffmpeg -loglevel error -f concat -safe 0 -i list.txt -vf "scale=1080:1920:flags=lanczos,format=yuv444p,removegrain=4:4:4,atadenoise=0a=0.05:0b=0.10:1a=0.05:1b=0.10:2a=0.05:2b=0.10:s=5" -f rawvideo -pix_fmt rgb24 - | python3 $D/text.py film $D/anch.json 0 \
+            | ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 24 -i - -i ancien.mp4 -map 0:v -map 1:a -c:v libx264 -preset slow -crf 19 -maxrate 8M -bufsize 16M -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart $D/out/carie-v2.mp4
+          cat seg/temps_*.txt | tee $D/out/temps.txt; ls -la $D/out; ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of csv $D/out/carie-v2.mp4
+      - name: Dépôt sur la branche de l'essai
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tests/004-carie-v2/out && git commit -qm "Carie v2 : film (run ${{ github.run_number }})" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"

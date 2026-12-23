@@ -1,0 +1,21 @@
+# ffmpeg sur une machine GitHub : le paquet du système d'abord (deux essais courts), puis le binaire BtbN hébergé sur GitHub (secours accepté par Jafir le 17 déc.).
+name: ffmpeg
+description: Installe ffmpeg sans rester bloqué quand un serveur de paquets est en panne
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        command -v ffmpeg && ffmpeg -version | head -1 && exit 0
+        for i in 1 2; do
+          timeout -k 5 150 sudo sh -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg' > /dev/null 2>&1 && command -v ffmpeg && ffmpeg -version | head -1 && exit 0
+          echo "paquet : essai $i raté"; sudo killall apt-get dpkg 2>/dev/null || true; sudo dpkg --configure -a || true; sleep 8
+        done
+        FF="$RUNNER_TEMP/ffmpeg"; mkdir -p "$FF"
+        for i in 1 2 3; do
+          for a in ffmpeg-n7.1-latest-linux64-gpl-7.1 ffmpeg-n8.0-latest-linux64-gpl-8.0 ffmpeg-master-latest-linux64-gpl; do
+            curl -sSfL --max-time 300 -o "$RUNNER_TEMP/ff.tar.xz" "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/$a.tar.xz" && tar -xJf "$RUNNER_TEMP/ff.tar.xz" -C "$FF" --strip-components=2 --wildcards '*/bin/*' && echo "$FF" >> "$GITHUB_PATH" && "$FF/ffmpeg" -version | head -1 && exit 0
+          done
+          echo "secours : essai $i raté"; sleep $((15 * i))
+        done
+        exit 1

@@ -1,0 +1,5 @@
+[
+ {"id": "n01", "text": "What hides inside a pebble?", "voice": "bm_george", "speed": 0.9, "lang": "en-gb"},
+ {"id": "n02", "text": "Cut it open, and you find layers.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.6},
+ {"id": "n03", "text": "Each ring is a moment when the stone grew.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.6}
+]

@@ -1,0 +1,167 @@
+# Nouveau moteur (dossier moteur/) : voix, images de contrôle ou film complet. Mode d'emploi : moteur/LISEZ-MOI.md.
+# Départ : pousser moteur/rendre.json sur une branche de travail (claude/…), ou onglet Actions > « Moteur » > Run workflow une fois ce fichier dans main.
+# Résultats : contrôles sur la branche diag, dossier diag/moteur-<n>/ ; film complet dans l'artefact moteur-<n> du run (vidéo, sous-titres, couverture).
+name: Moteur
+run-name: "Moteur ${{ github.run_number }}"
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [moteur/rendre.json]
+  workflow_dispatch:
+    inputs:
+      commande:
+        description: "contenu de rendre.json, pour ne pas utiliser le fichier (facultatif)"
+        default: ""
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: moteur-${{ github.run_id }}
+env:
+  LEMO_COMMIT: 439b98af08b04400f8fd8a8dd19cd773c0c96532      # banque de sons et voix seulement, rien pour l'image
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      film: ${{ steps.p.outputs.film }}
+      mode: ${{ steps.p.outputs.mode }}
+      largeur: ${{ steps.p.outputs.largeur }}
+      spp: ${{ steps.p.outputs.spp }}
+      images_de: ${{ steps.p.outputs.images_de }}
+      fin: ${{ steps.p.outputs.fin }}
+      tranches: ${{ steps.t.outputs.tranches }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        name: Commande
+        env: { CMD: "${{ inputs.commande }}" }
+        run: |
+          [ -n "$CMD" ] && printf '%s' "$CMD" > moteur/rendre.json
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          R = json.load(open('moteur/rendre.json')); f = R['film'].strip('/')
+          assert re.fullmatch(r'[\w./-]+', f) and '..' not in f and os.path.exists(f'{f}/film.json'), f
+          assert R['mode'] in ('voix', 'images', 'son', 'film'), R['mode']; J = json.load(open(f'{f}/film.json'))
+          print('film=' + f); print('mode=' + R['mode']); print('largeur=%d' % R.get('largeur', 1920 if J.get('format') == '16:9' else 1080)); print('spp=%d' % R.get('spp', 16)); print('fin=%s' % (int(R['jusqu_a'] * 24) if R.get('jusqu_a') else ''))
+          print('images_de=' + ' '.join(str(int(x)) for x in str(R.get('images_de', '')).split()))
+          P
+          cat moteur/rendre.json
+      - id: t
+        name: Découpage
+        if: steps.p.outputs.mode == 'film'
+        env: { GH_TOKEN: "${{ github.token }}", F: "${{ steps.p.outputs.film }}", RUNS: "${{ steps.p.outputs.images_de }}" }
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 moteur/outils/preparer.py "$F"; sh moteur/outils/compiler.sh "$F"
+          python3 - $RUNS <<'P' > runs.json
+          import json, os, re, subprocess, sys
+          o = []
+          for r in sys.argv[1:]:
+              n = subprocess.run(['gh', 'api', f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{r}/artifacts?per_page=100", '--jq', '.artifacts[] | select(.expired | not) | .name'], capture_output=True, text=True, check=True).stdout.split()
+              o.append(dict(run=r, tranches=[[int(a), int(b)] for a, b in (m.groups() for m in (re.fullmatch(r'i_(\d+)_(\d+)', x) for x in n) if m)]))
+          print(json.dumps(o))
+          P
+          echo "tranches=$(python3 moteur/outils/plan.py "$F" moteur/rendre.json runs.json)" >> "$GITHUB_OUTPUT"; tail -1 "$GITHUB_OUTPUT"
+
+  images:
+    needs: plan
+    if: needs.plan.outputs.mode == 'film' && needs.plan.outputs.tranches != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: { s: "${{ fromJSON(needs.plan.outputs.tranches) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/ffmpeg
+      - name: Images ${{ matrix.s.a }} à ${{ matrix.s.b }}
+        env: { F: "${{ needs.plan.outputs.film }}", W: "${{ needs.plan.outputs.largeur }}", SPP: "${{ needs.plan.outputs.spp }}", A: "${{ matrix.s.a }}", B: "${{ matrix.s.b }}" }
+        run: |
+          set -eo pipefail
+          python3 -m pip install --quiet --break-system-packages pillow; python3 moteur/outils/preparer.py "$F"; sh moteur/outils/compiler.sh "$F"; cd "$F/construit"; S=$(date +%s)
+          T=$(python3 -c "import json,sys; a,b=json.load(open('film.json'))['format_px']; w=int(sys.argv[1]); print(f'{w}x{w*b//a//2*2}')" "$W")
+          ./film film "$W" "$SPP" "$A" "$B" 2> log.txt | ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s "$T" -r 24 -i - -c:v libx264rgb -preset veryfast -crf 6 "i_${A}_${B}.mkv"
+          echo "images $A à $B : $(( $(date +%s) - S )) s, $(lscpu | sed -n 's/Model name: *//p')" | tee "temps_${A}.txt"; tail -2 log.txt; mkdir ../env; mv i_*.mkv temps_*.txt ../env/
+      - uses: actions/upload-artifact@v4
+        with: { name: "i_${{ matrix.s.a }}_${{ matrix.s.b }}", path: "${{ needs.plan.outputs.film }}/env/", retention-days: 30, compression-level: 0 }
+
+  finir:      # voix, images de contrôle, son seul, ou montage
+    needs: [plan, images]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.images.result == 'success' || needs.images.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      F: ${{ needs.plan.outputs.film }}
+      MODE: ${{ needs.plan.outputs.mode }}
+      LIB: ${{ github.workspace }}/sons
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/ffmpeg
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - id: b
+        name: Faut-il la banque de sons ?
+        run: |
+          python3 -c "import json,os; J=json.load(open(os.environ['F']+'/film.json')); print('sons=%s' % ('oui' if os.environ['MODE'] in ('voix','son') or (os.environ['MODE']=='film' and not J.get('son_fini')) else 'non'))" >> "$GITHUB_OUTPUT"; echo "D=$RUNNER_TEMP/diag/moteur-${{ github.run_number }}" >> "$GITHUB_ENV"; mkdir -p "$RUNNER_TEMP/diag/moteur-${{ github.run_number }}"; cp moteur/rendre.json "$RUNNER_TEMP/diag/moteur-${{ github.run_number }}/commande.json"
+          python3 -m pip install --quiet pillow numpy
+      - name: Banque de sons et voix (version figée)
+        if: steps.b.outputs.sons == 'oui'
+        run: git clone -q --filter=blob:none https://github.com/lemomo-ai/lemo-opuscar.git "$LIB" && git -C "$LIB" checkout -q "$LEMO_COMMIT"
+      - uses: actions/cache@v4
+        if: steps.b.outputs.sons == 'oui'
+        with:
+          path: |
+            sons/core/tts/kokoro-v1.0.onnx
+            sons/core/tts/voices-v1.0.bin
+            sons/core/audio/instruments
+          key: moteur-sons-v1-${{ env.LEMO_COMMIT }}
+      - name: Python pour la voix et la musique
+        if: steps.b.outputs.sons == 'oui'
+        run: cd "$LIB" && python -m venv .venv && .venv/bin/python -m pip install --quiet -r requirements.txt -r requirements-voice.txt -r requirements-music.txt && { [ -f core/tts/kokoro-v1.0.onnx ] || sh tools/fetch.sh voice; }
+      - name: Voix
+        if: env.MODE == 'voix'
+        run: |
+          set -eo pipefail
+          PY="$LIB/.venv/bin/python"; "$PY" -c "import json,sys; L=json.load(open(sys.argv[1])); [l.__setitem__('text', l.pop('dit')) for l in L if 'dit' in l]; json.dump(L, open(sys.argv[2], 'w'))" "$F/voice/lines.json" "$RUNNER_TEMP/tts.json"
+          (cd "$LIB" && "$PY" core/tts/tts.py "$RUNNER_TEMP/tts.json" "$GITHUB_WORKSPACE/$F/voice/wav") | tail -20 | tee "$D/voix.txt"; "$PY" moteur/son/voix.py "$F" | tee -a "$D/voix.txt"; cp "$F/voice/cues.json" "$D/"
+          "$PY" -m pip install --quiet faster-whisper || true; (cd "$LIB" && "$PY" core/tts/asr_check.py "$GITHUB_WORKSPACE/$F/voice/lines.json" "$GITHUB_WORKSPACE/$F/voice/wav" --lang en) > "$D/reconnaissance.txt" 2>&1 || true
+          ffmpeg -loglevel error -y -i "$F/voice/narration.wav" -c:a libmp3lame -b:a 96k "$D/voix.mp3"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$F/voice/narration.wav" "$F/voice/cues.json" && git commit -qm "Voix : $F (Moteur ${{ github.run_number }})" && for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+      - name: Préparation
+        if: env.MODE != 'voix'
+        run: python3 moteur/outils/preparer.py "$F" | tee "$D/preparation.txt" && sh moteur/outils/compiler.sh "$F" && (cd "$F/construit" && ./film anchors > ancres.json)
+      - name: Images de contrôle et netteté
+        if: env.MODE == 'images'
+        env: { W: "${{ needs.plan.outputs.largeur }}", SPP: "${{ needs.plan.outputs.spp }}" }
+        run: |
+          T=$(python3 -c "import json,os; R=json.load(open('moteur/rendre.json')); print(' '.join(str(t) for t in R.get('instants') or [q['t'] for q in json.load(open(os.environ['F']+'/construit/film.json'))['controle']]))")
+          cd "$F/construit"; mkdir -p st; ./film still st "$W" "$SPP" $T 2>&1 | tee "$D/temps.txt"; python3 "$GITHUB_WORKSPACE/moteur/outils/nettete.py" . "$D" st/f_*.ppm | tee "$D/nettete.txt"
+          H=$(python3 -c "import json; print(json.load(open('film.json'))['habillage'])"); python3 "$GITHUB_WORKSPACE/moteur/habillage/$H/textes.py" still . st/f_*.ppm; for f in st/*.png; do ffmpeg -loglevel error -y -i "$f" -q:v 3 "$D/$(basename "$f" .png).jpg"; done
+      - name: Son
+        if: env.MODE == 'son' || (env.MODE == 'film' && steps.b.outputs.sons == 'oui')
+        run: |
+          set -eo pipefail
+          "$LIB/.venv/bin/python" moteur/son/mix.py "$F" 2>&1 | tail -30 | tee "$D/mix.txt"; ffmpeg -loglevel error -y -i "$F/construit/mix.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a pcm_s16le "$F/construit/controle.wav"; ffmpeg -loglevel error -y -i "$F/construit/controle.wav" -ac 1 "$F/construit/mono.wav"; python3 pipeline/audio_check.py "$F/construit/mono.wav" | tee -a "$D/mix.txt"; ffmpeg -loglevel error -y -i "$F/construit/controle.wav" -c:a libmp3lame -b:a 128k "$D/son.mp3"
+      - name: Montage
+        if: env.MODE == 'film'
+        env: { RUNS: "${{ needs.plan.outputs.images_de }}", FIN: "${{ needs.plan.outputs.fin }}" }
+        run: |
+          set -eo pipefail
+          for r in $RUNS ${{ github.run_id }}; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'i_*' -D "seg/$r" || echo "rien dans $r"; done; find seg -name 'temps_*' -exec cat {} + > "$D/temps.txt" || true
+          python3 moteur/outils/monter.py "$F" seg $FIN | tee "$D/montage.txt"; L="$F/construit/livrable"; V=$(ls "$L"/*.mp4); PY=python3 sh pipeline/diag.sh "$V" "$D"; python3 moteur/outils/grain.py "$V" | tee "$D/grain.txt"
+          ffmpeg -loglevel error -y -i "$V" -vf "fps=1,scale='if(gt(iw,ih),320,180)':-2,tile=12x$(( ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V" | cut -d. -f1) + 12) / 12 ))" -frames:v 1 -q:v 4 "$D/planche-longue.jpg"; ffmpeg -loglevel error -y -i "$L"/TS-*-cover.jpg -vf "scale='if(gt(iw,ih),960,540)':-2" -q:v 3 "$D/couverture.jpg"; cp "$L"/*.srt "$D/"
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'film'
+        with: { name: "moteur-${{ github.run_number }}", path: "${{ needs.plan.outputs.film }}/construit/livrable/", retention-days: 30, compression-level: 0 }
+      - name: Contrôles sur la branche diag
+        if: always()
+        run: |
+          [ -n "$D" ] || exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; rm -rf "$RUNNER_TEMP/g"; git worktree prune
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth=1 origin diag && git worktree add -q -f --detach "$RUNNER_TEMP/g" FETCH_HEAD && mkdir -p "$RUNNER_TEMP/g/diag" && cp -r "$D" "$RUNNER_TEMP/g/diag/" && (cd "$RUNNER_TEMP/g" && git add diag && git commit -qm "Moteur ${{ github.run_number }}" && git push -q origin HEAD:diag) && exit 0
+            git worktree remove -f "$RUNNER_TEMP/g" 2>/dev/null; sleep $((i * 6)); done; exit 1
