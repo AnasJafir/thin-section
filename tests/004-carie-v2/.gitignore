@@ -1,2 +1,3 @@
 tests/004-carie-v2/out/*.mp4
 tests/004-carie-v2/carie
+__pycache__/
