@@ -1,0 +1,30 @@
+# Essai "carie v2" : refait seulement les tranches perdues (serveur de paquets en panne). Part quand render-part.txt change.
+name: Carie v2 (tranches manquantes)
+on:
+  push:
+    branches: [claude/project-thread-svd6yc]
+    paths: [tests/004-carie-v2/render-part.txt]
+permissions:
+  contents: read
+jobs:
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        s: [{k: 06a, a: 443, b: 469}, {k: 08a, a: 546, b: 572}, {k: 06b, a: 469, b: 494}, {k: 08b, a: 572, b: 598}]
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: for i in 1 2 3 4 5; do timeout -k 5 120 sudo sh -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg' > /dev/null && break; echo "essai $i raté"; sleep 10; sudo killall apt-get dpkg 2>/dev/null || true; sudo dpkg --configure -a || true; done; ffmpeg -version | head -1
+      - name: Images ${{ matrix.s.a }} à ${{ matrix.s.b }}
+        working-directory: tests/004-carie-v2
+        env: { W: "1080", SPP: "16", A: "${{ matrix.s.a }}", B: "${{ matrix.s.b }}", K: "${{ matrix.s.k }}" }
+        run: |
+          set -eo pipefail
+          lscpu | grep 'Model name'; ./build.sh carie; S=$(date +%s)
+          ./carie film "$W" "$SPP" "$A" "$B" 2> log.txt | ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s "${W}x$((W*16/9))" -r 24 -i - -c:v libx264rgb -preset veryfast -crf 6 "seg_$K.mkv"
+          echo "tranche $K : $(( $(date +%s) - S )) s" | tee "temps_$K.txt"; tail -3 log.txt; ls -la seg_*
+      - uses: actions/upload-artifact@v4
+        with: { name: "carie-seg-${{ matrix.s.k }}", path: "tests/004-carie-v2/seg_*.mkv\ntests/004-carie-v2/temps_*.txt", retention-days: 14, compression-level: 0 }
