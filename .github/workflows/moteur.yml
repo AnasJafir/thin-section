@@ -145,7 +145,7 @@ jobs:
         if: env.MODE == 'son' || (env.MODE == 'film' && steps.b.outputs.sons == 'oui')
         run: |
           set -eo pipefail
-          "$LIB/.venv/bin/python" moteur/son/mix.py "$F" 2>&1 | tail -30 | tee "$D/mix.txt"; ffmpeg -loglevel error -y -i "$F/construit/mix.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a pcm_s16le "$F/construit/controle.wav"; python3 pipeline/audio_check.py "$F/construit/controle.wav" | tee -a "$D/mix.txt"; ffmpeg -loglevel error -y -i "$F/construit/controle.wav" -c:a libmp3lame -b:a 128k "$D/son.mp3"
+          "$LIB/.venv/bin/python" moteur/son/mix.py "$F" 2>&1 | tail -30 | tee "$D/mix.txt"; ffmpeg -loglevel error -y -i "$F/construit/mix.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a pcm_s16le "$F/construit/controle.wav"; ffmpeg -loglevel error -y -i "$F/construit/controle.wav" -ac 1 "$F/construit/mono.wav"; python3 pipeline/audio_check.py "$F/construit/mono.wav" | tee -a "$D/mix.txt"; ffmpeg -loglevel error -y -i "$F/construit/controle.wav" -c:a libmp3lame -b:a 128k "$D/son.mp3"
       - name: Montage
         if: env.MODE == 'film'
         env: { RUNS: "${{ needs.plan.outputs.images_de }}", FIN: "${{ needs.plan.outputs.fin }}" }
@@ -153,7 +153,7 @@ jobs:
           set -eo pipefail
           for r in $RUNS ${{ github.run_id }}; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'i_*' -D "seg/$r" || echo "rien dans $r"; done; find seg -name 'temps_*' -exec cat {} + > "$D/temps.txt" || true
           python3 moteur/outils/monter.py "$F" seg $FIN | tee "$D/montage.txt"; L="$F/construit/livrable"; V=$(ls "$L"/*.mp4); PY=python3 sh pipeline/diag.sh "$V" "$D"; python3 moteur/outils/grain.py "$V" | tee "$D/grain.txt"
-          ffmpeg -loglevel error -y -i "$V" -vf "fps=1,scale='if(gt(iw,ih),320,180)':-2,tile=12x7" -frames:v 1 -q:v 4 "$D/planche-longue.jpg"; ffmpeg -loglevel error -y -i "$L"/TS-*-cover.jpg -vf "scale='if(gt(iw,ih),960,540)':-2" -q:v 3 "$D/couverture.jpg"; cp "$L"/*.srt "$D/"
+          ffmpeg -loglevel error -y -i "$V" -vf "fps=1,scale='if(gt(iw,ih),320,180)':-2,tile=12x$(( ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V" | cut -d. -f1) + 12) / 12 ))" -frames:v 1 -q:v 4 "$D/planche-longue.jpg"; ffmpeg -loglevel error -y -i "$L"/TS-*-cover.jpg -vf "scale='if(gt(iw,ih),960,540)':-2" -q:v 3 "$D/couverture.jpg"; cp "$L"/*.srt "$D/"
       - uses: actions/upload-artifact@v4
         if: env.MODE == 'film'
         with: { name: "moteur-${{ github.run_number }}", path: "${{ needs.plan.outputs.film }}/construit/livrable/", retention-days: 30, compression-level: 0 }
