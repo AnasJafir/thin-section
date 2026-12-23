@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Thin Section · Field to table (16:9)</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0B0C0E}
+  #stage,#ov{position:absolute;left:0;top:0;width:1920px;height:1080px}
+  #stage canvas{display:block;width:1920px!important;height:1080px!important}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="stage"></div><div id="ov" class="ts-ov"><svg id="lines" width="1920" height="1080" style="position:absolute;left:0;top:0;overflow:visible"></svg></div>
+<script type="module">
+  const m = new URLSearchParams(location.search).get('m') || 'ch1';     // ch1 ch2 ch3 link_olive link_chocolate link_milk
+  if (!/^(ch[123]|link_(olive|chocolate|milk))$/.test(m)) throw new Error('unknown part ' + m);
+  import('./' + m + '.js');
+</script></body></html>
