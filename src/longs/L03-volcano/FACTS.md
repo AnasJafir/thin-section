@@ -16,6 +16,7 @@ Sources :
 
 | # | Fait | Où il sert | Source (citation, adresse) |
 |---|------|-----------|--------|
+| 0 | Ouverture (0 à 4,5 s) : un volcan entier qui fume, avant la coupe. Aucune affirmation de plus que la question. | n01, choix de Jafir du 23 déc. 17h17 | Modèle simplifié ; un volcan qui laisse échapper des gaz : [NPS-M] |
 | 1 | Un volcan ressemble un peu à une bouteille de boisson gazeuse secouée : le gaz est piégé dans le liquide, et veut s'échapper quand on secoue. | n02 à n04, plan bouteille | [BGS] « It's a bit like a bottle of fizzy pop: gas is trapped in the liquid but if you shake the bottle the gas wants to escape. » (la BGS la fait pour l'éruption explosive ; on ne la pousse pas plus loin) |
 | 2 | Éruption calme ou explosive : cela dépend du magma (composition, gaz). | n05 | [NPS-E] « the composition of the magma, as well as its gas content, largely determines whether an eruption is explosive » |
 | 3 | En profondeur, il fait si chaud qu'une partie de la roche fond lentement ; elle devient une substance épaisse et fluide, le magma. | n07, n08 | [USGS-FAQ] « some rocks slowly melt and become a thick flowing substance called magma » ; [USGS-G] « Magma: Molten rock … formed deep within the Earth » |
