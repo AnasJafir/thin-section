@@ -14,3 +14,7 @@ node_modules/
 
 # narration finale de chaque film (nécessaire au mixage)
 !src/films/*/voice/narration.wav
+
+# fichiers calculés par moteur/outils
+src/**/construit/
+__pycache__/
