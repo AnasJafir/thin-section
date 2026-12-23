@@ -1,5 +1,5 @@
 {
- "no": "004", "slug": "thin-section-004-tooth-decay", "serie": "The body", "format": "9:16",
+ "no": "004", "slug": "thin-section-004-tooth-decay", "habillage": "thin-section", "serie": "The body", "format": "9:16",
  "voix": "../../../src/films/004-tooth-decay/voice",
  "hook": ["How does sugar", "put a hole", "in a <em>tooth?</em>"], "hook_fin": 3.2,
  "legendes": {

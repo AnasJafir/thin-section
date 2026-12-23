@@ -55,7 +55,7 @@ struct Popcorn : SdfScene {
   F alveoles(V q) const { F e = ech(); V u = (q - V(0, .3f, 0)) / e + V(0, .3f, 0); return K.alv(V(u.x, u.y, fabsf(u.z) > .3f ? .3f : -fabsf(u.z))) * e; }
   F one(V q) const { if (g <= 0) return kern(q); return min(hull(q), foam(q)); }
   F forme(V p) override {
-    V q = loc(p); F d = one(q); if (g > .05f && zc < 3 && p.z > zc - .32f && d < 0 && d > -4) { F h = hull(q); if (h > 0) d = max(foam(q), min(-alveoles(q), .2f) - .06f * (1 - sst(.02f, .35f, g))); } d *= S;
+    V q = loc(p); F d = one(q); if (g > .05f && zc < 5 && p.z > zc - .32f && d < 0 && d > -4) { F h = hull(q); if (h > 0) d = max(foam(q), min(-alveoles(q - V(0, 0, max(0.f, zc))), .2f) - .06f * (1 - sst(.02f, .35f, g))); } d *= S;
     for (auto &o : autres) { V r = p - o.p; F R = (o.type ? 3.9f : 1.45f) * o.s, L = len(r - V(0, o.type ? 1.f * o.s : 0, 0)); if (L > R + .6f) { d = min(d, L - R); continue; } d = min(d, autre(o, p)); } return d; }
   static V tourne(const Autre &o, V r) { F c = cosf(o.a), s = sinf(o.a); V u(r.x * c - r.z * s, r.y, r.x * s + r.z * c); c = cosf(o.b); s = sinf(o.b); return V(u.x, u.y * c - u.z * s, u.y * s + u.z * c) / o.s; }
   F autre(const Autre &o, V p) const { V u = tourne(o, p - o.p); return (o.type ? min(K.fleur[mais::NG - 1](u), max(K.grain(u), u.y + .2f)) : K.grain(u)) * o.s; }
@@ -77,7 +77,7 @@ struct Popcorn : SdfScene {
     V q = loc(p); F d0 = one(q) * S; for (auto &o : autres) if (autre(o, p) < d0 - .02f && len(p - o.p) < 6 * o.s) { V u = tourne(o, p - o.p); if (o.type == 0 || max(K.grain(u), u.y + .2f) < K.fleur[mais::NG - 1](u)) { skin(u, m); m.nb = bumpN(n, u, 5, .03f, 2); } else { mousse(u, n, DEHORS, m); m.nb = bumpN(n, u, 4.5f, .12f, 3); } return; }
     if (g <= 0) { if (face != COUPE) { skin(q, m); m.nb = bumpN(n, q, 5, .03f, 2); return; } germeCoupe(q, m, 0); return; }
     F h = hull(q), f = foam(q); if (h < f || (h < .01f && kern(q) > -.05f && q.y < .3f)) { if (face == COUPE) { m.kind = SSS; m.alb = hex(0xB06A12); m.mfp = .02f; m.rough = .25f; return; } skin(q, m); m.nb = bumpN(n, q, 5, .04f, 2); return; }
-    bool dedans = zc < 3 && p.z > zc - .33f && f < -.012f; mousse(q, n, dedans ? COUPE : DEHORS, m); if (!dedans) m.nb = bumpN(n, q, 4.5f, .12f, 3); }
+    bool dedans = zc < 5 && p.z > zc - .33f && f < -.012f; mousse(q, n, dedans ? COUPE : DEHORS, m); if (!dedans) m.nb = bumpN(n, q, 4.5f, .12f, 3); }
   // ── la poêle : acier noir culotté, film d'huile, bord relevé
   void sol(const Ray &r, Hit &h) const { if (!pan) return; if (r.d.y < -1e-5f) { F t = (PANY - r.o.y) / r.d.y; V p = r.o + r.d * t; if (t > 1e-3f && t < h.t && p.x * p.x + p.z * p.z < PANR * PANR) h.t = t, h.obj = SOL, h.flag = 0, h.n = V(0, 1, 0); }
     F a = r.d.x * r.d.x + r.d.z * r.d.z, b = r.o.x * r.d.x + r.o.z * r.d.z, c = r.o.x * r.o.x + r.o.z * r.o.z - PANR * PANR, D = b * b - a * c; if (D > 0 && a > 1e-9f) { F t = (-b + sqrtf(D)) / a; V p = r.o + r.d * t; if (t > 1e-3f && t < h.t && p.y > PANY && p.y < PANY + PANH) h.t = t, h.obj = SOL, h.flag = 1, h.n = norm(V(-p.x, 0, -p.z)); } }
@@ -134,7 +134,7 @@ struct MonFilm : Film {
       S.zc = mix(1.6f, 0.f, eio(seg01(t, n02 + .7f, n02 + 1.9f))); if (S.zc > 1.5f) S.zc = 1e3f; S.heat = R01(t, n05 + .1f, n05 + 2.4f) * (.75f + .25f * R01(t, n09, n10)); S.bulge = R01(t, n06 + 1.f, n07f) * (1 + .12f * sinf(t * 43) * R01(t, n09, n09f)); S.gel = R01(t, n08 + .3f, n08f); S.crack = R01(t, n09 + 2.4f, n09f); S.open = R01(t, n09f, n10 + .55f); S.g = eio(seg01(t, n09f + .05f, n10 + 2.3f));
       lumieres(S, 1.35f + .75f * S.g, 1 + .30f * S.g); S.bulles(t); drops(S, t); if (S.g > 0) S.zc = 0;
       F v = sst(n09f, n10 + .4f, t) * (1 - .55f * sst(n10 + 1.6f, n10 + 3.f, t)) * (1 - .7f * sst(n11f, n12, t)); v = max(v, sst(n11 - .2f, n11 + .6f, t) * (1 - sst(n11f, n12 + .2f, t))); if (v > .01f) S.vapeur(V(0, mix(.9f, 3.2f, S.g), -.3f), mix(3.f, 6.f, S.g), mix(.5f, 1.5f, S.g), .95f * v, t - n09f);
-      if (t < n04) { l.an.push_back({"pericarp", V(-.62f, .60f, 0)}); l.an.push_back({"germ", V(-.38f, -.35f, 0)}); l.an.push_back({"starch", V(.12f, .15f, 0)}); }
+      if (t < n04) { l.an.push_back({"pericarp", V(.62f, .60f, 0)}); l.an.push_back({"germ", V(-.38f, -.35f, 0)}); l.an.push_back({"starch", V(.12f, .15f, 0)}); }
       l.an.push_back({"water", V(.42f, .33f, 0)}); l.an.push_back({"steam", V(-.05f, .42f, 0)}); l.an.push_back({"gel", V(.16f, .22f, 0)}); l.an.push_back({"foam", V(1.2f, 1.5f, 0)}); l.an.push_back({"puff", V(-.3f, 5.6f, 0)});
     }
     if (k == 2) {

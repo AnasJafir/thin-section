@@ -16,7 +16,7 @@
   "n13": ["If they last over <b>two days</b>,", "or stop you eating, sleeping or breathing,", "see a <b>doctor</b>."],
   "n14": ["A <b>jerk</b> below, a <b>snap</b> above.", "That's a hiccup."]
  },
- "couleurs": {"diaphragm": "#FF5F86", "lungs": "#F0A7A0", "air": "#CFEBFF", "vocal cords": "#FFE9C4", "throat": "#EE7C74", "belly": "#E9C35A"},
+ "couleurs": {"diaphragm": "#FF5F86", "lungs|lung": "#F0A7A0", "air": "#9ED8FF", "vocal cords": "#FFE9C4", "throat": "#EE7C74", "belly": "#E9C35A"},
  "figs": [
   {"de": "n02", "a": 12.3, "n": "01", "texte": "The chest, cut open · heart not shown"},
   {"de": 13.3, "a": 21.9, "n": "02", "texte": "Breathing in"},

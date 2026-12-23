@@ -235,7 +235,7 @@
    "pours or explodes."
   ]
  },
- "couleurs": {"fizzy drink": "#F7A928", "magma chamber": "#FF9A2E", "magma": "#FF9A2E", "lava flows": "#FF6B2C", "lava": "#FF6B2C", "dissolved gas": "#FFF1D8", "gas": "#FFF1D8", "bubbles": "#FFD49A", "silica": "#BFE3F2", "chains": "#BFE3F2", "rock": "#CBBFA5", "crust": "#CBBFA5", "earthquakes": "#FFE08A", "ash": "#B9AFA4", "tephra": "#D08A5C", "fiery clouds": "#FF8E62", "dome": "#C98B73", "seismometers": "#F4BC2F", "gps": "#FFFFFF", "tiltmeters": "#A9E873", "satellites": "#84A9F5", "pumice": "#EFE6D2"},
+ "couleurs": {"fizzy drink": "#F7A928", "magma chamber|magma|runny magma|sticky magma|melt": "#FF9A2E", "lava flows|lava flow|lava": "#FF6B2C", "dissolved gas|volcanic gas|gas": "#FFF1D8", "bubbles|gas bubbles|gas bubble|trapped bubbles": "#FFD49A", "silica|chains|silica chains": "#BFE3F2", "rock|solid rock|crust": "#CBBFA5", "earthquakes|quakes": "#FFE08A", "ash": "#B9AFA4", "tephra": "#D08A5C", "fiery clouds|pyroclastic flow": "#FF8E62", "dome|lava dome": "#C98B73", "seismometers|seismometer": "#F4BC2F", "gps|gps station": "#FFFFFF", "tiltmeters|tiltmeter": "#A9E873", "satellites|satellite": "#84A9F5", "pumice": "#EFE6D2"},
  "figs": [
   {
    "de": "n02-0.3",
@@ -316,7 +316,7 @@
    "detail": "molten rock",
    "de": "n08+0.3",
    "a": "n08f+0.6",
-   "cote": "droite"
+   "cote": "gauche"
   },
   {
    "repere": "roche",
@@ -350,7 +350,7 @@
    "indice": "01",
    "nom": "Dissolved gas",
    "detail": "mostly water and CO2",
-   "de": "n18+1.5",
+   "de": "n18+2.1",
    "a": "n18f+0.4",
    "cote": "gauche"
   },
@@ -413,7 +413,7 @@
    "indice": "02",
    "nom": "Tephra",
    "detail": "ash to house-size boulders",
-   "de": "n39+1.5",
+   "de": "n39+1.9",
    "a": "n39f",
    "cote": "droite"
   },

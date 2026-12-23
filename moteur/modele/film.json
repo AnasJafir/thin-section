@@ -5,6 +5,7 @@
   "n02": ["Cut it open,", "and you find <b>layers</b>."],
   "n03": ["Each ring is a moment", "when the stone <b>grew</b>."]
  },
+ "couleurs": {"ring|rings|layers|each ring": "#B9A6F2"},
  "figs": [{"de": "n02", "a": "n02f", "n": "01", "texte": "A pebble · model"}, {"de": "n03", "a": "n03f", "n": "02", "texte": "The rings, closer"}],
  "etiquettes": [{"repere": "anneau", "indice": "01", "nom": "Ring", "detail": "one layer", "de": "n03+0.4", "a": "n03f-0.3", "cote": "droite"}],
  "puces": [{"texte": "cut at <b>z = 0</b>", "de": "n02+0.8", "a": "n02f"}],

@@ -16,6 +16,28 @@ Tous les films commencés après cette date se font ici. L'image est calculée p
 
 Changer de style : copier `habillage/thin-section` sous un autre nom, modifier la copie, et mettre `"habillage": "<nom>"` dans le `film.json`. Les scènes ne changent pas. Ce que `fin.h` et `look.h` doivent fournir est écrit en tête de `coeur/film.h`.
 
+### Le style de tous les films : `thin-section-couleurs` (validé par Jafir le 23 déc. à 17h17)
+
+C'est l'habillage par défaut : rien à écrire dans `film.json`, sauf la liste `couleurs`. L'ancien (`"habillage": "thin-section"`) ne sert plus que de base et pour la carie v2 d'origine.
+
+Même image, mêmes étiquettes, même carte de fin que `thin-section` ; deux règles en plus, demandées par Jafir le 23 déc. :
+
+1. **Le sous-titre du bas** suit la voix en grand : Bricolage Grotesque gras, corps 66 en 1080×1920, ligne de base à y = 1478, sans encadré. Une ombre douce presque noire le tient lisible sur fond clair comme sur fond sombre. Une ligne trop longue se réduit toute seule. Chaque ligne arrive sur la pause de la voix (`"caler": false` pour l'ancien calcul, estimé à la longueur du texte).
+2. **Un mot qui nomme une chose visible prend la couleur de cette chose**, partout où il apparaît : sous-titre, nom de l'étiquette, puce. L'anneau de l'étiquette garde la teinte de la série (de la couleur de l'objet, il s'y perdrait). Une chose = une couleur pour tout le film ; ses autres noms (plaque, bacteria) partagent la sienne.
+
+Dans `film.json` :
+
+```json
+"couleurs": {"calcium": "#FFE07A", "phosphate": "#FF9A8C", "plaque|bacteria|Streptococcus mutans": "#4FD3B4"}
+```
+
+- Relever la couleur sur l'image rendue, puis l'éclaircir jusqu'à ce qu'elle se lise sur fond noir et sur fond clair (regarder les deux à 100 %).
+- Deux choses citées ensemble doivent se distinguer d'un coup d'œil. Sinon, changer la couleur de l'objet dans la scène, pas celle du mot seul.
+- Ne pas colorer un mot dont la chose n'apparaît jamais à l'image, ni un mot trop général (« tooth »). Une chose blanche (sucre) garde un mot blanc.
+- Écrire chaque forme utilisée (« rods », « enamel rods »). Avec `couleurs`, les `<b>` ne colorent plus rien. La question du début garde la teinte de la série.
+- Contrôle obligatoire avant le rendu : `python3 moteur/outils/soustitres.py src/films/NNN-sujet /tmp/planches` fait une image par sous-titre. Tout regarder : couleur juste, lisible, étiquette posée sur la bonne chose, en-tête (marque et FIG.) dégagé.
+- Exemples complets : `exemples/carie-sous-titres/film.json`, et les No.010, 011, 012 et L03.
+
 ## Faire un film
 
 1. `python3 moteur/outils/nouveau.py 010 volcano "The Earth"` crée `src/films/010-volcano/` (numéro `L03` : film long 16:9 dans `src/longs/`).
@@ -50,7 +72,7 @@ Changer de style : copier `habillage/thin-section` sous un autre nom, modifier l
 ```
 python3 moteur/outils/preparer.py src/films/010-volcano && moteur/outils/compiler.sh src/films/010-volcano
 cd src/films/010-volcano/construit && ./film anchors > ancres.json && ./film still . 270 8 1.8 6 12
-python3 ../../../../moteur/habillage/thin-section/textes.py still . f_*.ppm
+python3 ../../../../moteur/habillage/thin-section-couleurs/textes.py still . f_*.ppm
 ```
 
 Il faut `g++`, Python et Pillow. En 270 de large, quelques secondes par image ; en 1080, une à deux minutes. Pas de film complet ici.
@@ -61,7 +83,6 @@ Il faut `g++`, Python et Pillow. En 270 de large, quelques secondes par image ; 
 - `coeur/nuee.h` : cendres, fumée, mousse. Des bouffées boursouflées versées dans une grille à chaque image, éclairées de l'intérieur (L03, plan 3).
 - `coeur/relief.h` : terrain raviné par des gouttes d'eau, forêt en option (L03).
 - `Mat::ras` adoucit les reflets rasants ; un voile ou un nuage laisse voir le fond à travers lui (`Px::vu`).
-- `"couleurs"` dans `film.json` : mot du sous-titre → couleur de la chose à l'image. Lu par l'habillage seulement, jamais par le calcul 3D.
 - Prononciation : le module `kokoro_onnx.tokenizer` donne les phonèmes d'un mot sans le modèle de voix. Corriger avec `dit` (« pummice », « guaneen »).
 
 ## Temps de calcul

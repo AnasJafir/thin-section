@@ -16,19 +16,19 @@
   "n13": ["All of it takes", "a few <b>hundredths of a second</b>."],
   "n14": ["Water, steam, pressure, burst:", "that's how a kernel turns itself <b>inside out</b>."]
  },
- "couleurs": {"hull": "#F0A030", "germ": "#E8D29A", "starch": "#FFF4DC", "water": "#5BB6F5", "steam": "#C9DDEB", "gel": "#FFD37A", "foam": "#FFF9EC"},
+ "couleurs": {"hull|pericarp": "#F0A030", "germ": "#E3B566", "starch|leg of starch|leg": "#FFF0CC", "water|14%": "#5BB6F5", "steam|steam escapes": "#B4D3EA", "gel|starch gel": "#FFD37A", "foam|starch foam": "#FFF9EC"},
  "figs": [
   {"de": "n02", "a": "n04-0.3", "n": "01", "texte": "A popcorn kernel, cut · model"},
   {"de": "n04", "a": "n05-0.3", "n": "02", "texte": "Water in the starch · simplified"},
   {"de": "n05", "a": "n09-0.3", "n": "03", "texte": "Heat, steam, pressure"},
   {"de": "n09", "a": "n12-0.5", "n": "04", "texte": "The burst · slowed down"},
-  {"de": "n12", "a": "n14-0.4", "n": "05", "texte": "The jump · slowed down"},
+  {"de": "n12+1.2", "a": "n14-0.4", "n": "05", "texte": "The jump · slowed down"},
   {"de": "n14", "a": "fin-0.4", "n": "06", "texte": "Popcorn, cut open"}
  ],
  "etiquettes": [
-  {"repere": "pericarp", "indice": "01", "nom": "Pericarp", "detail": "the hull", "de": "n03+0.2", "a": "n03+2.4", "cote": "gauche"},
-  {"repere": "germ", "indice": "02", "nom": "Germ", "de": "n03+1.6", "a": "n03f+0.3", "cote": "droite"},
-  {"repere": "starch", "indice": "03", "nom": "Starch", "detail": "the endosperm", "de": "n03+2.7", "a": "n04-0.2", "cote": "gauche"},
+  {"repere": "pericarp", "indice": "01", "nom": "Pericarp", "detail": "the hull", "de": "n03+0.2", "a": "n03+2.4", "cote": "droite"},
+  {"repere": "germ", "indice": "02", "nom": "Germ", "de": "n03+1.6", "a": "n03f+0.3", "cote": "gauche"},
+  {"repere": "starch", "indice": "03", "nom": "Starch", "detail": "the endosperm", "de": "n03+2.7", "a": "n04-0.2", "cote": "droite"},
   {"repere": "water", "indice": "01", "nom": "Water", "detail": "about 14% of the weight", "de": "n04+1.4", "a": "n04f-0.1", "cote": "droite"},
   {"repere": "steam", "indice": "01", "nom": "Steam", "detail": "trapped by the hull", "de": "n05+2.0", "a": "n06f", "cote": "gauche"},
   {"repere": "gel", "indice": "01", "nom": "Starch gel", "detail": "hot and soft", "de": "n08+0.4", "a": "n08f", "cote": "droite"},
@@ -43,7 +43,7 @@
   {"texte": "<b>~10×</b> air pressure", "de": "n07+0.6", "a": "n07f"},
   {"texte": "<b>≈ 180 °C</b>", "de": "n09+0.8", "a": "n09f"},
   {"texte": "up to <b>40–50×</b> bigger", "de": "n10+1.8", "a": "n10f"},
-  {"texte": "a few <b>hundredths</b> of a second", "de": "n13", "a": "n13f"}
+  {"texte": "<b>hundredths</b> of a second", "de": "n13", "a": "n13f"}
  ],
  "chapitres": [],
  "musique": {"styles": "air slow*4 air*2 walk*4 drone*3 spin*3 walk*3 spin*3 still*3"},

@@ -72,12 +72,12 @@ struct Hoquet : Film {
   std::vector<Coupe> coupes() override { return {{0, 0}, {13.0f, .40f}, {27.95f, .36f}, {32.95f, .36f}, {37.95f, .36f}, {53.4f, .50f}}; }
   Cam cam(int k, F t) override {
     switch (k) {
-      case 0: return camKeys({{0, V(.18f, .05f, 0), 9.4f, 3, 47, -.20f}, {3.0f, V(.18f, .05f, 0), 9.0f, 3, 41, -.20f}, {voix::n02 + .2f, V(.18f, -.20f, 0), 10.0f, 3, 34, -.10f}, {voix::n02 + 2.2f, V(.30f, -.60f, 0), 10.7f, 3, 18, -.08f}, {voix::n02f, V(.42f, -.62f, 0), 10.5f, 4, 14, -.08f}, {12.0f, V(.42f, -.62f, 0), 10.3f, 4, 12, -.08f}, {13.4f, V(.18f, -.98f, 0), 6.8f, 5, 10, -.03f}}, t, .0022f);
+      case 0: return camKeys({{0, V(.18f, .05f, 0), 9.4f, 3, 47, -.20f}, {3.0f, V(.18f, .05f, 0), 9.0f, 3, 41, -.20f}, {voix::n02 + .2f, V(.18f, -.20f, 0), 10.0f, 3, 34, -.10f}, {voix::n02 + 2.2f, V(.30f, -.72f, 0), 11.0f, 3, 18, -.08f}, {voix::n02f, V(.42f, -.74f, 0), 10.9f, 4, 14, -.08f}, {12.0f, V(.42f, -.74f, 0), 10.8f, 4, 12, -.08f}, {13.4f, V(.18f, -.98f, 0), 6.8f, 5, 10, -.03f}}, t, .0022f);
       case 1: return camKeys({{12.6f, V(.16f, -.92f, 0), 6.6f, 6, 15, -.03f}, {21.f, V(.16f, -.96f, 0), 5.9f, 5, 9, -.03f}, {28.4f, V(.16f, -.98f, 0), 5.5f, 5, 5, -.03f}}, t, .0022f);
       case 2: return camKeys({{27.6f, V(0, .08f, -.1f), 5.4f, 7, 3, -.02f}, {30.6f, V(0, -.02f, -.4f), 4.9f, 2, 0, -.02f}, {33.3f, V(0, -.04f, -.5f), 4.2f, 1, 0, -.02f}}, t, .002f);
       case 3: return camKeys({{32.6f, V(.36f, .06f, 0), 2.1f, 4, 17, -.03f}, {38.3f, V(.33f, -.03f, 0), 1.45f, 3, 9, -.03f}}, t, .0025f);
-      case 4: return camKeys({{37.6f, V(.16f, -.80f, 0), 9.4f, 5, 24, -.03f}, {45.f, V(.16f, -.80f, 0), 9.1f, 4, 17, -.03f}, {53.8f, V(.16f, -.80f, 0), 8.9f, 3, 10, -.03f}}, t, .0022f);
-      default: return camKeys({{53.0f, V(.16f, -.80f, 0), 9.0f, 3, 6, -.03f}, {EDIT, V(.16f, -.80f, 0), 9.5f, 4, 18, -.03f}}, t, .0022f);
+      case 4: return camKeys({{37.6f, V(.16f, -.62f, 0), 11.0f, 5, 24, -.03f}, {45.f, V(.16f, -.60f, 0), 10.9f, 4, 17, -.03f}, {53.8f, V(.16f, -.58f, 0), 10.8f, 3, 10, -.03f}}, t, .0022f);
+      default: return camKeys({{53.0f, V(.16f, -.60f, 0), 10.8f, 3, 6, -.03f}, {EDIT, V(.16f, -.64f, 0), 11.0f, 4, 18, -.03f}}, t, .0022f);
     }
   }
   static std::unique_ptr<Corps> corps(F t) { auto s = std::make_unique<Corps>(); s->souffle = hq::vol(t); s->gap = .33f * (1 - hq::shut(t)) + .004f; s->gD = hq::glowD(t); s->gL = hq::glowL(t); s->dy = (t < 5 ? .9f : .5f) * hq::jerk(t); return s; }
