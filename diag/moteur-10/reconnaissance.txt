@@ -1,0 +1,55 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+OK   n01 | What happens inside a volcano before it erupts? → What happens inside a volcano before it erupts? 
+OK   n02 | Think of a bottle of fizzy drink. → Think of a bottle of fizzy drink. 
+OK   n03 | The gas is trapped in the liquid, but shake the bottle, and the gas wants to escape. → The gas is trapped in the liquid, but shake the bottle, and the gas wants to escape. 
+OK   n04 | A volcano works a bit like that. → A volcano works a bit like that. 
+OK   n05 | Whether it pours out quietly or blows itself apart depends on what happens underground. → Whether it pours out quietly or blows itself apart depends on what happens underground. 
+OK   n06 | So let's cut one open. → So let's cut one open. 
+OK   n07 | Deep inside the Earth, it is so hot that some rock slowly melts. → Deep inside the earth, it is so hot that some rock slowly melts. 
+OK   n08 | It becomes a thick, flowing substance called magma. → It becomes a thick, flowing substance called magma. 
+OK   n09 | Magma is lighter than the solid rock around it. → Magma is lighter than the solid rock around it. 
+OK   n10 | And because it is lighter, it rises up through the crust above. → And because it is lighter, it rises up through the crust above. 
+OK   n11 | On its way up, magma collects in a great underground pool called a magma chamber. → On its way up, magma collects in a great underground pool called a magma chamber. 
+OK   n12 | As more magma arrives, the ground above can swell, like a balloon being blown up. → As more magma arrives, the ground above can swell, like a balloon being blown up. 
+OK   n13 | Rising magma also sets off swarms of earthquakes, one after another. → Rising magma also sets off swarms of earthquakes, one after another. 
+OK   n14 | The swelling and the shaking are exactly what scientists watch for. → The swelling and the shaking are exactly what scientists watch for. 
+OK   n15 | From the chamber, magma pushes up through vents and fissures to the surface. → From the chamber, magma pushes up through vents and fissures to the surface. 
+OK   n16 | Once it erupts and reaches the air, we call it lava. → Once it erupts and reaches the air, we call it lava. 
+OK   n17 | But what kind of eruption will it be? The answer is hidden in bubbles. → But what kind of eruption will it be? The answer is hidden in bubbles. 
+OK   n18 | Magma holds a small amount of dissolved gas, mostly water and carbon dioxide. → Magma holds a small amount of dissolved gas, mostly water and carbon dioxide. 
+OK   n19 | Deep down, the enormous weight of the rock above keeps that gas dissolved, like the cap on a bottle. → Deep down, the enormous weight of the rock above keeps that gas dissolved, like the cap on a bottle. 
+OK   n20 | As the magma rises, there is less rock pressing down, and the pressure drops. → As the magma rises, there is less rock pressing down and the pressure drops. 
+OK   n21 | The gas comes out of the melt and forms bubbles, like a soda when you take off the cap. → The gas comes out of the melt and forms bubbles like a soda when you take off the cap. 
+OK   n22 | Now everything depends on how runny the magma is. → Now everything depends on how runny the magma is. 
+OK   n23 | In runny magma, the bubbles slip upward and escape easily. → In runny magma, the bubbles slip upward and escape easily. 
+OK   n24 | In thick, sticky magma, they can't get out. They stay trapped. → In thick sticky magma, they can't get out. They stay trapped. 
+OK   n25 | What makes magma sticky? Above all, silica. → What makes magma sticky above all silica? 
+OK   n26 | Silica links up into long chains that tangle together, so the melt can't flow past itself. → Silica links up into long chains that tangle together so the melt can't flow past itself. 
+OK   n27 | Even basalt, which is low in silica, is thousands of times thicker than water. → Even basalt, which is low in silica, is thousands of times thicker than water. 
+OK   n28 | Magma rich in silica can be vastly thicker still. → Magma rich in silica can be vastly thicker still. 
+OK   n29 | Bubbles trapped inside it can't escape, so the pressure keeps building. → Bubbles trapped inside it can't escape, so the pressure keeps building. 
+OK   n30 | Speed matters too. Magma that rises slowly can lose its gas along the way. → Speed matters too, magma that rises slowly can lose its gas along the way. 
+OK   n31 | Magma that rises fast has no time for that. It has to let all its gas go at once. → Magma that rises fast has no time for that. It has to let all its gas go at once. 
+DIFF n32 | Runny magma lets its gas go. Sticky magma keeps it. → Ronnie Magma lets its gasko. Sticky Magma keeps it. 
+OK   n33 | That gives us two very different kinds of eruption. → That gives us two very different kinds of eruption. 
+OK   n34 | On one side, runny magma pours out as lava flows, like on Hawaii. → On one side, runny magma pours out as lava flows, like on Hawaii. 
+DIFF n35 | On Kīlauea, the front of a flow can move at up to ten kilometres an hour. → On Kilauea, the front of a flow can move at up to 10 kilometres an hour. 
+OK   n36 | Lava flows rarely kill people, because they move slowly enough to get out of the way. → Lava flows rarely kill people because they move slowly enough to get out of the way. 
+OK   n37 | On the other side, sticky magma holds on to its gas, until the pressure wins. → On the other side, sticky magma holds on to its gas until the pressure wins. 
+OK   n38 | Then the gas escapes violently, and the volcano explodes, like Mount St. Helens. → Then the gas escapes violently and the volcano explodes like Mount St. Helens. 
+OK   n39 | The magma breaks apart into pieces called tephra, from tiny bits of ash to boulders the size of houses. → The magma breaks apart into pieces called tephra from tiny bits of ash to boulders the size of houses. 
+OK   n40 | Fiery clouds of hot ash, rock and gas can race down the mountainside, destroying almost everything in their path. → fiery clouds of hot ash, rock and gas can race down the mountainside, destroying almost everything in their path. 
+OK   n41 | Volcanic ash is a danger to aircraft too, so observatories send out warnings. → Volcanic ash is a danger to aircraft too, so observatories send out warnings. 
+OK   n42 | And when the lava is too sticky to flow at all, it piles up over the vent as a dome. → And when the lava is too sticky to flow at all, it piles up over the vent as a dome. 
+OK   n43 | So how do scientists know that a volcano is waking up? → So how do scientists know that a volcano is waking up? 
+OK   n44 | They listen to the ground with seismometers, which pick up the earthquakes of rising magma. → They listen to the ground with seismometers, which pick up the earthquakes of rising magma. 
+DIFF n45 | GPS stations measure how the ground moves, to within a few millimetres. → GPS stations measure how the ground moves to within a few millimeters. 
+DIFF n46 | Tiltmeters feel the slope change, a bit like a carpenter's level. → Tilt meters feel the slope change, a bit like a carpenter's level. 
+OK   n47 | And satellites can map the swelling across the whole volcano, from space. → And satellites can map the swelling across the whole volcano from space. 
+OK   n48 | They also measure the gas. Carbon dioxide escapes very early, as the magma starts to rise. → They also measure the gas. Carbon dioxide escapes very early as the magma starts to rise. 
+OK   n49 | Earthquakes, swelling and gas: three signs that a volcano is waking up. → Earthquakes, swelling and gas, three signs that a volcano is waking up. 
+OK   n50 | Nobody can give an exact date, and not every restless volcano erupts. → Nobody can give an exact date and not every restless volcano erupts. 
+OK   n51 | But sometimes, scientists can see an eruption coming days or weeks ahead. → But sometimes, scientists can see an eruption coming days or weeks ahead. 
+OK   n52 | Pumice is that moment, frozen: a rock full of trapped gas bubbles. → Pumice is that moment, frozen, a rock full of trapped gas bubbles. 
+OK   n53 | Gas and stickiness: that's what decides whether a volcano pours or explodes. → Gas and stickiness. That's what decides whether a volcano pours or explodes. 
+mismatches: 4 (lang=en, model=base.en)

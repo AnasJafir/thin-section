@@ -1,0 +1,74 @@
+n34 5.316 On one side, runny magma pours out as lava flows, like on Hawaii.
+n35 5.821 On Kilauea, the front of a flow can move at up to ten kilometres an hour.
+n36 5.948 Lava flows rarely kill people, because they move slowly enough to get out of the way.
+n37 5.443 On the other side, sticky magma holds on to its gas, until the pressure wins.
+n38 5.973 Then the gas escapes violently, and the volcano explodes, like Mount St. Helens.
+n39 7.549 The magma breaks apart into pieces called tephra, from tiny bits of ash to boulders the size of houses.
+n40 8.17 Fiery clouds of hot ash, rock and gas can race down the mountainside, destroying almost everything in their path.
+n41 5.96 Volcanic ash is a danger to aircraft too, so observatories send out warnings.
+n42 5.696 And when the lava is too sticky to flow at all, it piles up over the vent as a dome.
+n43 4.039 So how do scientists know that a volcano is waking up?
+n44 6.272 They listen to the ground with seismometers, which pick up the earthquakes of rising magma.
+n45 5.505 GPS stations measure how the ground moves, to within a few millimetres.
+n46 4.501 Tiltmeters feel the slope change, a bit like a carpenter's level.
+n47 4.932 And satellites can map the swelling across the whole volcano, from space.
+n48 6.897 They also measure the gas. Carbon dioxide escapes very early, as the magma starts to rise.
+n49 5.107 Earthquakes, swelling and gas: three signs that a volcano is waking up.
+n50 5.056 Nobody can give an exact date, and not every restless volcano erupts.
+n51 5.148 But sometimes, scientists can see an eruption coming days or weeks ahead.
+n52 4.879 Pummice is that moment, frozen: a rock full of trapped gas bubbles.
+n53 5.685 Gas and stickiness: that's what decides whether a volcano pours or explodes.
+n01 0.3 3.794 What happens inside a volcano before it erupts?
+n02 4.794 7.4 Think of a bottle of fizzy drink.
+n03 8.0 13.513 The gas is trapped in the liquid, but shake the bottle, and the gas wants to escape.
+n04 14.113 16.741 A volcano works a bit like that.
+n05 17.341 23.333 Whether it pours out quietly or blows itself apart depends on what happens underground.
+n06 23.933 25.693 So let's cut one open.
+n07 29.093 33.756 Deep inside the Earth, it is so hot that some rock slowly melts.
+n08 34.356 37.964 It becomes a thick, flowing substance called magma.
+n09 38.564 42.101 Magma is lighter than the solid rock around it.
+n10 42.701 46.857 And because it is lighter, it rises up through the crust above.
+n11 50.257 56.154 On its way up, magma collects in a great underground pool called a magma chamber.
+n12 56.754 62.372 As more magma arrives, the ground above can swell, like a balloon being blown up.
+n13 62.972 68.247 Rising magma also sets off swarms of earthquakes, one after another.
+n14 68.847 73.269 The swelling and the shaking are exactly what scientists watch for.
+n15 73.869 78.912 From the chamber, magma pushes up through vents and fissures to the surface.
+n16 79.512 83.318 Once it erupts and reaches the air, we call it lava.
+n17 83.918 88.386 But what kind of eruption will it be? The answer is hidden in bubbles.
+n18 91.786 98.083 Magma holds a small amount of dissolved gas, mostly water and carbon dioxide.
+n19 98.683 105.521 Deep down, the enormous weight of the rock above keeps that gas dissolved, like the cap on a bottle.
+n20 106.121 111.422 As the magma rises, there is less rock pressing down, and the pressure drops.
+n21 112.022 117.916 The gas comes out of the melt and forms bubbles, like a soda when you take off the cap.
+n22 118.516 122.348 Now everything depends on how runny the magma is.
+n23 122.948 127.277 In runny magma, the bubbles slip upward and escape easily.
+n24 127.877 131.904 In thick, sticky magma, they can't get out. They stay trapped.
+n25 132.504 135.767 What makes magma sticky? Above all, silica.
+n26 136.367 142.913 Silica links up into long chains that tangle together, so the melt can't flow past itself.
+n27 143.513 149.502 Even basalt, which is low in silica, is thousands of times thicker than water.
+n28 150.102 154.09 Magma rich in silica can be vastly thicker still.
+n29 154.69 159.278 Bubbles trapped inside it can't escape, so the pressure keeps building.
+n30 159.878 165.754 Speed matters too. Magma that rises slowly can lose its gas along the way.
+n31 166.354 172.672 Magma that rises fast has no time for that. It has to let all its gas go at once.
+n32 173.272 177.383 Runny magma lets its gas go. Sticky magma keeps it.
+n33 180.783 183.856 That gives us two very different kinds of eruption.
+n34 184.456 189.771 On one side, runny magma pours out as lava flows, like on Hawaii.
+n35 190.371 196.192 On Kīlauea, the front of a flow can move at up to ten kilometres an hour.
+n36 196.792 202.741 Lava flows rarely kill people, because they move slowly enough to get out of the way.
+n37 203.341 208.783 On the other side, sticky magma holds on to its gas, until the pressure wins.
+n38 209.383 215.357 Then the gas escapes violently, and the volcano explodes, like Mount St. Helens.
+n39 215.957 223.505 The magma breaks apart into pieces called tephra, from tiny bits of ash to boulders the size of houses.
+n40 224.105 232.275 Fiery clouds of hot ash, rock and gas can race down the mountainside, destroying almost everything in their path.
+n41 232.875 238.835 Volcanic ash is a danger to aircraft too, so observatories send out warnings.
+n42 239.435 245.13 And when the lava is too sticky to flow at all, it piles up over the vent as a dome.
+n43 248.53 252.569 So how do scientists know that a volcano is waking up?
+n44 253.169 259.441 They listen to the ground with seismometers, which pick up the earthquakes of rising magma.
+n45 260.041 265.546 GPS stations measure how the ground moves, to within a few millimetres.
+n46 266.146 270.647 Tiltmeters feel the slope change, a bit like a carpenter's level.
+n47 271.247 276.179 And satellites can map the swelling across the whole volcano, from space.
+n48 276.779 283.676 They also measure the gas. Carbon dioxide escapes very early, as the magma starts to rise.
+n49 284.276 289.383 Earthquakes, swelling and gas: three signs that a volcano is waking up.
+n50 289.983 295.039 Nobody can give an exact date, and not every restless volcano erupts.
+n51 295.639 300.787 But sometimes, scientists can see an eruption coming days or weeks ahead.
+n52 303.387 308.266 Pumice is that moment, frozen: a rock full of trapped gas bubbles.
+n53 308.866 314.551 Gas and stickiness: that's what decides whether a volcano pours or explodes.
+total 315.15 s | words 675 | peak 0.832
