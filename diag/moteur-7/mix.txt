@@ -1,0 +1,9 @@
+instruments: ['cellos', 'cellos_pizz', 'glockenspiel', 'harp', 'marimba', 'vibraphone', 'vibraphone_bowed']
+Samples (CC0): VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)
+bed gain 0.39 | voice rms -14.7 dB | bed rms under speech -27.2 dB
+mix ok 77.7916875 s
+durée 77.29 s | crête 0.838
+clics possibles 0 []
+coupures isolées []
+niveau dB p10/p50/p90 [-34.0, -17.7, -13.9]
+niveau dB par seconde [-12.3, -13.4, -13.9, -12.6, -13.6, -14.1, -13.5, -12.2, -13.0, -13.8, -13.0, -13.3, -13.2, -13.1, -13.2, -12.4, -13.0, -12.9, -13.7, -12.2, -13.0, -12.1, -13.0, -13.5, -14.6, -12.6, -12.8, -13.3, -12.6, -12.6, -12.9, -13.1, -12.3, -13.6, -12.9, -13.5, -20.3, -12.1, -12.8, -13.6, -12.4, -13.0, -11.9, -13.1, -12.4, -16.3, -12.5, -12.9, -13.2, -12.7, -12.8, -13.1, -13.9, -11.6, -13.2, -13.0, -13.0, -13.1, -12.7, -13.2, -12.0, -12.1, -16.2, -13.1, -12.4, -12.2, -14.1, -12.4, -13.1, -13.5, -19.6, -18.2, -29.3, -32.3, -33.5, -32.4, -14.9, -27.2]
