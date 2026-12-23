@@ -1,0 +1,89 @@
+{
+ "total": 65.91,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 2.457,
+   "text": "What actually makes popcorn pop?"
+  },
+  {
+   "id": "n02",
+   "t0": 3.157,
+   "t1": 6.562,
+   "text": "Cut a kernel in half, and you find three parts."
+  },
+  {
+   "id": "n03",
+   "t0": 7.162,
+   "t1": 11.418,
+   "text": "A tough outer hull, a germ at the base, and a lot of starch."
+  },
+  {
+   "id": "n04",
+   "t0": 12.018,
+   "t1": 17.846,
+   "text": "Locked in that starch is a little water, about fourteen percent of the kernel's weight."
+  },
+  {
+   "id": "n05",
+   "t0": 18.546,
+   "t1": 21.708,
+   "text": "Heat the pan, and that water turns to steam."
+  },
+  {
+   "id": "n06",
+   "t0": 22.308,
+   "t1": 26.51,
+   "text": "Steam needs room, but the hull is hard and almost airtight."
+  },
+  {
+   "id": "n07",
+   "t0": 27.11,
+   "t1": 31.237,
+   "text": "So the pressure climbs, to about ten times the air around you."
+  },
+  {
+   "id": "n08",
+   "t0": 31.837,
+   "t1": 35.288,
+   "text": "Inside, the hot starch softens into a gel."
+  },
+  {
+   "id": "n09",
+   "t0": 35.988,
+   "t1": 40.612,
+   "text": "At about one hundred and eighty degrees Celsius, the hull gives way."
+  },
+  {
+   "id": "n10",
+   "t0": 41.212,
+   "t1": 47.385,
+   "text": "The steam rushes out, and the soft starch puffs into a white foam, forty times bigger."
+  },
+  {
+   "id": "n11",
+   "t0": 47.985,
+   "t1": 51.07,
+   "text": "That escaping steam is the pop you hear."
+  },
+  {
+   "id": "n12",
+   "t0": 51.77,
+   "t1": 55.375,
+   "text": "A leg of starch hits the pan, and the kernel jumps."
+  },
+  {
+   "id": "n13",
+   "t0": 55.975,
+   "t1": 59.007,
+   "text": "All of it takes a few hundredths of a second."
+  },
+  {
+   "id": "n14",
+   "t0": 59.807,
+   "t1": 65.309,
+   "text": "Water, steam, pressure, burst: that's how a kernel turns itself inside out."
+  }
+ ]
+}

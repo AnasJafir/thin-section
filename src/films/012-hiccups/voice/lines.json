@@ -1,0 +1,113 @@
+[
+ {
+  "id": "n01",
+  "text": "What actually happens when you hiccup?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "Under your lungs sits a thin dome of muscle: the diaphragm.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n03",
+  "text": "It's your main breathing muscle, between your chest and your belly.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n04",
+  "text": "Breathe in, and it tightens, flattens and moves down. Air flows in.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n05",
+  "text": "A hiccup is that same move, gone wrong.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n06",
+  "text": "Between two breaths, it jerks down on its own. You suck in air, fast.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n07",
+  "text": "Up in your throat, the gap between your vocal cords snaps shut.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n08",
+  "text": "The air is stopped short, and that closing makes the sound. Hic!",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n09",
+  "text": "Then the spasm comes back, again and again.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n10",
+  "text": "Common triggers: fizzy drinks, overeating, too much alcohol, stress or excitement.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n11",
+  "text": "Sudden temperature changes and swallowed air can do it too.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n12",
+  "text": "Most hiccups stop on their own within minutes. No home trick is proven for everyone.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n13",
+  "text": "If they last over two days, or stop you eating, sleeping or breathing, see a doctor.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n14",
+  "text": "A jerk below, a snap above. That's a hiccup.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.8
+ }
+]

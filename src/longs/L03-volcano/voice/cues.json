@@ -1,0 +1,323 @@
+{
+ "total": 315.1,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 3.794,
+   "text": "What happens inside a volcano before it erupts?"
+  },
+  {
+   "id": "n02",
+   "t0": 4.794,
+   "t1": 7.4,
+   "text": "Think of a bottle of fizzy drink."
+  },
+  {
+   "id": "n03",
+   "t0": 8.0,
+   "t1": 13.513,
+   "text": "The gas is trapped in the liquid, but shake the bottle, and the gas wants to escape."
+  },
+  {
+   "id": "n04",
+   "t0": 14.113,
+   "t1": 16.741,
+   "text": "A volcano works a bit like that."
+  },
+  {
+   "id": "n05",
+   "t0": 17.341,
+   "t1": 23.333,
+   "text": "Whether it pours out quietly or blows itself apart depends on what happens underground."
+  },
+  {
+   "id": "n06",
+   "t0": 23.933,
+   "t1": 25.693,
+   "text": "So let's cut one open."
+  },
+  {
+   "id": "n07",
+   "t0": 29.093,
+   "t1": 33.757,
+   "text": "Deep inside the Earth, it is so hot that some rock slowly melts."
+  },
+  {
+   "id": "n08",
+   "t0": 34.357,
+   "t1": 37.964,
+   "text": "It becomes a thick, flowing substance called magma."
+  },
+  {
+   "id": "n09",
+   "t0": 38.564,
+   "t1": 42.101,
+   "text": "Magma is lighter than the solid rock around it."
+  },
+  {
+   "id": "n10",
+   "t0": 42.701,
+   "t1": 46.858,
+   "text": "And because it is lighter, it rises up through the crust above."
+  },
+  {
+   "id": "n11",
+   "t0": 50.258,
+   "t1": 56.154,
+   "text": "On its way up, magma collects in a great underground pool called a magma chamber."
+  },
+  {
+   "id": "n12",
+   "t0": 56.754,
+   "t1": 62.373,
+   "text": "As more magma arrives, the ground above can swell, like a balloon being blown up."
+  },
+  {
+   "id": "n13",
+   "t0": 62.973,
+   "t1": 68.248,
+   "text": "Rising magma also sets off swarms of earthquakes, one after another."
+  },
+  {
+   "id": "n14",
+   "t0": 68.848,
+   "t1": 73.27,
+   "text": "The swelling and the shaking are exactly what scientists watch for."
+  },
+  {
+   "id": "n15",
+   "t0": 73.87,
+   "t1": 78.912,
+   "text": "From the chamber, magma pushes up through vents and fissures to the surface."
+  },
+  {
+   "id": "n16",
+   "t0": 79.512,
+   "t1": 83.319,
+   "text": "Once it erupts and reaches the air, we call it lava."
+  },
+  {
+   "id": "n17",
+   "t0": 83.919,
+   "t1": 88.386,
+   "text": "But what kind of eruption will it be? The answer is hidden in bubbles."
+  },
+  {
+   "id": "n18",
+   "t0": 91.786,
+   "t1": 98.083,
+   "text": "Magma holds a small amount of dissolved gas, mostly water and carbon dioxide."
+  },
+  {
+   "id": "n19",
+   "t0": 98.683,
+   "t1": 105.522,
+   "text": "Deep down, the enormous weight of the rock above keeps that gas dissolved, like the cap on a bottle."
+  },
+  {
+   "id": "n20",
+   "t0": 106.122,
+   "t1": 111.422,
+   "text": "As the magma rises, there is less rock pressing down, and the pressure drops."
+  },
+  {
+   "id": "n21",
+   "t0": 112.022,
+   "t1": 117.917,
+   "text": "The gas comes out of the melt and forms bubbles, like a soda when you take off the cap."
+  },
+  {
+   "id": "n22",
+   "t0": 118.517,
+   "t1": 122.349,
+   "text": "Now everything depends on how runny the magma is."
+  },
+  {
+   "id": "n23",
+   "t0": 122.949,
+   "t1": 127.277,
+   "text": "In runny magma, the bubbles slip upward and escape easily."
+  },
+  {
+   "id": "n24",
+   "t0": 127.877,
+   "t1": 131.905,
+   "text": "In thick, sticky magma, they can't get out. They stay trapped."
+  },
+  {
+   "id": "n25",
+   "t0": 132.505,
+   "t1": 135.767,
+   "text": "What makes magma sticky? Above all, silica."
+  },
+  {
+   "id": "n26",
+   "t0": 136.367,
+   "t1": 142.913,
+   "text": "Silica links up into long chains that tangle together, so the melt can't flow past itself."
+  },
+  {
+   "id": "n27",
+   "t0": 143.513,
+   "t1": 149.502,
+   "text": "Even basalt, which is low in silica, is thousands of times thicker than water."
+  },
+  {
+   "id": "n28",
+   "t0": 150.102,
+   "t1": 154.089,
+   "text": "Magma rich in silica can be vastly thicker still."
+  },
+  {
+   "id": "n29",
+   "t0": 154.689,
+   "t1": 159.278,
+   "text": "Bubbles trapped inside it can't escape, so the pressure keeps building."
+  },
+  {
+   "id": "n30",
+   "t0": 159.878,
+   "t1": 165.754,
+   "text": "Speed matters too. Magma that rises slowly can lose its gas along the way."
+  },
+  {
+   "id": "n31",
+   "t0": 166.354,
+   "t1": 172.67,
+   "text": "Magma that rises fast has no time for that. It has to let all its gas go at once."
+  },
+  {
+   "id": "n32",
+   "t0": 173.27,
+   "t1": 177.381,
+   "text": "Runny magma lets its gas go. Sticky magma keeps it."
+  },
+  {
+   "id": "n33",
+   "t0": 180.781,
+   "t1": 183.854,
+   "text": "That gives us two very different kinds of eruption."
+  },
+  {
+   "id": "n34",
+   "t0": 184.454,
+   "t1": 189.77,
+   "text": "On one side, runny magma pours out as lava flows, like on Hawaii."
+  },
+  {
+   "id": "n35",
+   "t0": 190.37,
+   "t1": 196.191,
+   "text": "On Kīlauea, the front of a flow can move at up to ten kilometres an hour."
+  },
+  {
+   "id": "n36",
+   "t0": 196.791,
+   "t1": 202.739,
+   "text": "Lava flows rarely kill people, because they move slowly enough to get out of the way."
+  },
+  {
+   "id": "n37",
+   "t0": 203.339,
+   "t1": 208.782,
+   "text": "On the other side, sticky magma holds on to its gas, until the pressure wins."
+  },
+  {
+   "id": "n38",
+   "t0": 209.382,
+   "t1": 215.355,
+   "text": "Then the gas escapes violently, and the volcano explodes, like Mount St. Helens."
+  },
+  {
+   "id": "n39",
+   "t0": 215.955,
+   "t1": 223.504,
+   "text": "The magma breaks apart into pieces called tephra, from tiny bits of ash to boulders the size of houses."
+  },
+  {
+   "id": "n40",
+   "t0": 224.104,
+   "t1": 232.273,
+   "text": "Fiery clouds of hot ash, rock and gas can race down the mountainside, destroying almost everything in their path."
+  },
+  {
+   "id": "n41",
+   "t0": 232.873,
+   "t1": 238.833,
+   "text": "Volcanic ash is a danger to aircraft too, so observatories send out warnings."
+  },
+  {
+   "id": "n42",
+   "t0": 239.433,
+   "t1": 245.129,
+   "text": "And when the lava is too sticky to flow at all, it piles up over the vent as a dome."
+  },
+  {
+   "id": "n43",
+   "t0": 248.529,
+   "t1": 252.567,
+   "text": "So how do scientists know that a volcano is waking up?"
+  },
+  {
+   "id": "n44",
+   "t0": 253.167,
+   "t1": 259.44,
+   "text": "They listen to the ground with seismometers, which pick up the earthquakes of rising magma."
+  },
+  {
+   "id": "n45",
+   "t0": 260.04,
+   "t1": 265.544,
+   "text": "GPS stations measure how the ground moves, to within a few millimetres."
+  },
+  {
+   "id": "n46",
+   "t0": 266.144,
+   "t1": 270.645,
+   "text": "Tiltmeters feel the slope change, a bit like a carpenter's level."
+  },
+  {
+   "id": "n47",
+   "t0": 271.245,
+   "t1": 276.177,
+   "text": "And satellites can map the swelling across the whole volcano, from space."
+  },
+  {
+   "id": "n48",
+   "t0": 276.777,
+   "t1": 283.674,
+   "text": "They also measure the gas. Carbon dioxide escapes very early, as the magma starts to rise."
+  },
+  {
+   "id": "n49",
+   "t0": 284.274,
+   "t1": 289.381,
+   "text": "Earthquakes, swelling and gas: three signs that a volcano is waking up."
+  },
+  {
+   "id": "n50",
+   "t0": 289.981,
+   "t1": 295.037,
+   "text": "Nobody can give an exact date, and not every restless volcano erupts."
+  },
+  {
+   "id": "n51",
+   "t0": 295.637,
+   "t1": 300.785,
+   "text": "But sometimes, scientists can see an eruption coming days or weeks ahead."
+  },
+  {
+   "id": "n52",
+   "t0": 303.385,
+   "t1": 308.22,
+   "text": "Pumice is that moment, frozen: a rock full of trapped gas bubbles."
+  },
+  {
+   "id": "n53",
+   "t0": 308.82,
+   "t1": 314.504,
+   "text": "Gas and stickiness: that's what decides whether a volcano pours or explodes."
+  }
+ ]
+}

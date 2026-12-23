@@ -1,0 +1,829 @@
+{
+ "no": "L03",
+ "slug": "thin-section-L03-volcano",
+ "serie": "The Earth",
+ "format": "16:9",
+ "hook": [
+  "What happens",
+  "inside a volcano",
+  "before it <em>erupts?</em>"
+ ],
+ "legendes": {
+  "n01": [
+   "What happens inside a volcano",
+   "before it <b>erupts</b>?"
+  ],
+  "n02": [
+   "Think of a bottle of <b>fizzy drink</b>."
+  ],
+  "n03": [
+   "The <b>gas</b> is trapped in the liquid,",
+   "but shake the bottle,",
+   "and the gas wants to <b>escape</b>."
+  ],
+  "n04": [
+   "A volcano works a bit like that."
+  ],
+  "n05": [
+   "Whether it pours out quietly",
+   "or blows itself apart",
+   "depends on what happens <b>underground</b>."
+  ],
+  "n06": [
+   "So let's <b>cut one open</b>."
+  ],
+  "n07": [
+   "Deep inside the Earth, it is so hot",
+   "that some rock slowly <b>melts</b>."
+  ],
+  "n08": [
+   "It becomes a thick, flowing substance",
+   "called <b>magma</b>."
+  ],
+  "n09": [
+   "Magma is <b>lighter</b>",
+   "than the solid rock around it."
+  ],
+  "n10": [
+   "And because it is lighter, it <b>rises</b>",
+   "up through the crust above."
+  ],
+  "n11": [
+   "On its way up, magma collects",
+   "in a great underground pool",
+   "called a <b>magma chamber</b>."
+  ],
+  "n12": [
+   "As more magma arrives,",
+   "the ground above can <b>swell</b>,",
+   "like a balloon being blown up."
+  ],
+  "n13": [
+   "Rising magma also sets off",
+   "swarms of <b>earthquakes</b>, one after another."
+  ],
+  "n14": [
+   "The swelling and the shaking",
+   "are exactly what scientists <b>watch for</b>."
+  ],
+  "n15": [
+   "From the chamber, magma pushes up",
+   "through <b>vents</b> and <b>fissures</b> to the surface."
+  ],
+  "n16": [
+   "Once it erupts and reaches the air,",
+   "we call it <b>lava</b>."
+  ],
+  "n17": [
+   "But what kind of eruption will it be?",
+   "The answer is hidden in <b>bubbles</b>."
+  ],
+  "n18": [
+   "Magma holds a small amount of <b>dissolved gas</b>,",
+   "mostly <b>water</b> and <b>carbon dioxide</b>."
+  ],
+  "n19": [
+   "Deep down, the enormous weight of the rock above",
+   "keeps that gas dissolved,",
+   "like the <b>cap</b> on a bottle."
+  ],
+  "n20": [
+   "As the magma rises,",
+   "there is less rock pressing down,",
+   "and the <b>pressure drops</b>."
+  ],
+  "n21": [
+   "The gas comes out of the melt",
+   "and forms <b>bubbles</b>,",
+   "like a soda when you take off the cap."
+  ],
+  "n22": [
+   "Now everything depends",
+   "on how <b>runny</b> the magma is."
+  ],
+  "n23": [
+   "In <b>runny</b> magma, the bubbles slip upward",
+   "and escape easily."
+  ],
+  "n24": [
+   "In thick, <b>sticky</b> magma, they can't get out.",
+   "They stay <b>trapped</b>."
+  ],
+  "n25": [
+   "What makes magma sticky?",
+   "Above all, <b>silica</b>."
+  ],
+  "n26": [
+   "Silica links up into long <b>chains</b>",
+   "that tangle together,",
+   "so the melt can't flow past itself."
+  ],
+  "n27": [
+   "Even <b>basalt</b>, which is low in silica,",
+   "is <b>thousands of times</b> thicker than water."
+  ],
+  "n28": [
+   "Magma rich in silica",
+   "can be <b>vastly thicker</b> still."
+  ],
+  "n29": [
+   "Bubbles trapped inside it can't escape,",
+   "so the <b>pressure</b> keeps building."
+  ],
+  "n30": [
+   "Speed matters too.",
+   "Magma that rises <b>slowly</b>",
+   "can lose its gas along the way."
+  ],
+  "n31": [
+   "Magma that rises <b>fast</b> has no time for that.",
+   "It has to let all its gas go <b>at once</b>."
+  ],
+  "n32": [
+   "<b>Runny</b> magma lets its gas go.",
+   "<b>Sticky</b> magma keeps it."
+  ],
+  "n33": [
+   "That gives us two very different",
+   "kinds of <b>eruption</b>."
+  ],
+  "n34": [
+   "On one side, runny magma pours out",
+   "as <b>lava flows</b>, like on Hawaii."
+  ],
+  "n35": [
+   "On Kīlauea, the front of a flow can move",
+   "at up to <b>ten kilometres an hour</b>."
+  ],
+  "n36": [
+   "Lava flows <b>rarely kill</b> people,",
+   "because they move slowly enough",
+   "to get out of the way."
+  ],
+  "n37": [
+   "On the other side, sticky magma",
+   "holds on to its gas,",
+   "until the <b>pressure</b> wins."
+  ],
+  "n38": [
+   "Then the gas escapes violently,",
+   "and the volcano <b>explodes</b>,",
+   "like Mount St. Helens."
+  ],
+  "n39": [
+   "The magma breaks apart into pieces called <b>tephra</b>,",
+   "from tiny bits of ash",
+   "to boulders the size of houses."
+  ],
+  "n40": [
+   "<b>Fiery clouds</b> of hot ash, rock and gas",
+   "can race down the mountainside,",
+   "destroying almost everything in their path."
+  ],
+  "n41": [
+   "Volcanic <b>ash</b> is a danger to aircraft too,",
+   "so observatories send out warnings."
+  ],
+  "n42": [
+   "And when the lava is too sticky to flow at all,",
+   "it piles up over the vent as a <b>dome</b>."
+  ],
+  "n43": [
+   "So how do scientists know",
+   "that a volcano is <b>waking up</b>?"
+  ],
+  "n44": [
+   "They listen to the ground with <b>seismometers</b>,",
+   "which pick up the earthquakes of rising magma."
+  ],
+  "n45": [
+   "<b>GPS</b> stations measure how the ground moves,",
+   "to within a few millimetres."
+  ],
+  "n46": [
+   "<b>Tiltmeters</b> feel the slope change,",
+   "a bit like a carpenter's level."
+  ],
+  "n47": [
+   "And <b>satellites</b> can map the swelling",
+   "across the whole volcano, from space."
+  ],
+  "n48": [
+   "They also measure the <b>gas</b>.",
+   "Carbon dioxide escapes very early,",
+   "as the magma starts to rise."
+  ],
+  "n49": [
+   "<b>Earthquakes</b>, <b>swelling</b> and <b>gas</b>:",
+   "three signs that a volcano is waking up."
+  ],
+  "n50": [
+   "Nobody can give an <b>exact date</b>,",
+   "and not every restless volcano erupts."
+  ],
+  "n51": [
+   "But sometimes, scientists can see an eruption",
+   "coming <b>days or weeks</b> ahead."
+  ],
+  "n52": [
+   "<b>Pumice</b> is that moment, frozen:",
+   "a rock full of trapped gas bubbles."
+  ],
+  "n53": [
+   "<b>Gas</b> and <b>stickiness</b>:",
+   "that's what decides whether a volcano",
+   "pours or explodes."
+  ]
+ },
+ "figs": [
+  {
+   "de": "n02-0.3",
+   "a": "n04f+0.3",
+   "n": "01",
+   "texte": "A bottle of fizzy drink"
+  },
+  {
+   "de": "n05+0.5",
+   "a": "n06f+0.8",
+   "n": "02",
+   "texte": "A volcano, cut in half · model"
+  },
+  {
+   "de": "n07+0.4",
+   "a": "n10f+0.5",
+   "n": "03",
+   "texte": "Deep in the crust · not to scale"
+  },
+  {
+   "de": "n11+0.4",
+   "a": "n17f+0.4",
+   "n": "04",
+   "texte": "The magma chamber · not to scale"
+  },
+  {
+   "de": "n18+0.4",
+   "a": "n32f+0.4",
+   "n": "05",
+   "texte": "Rising magma · simplified model"
+  },
+  {
+   "de": "n33+0.4",
+   "a": "n42f+0.4",
+   "n": "06",
+   "texte": "Two kinds of eruption · model"
+  },
+  {
+   "de": "n43+0.4",
+   "a": "n51f+0.4",
+   "n": "07",
+   "texte": "Watching a volcano · model"
+  },
+  {
+   "de": "n52",
+   "a": "n53f+0.4",
+   "n": "08",
+   "texte": "Pumice, cut open"
+  }
+ ],
+ "chapitres": [
+  {
+   "t": "n07-1.3",
+   "titre": "Melting rock"
+  },
+  {
+   "t": "n11-1.3",
+   "titre": "The magma chamber"
+  },
+  {
+   "t": "n18-1.3",
+   "titre": "Bubbles"
+  },
+  {
+   "t": "n33-1.3",
+   "titre": "Two kinds of eruption"
+  },
+  {
+   "t": "n43-1.3",
+   "titre": "Warning signs"
+  }
+ ],
+ "etiquettes": [
+  {
+   "repere": "magma",
+   "indice": "01",
+   "nom": "Magma",
+   "detail": "molten rock",
+   "de": "n08+0.3",
+   "a": "n08f+0.6",
+   "cote": "droite"
+  },
+  {
+   "repere": "roche",
+   "indice": "02",
+   "nom": "Solid rock",
+   "detail": "heavier than magma",
+   "de": "n09+0.3",
+   "a": "n09f+0.4",
+   "cote": "gauche"
+  },
+  {
+   "repere": "chambre",
+   "indice": "01",
+   "nom": "Magma chamber",
+   "detail": "not to scale",
+   "de": "n11+1.2",
+   "a": "n11f",
+   "cote": "droite"
+  },
+  {
+   "repere": "vent",
+   "indice": "02",
+   "nom": "Vent",
+   "detail": "where lava comes out",
+   "de": "n16",
+   "a": "n16f+0.3",
+   "cote": "droite"
+  },
+  {
+   "repere": "dissous",
+   "indice": "01",
+   "nom": "Dissolved gas",
+   "detail": "mostly water and CO2",
+   "de": "n18+1.5",
+   "a": "n18f+0.4",
+   "cote": "gauche"
+  },
+  {
+   "repere": "bulle",
+   "indice": "02",
+   "nom": "Gas bubble",
+   "detail": "",
+   "de": "n21+2.5",
+   "a": "n21f",
+   "cote": "gauche"
+  },
+  {
+   "repere": "fluide",
+   "indice": "01",
+   "nom": "Runny magma",
+   "detail": "low in silica",
+   "de": "n23+0.3",
+   "a": "n23f",
+   "cote": "gauche"
+  },
+  {
+   "repere": "collant",
+   "indice": "02",
+   "nom": "Sticky magma",
+   "detail": "rich in silica",
+   "de": "n24+0.3",
+   "a": "n24f",
+   "cote": "droite"
+  },
+  {
+   "repere": "chaine",
+   "indice": "03",
+   "nom": "Silica chains",
+   "detail": "simplified drawing",
+   "de": "n26+0.6",
+   "a": "n26f",
+   "cote": "droite"
+  },
+  {
+   "repere": "bulleC",
+   "indice": "04",
+   "nom": "Trapped bubbles",
+   "detail": "the pressure builds",
+   "de": "n29+0.3",
+   "a": "n29f",
+   "cote": "droite"
+  },
+  {
+   "repere": "flow",
+   "indice": "01",
+   "nom": "Lava flow",
+   "detail": "runny magma",
+   "de": "n35+0.8",
+   "a": "n36f",
+   "cote": "gauche"
+  },
+  {
+   "repere": "tephra",
+   "indice": "02",
+   "nom": "Tephra",
+   "detail": "ash to house-size boulders",
+   "de": "n39+1.5",
+   "a": "n39f",
+   "cote": "droite"
+  },
+  {
+   "repere": "pyro",
+   "indice": "03",
+   "nom": "Pyroclastic flow",
+   "detail": "hot ash, rock and gas",
+   "de": "n40+1.5",
+   "a": "n40f",
+   "cote": "droite"
+  },
+  {
+   "repere": "dome",
+   "indice": "04",
+   "nom": "Lava dome",
+   "detail": "too sticky to flow",
+   "de": "n42+2.2",
+   "a": "n42f+0.3",
+   "cote": "droite"
+  },
+  {
+   "repere": "seis",
+   "indice": "01",
+   "nom": "Seismometer",
+   "detail": "feels the ground shake",
+   "de": "n44+0.4",
+   "a": "n44f",
+   "cote": "droite"
+  },
+  {
+   "repere": "gps",
+   "indice": "02",
+   "nom": "GPS station",
+   "detail": "to a few millimetres",
+   "de": "n45+0.3",
+   "a": "n45f",
+   "cote": "droite"
+  },
+  {
+   "repere": "tilt",
+   "indice": "03",
+   "nom": "Tiltmeter",
+   "detail": "measures the slope",
+   "de": "n46+0.3",
+   "a": "n46f",
+   "cote": "gauche"
+  },
+  {
+   "repere": "sat",
+   "indice": "04",
+   "nom": "Satellite",
+   "detail": "maps the swelling",
+   "de": "n47+0.4",
+   "a": "n47f",
+   "cote": "droite"
+  },
+  {
+   "repere": "gaz",
+   "indice": "05",
+   "nom": "Volcanic gas",
+   "detail": "CO2 escapes early",
+   "de": "n48+0.8",
+   "a": "n48f",
+   "cote": "droite"
+  },
+  {
+   "repere": "vesicule",
+   "indice": "01",
+   "nom": "Gas bubble",
+   "detail": "frozen in the rock",
+   "de": "n52+1.2",
+   "a": "n52f+0.3",
+   "cote": "droite"
+  }
+ ],
+ "puces": [
+  {
+   "texte": "swelling <b>exaggerated</b>",
+   "de": "n12+1.0",
+   "a": "n14f"
+  },
+  {
+   "texte": "mostly <b>water</b> + <b>CO2</b>",
+   "de": "n18+1.0",
+   "a": "n19-0.2"
+  },
+  {
+   "texte": "rising = <b>less pressure</b>",
+   "de": "n20",
+   "a": "n21f"
+  },
+  {
+   "texte": "basalt: <b>1000s ×</b> thicker than water",
+   "de": "n27+0.5",
+   "a": "n28f"
+  },
+  {
+   "texte": "Kīlauea: up to <b>10 km/h</b>",
+   "de": "n35+0.5",
+   "a": "n36f"
+  },
+  {
+   "texte": "GPS: a few <b>mm</b>",
+   "de": "n45+1.0",
+   "a": "n45f"
+  },
+  {
+   "texte": "<b>quakes</b> · <b>swelling</b> · <b>gas</b>",
+   "de": "n49",
+   "a": "n51f"
+  }
+ ],
+ "musique": {
+  "styles": "air*2 slow*8 drone*8 walk*16 slow*6 spin*28 walk*10 drone*16 walk*21 still*5"
+ },
+ "sons": [
+  {
+   "t": 0.2,
+   "type": "bed",
+   "t1": "n02",
+   "lo": 2500,
+   "hi": 8000,
+   "v": 0.015
+  },
+  {
+   "t": "n03-0.3",
+   "type": "cut"
+  },
+  {
+   "t": "n03-0.25",
+   "type": "slide",
+   "v": 0.4
+  },
+  {
+   "t": "n03+2.5",
+   "type": "pour",
+   "t1": "n03f"
+  },
+  {
+   "t": "n04+0.35",
+   "type": "snap",
+   "v": 0.7
+  },
+  {
+   "t": "n04+0.45",
+   "type": "pour",
+   "t1": "n04+2.6"
+  },
+  {
+   "t": "n05-0.5",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.6
+  },
+  {
+   "t": "n06+0.1",
+   "type": "cut"
+  },
+  {
+   "t": "n06+0.15",
+   "type": "slide",
+   "v": 0.5
+  },
+  {
+   "t": "n07-2.6",
+   "type": "whoosh",
+   "d": 1.2,
+   "v": 0.5
+  },
+  {
+   "t": "n07",
+   "type": "bed",
+   "t1": "n17f",
+   "lo": 40,
+   "hi": 260,
+   "v": 0.035,
+   "mod": 0.4
+  },
+  {
+   "t": "n13+0.3",
+   "type": "roll",
+   "v": 0.5
+  },
+  {
+   "t": "n13+1.6",
+   "type": "roll",
+   "v": 0.4
+  },
+  {
+   "t": "n13+2.9",
+   "type": "roll",
+   "v": 0.5
+  },
+  {
+   "t": "n13+4.1",
+   "type": "roll",
+   "v": 0.35
+  },
+  {
+   "t": "n14+0.2",
+   "type": "ding",
+   "v": 0.25
+  },
+  {
+   "t": "n18-1.9",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.6
+  },
+  {
+   "t": "n18",
+   "type": "bed",
+   "t1": "n32f",
+   "lo": 300,
+   "hi": 2200,
+   "v": 0.025,
+   "mod": 0.7
+  },
+  {
+   "t": "n21+0.5",
+   "type": "plop",
+   "v": 0.2,
+   "pan": -0.2
+  },
+  {
+   "t": "n21+1.1",
+   "type": "plop",
+   "v": 0.18,
+   "pan": 0.2
+  },
+  {
+   "t": "n21+1.7",
+   "type": "plop",
+   "v": 0.2,
+   "pan": -0.1
+  },
+  {
+   "t": "n23+0.6",
+   "type": "plop",
+   "v": 0.2,
+   "pan": -0.4
+  },
+  {
+   "t": "n23+1.5",
+   "type": "plop",
+   "v": 0.17,
+   "pan": -0.35
+  },
+  {
+   "t": "n23+2.4",
+   "type": "plop",
+   "v": 0.2,
+   "pan": -0.45
+  },
+  {
+   "t": "n29+0.5",
+   "type": "squeeze",
+   "v": 0.4
+  },
+  {
+   "t": "n33-1.9",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.6
+  },
+  {
+   "t": "n34",
+   "type": "bed",
+   "t1": "n36f",
+   "lo": 150,
+   "hi": 1200,
+   "v": 0.03,
+   "mod": 1.5
+  },
+  {
+   "t": "n38+0.4",
+   "type": "crack",
+   "v": 0.9
+  },
+  {
+   "t": "n38+0.5",
+   "type": "bed",
+   "t1": "n41f",
+   "lo": 30,
+   "hi": 300,
+   "v": 0.05,
+   "mod": 0.3
+  },
+  {
+   "t": "n40+0.2",
+   "type": "whoosh",
+   "d": 2,
+   "v": 0.5
+  },
+  {
+   "t": "n43-1.9",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.6
+  },
+  {
+   "t": "n44+0.6",
+   "type": "tick",
+   "v": 0.3
+  },
+  {
+   "t": "n44+1.4",
+   "type": "tick",
+   "v": 0.25
+  },
+  {
+   "t": "n44+2.3",
+   "type": "tick",
+   "v": 0.3
+  },
+  {
+   "t": "n47+0.3",
+   "type": "ding",
+   "v": 0.2
+  },
+  {
+   "t": "n52-1.5",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.6
+  },
+  {
+   "t": "n52-0.6",
+   "type": "cut"
+  },
+  {
+   "t": "n52-0.55",
+   "type": "slide",
+   "v": 0.4
+  },
+  {
+   "t": "n53f+0.3",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.7
+  },
+  {
+   "t": "fin+0.5",
+   "type": "bed",
+   "t1": "fin+6.5",
+   "lo": 2500,
+   "hi": 8000,
+   "v": 0.015
+  }
+ ],
+ "lame": {
+  "nom": "Pumice",
+  "latin": "trapped gas bubbles",
+  "italique": false,
+  "piece": "Volcanic rock, thin section",
+  "coupe": "T.S."
+ },
+ "controle": [
+  1.8,
+  {
+   "t": "n03f-0.8",
+   "sujet": "bulles"
+  },
+  {
+   "t": "n06f+1.2"
+  },
+  {
+   "t": "n09+1.5",
+   "sujet": "magma"
+  },
+  {
+   "t": "n13+2.0",
+   "sujet": "chambre"
+  },
+  {
+   "t": "n16+1.5",
+   "sujet": "vent"
+  },
+  {
+   "t": "n21f-0.5",
+   "sujet": "bulle"
+  },
+  {
+   "t": "n26f-0.5",
+   "sujet": "chaine"
+  },
+  {
+   "t": "n35+2",
+   "sujet": "flow"
+  },
+  {
+   "t": "n40+3",
+   "sujet": "pyro"
+  },
+  {
+   "t": "n42f-0.3",
+   "sujet": "dome"
+  },
+  {
+   "t": "n47+2",
+   "sujet": "sat"
+  },
+  {
+   "t": "n49+2"
+  },
+  {
+   "t": "n53+2",
+   "sujet": "vesicule"
+  },
+  "fin-0.4",
+  "fin+5"
+ ]
+}

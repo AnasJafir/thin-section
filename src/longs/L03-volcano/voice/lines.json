@@ -1,0 +1,427 @@
+[
+ {
+  "id": "n01",
+  "text": "What happens inside a volcano before it erupts?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n02",
+  "text": "Think of a bottle of fizzy drink.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 1.0
+ },
+ {
+  "id": "n03",
+  "text": "The gas is trapped in the liquid, but shake the bottle, and the gas wants to escape.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n04",
+  "text": "A volcano works a bit like that.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n05",
+  "text": "Whether it pours out quietly or blows itself apart depends on what happens underground.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n06",
+  "text": "So let's cut one open.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n07",
+  "text": "Deep inside the Earth, it is so hot that some rock slowly melts.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.4
+ },
+ {
+  "id": "n08",
+  "text": "It becomes a thick, flowing substance called magma.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n09",
+  "text": "Magma is lighter than the solid rock around it.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n10",
+  "text": "And because it is lighter, it rises up through the crust above.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n11",
+  "text": "On its way up, magma collects in a great underground pool called a magma chamber.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.4
+ },
+ {
+  "id": "n12",
+  "text": "As more magma arrives, the ground above can swell, like a balloon being blown up.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n13",
+  "text": "Rising magma also sets off swarms of earthquakes, one after another.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n14",
+  "text": "The swelling and the shaking are exactly what scientists watch for.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n15",
+  "text": "From the chamber, magma pushes up through vents and fissures to the surface.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n16",
+  "text": "Once it erupts and reaches the air, we call it lava.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n17",
+  "text": "But what kind of eruption will it be? The answer is hidden in bubbles.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n18",
+  "text": "Magma holds a small amount of dissolved gas, mostly water and carbon dioxide.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.4
+ },
+ {
+  "id": "n19",
+  "text": "Deep down, the enormous weight of the rock above keeps that gas dissolved, like the cap on a bottle.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n20",
+  "text": "As the magma rises, there is less rock pressing down, and the pressure drops.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n21",
+  "text": "The gas comes out of the melt and forms bubbles, like a soda when you take off the cap.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n22",
+  "text": "Now everything depends on how runny the magma is.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n23",
+  "text": "In runny magma, the bubbles slip upward and escape easily.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n24",
+  "text": "In thick, sticky magma, they can't get out. They stay trapped.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n25",
+  "text": "What makes magma sticky? Above all, silica.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n26",
+  "text": "Silica links up into long chains that tangle together, so the melt can't flow past itself.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n27",
+  "text": "Even basalt, which is low in silica, is thousands of times thicker than water.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n28",
+  "text": "Magma rich in silica can be vastly thicker still.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n29",
+  "text": "Bubbles trapped inside it can't escape, so the pressure keeps building.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n30",
+  "text": "Speed matters too. Magma that rises slowly can lose its gas along the way.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n31",
+  "text": "Magma that rises fast has no time for that. It has to let all its gas go at once.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n32",
+  "text": "Runny magma lets its gas go. Sticky magma keeps it.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n33",
+  "text": "That gives us two very different kinds of eruption.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.4
+ },
+ {
+  "id": "n34",
+  "text": "On one side, runny magma pours out as lava flows, like on Hawaii.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n35",
+  "text": "On Kīlauea, the front of a flow can move at up to ten kilometres an hour.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6,
+  "dit": "On Kilauea, the front of a flow can move at up to ten kilometres an hour."
+ },
+ {
+  "id": "n36",
+  "text": "Lava flows rarely kill people, because they move slowly enough to get out of the way.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n37",
+  "text": "On the other side, sticky magma holds on to its gas, until the pressure wins.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n38",
+  "text": "Then the gas escapes violently, and the volcano explodes, like Mount St. Helens.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n39",
+  "text": "The magma breaks apart into pieces called tephra, from tiny bits of ash to boulders the size of houses.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n40",
+  "text": "Fiery clouds of hot ash, rock and gas can race down the mountainside, destroying almost everything in their path.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n41",
+  "text": "Volcanic ash is a danger to aircraft too, so observatories send out warnings.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n42",
+  "text": "And when the lava is too sticky to flow at all, it piles up over the vent as a dome.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n43",
+  "text": "So how do scientists know that a volcano is waking up?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.4
+ },
+ {
+  "id": "n44",
+  "text": "They listen to the ground with seismometers, which pick up the earthquakes of rising magma.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n45",
+  "text": "GPS stations measure how the ground moves, to within a few millimetres.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n46",
+  "text": "Tiltmeters feel the slope change, a bit like a carpenter's level.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n47",
+  "text": "And satellites can map the swelling across the whole volcano, from space.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n48",
+  "text": "They also measure the gas. Carbon dioxide escapes very early, as the magma starts to rise.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n49",
+  "text": "Earthquakes, swelling and gas: three signs that a volcano is waking up.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n50",
+  "text": "Nobody can give an exact date, and not every restless volcano erupts.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n51",
+  "text": "But sometimes, scientists can see an eruption coming days or weeks ahead.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n52",
+  "text": "Pumice is that moment, frozen: a rock full of trapped gas bubbles.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 2.6
+ },
+ {
+  "id": "n53",
+  "text": "Gas and stickiness: that's what decides whether a volcano pours or explodes.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ }
+]

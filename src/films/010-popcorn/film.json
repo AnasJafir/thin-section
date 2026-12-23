@@ -1,0 +1,69 @@
+{
+ "no": "010", "slug": "thin-section-010-popcorn", "serie": "Field to table", "format": "9:16",
+ "hook": ["What makes", "popcorn", "<em>pop?</em>"],
+ "legendes": {
+  "n02": ["Cut a kernel in half,", "and you find <b>three parts</b>."],
+  "n03": ["A tough outer <b>hull</b>,", "a <b>germ</b> at the base,", "and a lot of <b>starch</b>."],
+  "n04": ["Locked in that starch", "is a little <b>water</b>,", "about <b>14%</b> of the kernel's weight."],
+  "n05": ["Heat the pan,", "and that water turns to <b>steam</b>."],
+  "n06": ["Steam needs room,", "but the hull is hard and <b>almost airtight</b>."],
+  "n07": ["So the <b>pressure</b> climbs,", "to about <b>ten times</b> the air around you."],
+  "n08": ["Inside, the hot starch", "softens into a <b>gel</b>."],
+  "n09": ["At about <b>180 °C</b>,", "the hull gives way."],
+  "n10": ["The steam rushes out,", "and the soft starch puffs", "into a white <b>foam</b>, forty times bigger."],
+  "n11": ["That escaping steam", "is the <b>pop</b> you hear."],
+  "n12": ["A <b>leg</b> of starch hits the pan,", "and the kernel <b>jumps</b>."],
+  "n13": ["All of it takes", "a few <b>hundredths of a second</b>."],
+  "n14": ["Water, steam, pressure, burst:", "that's how a kernel turns itself <b>inside out</b>."]
+ },
+ "figs": [
+  {"de": "n02", "a": "n04-0.3", "n": "01", "texte": "A popcorn kernel, cut · model"},
+  {"de": "n04", "a": "n05-0.3", "n": "02", "texte": "Water in the starch · simplified"},
+  {"de": "n05", "a": "n09-0.3", "n": "03", "texte": "Heat, steam, pressure"},
+  {"de": "n09", "a": "n12-0.5", "n": "04", "texte": "The burst · slowed down"},
+  {"de": "n12", "a": "n14-0.4", "n": "05", "texte": "The jump · slowed down"},
+  {"de": "n14", "a": "fin-0.4", "n": "06", "texte": "Popcorn, cut open"}
+ ],
+ "etiquettes": [
+  {"repere": "pericarp", "indice": "01", "nom": "Pericarp", "detail": "the hull", "de": "n03+0.2", "a": "n03+2.4", "cote": "gauche"},
+  {"repere": "germ", "indice": "02", "nom": "Germ", "de": "n03+1.6", "a": "n03f+0.3", "cote": "droite"},
+  {"repere": "starch", "indice": "03", "nom": "Starch", "detail": "the endosperm", "de": "n03+2.7", "a": "n04-0.2", "cote": "gauche"},
+  {"repere": "water", "indice": "01", "nom": "Water", "detail": "about 14% of the weight", "de": "n04+1.4", "a": "n04f-0.1", "cote": "droite"},
+  {"repere": "steam", "indice": "01", "nom": "Steam", "detail": "trapped by the hull", "de": "n05+2.0", "a": "n06f", "cote": "gauche"},
+  {"repere": "gel", "indice": "01", "nom": "Starch gel", "detail": "hot and soft", "de": "n08+0.4", "a": "n08f", "cote": "droite"},
+  {"repere": "foam", "indice": "01", "nom": "Starch foam", "detail": "the white flake", "de": "n10+1.6", "a": "n10f", "cote": "droite"},
+  {"repere": "puff", "indice": "02", "nom": "Steam escapes", "detail": "the pop", "de": "n11+0.3", "a": "n11f", "cote": "gauche"},
+  {"repere": "leg", "indice": "01", "nom": "Leg of starch", "detail": "pushes on the pan", "de": "n12+0.3", "a": "n12f", "cote": "droite"},
+  {"repere": "foam2", "indice": "01", "nom": "Starch foam", "detail": "a spongy flake", "de": "n14+2.4", "a": "fin-0.5", "cote": "droite"}
+ ],
+ "puces": [
+  {"texte": "≈ <b>14%</b> water", "de": "n04+1.0", "a": "n04f"},
+  {"texte": "hull: <b>almost airtight</b>", "de": "n06+0.5", "a": "n06f"},
+  {"texte": "<b>~10×</b> air pressure", "de": "n07+0.6", "a": "n07f"},
+  {"texte": "<b>≈ 180 °C</b>", "de": "n09+0.8", "a": "n09f"},
+  {"texte": "up to <b>40–50×</b> bigger", "de": "n10+1.8", "a": "n10f"},
+  {"texte": "a few <b>hundredths</b> of a second", "de": "n13", "a": "n13f"}
+ ],
+ "chapitres": [],
+ "musique": {"styles": "air slow*4 air*2 walk*4 drone*3 spin*3 walk*3 spin*3 still*3"},
+ "sons": [
+  {"t": 0.2, "type": "bed", "t1": 3.0, "lo": 2500, "hi": 8000, "v": 0.015},
+  {"t": "n02-0.4", "type": "whoosh", "d": 1, "v": 0.7},
+  {"t": "n02+0.7", "type": "cut"},
+  {"t": "n02+0.8", "type": "slide", "v": 0.5},
+  {"t": "n05+0.2", "type": "bed", "t1": "n09f", "lo": 2500, "hi": 8000, "v": 0.02, "mod": 1.3},
+  {"t": "n07", "type": "hum", "t1": "n09f", "f": 55, "v": 0.04},
+  {"t": "n09+2.5", "type": "crack", "v": 0.5},
+  {"t": "n09f+0.15", "type": "snap"},
+  {"t": "n09f+0.25", "type": "plop", "v": 0.6},
+  {"t": "n10+0.1", "type": "whoosh", "d": 0.8, "v": 0.5},
+  {"t": "n11", "type": "bed", "t1": "n11f", "lo": 3000, "hi": 9000, "v": 0.02},
+  {"t": "n12-0.45", "type": "whoosh", "d": 1, "v": 0.6},
+  {"t": "n12+0.95", "type": "lift", "v": 0.8},
+  {"t": "n12f+0.3", "type": "land", "v": 0.6},
+  {"t": "n14-0.4", "type": "whoosh", "d": 1, "v": 0.6},
+  {"t": "n14+0.6", "type": "cut"}
+ ],
+ "lame": {"nom": "Popcorn", "latin": "Zea mays var. everta", "piece": "Popped kernel, thin section", "coupe": "L.S."},
+ "controle": [1.8, {"t": "n03+2", "sujet": "pericarp"}, {"t": "n04+3", "sujet": "water"}, {"t": "n07+1.5", "sujet": "steam"}, {"t": "n10+3", "sujet": "foam"}, {"t": "n12+1.5", "sujet": "leg"}, {"t": "n14+3.5", "sujet": "foam2"}, "fin-0.4", "fin+5"]
+}

@@ -1,0 +1,63 @@
+{
+ "no": "011", "slug": "thin-section-011-chameleon", "serie": "Animals", "format": "9:16",
+ "hook": ["How does a", "chameleon change", "<em>color?</em>"],
+ "legendes": {
+  "n02": ["This is a male <b>panther chameleon</b>,", "from Madagascar.", "When he's calm, he's <b>green</b>."],
+  "n03": ["Facing a rival, or a female,", "he turns <b>yellow</b> and <b>orange</b>", "in a minute or two."],
+  "n04": ["The secret isn't a new paint.", "It's <b>crystals</b>."],
+  "n05": ["Cut the skin open.", "Near the surface, some cells", "hold a <b>yellow pigment</b>."],
+  "n06": ["Below them are <b>iridophores</b>,", "packed with tiny crystals of <b>guanine</b>,", "in a neat grid."],
+  "n07": ["The <b>spacing</b> of that grid decides", "which color of light bounces back."],
+  "n08": ["When he's calm, the crystals", "sit close together,", "and they reflect <b>blue</b>."],
+  "n09": ["Blue, mixed with the yellow pigment,", "makes <b>green</b>."],
+  "n10": ["When he's excited, he <b>loosens</b> the grid.", "The crystals spread apart,", "and they reflect <b>yellow</b> and <b>red</b>."],
+  "n11": ["Deeper down, a second layer", "of bigger, messier crystals", "reflects much of the sun's <b>infrared</b>."],
+  "n12": ["It works like a <b>heat shield</b>."],
+  "n13": ["Crystals close: <b>green</b>.", "Crystals apart: <b>orange</b>.", "That's how a chameleon changes color."]
+ },
+ "figs": [
+  {"de": 3.1, "a": 9.0, "n": "01", "texte": "A male panther chameleon · model"},
+  {"de": 9.3, "a": 18.6, "n": "02", "texte": "Color change · sped up"},
+  {"de": 19.0, "a": 28.4, "n": "03", "texte": "Skin, cut open · model"},
+  {"de": 28.8, "a": 45.8, "n": "04", "texte": "Inside an iridophore · model"},
+  {"de": 46.0, "a": 53.0, "n": "05", "texte": "The grid loosens · model"},
+  {"de": 53.4, "a": 62.4, "n": "06", "texte": "The deep layer · model"},
+  {"de": 62.9, "a": 69.9, "n": "07", "texte": "Calm, then excited"}
+ ],
+ "etiquettes": [
+  {"repere": "cameleon", "indice": "01", "nom": "Furcifer pardalis", "detail": "panther chameleon, male", "de": "n02+1.4", "a": "n02f-0.2", "cote": "gauche", "italique": true},
+  {"repere": "xantho", "indice": "01", "nom": "Yellow pigment cells", "detail": "xanthophores", "de": "n05+2.4", "a": "n05f+0.3", "cote": "droite"},
+  {"repere": "irido", "indice": "02", "nom": "Iridophores", "detail": "full of guanine crystals", "de": "n06+0.5", "a": 28.3, "cote": "gauche"},
+  {"repere": "guanine", "indice": "01", "nom": "Guanine crystals", "detail": "in a triangular grid", "de": 29.4, "a": "n06f", "cote": "gauche"},
+  {"repere": "reflet", "indice": "02", "nom": "Reflected light", "de": "n07+2.2", "a": "n07f", "cote": "droite"},
+  {"repere": "jaune", "indice": "03", "nom": "Yellow pigment", "detail": "simplified layer", "de": "n09+0.3", "a": "n09f", "cote": "gauche"},
+  {"repere": "profond", "indice": "01", "nom": "Deep iridophores", "detail": "bigger, messier crystals", "de": "n11+1.6", "a": "n11f", "cote": "gauche"},
+  {"repere": "infra", "indice": "02", "nom": "Infrared", "detail": "invisible, drawn in red", "de": "n11+3.5", "a": "n12f", "cote": "droite"}
+ ],
+ "puces": [
+  {"texte": "in <b>1 to 2 minutes</b>", "de": "n03+1.0", "a": "n03f"},
+  {"texte": "each crystal <b>~130 nm</b>", "de": 29.6, "a": "n07+1.2"},
+  {"texte": "close: reflects <b>blue</b>", "de": "n08+0.5", "a": "n08f"},
+  {"texte": "blue + yellow = <b>green</b>", "de": "n09+0.4", "a": "n09f"},
+  {"texte": "at rest: gaps <b>30%</b> smaller", "de": "n10+2.0", "a": "n10f"},
+  {"texte": "less sunlight <b>absorbed</b>", "de": "n12", "a": "n12f"}
+ ],
+ "chapitres": [],
+ "musique": {"styles": "air*2 slow*4 walk*5 spin*9 drone*4 still*3"},
+ "sons": [
+  {"t": 0.2, "type": "bed", "t1": 3.0, "lo": 2500, "hi": 8000, "v": 0.015},
+  {"t": 18.4, "type": "whoosh", "d": 1, "v": 0.7},
+  {"t": "n05+0.4", "type": "cut"},
+  {"t": "n05+0.45", "type": "slide", "v": 0.5},
+  {"t": 28.1, "type": "whoosh", "d": 1, "v": 0.7},
+  {"t": 28.8, "type": "bed", "t1": 52.8, "lo": 300, "hi": 2200, "v": 0.03, "mod": 0.7},
+  {"t": "n09-0.2", "type": "plop", "v": 0.3},
+  {"t": "n10+1.6", "type": "slide", "v": 0.4},
+  {"t": 52.8, "type": "whoosh", "d": 1, "v": 0.7},
+  {"t": 53.6, "type": "bed", "t1": 62.3, "lo": 80, "hi": 500, "v": 0.04, "mod": 0.5},
+  {"t": 62.3, "type": "whoosh", "d": 1, "v": 0.7},
+  {"t": 63.0, "type": "bed", "t1": 70.0, "lo": 2500, "hi": 8000, "v": 0.015}
+ ],
+ "lame": {"nom": "Chameleon skin", "latin": "Furcifer pardalis", "piece": "Skin, section · model", "coupe": "T.S."},
+ "controle": [1.8, {"t": 6.5, "sujet": "cameleon"}, 13.5, 17.9, {"t": 23.0, "sujet": "xantho"}, {"t": 27.0, "sujet": "irido"}, {"t": 34.0, "sujet": "reflet"}, 40.0, {"t": 44.0, "sujet": "jaune"}, 51.5, {"t": 57.5, "sujet": "profond"}, 66.8, "fin-0.4", "fin+5"]
+}

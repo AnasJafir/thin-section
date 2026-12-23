@@ -1,0 +1,15 @@
+[
+ {"id": "n01", "text": "How does a chameleon change color?", "voice": "bm_george", "speed": 0.9, "lang": "en-gb"},
+ {"id": "n02", "text": "This is a male panther chameleon, from Madagascar. When he's calm, he's green.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.7},
+ {"id": "n03", "text": "Facing a rival, or a female, he turns yellow and orange in a minute or two.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.5},
+ {"id": "n04", "text": "The secret isn't a new paint. It's crystals.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.6},
+ {"id": "n05", "text": "Cut the skin open. Near the surface, some cells hold a yellow pigment.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.7},
+ {"id": "n06", "text": "Below them are iridophores, packed with tiny crystals of guanine, in a neat grid.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.6},
+ {"id": "n07", "text": "The spacing of that grid decides which color of light bounces back.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.5},
+ {"id": "n08", "text": "When he's calm, the crystals sit close together, and they reflect blue.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.7},
+ {"id": "n09", "text": "Blue, mixed with the yellow pigment, makes green.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.5},
+ {"id": "n10", "text": "When he's excited, he loosens the grid. The crystals spread apart, and they reflect yellow and red.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.7},
+ {"id": "n11", "text": "Deeper down, a second layer of bigger, messier crystals reflects much of the sun's infrared.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.7},
+ {"id": "n12", "text": "It works like a heat shield.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.4},
+ {"id": "n13", "text": "Crystals close: green. Crystals apart: orange. That's how a chameleon changes color.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.8}
+]

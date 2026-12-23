@@ -1,0 +1,89 @@
+{
+ "total": 70.66,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 2.877,
+   "text": "What actually happens when you hiccup?"
+  },
+  {
+   "id": "n02",
+   "t0": 3.577,
+   "t1": 7.934,
+   "text": "Under your lungs sits a thin dome of muscle: the diaphragm."
+  },
+  {
+   "id": "n03",
+   "t0": 8.434,
+   "t1": 12.796,
+   "text": "It's your main breathing muscle, between your chest and your belly."
+  },
+  {
+   "id": "n04",
+   "t0": 13.296,
+   "t1": 18.475,
+   "text": "Breathe in, and it tightens, flattens and moves down. Air flows in."
+  },
+  {
+   "id": "n05",
+   "t0": 19.175,
+   "t1": 22.135,
+   "text": "A hiccup is that same move, gone wrong."
+  },
+  {
+   "id": "n06",
+   "t0": 22.635,
+   "t1": 27.713,
+   "text": "Between two breaths, it jerks down on its own. You suck in air, fast."
+  },
+  {
+   "id": "n07",
+   "t0": 28.313,
+   "t1": 32.616,
+   "text": "Up in your throat, the gap between your vocal cords snaps shut."
+  },
+  {
+   "id": "n08",
+   "t0": 33.116,
+   "t1": 37.634,
+   "text": "The air is stopped short, and that closing makes the sound. Hic!"
+  },
+  {
+   "id": "n09",
+   "t0": 38.234,
+   "t1": 41.601,
+   "text": "Then the spasm comes back, again and again."
+  },
+  {
+   "id": "n10",
+   "t0": 42.301,
+   "t1": 48.256,
+   "text": "Common triggers: fizzy drinks, overeating, too much alcohol, stress or excitement."
+  },
+  {
+   "id": "n11",
+   "t0": 48.756,
+   "t1": 53.107,
+   "text": "Sudden temperature changes and swallowed air can do it too."
+  },
+  {
+   "id": "n12",
+   "t0": 53.807,
+   "t1": 59.53,
+   "text": "Most hiccups stop on their own within minutes. No home trick is proven for everyone."
+  },
+  {
+   "id": "n13",
+   "t0": 60.03,
+   "t1": 65.783,
+   "text": "If they last over two days, or stop you eating, sleeping or breathing, see a doctor."
+  },
+  {
+   "id": "n14",
+   "t0": 66.583,
+   "t1": 70.064,
+   "text": "A jerk below, a snap above. That's a hiccup."
+  }
+ ]
+}
