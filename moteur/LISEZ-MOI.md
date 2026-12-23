@@ -77,3 +77,6 @@ La voix (Kokoro, « George ») et les instruments de la musique se lisent avec d
 ## Vérifications faites le 23 déc.
 
 - La carie recalculée avec ce moteur séparé : 18 instants comparés à l'original, 16 identiques au bit près, 2 avec au plus 6 points sur 129 600 qui diffèrent d'un niveau. Textes identiques sur 17 instants, repères identiques sur les 1 615 images.
+- Mini-film neuf du dossier `modele/`, de bout en bout sur GitHub : voix (run 51351278397), film de 17 s en 6 tranches (run 51351804793), contrôle de netteté (run 51353911863), reprise d'images avec deux passages refaits (run 51353986156).
+- Son de la carie refait par `son/mix.py` (run 51353945592) : même son que le No. 004 publié (corrélation 0,998, écart dû à la compression).
+- Format 16:9 : vérifié sur des images fixes seulement, pas encore sur un film entier.

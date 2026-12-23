@@ -1,13 +1,13 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`, puis `moteur/LISEZ-MOI.md`.
-Dernière mise à jour : 23 déc. 2026, @@H@@ (heure du Maroc), sur la branche `claude/project-thread-svd6yc`, qui contient aussi tout le travail de `claude/project-thread-2su9rd` (No.007 à 009, L01, L02). **Partir de cette branche pour le prochain film** tant qu'elle n'est pas dans `main`.
+Dernière mise à jour : 23 déc. 2026, 14h23 (heure du Maroc), sur la branche `claude/project-thread-svd6yc`, qui contient aussi tout le travail de `claude/project-thread-2su9rd` (No.007 à 009, L01, L02). **Partir de cette branche pour le prochain film** tant qu'elle n'est pas dans `main`.
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Nouveau moteur : adopté le 23 déc. (décision de Jafir, 13h50)
 - Après comparaison de la carie refaite (`thin-section/carie-cote-a-cote.mp4` dans les fichiers du projet), Jafir adopte notre propre moteur pour **tous les films à venir** ; lemo-opuscar est mis de côté et ne sert plus que de secours. Le No.009 (25 déc.) et le L02 (27 déc.), déjà rendus, ne changent pas.
 - Tout est dans `moteur/` : mode d'emploi `moteur/LISEZ-MOI.md`. Un film = `film.json` + `scenes.h` dans `src/films/NNN-sujet/` ; calcul par le workflow « Moteur » (pousser `moteur/rendre.json`). La charte est à part (`moteur/habillage/`), parce qu'un nouveau style est à l'essai dans un autre fil : le choix revient à Jafir.
-- Vérifié : la carie recalculée avec le moteur séparé est identique à l'original (18 instants, textes et repères) ; @@ESSAI@@
+- Vérifié : la carie recalculée avec le moteur séparé est identique à l'original (18 instants, textes et repères) ; un mini-film neuf (17 s, `moteur/modele`) est sorti de bout en bout sur GitHub (voix, 6 tranches, son, montage : run 51351804793), la reprise d'images après panne marche (run 51353986156), et le son refait pour la carie est le même que celui du No.004 publié (corrélation 0,998). Pas encore fait : un film complet neuf en pleine définition ; ce sera le Short d'après le miel.
 - La voix George et les instruments passent encore par deux fichiers de lemo-opuscar (son seulement), pour garder exactement le même son.
 - À sourcer avant de publier la carie v2 : la gencive, l'os et la façon dont l'émail se creuse ne sont pas dans la fiche FACTS du No.004.
 - `tests/004-carie-v2/` : l'essai d'origine, gardé comme archive.
