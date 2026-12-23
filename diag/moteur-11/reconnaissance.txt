@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+OK   n01 | How does a chameleon change color? → How does a chameleon change color? 
+OK   n02 | This is a male panther chameleon, from Madagascar. When he's calm, he's green. → This is a male Panther chameleon from Madagascar when he's calm, he's green. 
+OK   n03 | Facing a rival, or a female, he turns yellow and orange in a minute or two. → Facing a rival or a female, he turns yellow and orange in a minute or two. 
+OK   n04 | The secret isn't a new paint. It's crystals. → The secret isn't a new paint, it's crystals. 
+OK   n05 | Cut the skin open. Near the surface, some cells hold a yellow pigment. → Cut the skin open. Near the surface, some cells hold a yellow pigment. 
+DIFF n06 | Below them are iridophores, packed with tiny crystals of guanine, in a neat grid. → Below them are Eridophores, packed with tiny crystals of guanine in a neat grid. 
+OK   n07 | The spacing of that grid decides which color of light bounces back. → The spacing of that grid decides which color of light bounces back. 
+OK   n08 | When he's calm, the crystals sit close together, and they reflect blue. → When he's calm, the crystals sit close together and they reflect blue. 
+OK   n09 | Blue, mixed with the yellow pigment, makes green. → Blue mixed with the yellow pigment makes green. 
+OK   n10 | When he's excited, he loosens the grid. The crystals spread apart, and they reflect yellow and red. → When he's excited, he loosens the grid. The crystals spread apart and they reflect yellow and red. 
+OK   n11 | Deeper down, a second layer of bigger, messier crystals reflects much of the sun's infrared. → Deeper down, a second layer of bigger, messier crystals reflects much of the sun's infrared. 
+OK   n12 | It works like a heat shield. → It works like a heat shield. 
+OK   n13 | Crystals close: green. Crystals apart: orange. That's how a chameleon changes color. → crystals close green crystals apart orange that's how a chameleon changes color 
+mismatches: 1 (lang=en, model=base.en)
