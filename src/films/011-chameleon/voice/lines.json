@@ -4,7 +4,7 @@
  {"id": "n03", "text": "Facing a rival, or a female, he turns yellow and orange in a minute or two.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.5},
  {"id": "n04", "text": "The secret isn't a new paint. It's crystals.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.6},
  {"id": "n05", "text": "Cut the skin open. Near the surface, some cells hold a yellow pigment.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.7},
- {"id": "n06", "text": "Below them are iridophores, packed with tiny crystals of guanine, in a neat grid.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.6},
+ {"id": "n06", "text": "Below them are iridophores, packed with tiny crystals of guanine, in a neat grid.", "dit": "Below them are iridophores, packed with tiny crystals of guaneen, in a neat grid.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.6},
  {"id": "n07", "text": "The spacing of that grid decides which color of light bounces back.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.5},
  {"id": "n08", "text": "When he's calm, the crystals sit close together, and they reflect blue.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.7},
  {"id": "n09", "text": "Blue, mixed with the yellow pigment, makes green.", "voice": "bm_george", "speed": 0.9, "lang": "en-gb", "gap": 0.5},
