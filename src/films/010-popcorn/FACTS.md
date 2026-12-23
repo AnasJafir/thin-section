@@ -37,18 +37,19 @@ Chaque phrase dite, chaque chiffre affiché **et chaque chose montrée** (couche
 
 | Chose montrée | Source / statut |
 |---|---|
-| Grain jaune, brillant, en goutte (pointe en bas) | [PB] « a hard, little yellow seed » ; forme générale : **modèle simplifié** |
+| Grains jaunes, brillants, arrondis, avec un petit bout pâle (là où le grain tenait à l'épi) | [PB] « a hard, little yellow seed » ; forme générale : **modèle simplifié** |
 | Taille : grain ≈ 6 mm (1 unité ≈ 2,6 mm) | [VP] rayon moyen « Rk ∼ 3 mm » |
-| Coupe : péricarpe (fine couche ambrée), amidon dur (jaune) autour d'un cœur d'amidon mou (blanc), germe à la base | [PB] trois parties ; [USDA] « soft starch is surrounded by the kernel's hard outer surface » ; [PSU] endosperme « horny » et « floury », « the floury endosperm envelopes the germ ». Proportions, couleurs et place exacte du germe : **modèle simplifié** |
+| Coupe : péricarpe (fine couche ambrée) et sa bordure claire, amidon dur ambré autour d'un cœur d'amidon mou blanc, germe allongé sur un côté, près de la base | [PB] trois parties ; [USDA] « soft starch is surrounded by the kernel's hard outer surface » ; [PSU] endosperme « horny » et « floury ». Proportions, couleurs, dessin de l'embryon : **modèle simplifié** |
 | Gouttes d'eau bleues sur la face coupée | **modèle simplifié** : en réalité l'eau est répartie dans l'amidon, pas en gouttes visibles ([USDA] « a small amount of water stored inside a circle of soft starch ») |
 | Gouttes qui deviennent bulles blanches (vapeur) et grossissent | [SA] eau → vapeur, pression ; dessin des bulles : **modèle simplifié** |
-| Poêle qui rougeoie | chauffage ([SA], [UMN]) ; lueur orange : **convention visuelle** |
+| Poêle noire, film d'huile, petites bulles d'huile quand ça chauffe | chauffage ([SA], [UMN]) ; huile et bulles : **mise en scène** (la poêle ne rougeoie plus : à 180 °C le métal ne brille pas) |
 | Coque légèrement gonflée sous la pression | **modèle simplifié** (exagéré pour se voir) |
 | Cœur d'amidon qui devient translucide (gel) | [SA] « gelatinizes » ; aspect : **modèle simplifié** |
 | Fêlure en haut de la coque, puis coque ouverte qui reste à la base | [VP] « the hull breaks » ; [PU] « the outside layer of the kernel ruptures » ; restes de coque à la base : **modèle simplifié** |
 | Mousse blanche qui sort et gonfle (volume ≈ 40 fois le grain) | [PB] 40-50 fois ; [VP] « spongy flake » ; forme de la fleur : **modèle simplifié** |
 | Coupe de la mousse : cellules (alvéoles) aux parois blanches | [VP] « spongy flake » ; dessin des alvéoles : **modèle simplifié** |
-| Petits nuages de vapeur qui montent | [VP]/[RS] libération de vapeur ; dessin : **modèle simplifié** |
+| Panache de vapeur qui s'élève au moment de l'éclatement | [VP]/[RS] libération de vapeur ; dessin, durée : **modèle simplifié**, ralenti |
+| Un grain éclate dans l'ouverture, avant l'explication | même phénomène, en accéléré par rapport au plan détaillé |
 | Jambe d'amidon qui pousse sur la poêle, saut, culbute, retombée | [VP] jambe comprimée sur la plaque, saut « a few millimetres high to several centimetres » ([RS]) ; [SA, « Popcorn physics 101 »] « vaulting the kernel into the air » ; hauteur, sens et tour complet : **modèle simplifié**, ralenti (fig. « slowed down ») |
 | Carte de fin : lame mince d'un pop-corn (mousse d'amidon) | **modèle simplifié** de la mousse ([VP] « spongy flake ») |
 

@@ -60,7 +60,7 @@ struct Smp {             // suites (0,2) brouillées pour les premières dimensi
 
 struct Ray { V o, d; F time; };
 enum { DIFF, SSS, GLASS, GEL };
-struct Mat { V alb = V(.5f), emis = V(0); F rough = .5f, f0 = .04f; int kind = DIFF; F mfp = .03f; V nb = V(0); F tr = 0; };  // nb : normale avec relief ; tr : part transmise (cristaux)
+struct Mat { V alb = V(.5f), emis = V(0); F rough = .5f, f0 = .04f; int kind = DIFF; F mfp = .03f; V nb = V(0); F tr = 0; F ras = 1; };  // nb : normale avec relief ; tr : part transmise (cristaux) ; ras : force du reflet rasant (moins de 1 pour la peau, le tissu, la terre)
 struct Hit { F t = INF; V p, n; int obj = -1; int sub = -1; int flag = 0; };
 struct Light { V c, u, v, n, e; F area, pw; };
 inline Light quad(V c, V to, F w, F h, V e, F roll = 0) { Light L; L.c = c; L.n = norm(to - c); V up = fabsf(L.n.y) > .95f ? V(0, 0, 1) : V(0, 1, 0); V a = norm(cross(up, L.n)), b = cross(L.n, a); V ua = a * cosf(roll) + b * sinf(roll), ub = b * cosf(roll) - a * sinf(roll); L.u = ua * (w / 2); L.v = ub * (h / 2); L.e = e; L.area = w * h; L.pw = lum(e) * L.area; return L; }
@@ -112,7 +112,7 @@ inline void trace(Scene &S, Ray r, Smp &s, Px &o, F eps, int maxB = 4) {
     if (!(dot(r.d, r.d) > .5f && dot(r.d, r.d) < 2 && dot(r.o, r.o) < 1e8f)) break; Hit h; S.hit(r, h); F tl = INF; int li = -1; for (size_t i = 0; i < S.L.size(); i++) { F t = hitLight(S.L[i], r); if (t < tl) tl = t, li = i; }
     if (S.fogOn > 0 && b == 0) { F tr = 1; V e = S.fog(r, min(h.t, 60.f), tr, s); addL(e); T = T * tr; }
     if (li >= 0 && tl < h.t && b > 0) { if (spec) addL(T * S.L[li].e); break; }
-    if (h.obj < 0) { if (b == 0) { o.alb += V(1); o.z += 1e3f; } else addL(T * S.env(r.d)); break; }
+    if (h.obj < 0) { if (b == 0) o.z += 1e3f; else addL(T * S.env(r.d)); break; }
     h.p = r.o + r.d * h.t; Mat m; m.nb = h.n; S.shade(r, h, m); V n = m.nb, wo = -r.d; if (dot(n, wo) < .02f) n = norm(n + wo * (.03f - dot(n, wo)));
     if (mxc(m.emis) > 0) addL(T * m.emis);
     if (!aov && m.kind != GEL) { aov = true; o.n += h.n; o.z += h.t; o.id += h.obj; o.alb += m.kind == GLASS ? V(1) : m.alb; }
@@ -130,7 +130,7 @@ inline void trace(Scene &S, Ray r, Smp &s, Px &o, F eps, int maxB = 4) {
       else if (s.one() < Fr) { r.d = r.d + n * (2 * dot(n, wo)); r.o = h.p + h.n * eps; spec = true; first = false; continue; }
       if (b > 0) T *= mix(V(1), m.alb, m.tr);
       r.o = h.p + r.d * (eps * 3); continue; }
-    F Fr = fres(m.f0, dot(n, wo)), ps = clampf(Fr * 1.6f + .06f, .06f, .9f); if (m.f0 <= 0) ps = 0, Fr = 0;
+    F Fr = fres(m.f0, dot(n, wo)); Fr = m.f0 + (Fr - m.f0) * m.ras; F ps = clampf(Fr * 1.6f + .06f, .06f, .9f); if (m.f0 <= 0) ps = 0, Fr = 0;
     if (s.one() < ps) { F u, v, w; s.two(u, v); F a = max(m.rough * m.rough, .002f); V d = ggx(wo, n, a, u, v, w); if (w <= 0 || dot(d, h.n) <= 0) break; T = T * (Fr * w / ps); r.o = h.p + h.n * eps; r.d = d; spec = true; first = false; if (b > 1 && mxc(T) < .02f) break; continue; }
     T = T * ((1 - Fr) / (1 - ps)); if (chan == 0 && first) chan = 1; first = false;
     V p = h.p, nn = h.n;

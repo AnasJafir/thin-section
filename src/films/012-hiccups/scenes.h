@@ -50,10 +50,10 @@ struct Glotte : SdfScene {
     d = smax(d, -t1, .06f); d = max(d, -smax(t2, sous, .06f)); if (p.z < ZC) d = max(min(d, 1e3f), -max(max(tr, p.z - ZC), -2.05f - p.z)); d = min(d, p.z + 2.05f);
     return min(d, smin(epi(p), max(d, .0f) + .03f, .10f)); }
   void matiere(V p, int face, V n, Mat &m) override {
-    F n1 = fbm(p * 2.6f, 3), n2 = fbm(p * 9.f, 3); m.kind = SSS; m.mfp = .012f; m.rough = .24f; m.f0 = .045f; m.nb = bumpN(n, p, 9.f, .05f, 2);
+    F n1 = fbm(p * 2.6f, 3), n2 = fbm(p * 9.f, 3); m.kind = DIFF; m.rough = .24f; m.f0 = .045f; m.nb = bumpN(n, p, 9.f, .05f, 2);
     V w(p.x + .10f * vnoise(p * 4.f), p.y + .10f * vnoise(p * 4.f + V(9)), p.z); F ve = sst(.05f, .012f, fabsf(vnoise(w * 5.2f))) * sst(-.1f, .35f, vnoise(p * 3.f + V(4)));      // petits vaisseaux
-    if (corde(p) < .006f) { m.alb = mix(hex(0xF0E4D6), hex(0xFAF3EA), .5f + .5f * n1); m.alb = mix(m.alb, hex(0xD98A80), .75f * sst(.14f, .30f, fabsf(p.x) - g * clampf((.44f - p.y) / .92f, 0, 1))); m.rough = .16f; m.f0 = .055f; m.kind = SSS; m.mfp = .008f; return; }
-    F e = epi(p); V c = mix(hex(0xC9706A), hex(0xDE9489), .5f + .55f * n1); if (e < .02f) c = mix(c, hex(0xE9BFA0), .55f * sst(-.05f, .35f, p.z)); c = mix(c, hex(0xA83A3C), .55f * ve); F prof = sst(ZC, -1.7f, p.z); if (prof > 0) { c = mix(hex(0xC87C72), hex(0xE3C3B4), .5f + .5f * cosf((p.z - ZC) * 26)); c = c * (1 - .6f * prof); } m.alb = c * (1 + .06f * n2); }
+    if (corde(p) < .006f) { m.alb = mix(hex(0xF6E8D6), hex(0xFFF7EC), .5f + .5f * n1); m.alb = mix(m.alb, hex(0xDD9082), .8f * sst(.14f, .30f, fabsf(p.x) - g * clampf((.44f - p.y) / .92f, 0, 1))); m.rough = .16f; m.f0 = .055f; m.kind = DIFF; return; }
+    F e = epi(p); V c = mix(hex(0xC9706A), hex(0xDE9489), .5f + .55f * n1); if (e < .02f) c = mix(c, hex(0xE9BFA0), .55f * sst(-.05f, .35f, p.z)); c = mix(c, hex(0xA83A3C), .55f * ve); F prof = sst(ZC, -1.7f, p.z); if (prof > 0) { c = mix(hex(0xC87C72), hex(0xE3C3B4), .5f + .5f * cosf((p.z - ZC) * 26)); c = c * (1 - .55f * prof); m.rough = .6f; m.f0 = 0; m.kind = DIFF; m.nb = n; } m.alb = c * (1 + .06f * n2); }
 };
 
 // la moitié droite du corps s'écarte pour ouvrir la vue : deux copies de la scène, comme sur la carte de fin
@@ -74,7 +74,7 @@ struct Hoquet : Film {
     switch (k) {
       case 0: return camKeys({{0, V(.18f, .05f, 0), 9.4f, 3, 47, -.20f}, {3.0f, V(.18f, .05f, 0), 9.0f, 3, 41, -.20f}, {voix::n02 + .2f, V(.18f, -.30f, 0), 9.4f, 3, 34, -.06f}, {voix::n02 + 2.2f, V(.16f, -.74f, 0), 8.8f, 3, 18, -.03f}, {voix::n02f, V(.18f, -.92f, 0), 7.6f, 4, 14, -.03f}, {13.4f, V(.18f, -.98f, 0), 6.8f, 5, 10, -.03f}}, t, .0022f);
       case 1: return camKeys({{12.6f, V(.16f, -.92f, 0), 6.6f, 6, 15, -.03f}, {21.f, V(.16f, -.96f, 0), 5.9f, 5, 9, -.03f}, {28.4f, V(.16f, -.98f, 0), 5.5f, 5, 5, -.03f}}, t, .0022f);
-      case 2: return camKeys({{27.6f, V(0, .08f, -.1f), 5.4f, 7, 3, -.02f}, {30.6f, V(0, .0f, -.4f), 4.4f, 2, 0, -.02f}, {33.3f, V(0, -.02f, -.5f), 3.7f, 1, 0, -.02f}}, t, .002f);
+      case 2: return camKeys({{27.6f, V(0, .08f, -.1f), 5.4f, 7, 3, -.02f}, {30.6f, V(0, -.02f, -.4f), 4.9f, 2, 0, -.02f}, {33.3f, V(0, -.04f, -.5f), 4.2f, 1, 0, -.02f}}, t, .002f);
       case 3: return camKeys({{32.6f, V(.36f, .06f, 0), 2.1f, 4, 17, -.03f}, {38.3f, V(.33f, -.03f, 0), 1.45f, 3, 9, -.03f}}, t, .0025f);
       case 4: return camKeys({{37.6f, V(.16f, -.80f, 0), 9.4f, 5, 24, -.03f}, {45.f, V(.16f, -.80f, 0), 9.1f, 4, 17, -.03f}, {53.8f, V(.16f, -.80f, 0), 8.9f, 3, 10, -.03f}}, t, .0022f);
       default: return camKeys({{53.0f, V(.16f, -.80f, 0), 9.0f, 3, 6, -.03f}, {EDIT, V(.16f, -.80f, 0), 9.5f, 4, 18, -.03f}}, t, .0022f);
@@ -82,7 +82,7 @@ struct Hoquet : Film {
   }
   static std::unique_ptr<Corps> corps(F t) { auto s = std::make_unique<Corps>(); s->souffle = hq::vol(t); s->gap = .33f * (1 - hq::shut(t)) + .004f; s->gD = hq::glowD(t); s->gL = hq::glowL(t); s->dy = (t < 5 ? .9f : .5f) * hq::jerk(t); return s; }
   void plan(int k, F t, Layer &l) override {
-    if (k == 2) { auto s = std::make_unique<Glotte>(); F c = sst(31.88f, 31.93f, t) * (1 - sst(32.6f, 33.1f, t)); s->g = .003f + (.165f + .02f * hq::inh(t)) * (1 - c); s->serre = c; studio(*s, 1.1f, .55f); s->light(quad(V(.25f, .5f, 5.2f), V(0, -.1f, -.6f), .9f, .9f, V(1.f, .95f, .88f) * 26)); l.an.push_back({"cords", V(-.15f, -.10f, -.66f)}); l.an.push_back({"glottis", V(0, -.24f, -.70f)}); l.s = std::move(s); return; }
+    if (k == 2) { auto s = std::make_unique<Glotte>(); F c = sst(31.88f, 31.93f, t) * (1 - sst(32.6f, 33.1f, t)); s->g = .003f + (.165f + .02f * hq::inh(t)) * (1 - c); s->serre = c; studio(*s, 1.1f, .55f); s->light(quad(V(.25f, .5f, 5.2f), V(0, -.1f, -.6f), .9f, .9f, V(1.f, .95f, .88f) * 32)); l.an.push_back({"cords", V(-.15f, -.10f, -.66f)}); l.an.push_back({"glottis", V(0, -.24f, -.70f)}); l.s = std::move(s); return; }
     F ouv = k == 0 ? seg01(t, voix::n02 + .15f, voix::n02 + 1.75f) : 1; auto s = corps(t); if (ouv > 0) s->zc = 0; s->yeux(); if (ouv > 0) airOn(*s, t); s->B.build();
     if (k == 0) { l.an.push_back({"lung", V(.34f, -.90f, -.20f)}); l.an.push_back({"diaphragm", V(.40f, (s->domeY(8.f, 0) - .4f) / anat::CM, 0)}); }
     if (k == 1) l.an.push_back({"dia2", V(.42f, (s->domeY(8.4f, 0) - .4f) / anat::CM, 0)});

@@ -84,12 +84,10 @@ struct Corps : SdfScene {
       H += .22f * vnoise(p * 1.4f) + .30f * vnoise(p * 9.f); F ch = sst(-.35f, .9f, H); if (ch > 0) { V g(p.x * 2.2f, p.y * 2.2f, p.z * 2.2f); F br = fbm(V(g.x * 3.f + 2 * vnoise(p * .8f), g.y * 1.1f, g.z * 3.f) * 2.f, 3); c = mix(c, mix(hex(0x14100E), hex(0x2F241D), .5f + .7f * br), .93f * ch); m.kind = ch > .5f ? DIFF : SSS; m.rough = mix(m.rough, .55f, ch); m.f0 = mix(m.f0, .04f, ch); m.nb = norm(mix(m.nb, bumpN(n, V(p.x * 1.6f, p.y * .7f, p.z * 1.6f), 8.f, .16f, 2), ch)); } }
     else { F tet = len(V(p.y + 20.6f, az - 9.6f, 0)); if (p.x > 6) { c = mix(c, hex(0x9A6350), .7f * sst(1.4f, .9f, tet + .12f * n2)); } c = c * (1 - .16f * gauss((p.y + 47.6f) / .7f) * gauss(az / .5f)); }
     m.alb = c; }
-  inline static thread_local V vue = V(0, 0, -1);      // direction du regard : pas de reflet rasant sur la peau (sinon un liseré piqué)
-  void shade(const Ray &r, Hit &h, Mat &m) override { vue = r.d; SdfScene::shade(r, h, m); }
   void matiere(V u, int face, V n, Mat &m) override {
     V p = detend(u * anat::CM); F n1 = fbm(p * 1.1f, 3), n2 = fbm(p * 4.f + V(5), 3); m.kind = DIFF; m.rough = .42f; m.f0 = .035f; V rose = hex(0xEE6C8A);
     if (face == DEHORS) switch (quoi(p)) {
-      case PEAU: teint(p, n, m); if (-dot(vue, n) < .24f) m.f0 = 0; return;
+      case PEAU: teint(p, n, m); m.ras = .3f; return;
       case DIA: dia(p, m, n1, n2); m.rough = .3f; m.nb = bumpN(n, V(p.x * .5f, p.y, p.z * .5f), 3.f, .05f, 2); return;
       case POUMON: { F id, w = worley(p * .95f + V(.3f * n1), id), id2, w2 = worley(p * 3.4f, id2); m.alb = mix(hex(0xC9757A), hex(0xE4A2A0), .5f + .45f * n1 + .12f * (id - .5f)); m.alb = mix(m.alb, hex(0x9A5560), .30f * sst(.10f, .0f, w) + .10f * sst(.12f, 0.f, w2)); m.kind = SSS; m.mfp = .006f; m.rough = .30f; m.f0 = .04f; m.nb = bumpN(n, p, 2.4f, .07f, 3); return; }
       case TRACHEE: { V ax = norm(V(-2.95f, -10.4f, 0)); F s = dot(p - V(6.1f, -4.2f, 0), ax), an = .5f + .5f * cosf((s < 10.8f ? s / .69f : dot(p - V(3.15f, -14.6f, 0), norm(V(-1.45f, -2.8f, -4.2f))) / .6f) * TAU); m.alb = mix(hex(0xC98A80), hex(0xE9DCCF), sst(.25f, .7f, an)); m.rough = .3f; m.emis = rose * (.0f * gL); return; }
