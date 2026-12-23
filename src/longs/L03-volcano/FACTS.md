@@ -9,6 +9,9 @@ Sources :
 - [NPS-M] U.S. National Park Service, « Volcano Monitoring » https://www.nps.gov/articles/volcano-monitoring.htm
 - [USGS-G] USGS, « Volcanoes » (General Interest Publication), glossaire https://pubs.usgs.gov/gip/volcus/page42.html (ajoutée pour la ponce, la nuée et le dôme)
 
+- [USGS-V] USGS, « Principal Types of Volcanoes » https://pubs.usgs.gov/gip/volc/types.html (lits du cône, dôme)
+- [USGS-I] USGS HVO, « Rainbows on the ground » https://www.usgs.gov/observatories/hvo/news/volcano-watch-rainbows-ground-how-satellite-radar-helps-us-monitor-volcano (carte satellite)
+
 ## Ce qui est dit (voix) et écrit
 
 | # | Fait | Où il sert | Source (citation, adresse) |
@@ -46,24 +49,29 @@ Sources :
 
 | Ce qu'on voit | Statut | Source ou remarque |
 |---|---|---|
-| Bouteille verte, liquide ambré, capsule rouge, bulles qui naissent à la secousse, mousse qui jaillit | illustration de la comparaison | [BGS] (1). Couleurs libres. |
-| Volcan coupé en deux sur un bloc de croûte, couches de roche colorées | modèle simplifié | aucune couche réelle n'est nommée ; couleurs de convention ; FIG « model », « not to scale » |
-| Magma en orange vif à croûte rouge sombre, qui bouge lentement | code couleur | pas de température montrée ni dite (aucune des sources n'en donne) |
-| Gouttes de magma qui apparaissent dans la roche profonde, se rejoignent et montent vers la chambre | modèle simplifié | (3), (4), (5) |
-| Chambre magmatique en ellipse, conduit qui se remplit jusqu'au cratère, lave au cratère | modèle simplifié, pas à l'échelle | (5), (8) |
+| Bouteille en verre, boisson orangée, capsule rouge, bulles qui naissent à la secousse, mousse qui jaillit | illustration de la comparaison | [BGS] (1). Couleurs libres, aucune marque. |
+| Volcan posé sur un bloc de croûte, ravines, neige au sommet, forêt en bas | modèle simplifié, aucun volcan réel | FIG « model », « not to scale » |
+| Cône coupé : lits empilés, sombres (coulées) et clairs (cendres et blocs) | modèle simplifié | [USGS-V] composite volcanoes : « alternating layers of lava flows, volcanic ash, cinders, blocks, and bombs » |
+| Croûte coupée : couches de sédiments sur un socle à gros cristaux | modèle simplifié | aucune couche réelle n'est nommée ; couleurs de convention |
+| Magma du rouge sombre au jaune pâle, qui bouge lentement | code couleur | pas de température montrée ni dite (aucune des sources n'en donne) |
+| La roche profonde fond entre ses grains, des poches se forment, se rejoignent et montent vers la chambre | modèle simplifié | (3), (4), (5) |
+| Chambre magmatique, conduit qui se remplit jusqu'au cratère, fissure qui rejoint le flanc, lave et éclaboussures au cratère | modèle simplifié, pas à l'échelle | (5), (8) « through vents and fissures » |
 | Sol qui gonfle au-dessus de la chambre | exagéré, signalé par la puce « swelling exaggerated » | (6) |
-| Éclairs brefs autour de la chambre et du conduit = séismes | symbole | (7) |
-| Instruments jaunes : sismomètres, stations GPS (mât + antenne), inclinomètre, satellite | symboles simplifiés | (23) |
+| Ondes en cercles autour de la chambre et du conduit = séismes | symbole | (7) |
+| Sismomètres (caisson jaune et panneau solaire), stations GPS (trépied et antenne), inclinomètre dessiné comme un niveau de charpentier, satellite radar | modèles simplifiés, très agrandis | (23) ; « a borehole tiltmeter is analogous to a carpenter's level » : le vrai est dans un forage |
+| Bandes arc-en-ciel sur le volcan pendant la phrase sur les satellites | interférogramme schématique, nombre de bandes libre | [USGS-I] « The rainbow colors represent the change in distance between the ground and the satellite » |
 | Gaz pâle qui sort du cratère | modèle simplifié (le CO2 est invisible en réalité) | (24) |
-| Deux colonnes de magma coupées : points clairs = gaz dissous ; bulles qui naissent d'abord en haut (là où la pression est plus faible) | modèle simplifié | (9), (10) |
-| Colonne de gauche : bulles qui montent et s'échappent en haut ; colonne de droite : bulles presque immobiles qui grossissent | modèle simplifié | (11) ; la croissance des bulles piégées illustre « the pressure keeps building » |
-| Fils clairs emmêlés sur la colonne de droite = chaînes de silice | dessin simplifié, signalé « simplified drawing » | (12) |
-| Volcan bouclier à gauche (pentes douces, coulée de lave qui avance) ; volcan composite à droite (pentes raides, colonne de cendres, téphras, nuée, dôme) | modèle simplifié | (15) à (22) ; formes : [USGS-G] shield volcano « long gentle slopes » « low-viscosity basaltic lava » ; composite volcano « A steep-sided volcano … usually of high-viscosity lava ». Les noms des formes ne sont pas dits à l'écran. |
-| Conduit de droite clair à points blancs (bulles piégées) avant l'explosion | modèle simplifié | (11) |
-| Ponce coupée : matrice pâle, trous sombres = bulles | modèle simplifié | (27) |
+| Deux conduits coupés dans la roche : points clairs = gaz dissous ; bulles qui naissent d'abord en haut (là où la pression est plus faible) | modèle simplifié | (9), (10) |
+| Conduit de gauche : bulles qui montent ; conduit de droite : bulles presque immobiles qui grossissent | modèle simplifié | (11) ; la croissance des bulles piégées illustre « the pressure keeps building » |
+| Chaînes de petits tétraèdres clairs, longues et emmêlées à droite, rares et courtes à gauche = silice | dessin simplifié, signalé « simplified drawing », très agrandi | (12) [NPS-E] « complex chains of silica tetrahedrons have a greater propensity to tangle with one another » |
+| Volcan bouclier à gauche (pentes douces, coulée à croûte sombre fissurée) ; volcan composite à droite (pentes raides, colonne de cendres, téphras, nuée, dôme) | modèle simplifié | (15) à (22) ; formes : [USGS-G] shield volcano « long gentle slopes » ; composite volcano « A steep-sided volcano ». Les noms des formes ne sont pas dits à l'écran. |
+| Conduit de droite à points clairs (bulles piégées) avant l'explosion | modèle simplifié | (11) |
+| Avion de ligne qui fait demi-tour devant les cendres | illustration du danger, très agrandi, sans compagnie | (21) |
+| Dôme arrondi, en blocs, sombre dehors, rouge dans les fissures | modèle simplifié | (22) ; [USGS-V] « bulbous masses of lava too viscous to flow any great distance », « its outer surface cools and hardens, then shatters » |
+| Ponce coupée : matrice pâle et vrais creux = bulles | modèle simplifié | (27) |
 | Lame mince de la ponce : bulles claires (vides) dans un verre beige | modèle simplifié | (27) |
 
 ## Points à vérifier
-- Pas de fontaine de lave (non trouvée dans les sources lues) : le cratère de gauche brille et la coulée avance, c'est tout.
+- Pas de fontaine de lave dans l'éruption de gauche : le cratère brille et la coulée avance. Les petites éclaboussures du plan 1 illustrent « it erupts and reaches the air ».
 - « Mount St. Helens » et « Hawaii » sont cités comme exemples, sans date ni chiffre, comme dans la FAQ USGS.
 - Prononciation : n35 est lue « Kilauea » (champ `dit`), écrite « Kīlauea ».

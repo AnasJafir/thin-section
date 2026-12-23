@@ -17,7 +17,7 @@
   "n14": ["A <b>jerk</b> below, a <b>snap</b> above.", "That's a hiccup."]
  },
  "figs": [
-  {"de": "n02", "a": 12.9, "n": "01", "texte": "The chest, cut open · heart not shown"},
+  {"de": "n02", "a": 12.3, "n": "01", "texte": "The chest, cut open · heart not shown"},
   {"de": 13.3, "a": 21.9, "n": "02", "texte": "Breathing in"},
   {"de": 22.2, "a": 27.85, "n": "03", "texte": "A hiccup"},
   {"de": 28.3, "a": 32.85, "n": "04", "texte": "The vocal cords, from above"},

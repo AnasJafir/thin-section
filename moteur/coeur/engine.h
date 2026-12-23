@@ -84,7 +84,7 @@ struct Scene {
   virtual V fog(const Ray &r, F t, F &trans, Smp &s) { trans = 1; return V(0); }
 };
 
-struct Px { V c, alb, dif, n; F z = 0, var = 0, id = 0; V spc; };      // couleur diffuse (avec albédo), albédo, reflets et émission
+struct Px { V c, alb, dif, n; F z = 0, var = 0, id = 0; V spc; F vu = 0; };      // couleur diffuse (avec albédo), albédo, reflets et émission
 
 inline void basis(V n, V &t, V &b) { F s = n.z >= 0 ? 1.f : -1.f, a = -1 / (s + n.z), c = n.x * n.y * a; t = V(1 + s * n.x * n.x * a, s * c, -s * n.x); b = V(c, s + n.y * n.y * a, -n.y); }
 inline V cosDir(V n, F u, F v) { V t, b; basis(n, t, b); F r = sqrtf(u), p = TAU * v; return norm(t * (r * cosf(p)) + b * (r * sinf(p)) + n * sqrtf(max(0.f, 1 - u))); }
@@ -112,7 +112,7 @@ inline void trace(Scene &S, Ray r, Smp &s, Px &o, F eps, int maxB = 4) {
     if (!(dot(r.d, r.d) > .5f && dot(r.d, r.d) < 2 && dot(r.o, r.o) < 1e8f)) break; Hit h; S.hit(r, h); F tl = INF; int li = -1; for (size_t i = 0; i < S.L.size(); i++) { F t = hitLight(S.L[i], r); if (t < tl) tl = t, li = i; }
     if (S.fogOn > 0 && b == 0) { F tr = 1; V e = S.fog(r, min(h.t, 60.f), tr, s); addL(e); T = T * tr; }
     if (li >= 0 && tl < h.t && b > 0) { if (spec) addL(T * S.L[li].e); break; }
-    if (h.obj < 0) { if (b == 0) o.z += 1e3f; else addL(T * S.env(r.d)); break; }
+    if (h.obj < 0) { if (b == 0) o.z += 1e3f, o.vu += (T.x + T.y + T.z) / 3; else addL(T * S.env(r.d)); break; }
     h.p = r.o + r.d * h.t; Mat m; m.nb = h.n; S.shade(r, h, m); V n = m.nb, wo = -r.d; if (dot(n, wo) < .02f) n = norm(n + wo * (.03f - dot(n, wo)));
     if (mxc(m.emis) > 0) addL(T * m.emis);
     if (!aov && m.kind != GEL) { aov = true; o.n += h.n; o.z += h.t; o.id += h.obj; o.alb += m.kind == GLASS ? V(1) : m.alb; }
