@@ -1,0 +1,51 @@
+1
+00:00:00,300 --> 00:00:02,614
+How does a chameleon change color?
+
+2
+00:00:03,314 --> 00:00:08,763
+This is a male panther chameleon, from Madagascar. When he's calm, he's green.
+
+3
+00:00:09,263 --> 00:00:14,711
+Facing a rival, or a female, he turns yellow and orange in a minute or two.
+
+4
+00:00:15,311 --> 00:00:18,633
+The secret isn't a new paint. It's crystals.
+
+5
+00:00:19,333 --> 00:00:24,424
+Cut the skin open. Near the surface, some cells hold a yellow pigment.
+
+6
+00:00:25,024 --> 00:00:30,898
+Below them are iridophores, packed with tiny crystals of guanine, in a neat grid.
+
+7
+00:00:31,398 --> 00:00:36,190
+The spacing of that grid decides which color of light bounces back.
+
+8
+00:00:36,890 --> 00:00:41,470
+When he's calm, the crystals sit close together, and they reflect blue.
+
+9
+00:00:41,970 --> 00:00:45,225
+Blue, mixed with the yellow pigment, makes green.
+
+10
+00:00:45,925 --> 00:00:52,718
+When he's excited, he loosens the grid. The crystals spread apart, and they reflect yellow and red.
+
+11
+00:00:53,418 --> 00:00:59,998
+Deeper down, a second layer of bigger, messier crystals reflects much of the sun's infrared.
+
+12
+00:01:00,398 --> 00:01:02,235
+It works like a heat shield.
+
+13
+00:01:03,035 --> 00:01:09,462
+Crystals close: green. Crystals apart: orange. That's how a chameleon changes color.
