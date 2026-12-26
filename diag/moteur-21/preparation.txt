@@ -1,0 +1,1 @@
+film 70.79 s + fin 7 s = 1867 images, 34 sous-titres, 58 événements sonores
