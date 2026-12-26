@@ -1,0 +1,211 @@
+1
+00:00:00,300 --> 00:00:03,794
+What happens inside a volcano before it erupts?
+
+2
+00:00:04,794 --> 00:00:07,400
+Think of a bottle of fizzy drink.
+
+3
+00:00:08,000 --> 00:00:13,513
+The gas is trapped in the liquid, but shake the bottle, and the gas wants to escape.
+
+4
+00:00:14,113 --> 00:00:16,741
+A volcano works a bit like that.
+
+5
+00:00:17,341 --> 00:00:23,333
+Whether it pours out quietly or blows itself apart depends on what happens underground.
+
+6
+00:00:23,933 --> 00:00:25,693
+So let's cut one open.
+
+7
+00:00:29,093 --> 00:00:33,756
+Deep inside the Earth, it is so hot that some rock slowly melts.
+
+8
+00:00:34,356 --> 00:00:37,964
+It becomes a thick, flowing substance called magma.
+
+9
+00:00:38,564 --> 00:00:42,101
+Magma is lighter than the solid rock around it.
+
+10
+00:00:42,701 --> 00:00:46,857
+And because it is lighter, it rises up through the crust above.
+
+11
+00:00:50,257 --> 00:00:56,154
+On its way up, magma collects in a great underground pool called a magma chamber.
+
+12
+00:00:56,754 --> 00:01:02,372
+As more magma arrives, the ground above can swell, like a balloon being blown up.
+
+13
+00:01:02,972 --> 00:01:08,247
+Rising magma also sets off swarms of earthquakes, one after another.
+
+14
+00:01:08,847 --> 00:01:13,269
+The swelling and the shaking are exactly what scientists watch for.
+
+15
+00:01:13,869 --> 00:01:18,912
+From the chamber, magma pushes up through vents and fissures to the surface.
+
+16
+00:01:19,512 --> 00:01:23,318
+Once it erupts and reaches the air, we call it lava.
+
+17
+00:01:23,918 --> 00:01:28,386
+But what kind of eruption will it be? The answer is hidden in bubbles.
+
+18
+00:01:31,786 --> 00:01:38,083
+Magma holds a small amount of dissolved gas, mostly water and carbon dioxide.
+
+19
+00:01:38,683 --> 00:01:45,521
+Deep down, the enormous weight of the rock above keeps that gas dissolved, like the cap on a bottle.
+
+20
+00:01:46,121 --> 00:01:51,422
+As the magma rises, there is less rock pressing down, and the pressure drops.
+
+21
+00:01:52,022 --> 00:01:57,916
+The gas comes out of the melt and forms bubbles, like a soda when you take off the cap.
+
+22
+00:01:58,516 --> 00:02:02,348
+Now everything depends on how runny the magma is.
+
+23
+00:02:02,948 --> 00:02:07,277
+In runny magma, the bubbles slip upward and escape easily.
+
+24
+00:02:07,877 --> 00:02:11,904
+In thick, sticky magma, they can't get out. They stay trapped.
+
+25
+00:02:12,504 --> 00:02:15,767
+What makes magma sticky? Above all, silica.
+
+26
+00:02:16,367 --> 00:02:22,913
+Silica links up into long chains that tangle together, so the melt can't flow past itself.
+
+27
+00:02:23,513 --> 00:02:29,502
+Even basalt, which is low in silica, is thousands of times thicker than water.
+
+28
+00:02:30,102 --> 00:02:34,090
+Magma rich in silica can be vastly thicker still.
+
+29
+00:02:34,690 --> 00:02:39,278
+Bubbles trapped inside it can't escape, so the pressure keeps building.
+
+30
+00:02:39,878 --> 00:02:45,754
+Speed matters too. Magma that rises slowly can lose its gas along the way.
+
+31
+00:02:46,354 --> 00:02:52,672
+Magma that rises fast has no time for that. It has to let all its gas go at once.
+
+32
+00:02:53,272 --> 00:02:57,383
+Runny magma lets its gas go. Sticky magma keeps it.
+
+33
+00:03:00,783 --> 00:03:03,856
+That gives us two very different kinds of eruption.
+
+34
+00:03:04,456 --> 00:03:09,771
+On one side, runny magma pours out as lava flows, like on Hawaii.
+
+35
+00:03:10,371 --> 00:03:16,192
+On Kīlauea, the front of a flow can move at up to ten kilometres an hour.
+
+36
+00:03:16,792 --> 00:03:22,741
+Lava flows rarely kill people, because they move slowly enough to get out of the way.
+
+37
+00:03:23,341 --> 00:03:28,783
+On the other side, sticky magma holds on to its gas, until the pressure wins.
+
+38
+00:03:29,383 --> 00:03:35,357
+Then the gas escapes violently, and the volcano explodes, like Mount St. Helens.
+
+39
+00:03:35,957 --> 00:03:43,505
+The magma breaks apart into pieces called tephra, from tiny bits of ash to boulders the size of houses.
+
+40
+00:03:44,105 --> 00:03:52,275
+Fiery clouds of hot ash, rock and gas can race down the mountainside, destroying almost everything in their path.
+
+41
+00:03:52,875 --> 00:03:58,835
+Volcanic ash is a danger to aircraft too, so observatories send out warnings.
+
+42
+00:03:59,435 --> 00:04:05,130
+And when the lava is too sticky to flow at all, it piles up over the vent as a dome.
+
+43
+00:04:08,530 --> 00:04:12,569
+So how do scientists know that a volcano is waking up?
+
+44
+00:04:13,169 --> 00:04:19,441
+They listen to the ground with seismometers, which pick up the earthquakes of rising magma.
+
+45
+00:04:20,041 --> 00:04:25,546
+GPS stations measure how the ground moves, to within a few millimetres.
+
+46
+00:04:26,146 --> 00:04:30,647
+Tiltmeters feel the slope change, a bit like a carpenter's level.
+
+47
+00:04:31,247 --> 00:04:36,179
+And satellites can map the swelling across the whole volcano, from space.
+
+48
+00:04:36,779 --> 00:04:43,676
+They also measure the gas. Carbon dioxide escapes very early, as the magma starts to rise.
+
+49
+00:04:44,276 --> 00:04:49,383
+Earthquakes, swelling and gas: three signs that a volcano is waking up.
+
+50
+00:04:49,983 --> 00:04:55,039
+Nobody can give an exact date, and not every restless volcano erupts.
+
+51
+00:04:55,639 --> 00:05:00,787
+But sometimes, scientists can see an eruption coming days or weeks ahead.
+
+52
+00:05:03,387 --> 00:05:08,266
+Pumice is that moment, frozen: a rock full of trapped gas bubbles.
+
+53
+00:05:08,866 --> 00:05:14,551
+Gas and stickiness: that's what decides whether a volcano pours or explodes.
