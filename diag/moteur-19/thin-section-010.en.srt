@@ -1,0 +1,55 @@
+1
+00:00:00,300 --> 00:00:02,457
+What actually makes popcorn pop?
+
+2
+00:00:03,157 --> 00:00:06,562
+Cut a kernel in half, and you find three parts.
+
+3
+00:00:07,162 --> 00:00:11,418
+A tough outer hull, a germ at the base, and a lot of starch.
+
+4
+00:00:12,018 --> 00:00:17,846
+Locked in that starch is a little water, about fourteen percent of the kernel's weight.
+
+5
+00:00:18,546 --> 00:00:21,708
+Heat the pan, and that water turns to steam.
+
+6
+00:00:22,308 --> 00:00:26,510
+Steam needs room, but the hull is hard and almost airtight.
+
+7
+00:00:27,110 --> 00:00:31,237
+So the pressure climbs, to about ten times the air around you.
+
+8
+00:00:31,837 --> 00:00:35,288
+Inside, the hot starch softens into a gel.
+
+9
+00:00:35,988 --> 00:00:40,612
+At about one hundred and eighty degrees Celsius, the hull gives way.
+
+10
+00:00:41,212 --> 00:00:47,385
+The steam rushes out, and the soft starch puffs into a white foam, forty times bigger.
+
+11
+00:00:47,985 --> 00:00:51,070
+That escaping steam is the pop you hear.
+
+12
+00:00:51,770 --> 00:00:55,375
+A leg of starch hits the pan, and the kernel jumps.
+
+13
+00:00:55,975 --> 00:00:59,007
+All of it takes a few hundredths of a second.
+
+14
+00:00:59,807 --> 00:01:05,309
+Water, steam, pressure, burst: that's how a kernel turns itself inside out.
