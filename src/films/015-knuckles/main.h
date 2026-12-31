@@ -13,10 +13,10 @@ struct Main : Base {
     for (int i = 0; i < 4; i++) m = smin(m, len(p - D[i].a[0] - V(0, -.05f, .30f)) - .82f, .45f);      // les têtes des métacarpiens, sous la peau
     d = smin(d, m, .55f); F po = capr(p, D[4].a[0], D[4].a[1], 1.6f, 1.12f); po = smin(po, capr(p, D[4].a[1], D[4].a[2], 1.10f, .95f), .25f); po = smin(po, capr(p, D[4].a[2], D[4].a[3], 1.0f, .78f), .15f); d = smin(d, po, 1.1f); V w = p - V(0, clampf(p.y, -48.f, -9.4f), -.15f); F el = 1 + .42f * sst(-12.f, -34.f, p.y); F pg = (len(V(w.x / (2.75f * el), w.y / 2.2f, w.z / (1.85f * el))) - 1) * 1.85f; d = smin(d, pg, 1.5f);
     for (int i = 0; i < 4; i++) { V a(bx[i] * .7f, -7.5f, 1.0f), b = D[i].a[0] + V(0, -.6f, .85f); d -= .07f * gauss((capr(p, a, b, 0, 0)) / .22f) * (p.z > 0); } return d; }
-  static Grid &G() { static Grid g; return g; } static void prepare() { if (!LITE && !G().nx) G().build(V(-8.4f, -36.5f, -4.2f), V(4.9f, 11.6f, 2.7f), .095f, forme0); }
+  static Grid &G() { static Grid g; return g; } static void prepare() { if (!LITE && !G().nx) G().build(V(-8.4f, -36.5f, -4.2f), V(5.7f, 11.6f, 2.7f), .095f, forme0); }
   V dec = V(0); F mir = 1, tire = 0, tire2 = 0, eclat = 0, eclat2 = 0; int mode = 0;      // dec : place ; mir -1 : main gauche ; tire : étirement de l'index ; mode 1 : pierre sombre pour le scanner
-  Main() { cadre(); } void cadre() { lo = V(-8.2f, -36.f, -4.f); hi = V(4.7f, 11.4f + max(tire, tire2), 2.6f); if (mir < 0) { F a = lo.x; lo.x = -hi.x; hi.x = -a; } lo = lo + dec; hi = hi + dec; pas = .80f; fin = .003f; dn = .035f; }
-  V loc(V p) const { p = p - dec; p.x *= mir; if (tire > 0 && p.x < -1.75f && p.y > -.2f) p.y -= tire * sst(-.2f, 1.6f, p.y); if (tire2 > 0 && p.x > -1.75f && p.x < .30f && p.y > .3f) p.y -= tire2 * sst(.3f, 2.1f, p.y); return p; }
+  Main() { cadre(); } void cadre() { lo = V(-8.2f, -36.f, -4.f); hi = V(5.6f, 11.4f + max(tire, tire2), 2.6f); if (mir < 0) { F a = lo.x; lo.x = -hi.x; hi.x = -a; } lo = lo + dec; hi = hi + dec; pas = .80f; fin = .003f; dn = .035f; }
+  V loc(V p) const { p = p - dec; p.x *= mir; F lg = -1.75f - .07f * max(p.y, 0.f), ld = .23f + .035f * max(p.y, 0.f); if (tire > 0 && p.x < lg && p.y > -.2f) p.y -= tire * sst(-.2f, 1.6f, p.y); if (tire2 > 0 && p.x > lg && p.x < ld && p.y > .3f) p.y -= tire2 * sst(.3f, 2.1f, p.y); return p; }
   F forme(V p) override { V q = loc(p); return LITE ? forme0(q) : G()(q); }
   static V jointure(int i) { return doigts()[i].a[0] + V(0, .05f, 1.12f); }
   void matiere(V p, int face, V n, Mat &m) override {
