@@ -21,9 +21,10 @@ struct Araignee : Base {
   F dedans(V p) { F s, d = conduit(p, s); int k; return min(d, autres(p, k)); }
   static Grid &G(int k) { static Grid g[2]; return g[k]; }
   static void prepare() { if (LITE || G(0).nx) return; V a(-1.3f, -.9f, -1.0f), b(1.3f, 1.95f, .12f); G(0).build(a, b, .012f, [](V p) { Araignee q; return q.dedans(p); }); }
-  F forme(V p) override { F a = abdo(p), f = filieres(p), c = corps(p); F ext = min(smin(a, f, .05f), c); if (zc > 2 || a > .1f) return ext; F creux = a + .055f, in = p.z < .1f && p.y > -.88f && !LITE ? G(0)(p) : dedans(p); return max(ext, -max(creux, -in)); }      // coupé : une coque, les glandes dedans
+  F forme(V p) override { F a = abdo(p), f = filieres(p); if (demi) return smin(a, f, .05f); F c = corps(p); F ext = min(smin(a, f, .05f), c); if (zc > 2 || a > .1f) return ext; F creux = a + .055f, in = p.z < .1f && p.y > -.88f && !LITE ? G(0)(p) : dedans(p); return max(ext, -max(creux, -in)); }      // coupé : une coque, les glandes dedans
   void matiere(V p, int face, V n, Mat &m) override {
-    F a = abdo(p), c = corps(p), f = filieres(p); m.f0 = .035f;
+    F a = abdo(p), c = demi ? 9.f : corps(p), f = filieres(p); m.f0 = .035f;
+    if (demi && face != DEHORS) { lame(p, m); return; }
     if (zc < 2 && a < -.045f && f > 0.f && face != COUPE) { F s = 0; int k = 0; F d = conduit(p, s), e = autres(p, k); m.kind = SSS; m.mfp = .05f; m.rough = .16f; m.f0 = .05f;
       if (min(d, e) > .02f) { m.kind = DIFF; m.alb = mix(hex(0x5A2F2A), hex(0x7C4840), .5f + fbm(p * 5.f, 3)); m.rough = .5f; m.nb = bumpN(n, p, 9, .15f, 2); return; }
       if (d < e) { F on = glandes; m.alb = mix(mix(hex(0xC98F2A), hex(0xFFD15A), .5f + .4f * vnoise(p * 9.f)), hex(0xFFE08A), .3f); F w = .5f + .5f * sinf(TAU * (s * 7.f - T * .55f)); m.emis = hex(0xFFB52E) * (on * (.10f + .42f * flux * powf(w, 6.f) * sst(.3f, .42f, s))); return; }
@@ -35,6 +36,8 @@ struct Araignee : Base {
     F bord = .62f + .16f * cosf(y * 7.5f) - .30f * sst(-.2f, 1.1f, y) + .10f * v; F fe = sst(bord + .05f, bord - .05f, fabsf(az)); V co = mix(hex(0xC98A4A), hex(0xE9C08A), .5f + v); co = mix(co, mix(hex(0x6A3316), hex(0x9A5426), .5f + 1.2f * v), fe); co = mix(co, hex(0xF6E3BC), .9f * sst(.09f, .03f, fabsf(fabsf(az) - bord)));
     for (int i = 0; i < 6; i++) { V c0(0, .72f - .30f * i, 0); F rr = .085f - .006f * i; co = mix(co, hex(0xFFF0CE), .95f * sst(rr, rr - .035f, len(V(az * .8f, (y - c0.y) * 1.0f, 0)))); if (i == 2) for (int s = -1; s < 2; s += 2) for (int j = 1; j < 3; j++) co = mix(co, hex(0xFFF0CE), .95f * sst(.075f, .04f, len(V(az * .8f - s * .15f * j, y - c0.y - .02f * j, 0)))); }
     if (q.x < -.1f) co = mix(co, mix(hex(0x5B3A22), hex(0x8A6038), .5f + v), sst(-.1f, -.5f, q.x)); m.alb = co; m.nb = bumpN(n, p, 13, .16f, 3); }
+  static void lame(V p, Mat &m) {      // la face coupée de la carte de fin : tissu rosé, glandes
+    p.z = -.27f; F s, d = conduit(p, s), e; int k; e = autres(p, k); F a = abdo(p); static const int C[] = {0x888888, 0xE58BB8, 0x6FA5E8, 0xA98BDD}; m.kind = SSS; m.mfp = .04f; m.rough = .28f; m.alb = mix(hex(0xE8A08C), hex(0xF6CDB6), .5f + fbm(p * 7.f, 3)); if (a > -.06f) m.alb = hex(0x9A5E38); if (e < 0) m.alb = e > -.03f ? hex(C[k]) * .55f : hex(C[k]); if (d < 0) m.alb = d > -.02f ? hex(0xA8641E) : hex(0xFFCB4A); }
   void obj(const Prim &q, V p, V n, V vue, Mat &m) override {
     switch (q.mat) {
       case M_PATTE: { F u = q.k; m.alb = mix(hex(0xD9A663), hex(0x5E341A), sst(.35f, .65f, .5f + .5f * sinf(u * TAU))); m.rough = .34f; m.f0 = .045f; m.nb = bumpN(n, p, 18, .12f, 2); return; }
@@ -56,8 +59,8 @@ struct Araignee : Base {
     T = t; formes(); B.P.clear(); static const V FT[] = {V(-.80f, -2.95f, .62f), V(-.80f, -2.35f, 1.65f), V(-.80f, -.55f, 1.45f), V(-.80f, 1.75f, 1.30f)}; for (int s = -1; s < 2; s += 2) for (int i = 0; i < 4; i++) if (!coupe || s < 0) patte(i, s, FT[i]);
     for (int s = -1; s < 2; s += 2) { if (coupe && s > 0) continue; V a = CT + V(-.20f, -.50f, s * .20f); segment(a, a + V(.16f, -.22f, s * .10f), .06f, .05f, 0, .6f, 60 + s, 14); segment(a + V(.16f, -.22f, s * .10f), a + V(-.04f, -.44f, s * .06f), .05f, .042f, .2f, 1.2f, 70 + s, 22); }      // les palpes
     for (int s = -1; s < 2; s += 2) for (int j = 0; j < 4; j++) { static const V E[] = {V(.12f, -.655f, .055f), V(.02f, -.70f, .065f), V(.10f, -.60f, .20f), V(.02f, -.625f, .215f)}; if (coupe && s > 0) continue; boule(CT + V(E[j].x, E[j].y, E[j].z * s), j < 2 ? .036f : .028f, M_OEIL); }
-    for (int i = 0; i < 2600; i++) { V d = fib(i, 2600), c = CA + d * 1.6f; if (coupe && d.z > -.02f) continue; for (int k = 0; k < 12; k++) c = c - d * abdo(c); if (filieres(c) < .05f) continue; V n = norm(d + V(0, .7f, 0) + alea(i, 41) * .25f); tube(c - d * .01f, c + n * (.05f + .08f * h1(i, 1, 42)), .0042f, M_POILS, h1(i, 2, 42)); }
-    if (coupe) { for (int i = 0; i < 46; i++) { V c = V(-.10f, .98f, -.50f) + V(alea(i, 51).x * .24f, alea(i, 51).y * .16f, alea(i, 51).z * .12f); boule(c, .050f + .02f * h1(i, 1, 52), M_GRAPPE); } for (int i = 0; i < 40; i++) { V a = alea(i, 53); V c = V(-.52f, 1.10f, -.36f) + V(a.x * .13f, a.y * .22f, a.z * .10f); boule(c, .040f + .016f * h1(i, 1, 54), M_GRAPPE2); } }
+    for (int i = 0; i < 2600; i++) { V d = fib(i, 2600), c = CA + d * 1.6f; if (coupe && d.z * .95f > min(zc, 1.f) - .03f) continue; for (int k = 0; k < 12; k++) c = c - d * abdo(c); if (filieres(c) < .05f) continue; V n = norm(d + V(0, .7f, 0) + alea(i, 41) * .25f); tube(c - d * .01f, c + n * (.05f + .08f * h1(i, 1, 42)), .0042f, M_POILS, h1(i, 2, 42)); }
+    if (coupe && zc < .6f) { for (int i = 0; i < 46; i++) { V c = V(-.10f, .98f, -.50f) + V(alea(i, 51).x * .24f, alea(i, 51).y * .16f, alea(i, 51).z * .12f); boule(c, .050f + .02f * h1(i, 1, 52), M_GRAPPE); } for (int i = 0; i < 40; i++) { V a = alea(i, 53); V c = V(-.52f, 1.10f, -.36f) + V(a.x * .13f, a.y * .22f, a.z * .10f); boule(c, .040f + .016f * h1(i, 1, 54), M_GRAPPE2); } }
   }
   void fil(V a, V b, F r, F k = 1) { tube(a, b, r, M_SOIE, k, S_CYL); }
 };

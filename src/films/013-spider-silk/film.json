@@ -1,17 +1,424 @@
 {
- "no": "013", "slug": "thin-section-013-spider-silk", "serie": "Animals", "format": "9:16",
- "hook": ["What hides", "inside a", "<em>pebble?</em>"],
+ "no": "013",
+ "slug": "thin-section-013-spider-silk",
+ "serie": "Animals",
+ "format": "9:16",
+ "hook": [
+  "How does a",
+  "spider make",
+  "<em>silk?</em>"
+ ],
  "legendes": {
-  "n02": ["Cut it open,", "and you find <b>layers</b>."],
-  "n03": ["Each ring is a moment", "when the stone <b>grew</b>."]
+  "n02": [
+   "This is an orb weaver.",
+   "Her silk comes out here,",
+   "from tiny taps",
+   "at the tip of her belly."
+  ],
+  "n03": [
+   "Look inside,",
+   "and you find silk glands.",
+   "Each kind makes a different silk."
+  ],
+  "n04": [
+   "This one makes the strongest thread,",
+   "called dragline.",
+   "In here, silk is still a thick liquid,",
+   "full of protein."
+  ],
+  "n05": [
+   "The liquid flows down a long tube",
+   "that gets narrower and narrower."
+  ],
+  "n06": [
+   "There, it goes through a mild acid bath,",
+   "and the pull on it grows."
+  ],
+  "n07": [
+   "Some of the protein",
+   "packs into hard little crystals.",
+   "That makes the thread strong."
+  ],
+  "n08": [
+   "The rest stays loose and coiled.",
+   "That makes it stretch."
+  ],
+  "n09": [
+   "By the time it leaves the spider,",
+   "the liquid is a solid thread."
+  ],
+  "n10": [
+   "She doesn't squirt it out.",
+   "She pulls it, with a back leg,",
+   "or just by moving away."
+  ],
+  "n11": [
+   "Each thread is only a few thousandths",
+   "of a millimetre thick.",
+   "Yet it's harder to snap",
+   "than mild steel of the same thickness."
+  ],
+  "n12": [
+   "Strong threads hold up the web.",
+   "Stretchy, sticky ones catch dinner."
+  ],
+  "n13": [
+   "So a spider makes silk",
+   "by pulling a liquid",
+   "until it turns solid."
+  ]
  },
- "couleurs": {"ring|rings|layers|each ring": "#B9A6F2"},
- "figs": [{"de": "n02", "a": "n02f", "n": "01", "texte": "A pebble · model"}, {"de": "n03", "a": "n03f", "n": "02", "texte": "The rings, closer"}],
- "etiquettes": [{"repere": "anneau", "indice": "01", "nom": "Ring", "detail": "one layer", "de": "n03+0.4", "a": "n03f-0.3", "cote": "droite"}],
- "puces": [{"texte": "cut at <b>z = 0</b>", "de": "n02+0.8", "a": "n02f"}],
+ "couleurs": {
+  "silk|dragline|thread|strong threads|solid thread|spider silk|crystals|dragline gland|threads|dragline silk": "#FFD25A",
+  "protein|loose and coiled|coils|protein chains": "#AFC4FF",
+  "acid bath|acid": "#FF8463",
+  "mild steel|steel": "#C3CEDA",
+  "sticky|sticky silk": "#F7A3D3"
+ },
+ "figs": [
+  {
+   "de": "n02+0.3",
+   "a": "n02f+0.2",
+   "n": "01",
+   "texte": "An orb weaver · model"
+  },
+  {
+   "de": "n03+0.3",
+   "a": "n04f+0.1",
+   "n": "02",
+   "texte": "Abdomen, cut open · model"
+  },
+  {
+   "de": "n05+0.1",
+   "a": "n06f+0.1",
+   "n": "03",
+   "texte": "The silk duct · simplified"
+  },
+  {
+   "de": "n07+0.1",
+   "a": "n08f+0.2",
+   "n": "04",
+   "texte": "Inside a thread · simplified"
+  },
+  {
+   "de": "n09+0.1",
+   "a": "n10f+0.2",
+   "n": "05",
+   "texte": "Spinnerets, up close · model"
+  },
+  {
+   "de": "n11+0.1",
+   "a": "n11f+0.2",
+   "n": "06",
+   "texte": "Same thickness, same pull"
+  },
+  {
+   "de": "n12+0.1",
+   "a": "n13f+0.2",
+   "n": "07",
+   "texte": "An orb web · model"
+  }
+ ],
+ "etiquettes": [
+  {
+   "repere": "filieres",
+   "indice": "01",
+   "nom": "Spinnerets",
+   "detail": "where silk comes out",
+   "de": "n02+3.6",
+   "a": "n02f+0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "glandes",
+   "indice": "01",
+   "nom": "Silk glands",
+   "detail": "one kind per silk",
+   "de": "n03+2.0",
+   "a": "n03f+0.2",
+   "cote": "droite"
+  },
+  {
+   "repere": "sac",
+   "indice": "02",
+   "nom": "Dragline gland",
+   "detail": "liquid silk inside",
+   "de": "n04+1.0",
+   "a": "n04+4.4",
+   "cote": "gauche"
+  },
+  {
+   "repere": "conduit",
+   "indice": "03",
+   "nom": "Long duct",
+   "detail": "leads to the exit",
+   "de": "n04+5.0",
+   "a": "n04f+0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "prot",
+   "indice": "01",
+   "nom": "Protein chains",
+   "detail": "loose, tangled",
+   "de": "n05+0.6",
+   "a": "n05+2.8",
+   "cote": "droite"
+  },
+  {
+   "repere": "acide",
+   "indice": "02",
+   "nom": "Acid",
+   "detail": "mild",
+   "de": "n06+1.0",
+   "a": "n06f-0.6",
+   "cote": "gauche"
+  },
+  {
+   "repere": "cristal",
+   "indice": "01",
+   "nom": "Crystals",
+   "detail": "packed protein",
+   "de": "n07+1.6",
+   "a": "n07f",
+   "cote": "droite"
+  },
+  {
+   "repere": "ressort",
+   "indice": "02",
+   "nom": "Coils",
+   "detail": "loose protein",
+   "de": "n08+0.4",
+   "a": "n08f+0.1",
+   "cote": "gauche"
+  },
+  {
+   "repere": "bec",
+   "indice": "01",
+   "nom": "Spigots",
+   "detail": "tiny taps",
+   "de": "n09+0.8",
+   "a": "n09f",
+   "cote": "gauche"
+  },
+  {
+   "repere": "patte",
+   "indice": "02",
+   "nom": "Back leg",
+   "detail": "pulls the thread",
+   "de": "n10+2.0",
+   "a": "n10f",
+   "cote": "droite"
+  },
+  {
+   "repere": "soie",
+   "indice": "01",
+   "nom": "Spider silk",
+   "detail": "dragline",
+   "de": "n11+1.0",
+   "a": "n11f",
+   "cote": "gauche"
+  },
+  {
+   "repere": "acier",
+   "indice": "02",
+   "nom": "Mild steel",
+   "detail": "",
+   "de": "n11+1.4",
+   "a": "n11+6.4",
+   "cote": "droite"
+  },
+  {
+   "repere": "rayon",
+   "indice": "01",
+   "nom": "Dragline silk",
+   "detail": "frame and spokes",
+   "de": "n12+0.2",
+   "a": "n12+2.0",
+   "cote": "gauche"
+  },
+  {
+   "repere": "spirale",
+   "indice": "02",
+   "nom": "Sticky silk",
+   "detail": "the spiral",
+   "de": "n12+2.4",
+   "a": "n12f+0.1",
+   "cote": "droite"
+  }
+ ],
+ "puces": [
+  {
+   "texte": "<b>0.001 to 0.004 mm</b> thick",
+   "de": "n11+0.8",
+   "a": "n11+3.6"
+  }
+ ],
  "chapitres": [],
- "musique": {"styles": "air slow*2 still"},
- "sons": [{"type": "cut", "t": "n02+0.3"}, {"type": "whoosh", "t": "n03-0.4", "d": 0.8, "v": 0.5}],
- "lame": {"nom": "Pebble", "latin": "agate", "piece": "Rock, thin section", "coupe": "T.S."},
- "controle": [1.8, {"t": "n02f-0.2"}, {"t": "n03f-0.6", "sujet": "anneau"}, "fin-0.4", "fin+5"]
+ "musique": {
+  "styles": "air*2 slow*4 walk*5 spin*9 drone*4 still*3"
+ },
+ "sons": [
+  {
+   "t": 0.2,
+   "type": "bed",
+   "t1": 9.4,
+   "lo": 2500,
+   "hi": 8000,
+   "v": 0.013
+  },
+  {
+   "t": "n03-0.5",
+   "type": "whoosh",
+   "d": 0.8,
+   "v": 0.6
+  },
+  {
+   "t": "n03+0.2",
+   "type": "cut"
+  },
+  {
+   "t": "n05-0.5",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.6
+  },
+  {
+   "t": "n05",
+   "type": "bed",
+   "t1": "n06f",
+   "lo": 120,
+   "hi": 700,
+   "v": 0.035,
+   "mod": 0.5
+  },
+  {
+   "t": "n07-0.5",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.6
+  },
+  {
+   "t": "n07+1.5",
+   "type": "ding",
+   "v": 0.35
+  },
+  {
+   "t": "n08+1.3",
+   "type": "slide",
+   "v": 0.4
+  },
+  {
+   "t": "n09-0.5",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.6
+  },
+  {
+   "t": "n10+0.7",
+   "type": "slide",
+   "v": 0.35
+  },
+  {
+   "t": "n11-0.4",
+   "type": "whoosh",
+   "d": 0.8,
+   "v": 0.5
+  },
+  {
+   "t": "n11+2.75",
+   "type": "tick",
+   "v": 0.5
+  },
+  {
+   "t": "n11+3.70",
+   "type": "tick",
+   "v": 0.5
+  },
+  {
+   "t": "n11+4.65",
+   "type": "tick",
+   "v": 0.5
+  },
+  {
+   "t": "n11+5.60",
+   "type": "tick",
+   "v": 0.5
+  },
+  {
+   "t": "n11+6.55",
+   "type": "snap",
+   "v": 0.8
+  },
+  {
+   "t": "n12-0.5",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.6
+  },
+  {
+   "t": "n12",
+   "type": "bed",
+   "t1": "n13f",
+   "lo": 2500,
+   "hi": 8000,
+   "v": 0.013
+  }
+ ],
+ "lame": {
+  "nom": "Silk glands",
+  "latin": "in an orb weaver",
+  "italique": false,
+  "piece": "Abdomen, section · model",
+  "coupe": "L.S."
+ },
+ "controle": [
+  1.8,
+  {
+   "t": "n02f-0.4",
+   "sujet": "filieres"
+  },
+  {
+   "t": "n03f-0.3",
+   "sujet": "glandes"
+  },
+  {
+   "t": "n04+4",
+   "sujet": "sac"
+  },
+  {
+   "t": "n05+2",
+   "sujet": "prot"
+  },
+  {
+   "t": "n06+2.6",
+   "sujet": "acide"
+  },
+  {
+   "t": "n07f-0.5",
+   "sujet": "cristal"
+  },
+  {
+   "t": "n08f-0.4",
+   "sujet": "ressort"
+  },
+  {
+   "t": "n09f-0.4",
+   "sujet": "bec"
+  },
+  {
+   "t": "n10f-0.5",
+   "sujet": "patte"
+  },
+  {
+   "t": "n11+6",
+   "sujet": "soie"
+  },
+  {
+   "t": "n12f-0.4",
+   "sujet": "spirale"
+  },
+  "fin-0.4",
+  "fin+5"
+ ]
 }
