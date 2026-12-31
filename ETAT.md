@@ -1,7 +1,7 @@
 # Thin Section : état du travail (passation)
 
 Fiche tenue à jour à chaque étape. Elle permet à n'importe quelle conversation Claude de reprendre le travail : lis-la d'abord, puis `WORKFLOW.md`, puis `moteur/LISEZ-MOI.md`.
-Dernière mise à jour : 26 déc. 2026, 16h (heure du Maroc), sur la branche `claude/project-thread-8iro14`, qui contient le moteur, le style validé, et tous les films jusqu'au L03. **Partir de cette branche pour le prochain film** tant qu'elle n'est pas dans `main` (la fusion attend le oui de Jafir).
+Dernière mise à jour : 31 déc. 2026, 19h (heure du Maroc), sur la branche `claude/films-semaine-4-janvier-ene0md`, qui contient le moteur, le style validé et tous les films jusqu'au L04. **Partir de cette branche pour le prochain film** tant qu'elle n'est pas dans `main` (la fusion attend le oui de Jafir).
 Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** depuis le 12 déc., donc minutes d'Actions gratuites). L'ancien repo `thinsection-films` reste privé comme archive ; ne plus y travailler.
 
 ## Nouveau moteur : adopté le 23 déc. (décision de Jafir, 13h50)
@@ -13,6 +13,17 @@ Repo de travail : **AnasJafir/thin-section** (historique propre ; **public** dep
 - À sourcer avant de publier la carie v2 : la gencive, l'os et la façon dont l'émail se creuse ne sont pas dans la fiche FACTS du No.004.
 - `tests/004-carie-v2/` : l'essai d'origine, gardé comme archive.
 - Fusion dans `main` : pas faite, à décider par Jafir. Choisir « Squash and merge » : l'historique de cette branche contient deux grosses vidéos d'essai, qu'une fusion simple ferait entrer dans `main`.
+
+## Semaine du 4 au 10 janvier : en production (31 déc.)
+- Validé par Jafir le 31 déc. : storyboard du fromage (17h39), trois Shorts (18h09, « Oui, lance les trois »). Publication à la main par lui, YouTube et Facebook, 17h.
+| Film | Sortie | Playlist | Sources | État |
+|---|---|---|---|---|
+| No.013 soie d'araignée | lun. 4 janv. | Animals `PLO5hOz7CFI2Q` | `src/films/013-spider-silk/` | netteté contrôlée (`diag/moteur-29/`), rendu lancé (Moteur, run 53019378763, artefact `moteur-31`) |
+| No.014 grêlons | mer. 6 janv. | The Earth `PLE2cRXKp0Lkc` | `src/films/014-hail/` | netteté en calcul (`moteur-30`) |
+| No.015 doigts qui craquent | ven. 8 janv. | The body `PLV9mtwfmqDY0` | `src/films/015-knuckles/` | netteté en calcul (`moteur-33`) |
+| L04 lait vers fromage, 16:9 | dim. 10 janv. | Field to table `PLYYFGfSeIW2A` | `src/longs/L04-cheese/` | netteté contrôlée (`diag/moteur-24/`), verre et bouteilles corrigés ensuite et revus |
+- Ouvertures : dans les 2 premières secondes l'action est déjà en cours à la première image (les Shorts avec le plus de vues engagées ont fait le plus de vues). 013 : l'araignée descend au bout de son fil et arrive sur sa toile ; 014 : un gros grêlon tombe en tournant au milieu de la pluie ; 015 : la main craque deux doigts, à 0,06 s et à 1,22 s.
+- Moteur corrigé le 31 déc. (`engine.h`) : la profondeur transmise au débruiteur compte maintenant le chemin à travers le verre ; avant, tout liquide derrière une vitre gardait du grain.
 
 ## Films
 | Film | État | Où |
