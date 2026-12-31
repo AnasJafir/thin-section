@@ -1,0 +1,14 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+OK   n01 | Why do your knuckles crack? → Why do your knuckles crack? 
+OK   n02 | Let's open one up. Where two bones meet, each tip is capped with smooth cartilage. → Let's open one up, where two bones meet, each tip is capped with smooth cartilage. 
+OK   n03 | Between them is a thin film of slippery liquid, called synovial fluid. → Between them is a thin film of slippery liquid called synovial fluid. 
+OK   n04 | Now pull the finger. At first, the two surfaces resist. They cling to each other. → Now pull the finger. At first, the two surfaces resist. They cling to each other. 
+OK   n05 | Then, all at once, they let go. → Then, all at once, they let go. 
+OK   n06 | They separate so fast that a gas-filled space opens in the fluid. Crack! → They separate so fast that a gas-filled space opens in the fluid. Crack. 
+DIFF n07 | In twenty fifteen, researchers filmed it in an MRI scanner. → In 2015, researchers filmed it in an MRI scanner. 
+OK   n08 | For decades, many thought the sound was a bubble collapsing. But here, the space was still there after the crack. → For decades, many thought the sound was a bubble collapsing, but here, the space was still there after the crack. 
+OK   n09 | That was just one volunteer, and ten knuckles. So there's more to learn. → That was just one volunteer and ten knuckles, so there's more to learn. 
+OK   n10 | Afterwards, you have to wait. It takes about twenty minutes before the same knuckle can crack again. → Afterwards, you have to wait. It takes about 20 minutes before the same knuckle can crack again. 
+OK   n11 | Is it bad for you? So far, the habit hasn't been shown to wear out joints. → Is it bad for you? So far, the habit hasn't been shown to wear out joints. 
+OK   n12 | So that crack is most likely the sound of a tiny space opening inside your joint. → So that crack is most likely the sound of a tiny space opening inside your joint. 
+mismatches: 1 (lang=en, model=base.en)

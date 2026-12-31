@@ -1,0 +1,25 @@
+n01 1.929 Why do your knuckles crack?
+n02 5.665 Let's open one up. Where two bones meet, each tip is capped with smooth cartilage.
+n03 5.132 Between them is a thin film of slippery liquid, called synovial fluid.
+n04 5.82 Now pull the finger. At first, the two surfaces resist. They cling to each other.
+n05 2.523 Then, all at once, they let go.
+n06 5.734 They separate so fast that a gas-filled space opens in the fluid. Crack!
+n07 4.729 In twenty fifteen, researchers filmed it in an M R I scanner.
+n08 7.273 For decades, many thought the sound was a bubble collapsing. But here, the space was still there after the crack.
+n09 4.871 That was just one volunteer, and ten knuckles. So there's more to learn.
+n10 6.646 Afterwards, you have to wait. It takes about twenty minutes before the same knuckle can crack again.
+n11 5.023 Is it bad for you? So far, the habit hasn't been shown to wear out joints.
+n12 6.211 So that crack is most likely the sound of a tiny space opening inside your joint.
+n01 0.3 2.229 Why do your knuckles crack?
+n02 2.929 8.594 Let's open one up. Where two bones meet, each tip is capped with smooth cartilage.
+n03 9.094 14.226 Between them is a thin film of slippery liquid, called synovial fluid.
+n04 14.926 20.746 Now pull the finger. At first, the two surfaces resist. They cling to each other.
+n05 21.346 23.869 Then, all at once, they let go.
+n06 24.369 30.103 They separate so fast that a gas-filled space opens in the fluid. Crack!
+n07 30.903 35.632 In twenty fifteen, researchers filmed it in an MRI scanner.
+n08 36.232 43.505 For decades, many thought the sound was a bubble collapsing. But here, the space was still there after the crack.
+n09 44.105 48.977 That was just one volunteer, and ten knuckles. So there's more to learn.
+n10 49.677 56.323 Afterwards, you have to wait. It takes about twenty minutes before the same knuckle can crack again.
+n11 57.023 62.046 Is it bad for you? So far, the habit hasn't been shown to wear out joints.
+n12 62.846 69.057 So that crack is most likely the sound of a tiny space opening inside your joint.
+total 69.66 s | words 159 | peak 0.832
