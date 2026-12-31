@@ -1,0 +1,105 @@
+[
+ {
+  "id": "n01",
+  "text": "How does hail form?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "Cut a hailstone in half, and you can find rings inside. Some are clear, some are cloudy.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n03",
+  "text": "To see why, let's go inside a thunderstorm.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n04",
+  "text": "Warm air rushes upward. That's an updraft. It carries raindrops up to where the air is freezing cold.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n05",
+  "text": "The drops freeze into little balls of ice.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n06",
+  "text": "Now they run into more drops, still liquid. The water freezes onto the ice, and the hailstone grows.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n07",
+  "text": "If the water freezes instantly, air bubbles get trapped, and the ice looks cloudy.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n08",
+  "text": "If it freezes slowly, the bubbles escape, and the ice is clear.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n09",
+  "text": "As the stone drifts through different parts of the storm, it can add one layer after another.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n10",
+  "text": "When it gets too heavy for the updraft to hold, it falls.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n11",
+  "text": "Small ones come down at up to forty kilometres an hour. Giant ones can pass a hundred and sixty.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n12",
+  "text": "The biggest one ever recovered in the United States was twenty centimetres wide.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n13",
+  "text": "So those rings are the story of a hailstone's trip through the storm, frozen in ice.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.8
+ }
+]

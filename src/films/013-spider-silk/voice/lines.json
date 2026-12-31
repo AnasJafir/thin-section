@@ -1,0 +1,105 @@
+[
+ {
+  "id": "n01",
+  "text": "How does a spider make silk?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "This is an orb weaver. Her silk comes out here, from tiny taps at the tip of her belly.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n03",
+  "text": "Look inside, and you find silk glands. An orb weaver has five kinds.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n04",
+  "text": "This one makes the strongest thread, called dragline. In here, silk is still a thick liquid, full of protein.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n05",
+  "text": "The liquid flows down a long tube that gets narrower and narrower.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n06",
+  "text": "There, it goes through a mild acid bath, and the pull on it grows.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.4
+ },
+ {
+  "id": "n07",
+  "text": "Some of the protein packs into hard little crystals. That makes the thread strong.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n08",
+  "text": "The rest stays loose and coiled. That makes it stretch.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.4
+ },
+ {
+  "id": "n09",
+  "text": "By the time it leaves the spider, the liquid is a solid thread.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n10",
+  "text": "She doesn't squirt it out. She pulls it, with a back leg, or just by moving away.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n11",
+  "text": "Each thread is only a few thousandths of a millimetre thick. Yet it's harder to snap than mild steel of the same thickness.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n12",
+  "text": "Strong threads hold up the web. Stretchy, sticky ones catch dinner.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n13",
+  "text": "So a spider makes silk by pulling a liquid until it turns solid.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.8
+ }
+]

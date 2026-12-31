@@ -1,0 +1,98 @@
+[
+ {
+  "id": "n01",
+  "text": "Why do your knuckles crack?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n02",
+  "text": "Let's open one up. Where two bones meet, each tip is capped with smooth cartilage.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n03",
+  "text": "Between them is a thin film of slippery liquid, called synovial fluid.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n04",
+  "text": "Now pull the finger. At first, the two surfaces resist. They cling to each other.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n05",
+  "text": "Then, all at once, they let go.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n06",
+  "text": "They separate so fast that a gas-filled space opens in the fluid. Crack!",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.5
+ },
+ {
+  "id": "n07",
+  "text": "In twenty fifteen, researchers filmed it in an MRI scanner.",
+  "dit": "In twenty fifteen, researchers filmed it in an M R I scanner.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.8
+ },
+ {
+  "id": "n08",
+  "text": "For decades, many thought the sound was a bubble collapsing. But here, the space was still there after the crack.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n09",
+  "text": "That was just one volunteer, and ten knuckles. So there's more to learn.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n10",
+  "text": "Afterwards, you have to wait. It takes about twenty minutes before the same knuckle can crack again.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n11",
+  "text": "Is it bad for you? So far, the habit hasn't been shown to wear out joints.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.7
+ },
+ {
+  "id": "n12",
+  "text": "So that crack is most likely the sound of a tiny space opening inside your joint.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.8
+ }
+]
