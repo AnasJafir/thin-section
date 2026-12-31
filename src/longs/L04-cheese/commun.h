@@ -26,7 +26,7 @@ inline V pate(V p, F age, F &rel) {      // la pâte pressée : grains de caill�
 inline void objetCommun(const Prim &q, V p, V n, V vue, Mat &m) {
   m.kind = DIFF; m.rough = .35f; m.f0 = .04f; m.ras = .6f; F c = clampf(-dot(n, vue));
   switch (q.mat) {
-    case M_GRAS: m.kind = SSS; m.mfp = .22f * q.r; m.alb = mix(hex(0xF2C340), hex(0xFFE596), .5f + .5f * vnoise(p * (2.2f / q.r))); m.rough = .16f; m.f0 = .045f; return;
+    case M_GRAS: m.kind = SSS; m.mfp = .22f * q.r; m.alb = mix(hex(0xF9B21E), hex(0xFFD670), .5f + .5f * vnoise(p * (2.2f / q.r))); m.rough = .16f; m.f0 = .045f; return;
     case M_CAS: m.alb = mix(hex(0xB9CCFA), hex(0xEDF2FF), clampf(.45f + .7f * n.y * .5f + .3f * h1((int)q.seed, 5))); m.rough = .5f; m.ras = .4f; m.emis = hex(0x8FA9F0) * (.05f * q.k); return;
     case M_POIL: m.alb = hex(0xA9BEFF); m.rough = .4f; m.emis = hex(0x7F9CF5) * .10f; return;
     case M_LAC: m.alb = hex(0xEE86C4); m.rough = .22f; m.f0 = .05f; m.emis = hex(0xE964B4) * (.10f + .25f * q.k); return;
@@ -36,16 +36,16 @@ inline void objetCommun(const Prim &q, V p, V n, V vue, Mat &m) {
     case M_EAU: m.alb = hex(0x2F8FE0); m.rough = .08f; m.f0 = .06f; m.emis = hex(0x3FA4F5) * .22f; return;
     case M_ACIER: m.alb = V(.46f, .47f, .49f); m.f0 = .55f; m.rough = .26f; return;
     case M_BOIS: { F v = fbm(V(p.x * .8f, p.y * 9.f, p.z * 9.f), 3); m.alb = mix(hex(0x6A4323), hex(0xA9753F), .5f + v); m.rough = .6f; return; }
-    case M_CAILLE: { F r; m.kind = SSS; m.mfp = .035f; m.alb = mix(hex(0xF7EFD8), hex(0xFFFAEC), .5f + .8f * fbm(p * 6.f, 2)); r = q.k; m.alb = mix(m.alb, hex(0xF6DF9C), r); m.rough = .28f; m.f0 = .045f; m.nb = bumpN(n, p, 9.f, .06f, 2); return; }
+    case M_CAILLE: { F r; m.kind = SSS; m.mfp = .035f; m.alb = mix(hex(0xFBEBC4), hex(0xFFF6DE), .5f + .8f * fbm(p * 6.f, 2)); r = q.k; m.alb = mix(m.alb, hex(0xF8D88A), r); m.rough = .28f; m.f0 = .045f; m.nb = bumpN(n, p, 9.f, .06f, 2); return; }
     case M_SEL: m.alb = V(.93f, .95f, .97f); m.rough = .1f; m.f0 = .08f; m.emis = V(.6f, .65f, .7f) * .12f; return;
     case M_GOUT: m.alb = hex(0xFF8A1F); m.rough = .25f; m.emis = hex(0xFF8420) * (.25f + .7f * q.k); return;
     case M_CRIST: m.alb = V(.93f, .95f, .96f); m.rough = .16f; m.f0 = .09f; m.emis = V(.75f, .82f, .9f) * .10f; return;
     case M_FOIN: { F s = sinf(dot(p - q.c, q.ax) / max(q.sc.x, 1e-3f) * 14.f); m.alb = mix(hex(0x8A7420), hex(0xC7AC4A), .5f + .3f * s + .5f * fbm(p * 14.f, 2)); m.rough = .7f; return; }
     case M_GAZ: m.kind = GEL; m.alb = hex(0xD9C2FF); m.tr = .14f + .5f * powf(1 - c, 2.f); m.emis = hex(0xB58CFF) * (.10f + .6f * powf(1 - c, 2.5f)) * q.k; return;
-    case M_PETIT: m.alb = hex(0xD6D45A); m.rough = .06f; m.f0 = .05f; m.emis = hex(0xC9C84A) * .16f; return;
+    case M_PETIT: m.alb = hex(0xE8D870); m.rough = .06f; m.f0 = .05f; m.emis = hex(0xE0CC58) * .20f; return;
     case M_NOYAU: m.kind = SSS; m.mfp = .1f; m.alb = hex(0xB78AE0); m.rough = .35f; m.nb = bumpN(n, p, 6, .15f, 2); return;
     case M_ADN: m.alb = q.k > .5f ? hex(0xFFC24A) : hex(0xE9E3F5); m.emis = q.k > .5f ? hex(0xFFB02A) * .5f : V(0); m.rough = .3f; return;
-    case M_CELL: m.kind = GEL; m.alb = hex(0xF3E3C2); m.tr = .10f + .62f * powf(1 - c, 2.2f); return;
+    case M_CELL: m.kind = GEL; m.alb = hex(0xF3E3C2); m.tr = .10f + .62f * powf(1 - c, 2.2f); m.nb = bumpN(n, p, 2.6f, .16f, 3); return;
     case M_POUDRE: m.alb = hex(0xB9E58E); m.emis = hex(0x8ED45A) * .3f; m.rough = .8f; return;
     case M_NOIR: m.alb = V(.03f); m.rough = .4f; return;
     case M_CADRAN: { V u = p - q.c; F x = dot(u, q.ax) / (q.sc.x * q.r), y = dot(u, q.az) / (q.sc.z * q.r), r = sqrtf(x * x + y * y), a = atan2f(x, -y); m.alb = V(.90f, .90f, .87f); m.rough = .25f; if (r > .93f) { m.alb = V(.4f); m.f0 = .5f; return; }      // cadran : -135° à +135° pour 0 à 60 °C
@@ -65,7 +65,7 @@ struct Base : SdfScene {
   bool marchB(const Ray &r, F tm, F &t, int &w) { return hi.x > lo.x && march(r, tm, t, w); }
   void hit(const Ray &r, Hit &h) override { F t; int w; if (marchB(r, h.t, t, w)) { h.t = t; h.obj = 0; h.flag = w; h.sub = 0; } B.hit(r, h, 1); if (h.obj == 0) h.n = sdfN(0, 0, r.o + r.d * h.t, 0); }
   bool occ(const Ray &r, F tm) override { Hit h; h.t = tm; if (B.hit(r, h, 1) && !voile(B.P[h.sub].mat)) return true; F t; int w; return marchB(r, tm, t, w); }
-  V fog(const Ray &r, F tm, F &tr, Smp &s) override { tr = expf(-brA * min(tm, brMax)); return brC * (1 - tr); }
+  V fog(const Ray &r, F tm, F &tr, Smp &s) override { tr = expf(-brA * min(tm, brMax)); F h = r.d.y * 3.2f + .9f; return brC * ((1 - tr) * clampf(.55f + .55f * h, .35f, 1.5f)); }
   void brume(V c, F a, F mx = 40) { brC = c; brA = a; brMax = mx; fogOn = a > 0; }
   Prim &boule(V c, F r, int mat, F k = 1) { Prim p; p.c = c; p.r = max(r, 1e-4f); p.mat = mat; p.k = k; p.seed = B.P.size(); B.P.push_back(p); return B.P.back(); }
   Prim &piece(int f, V c, V sc, int mat, F rx = 0, F ry = 0, F rz = 0, F k = 1) { Prim p; p.type = POLY; p.shape = f; p.r = 1; p.sc = V(max(sc.x, 1e-4f), max(sc.y, 1e-4f), max(sc.z, 1e-4f)); p.c = c; p.mat = mat; p.k = k; rotP(p, rx, ry, rz); B.P.push_back(p); return B.P.back(); }
@@ -76,4 +76,4 @@ struct Base : SdfScene {
 };
 // une micelle de caséine : un amas de petites boules, et sa couche de poils
 struct Micelle { V c; F r; F poils = 1; int id = 0; };
-inline void lumieres(Scene &S, F e, F f = 1) { S.L.clear(); S.lsum = 0; V T(0, .2f * e, 0); S.light(quad(V(-4.2f, 4.6f, 2.6f) * e, T, 2.8f * e, 2.4f * e, V(1.f, .92f, .80f) * (17 * f))); S.light(quad(V(4.8f, 2.8f, -3.2f) * e, T, 1.4f * e, 3.2f * e, V(.70f, .84f, 1.f) * (15 * f))); S.light(quad(V(2.2f, 1.8f, 6.4f) * e, T, 3.0f * e, 2.2f * e, V(1.f, .96f, .90f) * (4.2f * f))); S.amb = V(.10f, .105f, .12f) * f; }
+inline void lumieres(Scene &S, F e, F f = 1) { S.L.clear(); S.lsum = 0; V T(0, .2f * e, 0); S.light(quad(V(-4.2f, 4.6f, 2.6f) * e, T, 2.8f * e, 2.4f * e, V(1.f, .91f, .78f) * (18 * f))); S.light(quad(V(4.8f, 2.8f, -3.2f) * e, T, 1.4f * e, 3.2f * e, V(.80f, .87f, 1.f) * (14 * f))); S.light(quad(V(2.2f, 1.8f, 6.4f) * e, T, 3.0f * e, 2.2f * e, V(1.f, .96f, .90f) * (4.2f * f))); S.amb = V(.10f, .105f, .12f) * f; }

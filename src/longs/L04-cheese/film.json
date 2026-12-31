@@ -517,7 +517,7 @@
    "repere": "gel",
    "indice": "01",
    "nom": "Gel",
-   "detail": "soft, like a flan",
+   "detail": "milk that has set",
    "de": "n24+3.9",
    "a": "n24f+0.1",
    "cote": "droite"
@@ -592,7 +592,7 @@
    "detail": "about nine kilos",
    "de": "n32+3.2",
    "a": "n32f+0.2",
-   "cote": "gauche"
+   "cote": "droite"
   },
   {
    "repere": "tamis",
