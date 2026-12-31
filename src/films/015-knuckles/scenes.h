@@ -18,7 +18,7 @@ struct DoigtsFilm : Film {
   std::vector<Coupe> coupes() override { using namespace voix; return {{0, 0}, {n02 + .9f, .5f}, {n04 - .3f, .4f}, {n07 - .3f, .5f}, {n08 - .3f, .5f}, {n08 + 3.7f, .4f}, {n09 - .25f, .4f}, {n10 - .3f, .5f}, {n11 - .3f, .5f}, {n12 - .3f, .5f}}; }
   Cam cam(int k, F t) override {
     using namespace voix; V J = Main::jointure(0); switch (k) {
-      case 0: return camKeys({{0, V(-1.6f, -1.2f, 0), 62.f, 6, 16, -.10f}, {n01f, V(-1.6f, -1.0f, 0), 57.f, 5, 8, -.10f}, {n02 + .4f, J + V(.6f, .4f, -.5f), 42.f, 5, -10, -.03f}, {n02 + 1.5f, J, 17.f, 4, -42, -.02f}}, t, .0012f);
+      case 0: return camKeys({{0, V(-1.6f, 1.9f, 0), 60.f, 6, 16, -.10f}, {n01f, V(-1.6f, 1.9f, 0), 57.f, 5, 8, -.10f}, {n02 + .4f, J + V(.6f, .4f, -.5f), 42.f, 5, -10, -.03f}, {n02 + 1.5f, J, 17.f, 4, -42, -.02f}}, t, .0012f);
       case 1: return camKeys({{n02 + .5f, V(0, -.4f, 0), 21.f, 5, 24, -.02f}, {n02 + 2.8f, V(0, -.3f, 0), 13.5f, 3, 8, -.02f}, {n02f, V(0, -.25f, 0), 9.0f, 3, 2, -.02f}, {n03 + 2.2f, V(0, .0f, 0), 6.6f, 3, -4, -.02f}, {n04, V(0, .05f, 0), 6.2f, 3, -8, -.02f}}, t, .0015f);
       case 2: return camKeys({{n04 - .5f, V(0, .5f, 0), 19.f, 3, 12, -.02f}, {n04 + 2.f, V(0, .4f, 0), 16.f, 3, 6, -.02f}, {n04f, V(0, .1f, 0), 8.4f, 3, 2, -.02f}, {n05 + .8f, V(0, .1f, 0), 6.4f, 3, 0, -.02f}, {n06 + 2.4f, V(0, .2f, 0), 6.2f, 5, -6, -.02f}, {n06f - .6f, V(0, .2f, 0), 5.2f, 6, -8, -.02f}, {n07, V(0, .15f, 0), 6.6f, 4, -6, -.02f}}, t, .0015f);
       case 3: return camKeys({{n07 - .5f, V(-1.2f, -1.f, 0), 78.f, 4, 14, -.02f}, {n08, V(-1.2f, -.6f, 0), 62.f, 3, -6, -.02f}}, t, .001f);
