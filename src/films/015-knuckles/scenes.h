@@ -10,7 +10,7 @@ struct Scanner : Main {      // le tunnel de l'IRM derrière la main
   F forme(V p) override { V q = loc(p); F d = 1e3f; if (q.x > -8.4f && q.x < 4.9f && q.y > -36.4f && q.y < 11.5f && q.z > -4.1f && q.z < 2.6f) d = LITE ? forme0(q) : G()(q); else { V c(max(max(-8.2f - q.x, q.x - 4.7f), 0.f), max(max(-36.f - q.y, q.y - 11.3f), 0.f), max(max(-4.f - q.z, q.z - 2.5f), 0.f)); d = len(c) + .15f; } return min(d, tunnel(p)); }
   void matiere(V p, int face, V n, Mat &m) override { V q = loc(p); F h = q.z > -4.1f ? forme0(q) : 9; if (h < tunnel(p)) { Main::matiere(p, face, n, m); return; } m.kind = DIFF; m.alb = V(.80f, .84f, .88f); m.rough = .30f; m.f0 = .04f; V c = p - V(-1.2f, -1.f, 0); F r = sqrtf(c.x * c.x + c.y * c.y); if (fabsf(p.z + 11.5f) < .28f) { m.emis = hex(0x6FC0FF) * 1.1f; } if (r > 11.4f && r < 11.65f) m.emis = hex(0x6FC0FF) * .5f; }
 };
-inline void lumMain(Scene &S, F f = 1, V T = V(-1.4f, -1.f, 0)) { S.L.clear(); S.lsum = 0; S.light(quad(T + V(-19, 20, 19), T, 13, 12, V(1.f, .92f, .82f) * (19 * f))); S.light(quad(T + V(22, 9, -11), T, 7, 20, V(.70f, .85f, 1.f) * (20 * f))); S.light(quad(T + V(8, 2, 32), T, 12, 12, V(1.f, .96f, .92f) * (4.0f * f))); S.amb = V(.09f, .095f, .11f) * f; }
+inline void lumMain(Scene &S, F f = 1, V T = V(-1.4f, -1.f, 0)) { S.L.clear(); S.lsum = 0; S.light(quad(T + V(-19, 20, 19), T, 13, 12, V(1.f, .92f, .82f) * (14.5f * f))); S.light(quad(T + V(22, 9, -11), T, 7, 20, V(.70f, .85f, 1.f) * (20 * f))); S.light(quad(T + V(8, 2, 32), T, 16, 16, V(1.f, .96f, .92f) * (6.5f * f))); S.amb = V(.17f, .18f, .20f) * f; }
 struct DoigtsFilm : Film {
   void prepare() override { Main::prepare(); }
   static constexpr F LACHE = 1.15f;      // n05 + LACHE : les surfaces se décollent
