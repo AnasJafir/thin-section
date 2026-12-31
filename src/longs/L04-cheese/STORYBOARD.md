@@ -1,4 +1,4 @@
-# L04 · How does milk turn into cheese? · storyboard (à valider par Jafir)
+# L04 · How does milk turn into cheese? · storyboard (validé par Jafir le 31 déc. 2026 à 17h39)
 
 Film long 16:9, YouTube + Facebook, série Field to table (playlist PLYYFGfSeIW2A). Durée visée : environ 5 min. Voix George.
 Sortie visée : dimanche 10 janvier 2027, 17h00. Style : moteur Opus 5.6 et sous-titres en couleur, comme le volcan.
