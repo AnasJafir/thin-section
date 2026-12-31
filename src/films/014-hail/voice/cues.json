@@ -1,23 +1,83 @@
 {
- "total": 9.98,
+ "total": 76.34,
  "cues": [
   {
    "id": "n01",
    "t0": 0.3,
-   "t1": 2.44,
-   "text": "What hides inside a pebble?"
+   "t1": 1.936,
+   "text": "How does hail form?"
   },
   {
    "id": "n02",
-   "t0": 3.04,
-   "t1": 5.556,
-   "text": "Cut it open, and you find layers."
+   "t0": 2.636,
+   "t1": 9.008,
+   "text": "Cut a hailstone in half, and you can find rings inside. Some are clear, some are cloudy."
   },
   {
    "id": "n03",
-   "t0": 6.156,
-   "t1": 9.381,
-   "text": "Each ring is a moment when the stone grew."
+   "t0": 9.608,
+   "t1": 12.884,
+   "text": "To see why, let's go inside a thunderstorm."
+  },
+  {
+   "id": "n04",
+   "t0": 13.584,
+   "t1": 20.636,
+   "text": "Warm air rushes upward. That's an updraft. It carries raindrops up to where the air is freezing cold."
+  },
+  {
+   "id": "n05",
+   "t0": 21.136,
+   "t1": 24.411,
+   "text": "The drops freeze into little balls of ice."
+  },
+  {
+   "id": "n06",
+   "t0": 25.011,
+   "t1": 31.822,
+   "text": "Now they run into more drops, still liquid. The water freezes onto the ice, and the hailstone grows."
+  },
+  {
+   "id": "n07",
+   "t0": 32.522,
+   "t1": 38.177,
+   "text": "If the water freezes instantly, air bubbles get trapped, and the ice looks cloudy."
+  },
+  {
+   "id": "n08",
+   "t0": 38.677,
+   "t1": 43.332,
+   "text": "If it freezes slowly, the bubbles escape, and the ice is clear."
+  },
+  {
+   "id": "n09",
+   "t0": 44.032,
+   "t1": 49.931,
+   "text": "As the stone drifts through different parts of the storm, it can add one layer after another."
+  },
+  {
+   "id": "n10",
+   "t0": 50.631,
+   "t1": 54.447,
+   "text": "When it gets too heavy for the updraft to hold, it falls."
+  },
+  {
+   "id": "n11",
+   "t0": 55.047,
+   "t1": 62.448,
+   "text": "Small ones come down at up to forty kilometres an hour. Giant ones can pass a hundred and sixty."
+  },
+  {
+   "id": "n12",
+   "t0": 63.148,
+   "t1": 68.908,
+   "text": "The biggest one ever recovered in the United States was twenty centimetres wide."
+  },
+  {
+   "id": "n13",
+   "t0": 69.708,
+   "t1": 75.742,
+   "text": "So those rings are the story of a hailstone's trip through the storm, frozen in ice."
   }
  ]
 }

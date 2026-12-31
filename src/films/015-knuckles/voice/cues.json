@@ -1,23 +1,77 @@
 {
- "total": 9.98,
+ "total": 69.66,
  "cues": [
   {
    "id": "n01",
    "t0": 0.3,
-   "t1": 2.44,
-   "text": "What hides inside a pebble?"
+   "t1": 2.229,
+   "text": "Why do your knuckles crack?"
   },
   {
    "id": "n02",
-   "t0": 3.04,
-   "t1": 5.556,
-   "text": "Cut it open, and you find layers."
+   "t0": 2.929,
+   "t1": 8.594,
+   "text": "Let's open one up. Where two bones meet, each tip is capped with smooth cartilage."
   },
   {
    "id": "n03",
-   "t0": 6.156,
-   "t1": 9.381,
-   "text": "Each ring is a moment when the stone grew."
+   "t0": 9.094,
+   "t1": 14.226,
+   "text": "Between them is a thin film of slippery liquid, called synovial fluid."
+  },
+  {
+   "id": "n04",
+   "t0": 14.926,
+   "t1": 20.746,
+   "text": "Now pull the finger. At first, the two surfaces resist. They cling to each other."
+  },
+  {
+   "id": "n05",
+   "t0": 21.346,
+   "t1": 23.869,
+   "text": "Then, all at once, they let go."
+  },
+  {
+   "id": "n06",
+   "t0": 24.369,
+   "t1": 30.103,
+   "text": "They separate so fast that a gas-filled space opens in the fluid. Crack!"
+  },
+  {
+   "id": "n07",
+   "t0": 30.903,
+   "t1": 35.632,
+   "text": "In twenty fifteen, researchers filmed it in an MRI scanner."
+  },
+  {
+   "id": "n08",
+   "t0": 36.232,
+   "t1": 43.505,
+   "text": "For decades, many thought the sound was a bubble collapsing. But here, the space was still there after the crack."
+  },
+  {
+   "id": "n09",
+   "t0": 44.105,
+   "t1": 48.977,
+   "text": "That was just one volunteer, and ten knuckles. So there's more to learn."
+  },
+  {
+   "id": "n10",
+   "t0": 49.677,
+   "t1": 56.323,
+   "text": "Afterwards, you have to wait. It takes about twenty minutes before the same knuckle can crack again."
+  },
+  {
+   "id": "n11",
+   "t0": 57.023,
+   "t1": 62.046,
+   "text": "Is it bad for you? So far, the habit hasn't been shown to wear out joints."
+  },
+  {
+   "id": "n12",
+   "t0": 62.846,
+   "t1": 69.057,
+   "text": "So that crack is most likely the sound of a tiny space opening inside your joint."
   }
  ]
 }
