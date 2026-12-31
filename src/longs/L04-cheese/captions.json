@@ -1,0 +1,55 @@
+{
+ "no": "L04",
+ "name": "How does milk turn into cheese?",
+ "series": "Field to table",
+ "format": "16:9 long film, YouTube + Facebook",
+ "video": "thin-section-L04-cheese.mp4",
+ "srt": "thin-section-L04.en.srt",
+ "cover": "TS-L04-cover.jpg",
+ "title": "How does milk turn into cheese? (3D cutaway)",
+ "youtube": "It takes about ten kilos of milk to make one kilo of cheese. So where does the rest go?\n\nWe start inside a drop of milk. It is mostly water, with drops of fat and tiny clusters of a protein called casein. Each cluster has a coat of fine hairs that keeps it from sticking to its neighbours. Rennet cuts those hairs off. The clusters join into a net, the net traps the fat, and the whole vat sets in under an hour.\n\nAfter that, making cheese is mostly a matter of getting the water out: cut the curd, warm it, drain it, salt it, press it. Then it waits, for weeks or for years, while enzymes break the protein and fat into flavour.\n\nNear the end you'll also find out what the crunchy bits in old cheese are, and why Swiss cheese needs a little hay in the milk to make its holes.\n\n0:00 Intro\n0:21 Inside a drop of milk\n1:01 Helpful bacteria\n1:24 One small snip\n2:14 Losing the water\n3:24 Time\n\nThe temperatures, times and curd size are for a cheddar. Other cheeses are made differently.\n\nSources\nUniversity of Guelph, Cheese Making Technology e-Book, cheddar https://books.lib.uoguelph.ca/cheesemakingtechnologyebook/chapter/8-3-firm-to-hard-cheese-low-temperature-provolone-cheddar/\nUniversity of Guelph, ripening https://books.lib.uoguelph.ca/cheesemakingtechnologyebook/chapter/5-2-ripening-and-packaging/\nUniversity of Guelph, casein micelles https://books.lib.uoguelph.ca/dairyscienceandtechnologyebook/chapter/milk-proteins-caseins-casein-micelles-whey-proteins-enzymes/\nUniversity of Guelph, milk structure https://books.lib.uoguelph.ca/cmc1/chapter/milk-structure-and-composition/\nPenn State Extension, Introduction to Making Cheese https://extension.psu.edu/introduction-to-making-cheese\nInstitute of Food Technologists, How Cheese Is Processed https://www.ift.org/food-technology-magazine/how-cheese-is-processed\nMcGill University, Say Cheese! https://www.mcgill.ca/oss/article/technology/say-cheese\nScience Learning Hub, The science of cheese https://www.sciencelearn.org.nz/resources/827-the-science-of-cheese\nUniversity of Bristol, cheese-making 7,000 years ago https://www.bristol.ac.uk/news/2012/9008.html\nAgroscope, holes in Swiss cheese https://www.newsd.admin.ch/newsd/message/attachments/39613.pdf\nCulture Magazine, tyrosine crystals https://culturecheesemag.com/cheese-iq/science-aged-hard-cheeses-tyrosine-crystals/\n\nSimplified 3D models, mostly not to scale. Animation rendered in code, voice by an AI narrator.\n\nWhich food should we cut open next?\n\n#cheese #foodscience #howitsmade",
+ "chapters": [
+  {
+   "t": "0:00",
+   "titre": "Intro"
+  },
+  {
+   "t": "0:21",
+   "titre": "Inside a drop of milk"
+  },
+  {
+   "t": "1:01",
+   "titre": "Helpful bacteria"
+  },
+  {
+   "t": "1:24",
+   "titre": "One small snip"
+  },
+  {
+   "t": "2:14",
+   "titre": "Losing the water"
+  },
+  {
+   "t": "3:24",
+   "titre": "Time"
+  }
+ ],
+ "tags": [
+  "cheese",
+  "how cheese is made",
+  "cheese making",
+  "milk",
+  "casein",
+  "rennet",
+  "curds and whey",
+  "cheddar",
+  "swiss cheese holes",
+  "tyrosine crystals",
+  "food science",
+  "how it's made",
+  "3D animation"
+ ],
+ "facebook": "Ten kilos of milk make about one kilo of cheese. Where does the rest go?\n\nWe went inside a drop of milk to find out. An enzyme trims the hairs off the milk's protein clusters, they stick together into a net, and the water gets pushed out. After that it's mostly waiting.\n\nAnd yes, we get to the holes in Swiss cheese. Hay is involved.\n\nSources in the comments.\n#cheese #foodscience #howitsmade",
+ "facebook_first_comment": "Sources: University of Guelph, Cheese Making Technology e-Book and Dairy Science and Technology e-Book (books.lib.uoguelph.ca) · Penn State Extension · Institute of Food Technologists · McGill University, Say Cheese! · Science Learning Hub · University of Bristol, 2012 · Agroscope, 2015 · Culture Magazine.\nSimplified 3D model, AI narrator. Times and temperatures are for a cheddar.",
+ "playlist": "PLYYFGfSeIW2A"
+}
