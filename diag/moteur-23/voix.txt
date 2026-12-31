@@ -1,0 +1,72 @@
+n32 4.736 Then the whey is drained away. That's where most of our ten kilos went.
+n33 3.3 People worked this out a very long time ago.
+n34 7.994 In Poland, archaeologists found clay sieves, about seven thousand years old, with traces of milk still in them.
+n35 5.238 For a cheddar, the curds knit together into slabs, which are stacked and turned.
+n36 5.381 The slabs are broken up, and salt is mixed in. It draws out even more whey.
+n37 4.16 Then the curds go into a mould, and they are pressed overnight.
+n38 4.843 By morning, it looks like cheese. But most of its flavour is still to come.
+n39 5.621 What it needs now is time. Weeks, months, sometimes years, in a cool room.
+n40 3.066 From the outside, nothing seems to happen.
+n41 4.22 Inside, enzymes are taking the net apart, piece by piece.
+n42 6.736 They cut long proteins into smaller and smaller fragments, and some of those fragments are flavours.
+n43 4.03 The fat breaks down too, and releases flavours of its own.
+n44 3.903 The cheese becomes less rubbery, and melts more easily.
+n45 4.965 In some old cheeses, you can even bite on tiny, crunchy crystals.
+n46 5.323 They are tyrosine, one of the building blocks of protein, set free with age.
+n47 6.421 And the holes in Swiss cheese? Those are made by bacteria too. They give off carbon dioxide.
+n48 7.543 The gas gathers around microscopic specks of hay that get into the milk, and each speck can grow into a hole.
+n49 2.826 The cleaner the milk, the fewer the holes.
+n50 5.749 So, cheese is milk that let go of its water, and held on to its protein and fat.
+n51 4.255 One small snip to make it set, and then, a lot of time.
+n01 0.3 2.604 How does milk turn into cheese?
+n02 3.604 8.33 It takes about ten kilos of milk to make a single kilo of cheese.
+n03 8.93 10.89 So where does all the rest go?
+n04 11.49 15.443 And how does something so mild end up with so much flavour?
+n05 16.043 19.382 To find out, let's start inside a drop of milk.
+n06 22.782 25.999 Milk is about eighty-seven percent water.
+n07 26.599 30.135 Floating in that water are tiny drops of fat.
+n08 30.735 36.166 Around them, far smaller still, are round clusters of a protein called casein.
+n09 36.766 40.725 Light scatters off both of them. That's why milk looks white.
+n10 41.325 44.295 There is sugar in there too, called lactose.
+n11 44.895 50.675 Now look closer at the casein. Each cluster wears a coat of fine protein hairs.
+n12 51.275 56.135 The hairs keep the clusters from sticking together, so the milk stays liquid.
+n13 56.735 60.099 To make cheese, you have to get past those hairs.
+n14 63.499 69.579 First, the milk is warmed to about thirty degrees, and helpful bacteria are stirred in.
+n15 70.179 74.182 They feed on the lactose, and turn it into lactic acid.
+n16 74.782 78.1 Little by little, the milk becomes more acidic.
+n17 78.7 82.856 Remember that acid. It will help push the water out later on.
+n18 86.256 89.399 Then comes rennet, and everything changes.
+n19 89.999 95.766 Rennet carries an enzyme called chymosin, which works like a tiny pair of scissors.
+n20 96.366 99.642 It snips the hairs off the casein clusters.
+n21 100.242 104.548 With nothing left to hold them apart, the clusters begin to stick.
+n22 105.148 109.871 One joins another, and another, until they form a single net.
+n23 110.471 113.935 The net traps the drops of fat, and the water too.
+n24 114.535 119.836 In thirty to forty minutes, a whole vat of milk has set into a soft gel.
+n25 120.436 124.346 Traditionally, rennet came from the stomachs of young calves.
+n26 124.946 133.185 Today, in North America, more than eighty percent of cheese is made with chymosin produced by microbes instead.
+n27 136.585 140.452 Now the gel has to lose its water. So it is cut.
+n28 141.052 145.297 For a cheddar, into cubes about half a centimetre wide.
+n29 145.897 150.619 Small cubes have more surface, so the water has a shorter way out.
+n30 151.219 158.127 The net shrinks, and squeezes out a thin liquid called whey. The pieces left behind are the curds.
+n31 158.727 163.504 Warming the vat to thirty-nine degrees makes them shrink even more.
+n32 164.104 168.84 Then the whey is drained away. That's where most of our ten kilos went.
+n33 169.44 172.74 People worked this out a very long time ago.
+n34 173.34 181.334 In Poland, archaeologists found clay sieves, about seven thousand years old, with traces of milk still in them.
+n35 181.934 187.173 For a cheddar, the curds knit together into slabs, which are stacked and turned.
+n36 187.773 193.154 The slabs are broken up, and salt is mixed in. It draws out even more whey.
+n37 193.754 197.914 Then the curds go into a mould, and they are pressed overnight.
+n38 198.514 203.357 By morning, it looks like cheese. But most of its flavour is still to come.
+n39 206.757 212.378 What it needs now is time. Weeks, months, sometimes years, in a cool room.
+n40 212.978 216.044 From the outside, nothing seems to happen.
+n41 216.644 220.864 Inside, enzymes are taking the net apart, piece by piece.
+n42 221.464 228.199 They cut long proteins into smaller and smaller fragments, and some of those fragments are flavours.
+n43 228.799 232.829 The fat breaks down too, and releases flavours of its own.
+n44 233.429 237.332 The cheese becomes less rubbery, and melts more easily.
+n45 237.932 242.897 In some old cheeses, you can even bite on tiny, crunchy crystals.
+n46 243.497 248.821 They are tyrosine, one of the building blocks of protein, set free with age.
+n47 249.421 255.842 And the holes in Swiss cheese? Those are made by bacteria too. They give off carbon dioxide.
+n48 256.442 263.985 The gas gathers around microscopic specks of hay that get into the milk, and each speck can grow into a hole.
+n49 264.585 267.411 The cleaner the milk, the fewer the holes.
+n50 270.011 275.76 So, cheese is milk that let go of its water, and held on to its protein and fat.
+n51 276.36 280.615 One small snip to make it set, and then, a lot of time.
+total 281.21 s | words 617 | peak 0.832

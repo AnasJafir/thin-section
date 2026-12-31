@@ -1,0 +1,53 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+OK   n01 | How does milk turn into cheese? → How does milk turn into cheese? 
+OK   n02 | It takes about ten kilos of milk to make a single kilo of cheese. → It takes about 10 kilos of milk to make a single kilo of cheese. 
+OK   n03 | So where does all the rest go? → So where does all the rest go? 
+DIFF n04 | And how does something so mild end up with so much flavour? → And how does something so mild end up with so much flavor? 
+OK   n05 | To find out, let's start inside a drop of milk. → To find out, let's start inside a drop of milk. 
+DIFF n06 | Milk is about eighty-seven percent water. → Milk is about 87% water. 
+OK   n07 | Floating in that water are tiny drops of fat. → floating in that water are tiny drops of fat 
+DIFF n08 | Around them, far smaller still, are round clusters of a protein called casein. → Around them, far smaller still, are round clusters of a protein called Casine. 
+OK   n09 | Light scatters off both of them. That's why milk looks white. → Light scatters off both of them. That's why milk looks white. 
+OK   n10 | There is sugar in there too, called lactose. → There is sugar in there too, called lactose. 
+DIFF n11 | Now look closer at the casein. Each cluster wears a coat of fine protein hairs. → Now look closer at the cassene. Each cluster wears a coat of fine protein hairs. 
+OK   n12 | The hairs keep the clusters from sticking together, so the milk stays liquid. → The hairs keep the clusters from sticking together, so the milk stays liquid. 
+OK   n13 | To make cheese, you have to get past those hairs. → To make cheese, you have to get past those hairs. 
+OK   n14 | First, the milk is warmed to about thirty degrees, and helpful bacteria are stirred in. → First, the milk is warmed to about 30 degrees and helpful bacteria are stirred in. 
+OK   n15 | They feed on the lactose, and turn it into lactic acid. → They feed on the lactose and turn it into lactic acid. 
+OK   n16 | Little by little, the milk becomes more acidic. → Little by little, the milk becomes more acidic. 
+OK   n17 | Remember that acid. It will help push the water out later on. → Remember that acid, it will help push the water out later on. 
+OK   n18 | Then comes rennet, and everything changes. → Then comes Rennet and everything changes. 
+OK   n19 | Rennet carries an enzyme called chymosin, which works like a tiny pair of scissors. → Rennet carries an enzyme called chymosin, which works like a tiny pair of scissors. 
+DIFF n20 | It snips the hairs off the casein clusters. → It snips the hairs off the Casine clusters. 
+OK   n21 | With nothing left to hold them apart, the clusters begin to stick. → With nothing left to hold them apart, the clusters begin to stick. 
+OK   n22 | One joins another, and another, until they form a single net. → One joins another and another until they form a single net. 
+OK   n23 | The net traps the drops of fat, and the water too. → The net traps the drops of fat and the water too. 
+OK   n24 | In thirty to forty minutes, a whole vat of milk has set into a soft gel. → In 30 to 40 minutes, a whole vat of milk has set into a soft gel. 
+OK   n25 | Traditionally, rennet came from the stomachs of young calves. → Traditionally, Rennet came from the stomachs of young calves. 
+DIFF n26 | Today, in North America, more than eighty percent of cheese is made with chymosin produced by microbes instead. → Today, in North America, more than 80% of cheese is made with chymosin produced by microbes instead. 
+OK   n27 | Now the gel has to lose its water. So it is cut. → Now the gel has to lose its water, so it is cut. 
+DIFF n28 | For a cheddar, into cubes about half a centimetre wide. → For a cheddar, into cubes about half a centimeter wide. 
+OK   n29 | Small cubes have more surface, so the water has a shorter way out. → Small cubes have more surface, so the water has a shorter way out. 
+DIFF n30 | The net shrinks, and squeezes out a thin liquid called whey. The pieces left behind are the curds. → The net shrinks and squeezes out a thin liquid called way. The pieces left behind are the curds. 
+OK   n31 | Warming the vat to thirty-nine degrees makes them shrink even more. → Warming the VAT to 39 degrees makes them shrink even more. 
+DIFF n32 | Then the whey is drained away. That's where most of our ten kilos went. → Then the way is drained away. That's where most of our 10 kilos went. 
+OK   n33 | People worked this out a very long time ago. → People worked this out a very long time ago. 
+DIFF n34 | In Poland, archaeologists found clay sieves, about seven thousand years old, with traces of milk still in them. → In Poland, archaeologists found clay sieves about 7,000 years old, with traces of milk still in them. 
+OK   n35 | For a cheddar, the curds knit together into slabs, which are stacked and turned. → For a cheddar, the curds knit together into slabs, which are stacked and turned. 
+DIFF n36 | The slabs are broken up, and salt is mixed in. It draws out even more whey. → The slabs are broken up and salt is mixed in, it draws out even more way. 
+OK   n37 | Then the curds go into a mould, and they are pressed overnight. → Then the curds go into a mould and they are pressed overnight. 
+DIFF n38 | By morning, it looks like cheese. But most of its flavour is still to come. → By morning, it looks like cheese, but most of its flavor is still to come. 
+OK   n39 | What it needs now is time. Weeks, months, sometimes years, in a cool room. → What it needs now is time, weeks, months, sometimes years in a cool room. 
+OK   n40 | From the outside, nothing seems to happen. → From the outside, nothing seems to happen. 
+OK   n41 | Inside, enzymes are taking the net apart, piece by piece. → Inside, enzymes are taking the net apart, piece by piece. 
+DIFF n42 | They cut long proteins into smaller and smaller fragments, and some of those fragments are flavours. → They cut long proteins into smaller and smaller fragments, and some of those fragments are flavors. 
+DIFF n43 | The fat breaks down too, and releases flavours of its own. → The fat breaks down too and releases flavors of its own. 
+OK   n44 | The cheese becomes less rubbery, and melts more easily. → The cheese becomes less rubbery and melts more easily. 
+OK   n45 | In some old cheeses, you can even bite on tiny, crunchy crystals. → In some old cheeses, you can even bite on tiny, crunchy crystals. 
+OK   n46 | They are tyrosine, one of the building blocks of protein, set free with age. → They are tyrosine, one of the building blocks of protein set free with age. 
+OK   n47 | And the holes in Swiss cheese? Those are made by bacteria too. They give off carbon dioxide. → And the holes in Swiss cheese, those are made by bacteria too, they give off carbon dioxide. 
+DIFF n48 | The gas gathers around microscopic specks of hay that get into the milk, and each speck can grow into a hole. → The gas gathers around microscopic specks of hay that get into the milk, and each spec can grow into a hole. 
+OK   n49 | The cleaner the milk, the fewer the holes. → The cleaner the milk, the fewer the holes. 
+OK   n50 | So, cheese is milk that let go of its water, and held on to its protein and fat. → So cheese is milk that let go of its water and held on to its protein and fat. 
+OK   n51 | One small snip to make it set, and then, a lot of time. → One small snip to make it set and then a lot of time. 
+mismatches: 15 (lang=en, model=base.en)
