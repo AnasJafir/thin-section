@@ -1,0 +1,23 @@
+{
+ "total": 9.98,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 2.44,
+   "text": "What hides inside a pebble?"
+  },
+  {
+   "id": "n02",
+   "t0": 3.04,
+   "t1": 5.556,
+   "text": "Cut it open, and you find layers."
+  },
+  {
+   "id": "n03",
+   "t0": 6.156,
+   "t1": 9.381,
+   "text": "Each ring is a moment when the stone grew."
+  }
+ ]
+}

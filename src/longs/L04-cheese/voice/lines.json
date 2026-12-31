@@ -1,0 +1,410 @@
+[
+ {
+  "id": "n01",
+  "text": "How does milk turn into cheese?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n02",
+  "text": "It takes about ten kilos of milk to make a single kilo of cheese.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 1.0
+ },
+ {
+  "id": "n03",
+  "text": "So where does all the rest go?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n04",
+  "text": "And how does something so mild end up with so much flavour?",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n05",
+  "text": "To find out, let's start inside a drop of milk.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n06",
+  "text": "Milk is about eighty-seven percent water.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.4
+ },
+ {
+  "id": "n07",
+  "text": "Floating in that water are tiny drops of fat.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n08",
+  "text": "Around them, far smaller still, are round clusters of a protein called casein.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n09",
+  "text": "Light scatters off both of them. That's why milk looks white.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n10",
+  "text": "There is sugar in there too, called lactose.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n11",
+  "text": "Now look closer at the casein. Each cluster wears a coat of fine protein hairs.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n12",
+  "text": "The hairs keep the clusters from sticking together, so the milk stays liquid.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n13",
+  "text": "To make cheese, you have to get past those hairs.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n14",
+  "text": "First, the milk is warmed to about thirty degrees, and helpful bacteria are stirred in.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.4
+ },
+ {
+  "id": "n15",
+  "text": "They feed on the lactose, and turn it into lactic acid.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n16",
+  "text": "Little by little, the milk becomes more acidic.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n17",
+  "text": "Remember that acid. It will help push the water out later on.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n18",
+  "text": "Then comes rennet, and everything changes.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.4
+ },
+ {
+  "id": "n19",
+  "text": "Rennet carries an enzyme called chymosin, which works like a tiny pair of scissors.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n20",
+  "text": "It snips the hairs off the casein clusters.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n21",
+  "text": "With nothing left to hold them apart, the clusters begin to stick.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n22",
+  "text": "One joins another, and another, until they form a single net.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n23",
+  "text": "The net traps the drops of fat, and the water too.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n24",
+  "text": "In thirty to forty minutes, a whole vat of milk has set into a soft gel.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n25",
+  "text": "Traditionally, rennet came from the stomachs of young calves.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n26",
+  "text": "Today, in North America, more than eighty percent of cheese is made with chymosin produced by microbes instead.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n27",
+  "text": "Now the gel has to lose its water. So it is cut.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.4
+ },
+ {
+  "id": "n28",
+  "text": "For a cheddar, into cubes about half a centimetre wide.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n29",
+  "text": "Small cubes have more surface, so the water has a shorter way out.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n30",
+  "text": "The net shrinks, and squeezes out a thin liquid called whey. The pieces left behind are the curds.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n31",
+  "text": "Warming the vat to thirty-nine degrees makes them shrink even more.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n32",
+  "text": "Then the whey is drained away. That's where most of our ten kilos went.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n33",
+  "text": "People worked this out a very long time ago.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n34",
+  "text": "In Poland, archaeologists found clay sieves, about seven thousand years old, with traces of milk still in them.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n35",
+  "text": "For a cheddar, the curds knit together into slabs, which are stacked and turned.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n36",
+  "text": "The slabs are broken up, and salt is mixed in. It draws out even more whey.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n37",
+  "text": "Then the curds go into a mould, and they are pressed overnight.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n38",
+  "text": "By morning, it looks like cheese. But most of its flavour is still to come.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n39",
+  "text": "What it needs now is time. Weeks, months, sometimes years, in a cool room.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 3.4
+ },
+ {
+  "id": "n40",
+  "text": "From the outside, nothing seems to happen.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n41",
+  "text": "Inside, enzymes are taking the net apart, piece by piece.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n42",
+  "text": "They cut long proteins into smaller and smaller fragments, and some of those fragments are flavours.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n43",
+  "text": "The fat breaks down too, and releases flavours of its own.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n44",
+  "text": "The cheese becomes less rubbery, and melts more easily.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n45",
+  "text": "In some old cheeses, you can even bite on tiny, crunchy crystals.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n46",
+  "text": "They are tyrosine, one of the building blocks of protein, set free with age.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n47",
+  "text": "And the holes in Swiss cheese? Those are made by bacteria too. They give off carbon dioxide.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n48",
+  "text": "The gas gathers around microscopic specks of hay that get into the milk, and each speck can grow into a hole.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n49",
+  "text": "The cleaner the milk, the fewer the holes.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ },
+ {
+  "id": "n50",
+  "text": "So, cheese is milk that let go of its water, and held on to its protein and fat.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 2.6
+ },
+ {
+  "id": "n51",
+  "text": "One small snip to make it set, and then, a lot of time.",
+  "voice": "bm_george",
+  "speed": 0.9,
+  "lang": "en-gb",
+  "gap": 0.6
+ }
+]
