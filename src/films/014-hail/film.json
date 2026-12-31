@@ -1,17 +1,477 @@
 {
- "no": "014", "slug": "thin-section-014-hail", "serie": "The Earth", "format": "9:16",
- "hook": ["What hides", "inside a", "<em>pebble?</em>"],
+ "no": "014",
+ "slug": "thin-section-014-hail",
+ "serie": "The Earth",
+ "format": "9:16",
+ "hook": [
+  "How does",
+  "hail",
+  "<em>form?</em>"
+ ],
  "legendes": {
-  "n02": ["Cut it open,", "and you find <b>layers</b>."],
-  "n03": ["Each ring is a moment", "when the stone <b>grew</b>."]
+  "n02": [
+   "Cut a hailstone in half,",
+   "and you can find rings inside.",
+   "Some are clear,",
+   "some are cloudy."
+  ],
+  "n03": [
+   "To see why,",
+   "let's go inside a thunderstorm."
+  ],
+  "n04": [
+   "Warm air rushes upward.",
+   "That's an updraft.",
+   "It carries raindrops up",
+   "to where the air is freezing cold."
+  ],
+  "n05": [
+   "The drops freeze",
+   "into little balls of ice."
+  ],
+  "n06": [
+   "Now they run into more drops,",
+   "still liquid.",
+   "The water freezes onto the ice,",
+   "and the hailstone grows."
+  ],
+  "n07": [
+   "If the water freezes instantly,",
+   "air bubbles get trapped,",
+   "and the ice looks cloudy."
+  ],
+  "n08": [
+   "If it freezes slowly,",
+   "the bubbles escape,",
+   "and the ice is clear."
+  ],
+  "n09": [
+   "As the stone drifts",
+   "through different parts of the storm,",
+   "it can add one layer after another."
+  ],
+  "n10": [
+   "When it gets too heavy",
+   "for the updraft to hold,",
+   "it falls."
+  ],
+  "n11": [
+   "Small ones come down",
+   "at up to forty kilometres an hour.",
+   "Giant ones",
+   "can pass a hundred and sixty."
+  ],
+  "n12": [
+   "The biggest one ever recovered",
+   "in the United States",
+   "was twenty centimetres wide."
+  ],
+  "n13": [
+   "So those rings",
+   "are the story of a hailstone's trip",
+   "through the storm,",
+   "frozen in ice."
+  ]
  },
- "couleurs": {"ring|rings|layers|each ring": "#B9A6F2"},
- "figs": [{"de": "n02", "a": "n02f", "n": "01", "texte": "A pebble · model"}, {"de": "n03", "a": "n03f", "n": "02", "texte": "The rings, closer"}],
- "etiquettes": [{"repere": "anneau", "indice": "01", "nom": "Ring", "detail": "one layer", "de": "n03+0.4", "a": "n03f-0.3", "cote": "droite"}],
- "puces": [{"texte": "cut at <b>z = 0</b>", "de": "n02+0.8", "a": "n02f"}],
+ "couleurs": {
+  "clear|clear ice": "#6FB9F2",
+  "cloudy|cloudy ice": "#E9F2FA",
+  "warm air|updraft": "#FF9A3C",
+  "raindrops|drops|water|liquid drop|liquid": "#4FB0FF"
+ },
+ "figs": [
+  {
+   "de": "n02+0.2",
+   "a": "n02f+0.1",
+   "n": "01",
+   "texte": "A hailstone, cut in half · model"
+  },
+  {
+   "de": "n03+0.4",
+   "a": "n04f+0.1",
+   "n": "02",
+   "texte": "A thunderstorm · model"
+  },
+  {
+   "de": "n05+0.1",
+   "a": "n06f+0.1",
+   "n": "03",
+   "texte": "Inside the cloud · enlarged"
+  },
+  {
+   "de": "n07+0.1",
+   "a": "n08f+0.2",
+   "n": "04",
+   "texte": "The edge of a hailstone · enlarged"
+  },
+  {
+   "de": "n09+0.1",
+   "a": "n09f+0.2",
+   "n": "05",
+   "texte": "Layer after layer · sped up"
+  },
+  {
+   "de": "n10+0.1",
+   "a": "n10f+0.2",
+   "n": "06",
+   "texte": "Too heavy to stay up"
+  },
+  {
+   "de": "n11+0.1",
+   "a": "n11f+0.2",
+   "n": "07",
+   "texte": "Same scale · model"
+  },
+  {
+   "de": "n12+0.1",
+   "a": "n12f+0.2",
+   "n": "08",
+   "texte": "Vivian, South Dakota, 2010 · model"
+  },
+  {
+   "de": "n13+0.1",
+   "a": "n13f+0.3",
+   "n": "09",
+   "texte": "A hailstone, cut in half · model"
+  }
+ ],
+ "etiquettes": [
+  {
+   "repere": "clair",
+   "indice": "01",
+   "nom": "Clear ice",
+   "detail": "",
+   "de": "n02+3.8",
+   "a": "n02f+0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "trouble2",
+   "indice": "02",
+   "nom": "Cloudy ice",
+   "detail": "",
+   "de": "n02+4.9",
+   "a": "n02f+0.1",
+   "cote": "gauche"
+  },
+  {
+   "repere": "air",
+   "indice": "01",
+   "nom": "Updraft",
+   "detail": "warm air, rising",
+   "de": "n04+0.4",
+   "a": "n04+3.2",
+   "cote": "gauche"
+  },
+  {
+   "repere": "gel",
+   "indice": "02",
+   "nom": "Freezing level",
+   "detail": "0 °C",
+   "de": "n04+3.6",
+   "a": "n04f+0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "gelee",
+   "indice": "01",
+   "nom": "Frozen drop",
+   "detail": "",
+   "de": "n05+1.7",
+   "a": "n05f+0.2",
+   "cote": "droite"
+  },
+  {
+   "repere": "gelee",
+   "indice": "02",
+   "nom": "Hailstone",
+   "detail": "growing",
+   "de": "n06+3.4",
+   "a": "n06f+0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "trouble3",
+   "indice": "01",
+   "nom": "Cloudy ice",
+   "detail": "full of air bubbles",
+   "de": "n07+2.0",
+   "a": "n07f+0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "claire3",
+   "indice": "02",
+   "nom": "Clear ice",
+   "detail": "bubbles gone",
+   "de": "n08+2.0",
+   "a": "n08f+0.1",
+   "cote": "gauche"
+  },
+  {
+   "repere": "petit",
+   "indice": "01",
+   "nom": "Small",
+   "detail": "under 2.5 cm",
+   "de": "n11+0.4",
+   "a": "n11f+0.1",
+   "cote": "gauche"
+  },
+  {
+   "repere": "geant",
+   "indice": "02",
+   "nom": "Giant",
+   "detail": "over 10 cm",
+   "de": "n11+4.0",
+   "a": "n11f+0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "regle",
+   "indice": "01",
+   "nom": "20 cm ruler",
+   "detail": "",
+   "de": "n12+1.2",
+   "a": "n12+3.4",
+   "cote": "gauche"
+  },
+  {
+   "repere": "golf",
+   "indice": "02",
+   "nom": "Golf-ball size",
+   "detail": "for scale",
+   "de": "n12+2.6",
+   "a": "n12f",
+   "cote": "droite"
+  }
+ ],
+ "puces": [
+  {
+   "texte": "up to <b>40 km/h</b>",
+   "de": "n11+1.4",
+   "a": "n11+3.8"
+  },
+  {
+   "texte": "over <b>160 km/h</b>",
+   "de": "n11+4.6",
+   "a": "n11f+0.1"
+  },
+  {
+   "texte": "<b>20 cm</b> wide",
+   "de": "n12+3.6",
+   "a": "n12f+0.1"
+  }
+ ],
  "chapitres": [],
- "musique": {"styles": "air slow*2 still"},
- "sons": [{"type": "cut", "t": "n02+0.3"}, {"type": "whoosh", "t": "n03-0.4", "d": 0.8, "v": 0.5}],
- "lame": {"nom": "Pebble", "latin": "agate", "piece": "Rock, thin section", "coupe": "T.S."},
- "controle": [1.8, {"t": "n02f-0.2"}, {"t": "n03f-0.6", "sujet": "anneau"}, "fin-0.4", "fin+5"]
+ "musique": {
+  "styles": "drone*2 slow*4 walk*5 spin*9 air*4 still*3"
+ },
+ "sons": [
+  {
+   "t": 0.2,
+   "type": "bed",
+   "t1": 9.2,
+   "lo": 900,
+   "hi": 7000,
+   "v": 0.03
+  },
+  {
+   "t": "n02+0.3",
+   "type": "cut"
+  },
+  {
+   "t": "n03-0.4",
+   "type": "whoosh",
+   "d": 1.0,
+   "v": 0.7
+  },
+  {
+   "t": "n03",
+   "type": "bed",
+   "t1": "n04f",
+   "lo": 60,
+   "hi": 500,
+   "v": 0.055,
+   "mod": 0.4
+  },
+  {
+   "t": "n03+1.2",
+   "type": "roll",
+   "v": 0.5
+  },
+  {
+   "t": "n05-0.6",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.6
+  },
+  {
+   "t": "n05",
+   "type": "bed",
+   "t1": "n06f",
+   "lo": 200,
+   "hi": 1500,
+   "v": 0.035,
+   "mod": 0.4
+  },
+  {
+   "t": "n05+0.9",
+   "type": "crack",
+   "v": 0.3
+  },
+  {
+   "t": "n05+1.5",
+   "type": "crack",
+   "v": 0.22
+  },
+  {
+   "t": "n06+1.4",
+   "type": "plop",
+   "v": 0.3
+  },
+  {
+   "t": "n06+2.3",
+   "type": "plop",
+   "v": 0.3
+  },
+  {
+   "t": "n06+3.4",
+   "type": "plop",
+   "v": 0.3
+  },
+  {
+   "t": "n07-0.5",
+   "type": "whoosh",
+   "d": 0.8,
+   "v": 0.5
+  },
+  {
+   "t": "n07+0.6",
+   "type": "crack",
+   "v": 0.25
+  },
+  {
+   "t": "n07+1.5",
+   "type": "crack",
+   "v": 0.2
+  },
+  {
+   "t": "n08+0.4",
+   "type": "slide",
+   "v": 0.4
+  },
+  {
+   "t": "n08+1.6",
+   "type": "plop",
+   "v": 0.25
+  },
+  {
+   "t": "n08+2.4",
+   "type": "plop",
+   "v": 0.25
+  },
+  {
+   "t": "n09-0.5",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.5
+  },
+  {
+   "t": "n10+1.4",
+   "type": "whoosh",
+   "d": 1.6,
+   "v": 0.8
+  },
+  {
+   "t": "n10",
+   "type": "bed",
+   "t1": "n11f",
+   "lo": 500,
+   "hi": 5000,
+   "v": 0.035
+  },
+  {
+   "t": "n12-0.4",
+   "type": "whoosh",
+   "d": 0.8,
+   "v": 0.5
+  },
+  {
+   "t": "n12+0.1",
+   "type": "land",
+   "v": 0.6
+  },
+  {
+   "t": "n13-0.5",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.5
+  },
+  {
+   "t": "n13+0.8",
+   "type": "ding",
+   "v": 0.35
+  }
+ ],
+ "lame": {
+  "nom": "Hailstone",
+  "latin": "clear and cloudy ice",
+  "italique": false,
+  "piece": "Ice, section · model",
+  "coupe": "T.S."
+ },
+ "controle": [
+  1.8,
+  {
+   "t": "n02f-0.3",
+   "sujet": "clair"
+  },
+  {
+   "t": "n03f"
+  },
+  {
+   "t": "n04+2",
+   "sujet": "air"
+  },
+  {
+   "t": "n04f-0.6",
+   "sujet": "gel"
+  },
+  {
+   "t": "n05f-0.3",
+   "sujet": "gelee"
+  },
+  {
+   "t": "n06f-0.3",
+   "sujet": "gelee"
+  },
+  {
+   "t": "n07f-0.4",
+   "sujet": "trouble3"
+  },
+  {
+   "t": "n08f-0.3",
+   "sujet": "claire3"
+  },
+  {
+   "t": "n09f-0.3",
+   "sujet": "derniere"
+  },
+  {
+   "t": "n10f-0.3"
+  },
+  {
+   "t": "n11f-0.5",
+   "sujet": "geant"
+  },
+  {
+   "t": "n12f-0.3",
+   "sujet": "record"
+  },
+  {
+   "t": "n13+3"
+  },
+  "fin-0.4",
+  "fin+5"
+ ]
 }
