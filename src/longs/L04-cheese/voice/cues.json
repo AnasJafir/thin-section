@@ -1,23 +1,311 @@
 {
- "total": 9.98,
+ "total": 281.21,
  "cues": [
   {
    "id": "n01",
    "t0": 0.3,
-   "t1": 2.44,
-   "text": "What hides inside a pebble?"
+   "t1": 2.604,
+   "text": "How does milk turn into cheese?"
   },
   {
    "id": "n02",
-   "t0": 3.04,
-   "t1": 5.556,
-   "text": "Cut it open, and you find layers."
+   "t0": 3.604,
+   "t1": 8.33,
+   "text": "It takes about ten kilos of milk to make a single kilo of cheese."
   },
   {
    "id": "n03",
-   "t0": 6.156,
-   "t1": 9.381,
-   "text": "Each ring is a moment when the stone grew."
+   "t0": 8.93,
+   "t1": 10.89,
+   "text": "So where does all the rest go?"
+  },
+  {
+   "id": "n04",
+   "t0": 11.49,
+   "t1": 15.443,
+   "text": "And how does something so mild end up with so much flavour?"
+  },
+  {
+   "id": "n05",
+   "t0": 16.043,
+   "t1": 19.382,
+   "text": "To find out, let's start inside a drop of milk."
+  },
+  {
+   "id": "n06",
+   "t0": 22.782,
+   "t1": 25.999,
+   "text": "Milk is about eighty-seven percent water."
+  },
+  {
+   "id": "n07",
+   "t0": 26.599,
+   "t1": 30.135,
+   "text": "Floating in that water are tiny drops of fat."
+  },
+  {
+   "id": "n08",
+   "t0": 30.735,
+   "t1": 36.166,
+   "text": "Around them, far smaller still, are round clusters of a protein called casein."
+  },
+  {
+   "id": "n09",
+   "t0": 36.766,
+   "t1": 40.725,
+   "text": "Light scatters off both of them. That's why milk looks white."
+  },
+  {
+   "id": "n10",
+   "t0": 41.325,
+   "t1": 44.295,
+   "text": "There is sugar in there too, called lactose."
+  },
+  {
+   "id": "n11",
+   "t0": 44.895,
+   "t1": 50.675,
+   "text": "Now look closer at the casein. Each cluster wears a coat of fine protein hairs."
+  },
+  {
+   "id": "n12",
+   "t0": 51.275,
+   "t1": 56.135,
+   "text": "The hairs keep the clusters from sticking together, so the milk stays liquid."
+  },
+  {
+   "id": "n13",
+   "t0": 56.735,
+   "t1": 60.099,
+   "text": "To make cheese, you have to get past those hairs."
+  },
+  {
+   "id": "n14",
+   "t0": 63.499,
+   "t1": 69.579,
+   "text": "First, the milk is warmed to about thirty degrees, and helpful bacteria are stirred in."
+  },
+  {
+   "id": "n15",
+   "t0": 70.179,
+   "t1": 74.182,
+   "text": "They feed on the lactose, and turn it into lactic acid."
+  },
+  {
+   "id": "n16",
+   "t0": 74.782,
+   "t1": 78.1,
+   "text": "Little by little, the milk becomes more acidic."
+  },
+  {
+   "id": "n17",
+   "t0": 78.7,
+   "t1": 82.856,
+   "text": "Remember that acid. It will help push the water out later on."
+  },
+  {
+   "id": "n18",
+   "t0": 86.256,
+   "t1": 89.399,
+   "text": "Then comes rennet, and everything changes."
+  },
+  {
+   "id": "n19",
+   "t0": 89.999,
+   "t1": 95.766,
+   "text": "Rennet carries an enzyme called chymosin, which works like a tiny pair of scissors."
+  },
+  {
+   "id": "n20",
+   "t0": 96.366,
+   "t1": 99.642,
+   "text": "It snips the hairs off the casein clusters."
+  },
+  {
+   "id": "n21",
+   "t0": 100.242,
+   "t1": 104.548,
+   "text": "With nothing left to hold them apart, the clusters begin to stick."
+  },
+  {
+   "id": "n22",
+   "t0": 105.148,
+   "t1": 109.871,
+   "text": "One joins another, and another, until they form a single net."
+  },
+  {
+   "id": "n23",
+   "t0": 110.471,
+   "t1": 113.935,
+   "text": "The net traps the drops of fat, and the water too."
+  },
+  {
+   "id": "n24",
+   "t0": 114.535,
+   "t1": 119.836,
+   "text": "In thirty to forty minutes, a whole vat of milk has set into a soft gel."
+  },
+  {
+   "id": "n25",
+   "t0": 120.436,
+   "t1": 124.346,
+   "text": "Traditionally, rennet came from the stomachs of young calves."
+  },
+  {
+   "id": "n26",
+   "t0": 124.946,
+   "t1": 133.185,
+   "text": "Today, in North America, more than eighty percent of cheese is made with chymosin produced by microbes instead."
+  },
+  {
+   "id": "n27",
+   "t0": 136.585,
+   "t1": 140.452,
+   "text": "Now the gel has to lose its water. So it is cut."
+  },
+  {
+   "id": "n28",
+   "t0": 141.052,
+   "t1": 145.297,
+   "text": "For a cheddar, into cubes about half a centimetre wide."
+  },
+  {
+   "id": "n29",
+   "t0": 145.897,
+   "t1": 150.619,
+   "text": "Small cubes have more surface, so the water has a shorter way out."
+  },
+  {
+   "id": "n30",
+   "t0": 151.219,
+   "t1": 158.127,
+   "text": "The net shrinks, and squeezes out a thin liquid called whey. The pieces left behind are the curds."
+  },
+  {
+   "id": "n31",
+   "t0": 158.727,
+   "t1": 163.504,
+   "text": "Warming the vat to thirty-nine degrees makes them shrink even more."
+  },
+  {
+   "id": "n32",
+   "t0": 164.104,
+   "t1": 168.84,
+   "text": "Then the whey is drained away. That's where most of our ten kilos went."
+  },
+  {
+   "id": "n33",
+   "t0": 169.44,
+   "t1": 172.74,
+   "text": "People worked this out a very long time ago."
+  },
+  {
+   "id": "n34",
+   "t0": 173.34,
+   "t1": 181.334,
+   "text": "In Poland, archaeologists found clay sieves, about seven thousand years old, with traces of milk still in them."
+  },
+  {
+   "id": "n35",
+   "t0": 181.934,
+   "t1": 187.173,
+   "text": "For a cheddar, the curds knit together into slabs, which are stacked and turned."
+  },
+  {
+   "id": "n36",
+   "t0": 187.773,
+   "t1": 193.154,
+   "text": "The slabs are broken up, and salt is mixed in. It draws out even more whey."
+  },
+  {
+   "id": "n37",
+   "t0": 193.754,
+   "t1": 197.914,
+   "text": "Then the curds go into a mould, and they are pressed overnight."
+  },
+  {
+   "id": "n38",
+   "t0": 198.514,
+   "t1": 203.357,
+   "text": "By morning, it looks like cheese. But most of its flavour is still to come."
+  },
+  {
+   "id": "n39",
+   "t0": 206.757,
+   "t1": 212.378,
+   "text": "What it needs now is time. Weeks, months, sometimes years, in a cool room."
+  },
+  {
+   "id": "n40",
+   "t0": 212.978,
+   "t1": 216.044,
+   "text": "From the outside, nothing seems to happen."
+  },
+  {
+   "id": "n41",
+   "t0": 216.644,
+   "t1": 220.864,
+   "text": "Inside, enzymes are taking the net apart, piece by piece."
+  },
+  {
+   "id": "n42",
+   "t0": 221.464,
+   "t1": 228.199,
+   "text": "They cut long proteins into smaller and smaller fragments, and some of those fragments are flavours."
+  },
+  {
+   "id": "n43",
+   "t0": 228.799,
+   "t1": 232.829,
+   "text": "The fat breaks down too, and releases flavours of its own."
+  },
+  {
+   "id": "n44",
+   "t0": 233.429,
+   "t1": 237.332,
+   "text": "The cheese becomes less rubbery, and melts more easily."
+  },
+  {
+   "id": "n45",
+   "t0": 237.932,
+   "t1": 242.897,
+   "text": "In some old cheeses, you can even bite on tiny, crunchy crystals."
+  },
+  {
+   "id": "n46",
+   "t0": 243.497,
+   "t1": 248.821,
+   "text": "They are tyrosine, one of the building blocks of protein, set free with age."
+  },
+  {
+   "id": "n47",
+   "t0": 249.421,
+   "t1": 255.842,
+   "text": "And the holes in Swiss cheese? Those are made by bacteria too. They give off carbon dioxide."
+  },
+  {
+   "id": "n48",
+   "t0": 256.442,
+   "t1": 263.985,
+   "text": "The gas gathers around microscopic specks of hay that get into the milk, and each speck can grow into a hole."
+  },
+  {
+   "id": "n49",
+   "t0": 264.585,
+   "t1": 267.411,
+   "text": "The cleaner the milk, the fewer the holes."
+  },
+  {
+   "id": "n50",
+   "t0": 270.011,
+   "t1": 275.76,
+   "text": "So, cheese is milk that let go of its water, and held on to its protein and fat."
+  },
+  {
+   "id": "n51",
+   "t0": 276.36,
+   "t1": 280.615,
+   "text": "One small snip to make it set, and then, a lot of time."
   }
  ]
 }
