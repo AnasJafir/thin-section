@@ -1,0 +1,16 @@
+   1.79 s  centre        0.29  ok
+   8.71 s  clair         0.33  ok
+  12.88 s  centre        0.21  à regarder de près
+  15.58 s  air           0.39  ok
+  20.04 s  gel           0.23  ok
+  24.12 s  gelee         0.31  ok
+  31.54 s  gelee         0.26  ok
+  37.79 s  trouble3      0.30  ok
+  43.04 s  claire3       0.35  ok
+  49.62 s  derniere      0.32  ok
+  54.17 s  centre        0.28  ok
+  61.96 s  geant         0.31  ok
+  68.62 s  record        0.30  ok
+  72.71 s  centre        0.34  ok
+  76.04 s  centre        0.33  ok
+  81.46 s  centre        0.31  ok
