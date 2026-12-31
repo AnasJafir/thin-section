@@ -1,28 +1,53 @@
-// Modèle de film : un galet, coupé pendant qu'on le regarde. À remplacer scène par scène.
-// Repères de temps : voix::n02 (début de la phrase n02), voix::n02f (sa fin), EDIT (début de la carte de fin).
+// Thin Section No. 015 · les doigts qui craquent. Plans : 0 la main ; 1 l'articulation coupée ; 2 on tire, elle lâche ; 3 la main dans l'IRM ; 4 l'ancienne idée ; 5 l'image d'IRM ; 6 dix articulations ; 7 vingt minutes ; 8 le cartilage ; 9 la main.
+// La main est dans main.h, l'articulation dans articulation.h. Instants : voix::nXX (début), voix::nXXf (fin), EDIT.
 #pragma once
-#include "scene_sdf.h"
-struct Galet : SdfScene {
-  Galet() { lo = V(-1.6f, -1.2f, -1.2f); hi = V(1.6f, 1.2f, 1.2f); }
-  static F noyau(V p) { return (len(V(p.x / 1.35f, p.y / .95f, p.z / 1.0f)) - 1) * .95f + .05f * fbm(p * 1.6f, 3); }      // 0 à la surface, négatif vers le centre
-  F forme(V p) override { return noyau(p); }
-  void matiere(V p, int face, V n, Mat &m) override {
-    if (face == DEHORS) { m.alb = mix(hex(0x8A8378), hex(0xB7AD9C), .5f + .8f * fbm(p * 5.f, 4)); m.rough = .55f; m.nb = bumpN(n, p, 9, .22f, 3); return; }
-    F d = -noyau(p) + .012f * fbm(p * 9.f, 3), a = floorf(d * 16), r = h1((int)a, 3); m.kind = SSS; m.mfp = .05f; m.rough = .12f; m.f0 = .05f; m.nb = norm(n + V(.03f * vnoise(p * 30.f), .03f * vnoise(p * 30.f + V(9)), 0));
-    V c = r < .3f ? hex(0xF0E6D6) : r < .55f ? hex(0xC9793E) : r < .8f ? hex(0x8D8AC4) : hex(0xE9C9A0); m.alb = mix(c, hex(0xF4F0EC), .8f * sst(.62f, .8f, d)) * (.9f + .2f * fbm(p * 14.f, 2)); if (d < .05f) m.alb = hex(0x9B8F7E); }
+#include "main.h"
+#include "articulation.h"
+struct Scanner : Main {      // le tunnel de l'IRM derrière la main
+  bool dansTunnel = true;
+  void cadreS() { cadre(); lo = V(-17, -36, -26); hi = V(17, 20, 2.6f); }
+  static F tunnel(V p) { V q = p - V(-1.2f, -1.f, 0); F r = sqrtf(q.x * q.x + q.y * q.y); F mur = max(max(r - 60, 9.6f + .9f * sst(-9.5f, -8.f, p.z) * 1.6f - r), max(p.z + 8.0f, -30 - p.z)); return smax(max(r - 60, 9.6f - r + 1.2f * sst(-10.f, -8.f, p.z) * -1.f), p.z + 8.f, 1.2f) * .8f; }
+  F forme(V p) override { V q = loc(p); F d = 1e3f; if (q.x > -8.4f && q.x < 4.9f && q.y > -36.4f && q.y < 11.5f && q.z > -4.1f && q.z < 2.6f) d = LITE ? forme0(q) : G()(q); else { V c(max(max(-8.2f - q.x, q.x - 4.7f), 0.f), max(max(-36.f - q.y, q.y - 11.3f), 0.f), max(max(-4.f - q.z, q.z - 2.5f), 0.f)); d = len(c) + .15f; } return min(d, tunnel(p)); }
+  void matiere(V p, int face, V n, Mat &m) override { V q = loc(p); F h = q.z > -4.1f ? forme0(q) : 9; if (h < tunnel(p)) { Main::matiere(p, face, n, m); return; } m.kind = DIFF; m.alb = V(.80f, .84f, .88f); m.rough = .30f; m.f0 = .04f; V c = p - V(-1.2f, -1.f, 0); F r = sqrtf(c.x * c.x + c.y * c.y); if (fabsf(p.z + 11.5f) < .28f) { m.emis = hex(0x6FC0FF) * 1.1f; } if (r > 11.4f && r < 11.65f) m.emis = hex(0x6FC0FF) * .5f; }
 };
-struct MonFilm : Film {
-  std::vector<Coupe> coupes() override { return {{0, 0}, {voix::n03 - .3f, .36f}}; }      // plan 0 : le galet ; plan 1 : les anneaux de près
+inline void lumMain(Scene &S, F f = 1, V T = V(-1.4f, -1.f, 0)) { S.L.clear(); S.lsum = 0; S.light(quad(T + V(-19, 20, 19), T, 13, 12, V(1.f, .92f, .82f) * (19 * f))); S.light(quad(T + V(22, 9, -11), T, 7, 20, V(.70f, .85f, 1.f) * (20 * f))); S.light(quad(T + V(8, 2, 32), T, 12, 12, V(1.f, .96f, .92f) * (4.0f * f))); S.amb = V(.09f, .095f, .11f) * f; }
+struct DoigtsFilm : Film {
+  void prepare() override { Main::prepare(); }
+  static constexpr F LACHE = 1.15f;      // n05 + LACHE : les surfaces se décollent
+  static F crac() { return voix::n06f - .42f; }
+  std::vector<Coupe> coupes() override { using namespace voix; return {{0, 0}, {n02 + .9f, .5f}, {n04 - .3f, .4f}, {n07 - .3f, .5f}, {n08 - .3f, .5f}, {n08 + 3.7f, .4f}, {n09 - .25f, .4f}, {n10 - .3f, .5f}, {n11 - .3f, .5f}, {n12 - .3f, .5f}}; }
   Cam cam(int k, F t) override {
-    if (k == 0) return camKeys({{0, V(0, .05f, 0), 10.4f, 24, 24, -.10f}, {voix::n02, V(0, 0, 0), 10.0f, 14, 14, -.02f}, {voix::n03, V(0, 0, 0), 9.0f, 6, 4, -.02f}}, t, .003f);      // instant, cible, distance, hauteur°, tour°, décalage vertical ; dernier nombre : flou de profondeur
-    return camKeys({{voix::n03 - .5f, V(.35f, .1f, 0), 4.6f, 6, 10, -.02f}, {EDIT, V(.15f, 0, 0), 4.0f, 3, -4, -.02f}}, t, .002f); }
+    using namespace voix; V J = Main::jointure(0); switch (k) {
+      case 0: return camKeys({{0, V(-1.6f, -1.2f, 0), 62.f, 6, 16, -.10f}, {n01f, V(-1.6f, -1.0f, 0), 57.f, 5, 8, -.10f}, {n02 + .4f, J + V(.6f, .4f, -.5f), 42.f, 5, -10, -.03f}, {n02 + 1.5f, J, 17.f, 4, -42, -.02f}}, t, .0012f);
+      case 1: return camKeys({{n02 + .5f, V(0, -.4f, 0), 21.f, 5, 24, -.02f}, {n02 + 2.8f, V(0, -.3f, 0), 13.5f, 3, 8, -.02f}, {n02f, V(0, -.25f, 0), 9.0f, 3, 2, -.02f}, {n03 + 2.2f, V(0, .0f, 0), 6.6f, 3, -4, -.02f}, {n04, V(0, .05f, 0), 6.2f, 3, -8, -.02f}}, t, .0015f);
+      case 2: return camKeys({{n04 - .5f, V(0, .5f, 0), 19.f, 3, 12, -.02f}, {n04 + 2.f, V(0, .4f, 0), 16.f, 3, 6, -.02f}, {n04f, V(0, .1f, 0), 8.4f, 3, 2, -.02f}, {n05 + .8f, V(0, .1f, 0), 6.4f, 3, 0, -.02f}, {n06 + 2.4f, V(0, .2f, 0), 6.2f, 5, -6, -.02f}, {n06f - .6f, V(0, .2f, 0), 5.2f, 6, -8, -.02f}, {n07, V(0, .15f, 0), 6.6f, 4, -6, -.02f}}, t, .0015f);
+      case 3: return camKeys({{n07 - .5f, V(-1.2f, -1.f, 0), 78.f, 4, 14, -.02f}, {n08, V(-1.2f, -.6f, 0), 62.f, 3, -6, -.02f}}, t, .001f);
+      case 4: return camKeys({{n08 - .5f, V(0, .15f, 0), 7.2f, 4, 8, -.02f}, {n08 + 4.f, V(0, .15f, 0), 6.2f, 3, -2, -.02f}}, t, .0015f);
+      case 5: return camKeys({{n08 + 3.4f, V(0, .0f, 0), 12.6f, 0, 0, -.02f}, {n09, V(0, .05f, 0), 9.0f, 0, 0, -.02f}}, t, 0);
+      case 6: return camKeys({{n09 - .5f, V(0, -1.f, 0), 118.f, 6, 6, -.02f}, {n10, V(0, -.8f, 0), 108.f, 5, -5, -.02f}}, t, .0008f);
+      case 7: return camKeys({{n10 - .5f, V(0, -.1f, 0), 25.f, 3, 10, -.02f}, {n10f + .3f, V(0, -.1f, 0), 23.f, 3, -6, -.02f}}, t, .0015f);
+      case 8: return camKeys({{n11 - .5f, V(0, .1f, 0), 9.0f, 4, 12, -.02f}, {n12, V(0, .1f, 0), 5.8f, 4, -8, -.02f}}, t, .0015f);
+      default: return camKeys({{n12 - .5f, V(-1.6f, -.4f, 0), 56.f, 6, -12, -.02f}, {n12f, V(-1.6f, -.8f, 0), 68.f, 5, 6, -.02f}, {EDIT, V(-1.6f, -.8f, 0), 68.f, 5, 8, -.02f}}, t, .001f); } }
+  static void tics(Joint &s, F u) { for (int i = 0; i < 60; i++) { F a = TAU * i / 60; V d(sinf(a), cosf(a), 0); F r = 2.30f, L = i % 5 == 0 ? .30f : .18f; bool on = i <= 20 * u && i < 21 && u > 0; s.tube(V(0, -.1f, .25f) + d * r, V(0, -.1f, .25f) + d * (r + L), on ? .046f : .030f, on ? A_TICB : A_TIC, 1, S_CYL); } }
   void plan(int k, F t, Layer &l) override {
-    auto s = std::make_unique<Galet>(); s->zc = k == 0 ? mix(1.3f, 0.f, eio(seg01(t, voix::n02 + .3f, voix::n02 + 1.4f))) : 0.f; studio(*s);
-    if (k == 1) l.an.push_back({"anneau", V(.55f, .42f, 0)});      // point montré par l'étiquette « anneau »
-    l.s = std::move(s); }
-  CarteFin fin() override {      // deux moitiés du sujet, et sa lame mince : distance au bord, couleur, épaisseur optique
-    CarteFin c; for (int k = 0; k < 2; k++) { auto g = std::make_unique<Galet>(); if (k) g->zmin = .03f; else g->zc = -.03f; c.moitie[k] = std::move(g); } c.ecart = 2.3f; c.haut = .6f; c.zoom = .72f; c.dy = 0;
-    c.tranche = [](V q, V &col, F &th) -> F { static Galet g; F s = Galet::noyau(q); if (s < 0) { Mat m; g.matiere(q, SdfScene::COUPE, V(0, 0, 1), m); col = m.alb; th = .8f; } return s; };
-    return c; }
+    using namespace voix; auto an = [&](const char *n, V p) { l.an.push_back({n, p}); }; l.bg = .85f; V J = Main::jointure(0);
+    if (k == 0 || k == 9) { auto s = std::make_unique<Main>(); F t0 = k ? n12 + 3.4f : .06f, t1 = k ? 1e3f : 1.22f, c = t - t0, c1 = t - t1; auto tr = [&](F x, F avant) { return .75f * sst(-avant, -.03f, x) * (1 - sst(.40f, 1.0f, x)) + .30f * sst(-.03f, .03f, x) * expf(-6 * max(0.f, x)) * cosf(max(0.f, x) * 30); }; s->tire = tr(c, k ? .9f : .4f); s->tire2 = max(0.f, tr(c1, .55f)); s->tire = max(0.f, s->tire); s->eclat2 = c1 > 0 ? expf(-2.6f * c1) : 0; s->eclat = c > 0 ? expf(-2.6f * c) : 0; s->cadre(); s->formes(); if (c > 0) for (int i = 0; i < 3; i++) { F u = c - .10f * i; if (u > 0) s->onde(J + V(0, 0, .5f), .5f + 6.f * eout(clampf(u / 1.1f)), expf(-3.4f * u), .045f); } if (c1 > 0) for (int i = 0; i < 3; i++) { F u = c1 - .10f * i; if (u > 0) s->onde(Main::jointure(1) + V(0, 0, .5f), .5f + 6.f * eout(clampf(u / 1.1f)), expf(-3.4f * u), .045f); } s->B.build(); lumMain(*s, 1.05f); an("jointure", J); l.s = std::move(s); l.bgt = V(1.f, .55f, .35f) * .03f; return; }
+    if (k == 3) { auto s = std::make_unique<Scanner>(); s->cadreS(); s->formes(); const auto &D = Main::doigts()[0]; V a = D.a[0], b = D.a[1], u = norm(b - a); V x, y; basis(u, x, y); F L = 5.4f; auto axe = [&](F w) { F d = w * L; V p; if (d < 3.6f) p = a + u * (d + .9f); else { V v = norm(D.a[2] - D.a[1]); p = b + v * (d - 3.6f); } return p; }; s->tire = .15f * sst(n07 + 1.f, n07 + 3.f, t); V de(0, s->tire, 0);
+      for (int h = 0; h < 2; h++) for (int i = 0; i < 9; i++) { V av; for (int j = 0; j <= 40; j++) { F w = j / 40.f, an1 = TAU * (i / 9.f + (h ? 1 : -1) * w * 1.6f), r = mix(1.03f, .92f, w) + .03f * sinf(j * 1.3f + h * PI); V p = axe(w) + (x * cosf(an1) + y * sinf(an1)) * r + de; if (j) s->tube(av, p, .085f, M_TUBE, 1, S_HEX); av = p; } }      // le petit tube tressé qui serre le doigt
+      V e = axe(1) + de; V f(e.x - .3f, 30, e.z - 1); for (int i = 0; i < 9; i++) { F q = TAU * i / 9; s->tube(axe(1.f) + de + (x * cosf(q) + y * sinf(q)) * .92f, axe(1.f) + de + norm(D.a[3] - D.a[2]) * 3.0f, .06f, M_TUBE, 1, S_HEX); } V tp = axe(1.f) + de + norm(D.a[3] - D.a[2]) * 3.0f; s->tube(tp, f, .07f, M_CABLE, 1, S_CYL); s->B.build(); lumMain(*s, .9f); s->light(quad(V(-1.2f, -1, -13), V(-1.2f, -1, 0), 10, 10, V(.6f, .8f, 1.f) * 6)); an("tube", axe(.5f) + de + V(0, 0, .9f)); l.s = std::move(s); l.bg = .7f; return; }
+    if (k == 6) { auto s = std::make_unique<Deux>(); s->a.dec = V(-6.6f, 0, 0); s->a.mir = -1; s->b.dec = V(6.6f, 0, 0); s->a.cadre(); s->b.cadre(); s->formes(); int n = 0; for (int h = 0; h < 2; h++) for (int i = 0; i < 5; i++) { const Main &q = h ? s->b : s->a; V p = i < 4 ? Main::jointure(i) : Main::doigts()[4].a[1] + V(-.2f, 0, 1.15f); p.x *= q.mir; p = p + q.dec; int o = h ? (i == 4 ? 5 : 6 + i) : (i == 4 ? 4 : 3 - i); F u = eout(seg01(t, n09 + .9f + .16f * o, n09 + 1.25f + .16f * o)); if (u > 0) { V av; for (int j = 0; j <= 40; j++) { F a = TAU * j / 40; V c = p + V(cosf(a), sinf(a), 0) * (1.05f * (.5f + .5f * u)) + V(0, 0, .35f); if (j) s->tube(av, c, .085f * u, M_ONDE, .8f, S_CYL); av = c; } } n++; } s->B.build(); lumMain(*s, 2.3f, V(0, -1, 0)); for (auto &q : s->L) q.c = q.c * 1.35f; l.s = std::move(s); return; }
+    auto s = std::make_unique<Joint>(); s->T = t; s->formes(); an("cartilage", V(.62f, -.10f, 0)); an("fluide", V(-.63f, -.12f, 0)); an("os", V(0, -2.2f, 0)); an("gaz", V(.02f, .06f + .15f, 0)); V T0(0, 0, 0); lumieres(*s, 2.0f, 1.0f); s->light(quad(V(.6f, .8f, 7.f), T0, 2.2f, 2.8f, V(1.f, .96f, .92f) * 4.5f)); const F GO = .36f;
+    if (k == 1) { s->lisse = R01(t, n02 + 3.2f, n02 + 4.f) * (1 - R01(t, n03 - .2f, n03 + .4f)); s->fluide = R01(t, n03 + .8f, n03 + 1.6f); }
+    if (k == 2) { F te = sst(n04 + .5f, n05 + LACHE, t); s->g = .05f + .05f * te + .012f * te * sinf(t * 31) * (t < n05 + LACHE); F a = seg01(t, n05 + LACHE, n06 + 2.6f); s->g = mix(s->g, .24f, eout(a)); F b = seg01(t, n06 + 2.4f, crac()); s->g = mix(s->g, GO, b * b); s->gaz = b * b * b; if (b >= 1) s->gaz = 1; F c = t - crac(); if (c > 0) { s->onde = 6.f * eout(clampf(c / .9f)); s->choc = expf(-2.2f * c); s->g += .03f * expf(-5 * c) * cosf(c * 34); } fleches(*s, t, R01(t, n04 + .2f, n04 + .8f) * (1 - R01(t, n04f - .6f, n05))); an("surfaces", V(.62f, -.08f, 0)); }
+    if (k == 4) { F b = seg01(t, n08 + 1.3f, n08 + 3.2f); s->g = mix(GO, .07f, b * b); s->gaz = b >= 1 ? 0 : 1 - b * b; }
+    if (k == 5) { F q = floorf((t - n08 - 3.6f) / .31f); s->grain = (int)q; F b = clampf((q - 2) / 2.f); s->irm = 1; s->g = mix(.06f, GO, b); s->gaz = b; l.bg = .15f; an("trou", V(.55f, .02f, 0)); }
+    if (k == 7) { F u = seg01(t, n10 + 1.6f, n10f - .3f); s->g = mix(GO, .05f, sst(0, 1, u)); s->gaz = u >= .97f ? 0 : 1 - .9f * u; tics(*s, u); }
+    if (k == 8) { s->lisse = R01(t, n11 + 1.2f, n11 + 2.f); s->g = .09f; }
+    s->B.build(); l.s = std::move(s); }
+  static void fleches(Joint &s, F t, F k) { if (k <= 0) return; F d = .12f * sinf(t * 3.f); for (int i = -1; i < 2; i += 2) { V a(1.25f * i, 1.7f, .22f), b(1.25f * i, 3.0f + d, .22f); s.tube(a, b, .045f * k, A_ONDE, .8f, S_CYL); s.tube(b + V(0, .04f, 0), b + V(-.20f, -.26f, 0), .045f * k, A_ONDE, .8f, S_CYL); s.tube(b + V(0, .04f, 0), b + V(.20f, -.26f, 0), .045f * k, A_ONDE, .8f, S_CYL); } }
+  struct Deux : Main { Main a, b; void hit(const Ray &r, Hit &h) override { B.hit(r, h, 1); for (int i = 0; i < 2; i++) { Hit k; k.t = h.t; (i ? b : a).hit(r, k); if (k.obj == 0) { h = k; h.obj = 10 + i; } } } bool occ(const Ray &r, F tm) override { Hit h; h.t = tm; return B.hit(r, h, 1, true) || a.occ(r, tm) || b.occ(r, tm); } F sdf(int o, int q, V p, F t) override { return o >= 10 ? (o == 10 ? a : b).sdf(0, q, p, t) : B.sdf(q, p, t); } V sdfN(int o, int q, V p, F t) override { return o >= 10 ? (o == 10 ? a : b).sdfN(0, q, p, t) : Scene::sdfN(o, q, p, t); } void shade(const Ray &r, Hit &h, Mat &m) override { if (h.obj >= 10) { Hit k = h; k.obj = 0; (h.obj == 10 ? a : b).shade(r, k, m); return; } Base::shade(r, h, m); } };
+  struct Petit : Base { Joint j; static constexpr F E = .46f; Petit() { j.g = .10f; lo = V(-1.15f, -1.15f, -1.02f); hi = V(1.15f, 1.0f, 1.02f); pas = .8f; dn = .004f; } F forme(V p) override { return max(j.forme(p / E) * E, fabsf(p.y + .06f) - 1.0f); } void matiere(V p, int face, V n, Mat &m) override { j.matiere(p / E, fabsf(n.y) > .9f && face == DEHORS ? COUPE : face == DEHORS ? DEHORS : COUPE, n, m); } };
+  CarteFin fin() override { CarteFin c; for (int k = 0; k < 2; k++) { auto g = std::make_unique<Petit>(); if (k) g->zmin = .012f; else g->zc = -.012f; c.moitie[k] = std::move(g); } c.ecart = 2.5f; c.haut = .6f; c.zoom = .55f; c.dy = 0;
+    c.tranche = [](V q, V &col, F &th) -> F { static Joint g; g.g = .10f; q.z = 0; F s = max(Joint::peau(q), fabsf(q.y + .2f) - 2.3f); if (s < 0) { Mat m; col = g.couleur(g.tissu(q), q, m); th = .75f; } return s; }; return c; }
 };
-Film *creerFilm() { return new MonFilm; }
+Film *creerFilm() { return new DoigtsFilm; }

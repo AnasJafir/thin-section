@@ -1,17 +1,493 @@
 {
- "no": "015", "slug": "thin-section-015-knuckles", "serie": "The body", "format": "9:16",
- "hook": ["What hides", "inside a", "<em>pebble?</em>"],
+ "no": "015",
+ "slug": "thin-section-015-knuckles",
+ "serie": "The body",
+ "format": "9:16",
+ "hook": [
+  "Why do your",
+  "knuckles",
+  "<em>crack?</em>"
+ ],
  "legendes": {
-  "n02": ["Cut it open,", "and you find <b>layers</b>."],
-  "n03": ["Each ring is a moment", "when the stone <b>grew</b>."]
+  "n02": [
+   "Let's open one up.",
+   "Where two bones meet,",
+   "each tip is capped",
+   "with smooth cartilage."
+  ],
+  "n03": [
+   "Between them is a thin film",
+   "of slippery liquid,",
+   "called synovial fluid."
+  ],
+  "n04": [
+   "Now pull the finger.",
+   "At first, the two surfaces resist.",
+   "They cling to each other."
+  ],
+  "n05": [
+   "Then, all at once,",
+   "they let go."
+  ],
+  "n06": [
+   "They separate so fast",
+   "that a gas-filled space",
+   "opens in the fluid.",
+   "<b>Crack!</b>"
+  ],
+  "n07": [
+   "In 2015, researchers filmed it",
+   "in an MRI scanner."
+  ],
+  "n08": [
+   "For decades, many thought the sound",
+   "was a bubble collapsing.",
+   "But here, the space was still there",
+   "after the crack."
+  ],
+  "n09": [
+   "That was just one volunteer,",
+   "and ten knuckles.",
+   "So there's more to learn."
+  ],
+  "n10": [
+   "Afterwards, you have to wait.",
+   "It takes about twenty minutes",
+   "before the same knuckle",
+   "can crack again."
+  ],
+  "n11": [
+   "Is it bad for you?",
+   "So far, the habit hasn't been shown",
+   "to wear out joints."
+  ],
+  "n12": [
+   "So that crack is most likely",
+   "the sound of a tiny space opening",
+   "inside your joint."
+  ]
  },
- "couleurs": {"ring|rings|layers|each ring": "#B9A6F2"},
- "figs": [{"de": "n02", "a": "n02f", "n": "01", "texte": "A pebble · model"}, {"de": "n03", "a": "n03f", "n": "02", "texte": "The rings, closer"}],
- "etiquettes": [{"repere": "anneau", "indice": "01", "nom": "Ring", "detail": "one layer", "de": "n03+0.4", "a": "n03f-0.3", "cote": "droite"}],
- "puces": [{"texte": "cut at <b>z = 0</b>", "de": "n02+0.8", "a": "n02f"}],
+ "couleurs": {
+  "cartilage": "#A9DAFA",
+  "synovial fluid|fluid|slippery liquid": "#FFD05A",
+  "gas-filled space|space|tiny space|bubble|gas": "#C9B0FF",
+  "Crack!|crack": "#FF9A5A"
+ },
+ "figs": [
+  {
+   "de": "n02+1.3",
+   "a": "n03f+0.1",
+   "n": "01",
+   "texte": "A finger joint, cut open · model"
+  },
+  {
+   "de": "n04+0.1",
+   "a": "n05f+0.1",
+   "n": "02",
+   "texte": "Pulling the joint · model"
+  },
+  {
+   "de": "n06+0.0",
+   "a": "n06f+0.3",
+   "n": "03",
+   "texte": "The crack · slow motion"
+  },
+  {
+   "de": "n07+0.1",
+   "a": "n07f+0.2",
+   "n": "04",
+   "texte": "The 2015 experiment · illustration"
+  },
+  {
+   "de": "n08+0.0",
+   "a": "n08+3.4",
+   "n": "05",
+   "texte": "The old idea"
+  },
+  {
+   "de": "n08+4.1",
+   "a": "n08f+0.1",
+   "n": "06",
+   "texte": "What the MRI showed · drawing"
+  },
+  {
+   "de": "n09+0.1",
+   "a": "n09f+0.2",
+   "n": "07",
+   "texte": "The knuckles they tested"
+  },
+  {
+   "de": "n10+0.1",
+   "a": "n10f+0.2",
+   "n": "08",
+   "texte": "Waiting · sped up"
+  },
+  {
+   "de": "n11+0.1",
+   "a": "n11f+0.2",
+   "n": "09",
+   "texte": "A finger joint, cut open · model"
+  }
+ ],
+ "etiquettes": [
+  {
+   "repere": "os",
+   "indice": "01",
+   "nom": "Bone",
+   "detail": "",
+   "de": "n02+2.0",
+   "a": "n02+4.0",
+   "cote": "gauche"
+  },
+  {
+   "repere": "cartilage",
+   "indice": "02",
+   "nom": "Cartilage",
+   "detail": "smooth cap",
+   "de": "n02+4.2",
+   "a": "n02f+0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "fluide",
+   "indice": "03",
+   "nom": "Synovial fluid",
+   "detail": "",
+   "de": "n03+1.6",
+   "a": "n03f+0.1",
+   "cote": "gauche"
+  },
+  {
+   "repere": "gaz",
+   "indice": "01",
+   "nom": "Gas",
+   "detail": "a new space",
+   "de": "n06+3.9",
+   "a": "n06f+0.4",
+   "cote": "droite"
+  },
+  {
+   "repere": "tube",
+   "indice": "01",
+   "nom": "Finger tube",
+   "detail": "pulls slowly",
+   "de": "n07+1.4",
+   "a": "n07f",
+   "cote": "droite"
+  },
+  {
+   "repere": "gaz",
+   "indice": "01",
+   "nom": "Bubble",
+   "detail": "collapsing?",
+   "de": "n08+0.4",
+   "a": "n08+2.6",
+   "cote": "droite"
+  },
+  {
+   "repere": "trou",
+   "indice": "01",
+   "nom": "Still there",
+   "detail": "the dark space",
+   "de": "n08+5.2",
+   "a": "n08f+0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "cartilage",
+   "indice": "01",
+   "nom": "Cartilage",
+   "detail": "no extra wear shown",
+   "de": "n11+1.8",
+   "a": "n11f+0.1",
+   "cote": "droite"
+  }
+ ],
+ "puces": [
+  {
+   "texte": "under <b>1/3 of a second</b>",
+   "de": "n07+2.4",
+   "a": "n07f+0.1"
+  },
+  {
+   "texte": "1 volunteer, <b>10 knuckles</b>",
+   "de": "n09+1.6",
+   "a": "n09f+0.1"
+  },
+  {
+   "texte": "about <b>20 minutes</b>",
+   "de": "n10+2.0",
+   "a": "n10f+0.1"
+  }
+ ],
  "chapitres": [],
- "musique": {"styles": "air slow*2 still"},
- "sons": [{"type": "cut", "t": "n02+0.3"}, {"type": "whoosh", "t": "n03-0.4", "d": 0.8, "v": 0.5}],
- "lame": {"nom": "Pebble", "latin": "agate", "piece": "Rock, thin section", "coupe": "T.S."},
- "controle": [1.8, {"t": "n02f-0.2"}, {"t": "n03f-0.6", "sujet": "anneau"}, "fin-0.4", "fin+5"]
+ "musique": {
+  "styles": "walk*2 slow*4 air*4 spin*8 drone*4 still*3"
+ },
+ "sons": [
+  {
+   "t": 0.06,
+   "type": "crack",
+   "v": 1.0
+  },
+  {
+   "t": 1.22,
+   "type": "crack",
+   "v": 0.8
+  },
+  {
+   "t": "n02+0.6",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.6
+  },
+  {
+   "t": "n02+1.0",
+   "type": "cut"
+  },
+  {
+   "t": "n03+0.9",
+   "type": "plop",
+   "v": 0.25
+  },
+  {
+   "t": "n04-0.4",
+   "type": "whoosh",
+   "d": 0.7,
+   "v": 0.4
+  },
+  {
+   "t": "n04+0.6",
+   "type": "squeeze",
+   "v": 0.5
+  },
+  {
+   "t": "n05+1.15",
+   "type": "slide",
+   "v": 0.4
+  },
+  {
+   "t": "n06f-0.42",
+   "type": "crack",
+   "v": 1.2
+  },
+  {
+   "t": "n07-0.5",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.6
+  },
+  {
+   "t": "n07",
+   "type": "bed",
+   "t1": "n07f",
+   "lo": 70,
+   "hi": 320,
+   "v": 0.06,
+   "mod": 2.0
+  },
+  {
+   "t": "n08-0.4",
+   "type": "whoosh",
+   "d": 0.7,
+   "v": 0.4
+  },
+  {
+   "t": "n08+3.2",
+   "type": "plop",
+   "v": 0.4
+  },
+  {
+   "t": "n08+4.5",
+   "type": "crack",
+   "v": 0.7
+  },
+  {
+   "t": "n09-0.4",
+   "type": "whoosh",
+   "d": 0.7,
+   "v": 0.4
+  },
+  {
+   "t": "n09+0.95",
+   "type": "tick",
+   "v": 0.4
+  },
+  {
+   "t": "n09+1.11",
+   "type": "tick",
+   "v": 0.4
+  },
+  {
+   "t": "n09+1.27",
+   "type": "tick",
+   "v": 0.4
+  },
+  {
+   "t": "n09+1.43",
+   "type": "tick",
+   "v": 0.4
+  },
+  {
+   "t": "n09+1.59",
+   "type": "tick",
+   "v": 0.4
+  },
+  {
+   "t": "n09+1.75",
+   "type": "tick",
+   "v": 0.4
+  },
+  {
+   "t": "n09+1.91",
+   "type": "tick",
+   "v": 0.4
+  },
+  {
+   "t": "n09+2.07",
+   "type": "tick",
+   "v": 0.4
+  },
+  {
+   "t": "n09+2.23",
+   "type": "tick",
+   "v": 0.4
+  },
+  {
+   "t": "n09+2.39",
+   "type": "tick",
+   "v": 0.4
+  },
+  {
+   "t": "n10-0.5",
+   "type": "whoosh",
+   "d": 0.8,
+   "v": 0.4
+  },
+  {
+   "t": "n10+1.70",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n10+2.15",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n10+2.60",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n10+3.05",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n10+3.50",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n10+3.95",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n10+4.40",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n10+4.85",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n10+5.30",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n10+5.75",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n11-0.5",
+   "type": "whoosh",
+   "d": 0.8,
+   "v": 0.4
+  },
+  {
+   "t": "n12-0.5",
+   "type": "whoosh",
+   "d": 0.8,
+   "v": 0.5
+  },
+  {
+   "t": "n12+3.4",
+   "type": "crack",
+   "v": 1.0
+  }
+ ],
+ "lame": {
+  "nom": "Finger joint",
+  "latin": "bone, cartilage, fluid",
+  "italique": false,
+  "piece": "Knuckle, section · model",
+  "coupe": "L.S."
+ },
+ "controle": [
+  1.8,
+  {
+   "t": "n02+3.6",
+   "sujet": "os"
+  },
+  {
+   "t": "n02f-0.3",
+   "sujet": "cartilage"
+  },
+  {
+   "t": "n03f-0.4",
+   "sujet": "fluide"
+  },
+  {
+   "t": "n04f-0.3",
+   "sujet": "surfaces"
+  },
+  {
+   "t": "n06f+0.2",
+   "sujet": "gaz"
+  },
+  {
+   "t": "n07f-0.3",
+   "sujet": "tube"
+  },
+  {
+   "t": "n08+2",
+   "sujet": "gaz"
+  },
+  {
+   "t": "n08f-0.4",
+   "sujet": "trou"
+  },
+  {
+   "t": "n09f-0.4"
+  },
+  {
+   "t": "n10f-1.5"
+  },
+  {
+   "t": "n11f-0.4",
+   "sujet": "cartilage"
+  },
+  {
+   "t": "n12+3.6",
+   "sujet": "jointure"
+  },
+  "fin-0.4",
+  "fin+5"
+ ]
 }

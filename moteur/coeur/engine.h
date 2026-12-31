@@ -106,7 +106,8 @@ inline V direct(Scene &S, V p, V n, F time, Smp &s, F eps) {
 }
 
 inline void trace(Scene &S, Ray r, Smp &s, Px &o, F eps, int maxB = 4) {
-  V T(1); bool spec = true, first = true; int chan = 0; V Lc(0); V A(0); bool aov = false; F gz = 0; V gn(0, 1, 0);
+  V T(1); bool spec = true, first = true; int chan = 0; V Lc(0); V A(0); bool aov = false; F gz = 0, zc = 0;      // zc : chemin déjà fait à travers les voiles (sinon le débruiteur croit que la profondeur saute)
+  V gn(0, 1, 0);
   auto addL = [&](V c) { F m = mxc(c); if (!(m >= 0 && m < 1e9f)) return; F lim = first ? 40.f : 10.f; if (m > lim) c = c * (lim / m); if (chan == 0) o.spc += c; else o.dif += c; };
   for (int b = 0; b < maxB; b++) {
     if (!(dot(r.d, r.d) > .5f && dot(r.d, r.d) < 2 && dot(r.o, r.o) < 1e8f)) break; Hit h; S.hit(r, h); F tl = INF; int li = -1; for (size_t i = 0; i < S.L.size(); i++) { F t = hitLight(S.L[i], r); if (t < tl) tl = t, li = i; }
@@ -115,7 +116,7 @@ inline void trace(Scene &S, Ray r, Smp &s, Px &o, F eps, int maxB = 4) {
     if (h.obj < 0) { if (b == 0) o.z += 1e3f, o.vu += (T.x + T.y + T.z) / 3; else addL(T * S.env(r.d)); break; }
     h.p = r.o + r.d * h.t; Mat m; m.nb = h.n; S.shade(r, h, m); V n = m.nb, wo = -r.d; if (dot(n, wo) < .02f) n = norm(n + wo * (.03f - dot(n, wo)));
     if (mxc(m.emis) > 0) addL(T * m.emis);
-    if (!aov && m.kind != GEL) { aov = true; o.n += h.n; o.z += h.t; o.id += h.obj; o.alb += m.kind == GLASS ? V(1) : m.alb; }
+    if (!aov && m.kind != GEL) { aov = true; o.n += h.n; o.z += zc + h.t; o.id += h.obj; o.alb += m.kind == GLASS ? V(1) : m.alb; }
     if (m.kind == GLASS) {                                   // cristal : reflet, ou passage avec réfraction
       F c = dot(r.d, h.n); bool in = c < 0; V nn = in ? h.n : -h.n; c = fabsf(c); F eta = in ? 1 / 1.5f : 1.5f, k = 1 - eta * eta * (1 - c * c), Fr = 1; if (k > 0) { F r0 = .04f, cc = in ? c : sqrtf(k); Fr = fres(r0, cc); }
       if (s.one() < Fr) { r.d = r.d + nn * (2 * c); r.o = h.p + nn * eps; } else {
@@ -128,7 +129,7 @@ inline void trace(Scene &S, Ray r, Smp &s, Px &o, F eps, int maxB = 4) {
       F Fr = dot(r.d, h.n) < 0 ? fres(.03f, dot(n, wo)) : 0;
       if (b == 0) { Ray q{h.p + h.n * eps, r.d + n * (2 * dot(n, wo)), r.time}; F tl = INF; int li = -1; for (size_t i = 0; i < S.L.size(); i++) { F t = hitLight(S.L[i], q); if (t < tl) tl = t, li = i; } o.spc += T * Fr * (li >= 0 ? V(min(S.L[li].e.x, 9.f), min(S.L[li].e.y, 9.f), min(S.L[li].e.z, 9.f)) * (S.occ(q, tl) ? 0.f : 1.f) : S.env(q.d)); T = T * (1 - Fr); }      // le reflet du voile, sans tirage au sort
       else if (s.one() < Fr) { r.d = r.d + n * (2 * dot(n, wo)); r.o = h.p + h.n * eps; spec = true; first = false; continue; }
-      if (b > 0) T *= mix(V(1), m.alb, m.tr);
+      zc += h.t + eps * 3; if (b > 0) T *= mix(V(1), m.alb, m.tr);
       r.o = h.p + r.d * (eps * 3); continue; }
     F Fr = fres(m.f0, dot(n, wo)); Fr = m.f0 + (Fr - m.f0) * m.ras; F ps = clampf(Fr * 1.6f + .06f, .06f, .9f); if (m.f0 <= 0) ps = 0, Fr = 0;
     if (s.one() < ps) { F u, v, w; s.two(u, v); F a = max(m.rough * m.rough, .002f); V d = ggx(wo, n, a, u, v, w); if (w <= 0 || dot(d, h.n) <= 0) break; T = T * (Fr * w / ps); r.o = h.p + h.n * eps; r.d = d; spec = true; first = false; if (b > 1 && mxc(T) < .02f) break; continue; }
