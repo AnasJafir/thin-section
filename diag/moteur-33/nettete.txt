@@ -1,0 +1,15 @@
+   1.79 s  centre        0.27  ok
+   6.54 s  os            0.25  ok
+   8.29 s  cartilage     0.27  ok
+  13.83 s  fluide        0.26  ok
+  20.46 s  surfaces      0.27  ok
+  30.29 s  gaz           0.35  ok
+  35.33 s  tube          0.34  ok
+  38.25 s  gaz           0.33  ok
+  43.12 s  trou          0.32  ok
+  48.58 s  centre        0.30  ok
+  54.83 s  centre        0.31  ok
+  61.67 s  cartilage     0.28  ok
+  66.46 s  jointure      0.29  ok
+  69.38 s  centre        0.30  ok
+  74.79 s  centre        0.29  ok
