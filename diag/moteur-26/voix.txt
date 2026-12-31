@@ -1,0 +1,27 @@
+n01 1.636 How does hail form?
+n02 6.372 Cut a hailstone in half, and you can find rings inside. Some are clear, some are cloudy.
+n03 3.276 To see why, let's go inside a thunderstorm.
+n04 7.052 Warm air rushes upward. That's an updraft. It carries raindrops up to where the air is freezing cold.
+n05 3.275 The drops freeze into little balls of ice.
+n06 6.811 Now they run into more drops, still liquid. The water freezes onto the ice, and the hailstone grows.
+n07 5.655 If the water freezes instantly, air bubbles get trapped, and the ice looks cloudy.
+n08 4.655 If it freezes slowly, the bubbles escape, and the ice is clear.
+n09 5.899 As the stone drifts through different parts of the storm, it can add one layer after another.
+n10 3.816 When it gets too heavy for the updraft to hold, it falls.
+n11 7.401 Small ones come down at up to forty kilometres an hour. Giant ones can pass a hundred and sixty.
+n12 5.76 The biggest one ever recovered in the United States was twenty centimetres wide.
+n13 6.034 So those rings are the story of a hailstone's trip through the storm, frozen in ice.
+n01 0.3 1.936 How does hail form?
+n02 2.636 9.008 Cut a hailstone in half, and you can find rings inside. Some are clear, some are cloudy.
+n03 9.608 12.884 To see why, let's go inside a thunderstorm.
+n04 13.584 20.636 Warm air rushes upward. That's an updraft. It carries raindrops up to where the air is freezing cold.
+n05 21.136 24.411 The drops freeze into little balls of ice.
+n06 25.011 31.822 Now they run into more drops, still liquid. The water freezes onto the ice, and the hailstone grows.
+n07 32.522 38.177 If the water freezes instantly, air bubbles get trapped, and the ice looks cloudy.
+n08 38.677 43.332 If it freezes slowly, the bubbles escape, and the ice is clear.
+n09 44.032 49.931 As the stone drifts through different parts of the storm, it can add one layer after another.
+n10 50.631 54.447 When it gets too heavy for the updraft to hold, it falls.
+n11 55.047 62.448 Small ones come down at up to forty kilometres an hour. Giant ones can pass a hundred and sixty.
+n12 63.148 68.908 The biggest one ever recovered in the United States was twenty centimetres wide.
+n13 69.708 75.742 So those rings are the story of a hailstone's trip through the storm, frozen in ice.
+total 76.34 s | words 176 | peak 0.832

@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+OK   n01 | How does hail form? → How does hail form? 
+OK   n02 | Cut a hailstone in half, and you can find rings inside. Some are clear, some are cloudy. → Cut a hailstone in half and you can find rings inside. Some are clear, some are cloudy. 
+OK   n03 | To see why, let's go inside a thunderstorm. → To see why, let's go inside a thunderstorm. 
+OK   n04 | Warm air rushes upward. That's an updraft. It carries raindrops up to where the air is freezing cold. → Warm air rushes upward. That's an updraft. It carries raindrops up to where the air is freezing cold. 
+OK   n05 | The drops freeze into little balls of ice. → The drops freeze into little balls of ice. 
+OK   n06 | Now they run into more drops, still liquid. The water freezes onto the ice, and the hailstone grows. → Now, they run into more drops, still liquid. The water freezes onto the ice and the hailstone grows. 
+OK   n07 | If the water freezes instantly, air bubbles get trapped, and the ice looks cloudy. → If the water freezes instantly, air bubbles get trapped and the ice looks cloudy. 
+OK   n08 | If it freezes slowly, the bubbles escape, and the ice is clear. → If it freezes slowly, the bubbles escape and the ice is clear. 
+OK   n09 | As the stone drifts through different parts of the storm, it can add one layer after another. → As the stone drifts through different parts of the storm, it can add one layer after another. 
+OK   n10 | When it gets too heavy for the updraft to hold, it falls. → When it gets too heavy for the updraft to hold, it falls. 
+DIFF n11 | Small ones come down at up to forty kilometres an hour. Giant ones can pass a hundred and sixty. → Small ones come down at up to 40 kilometers an hour. Giant ones can pass 160. 
+DIFF n12 | The biggest one ever recovered in the United States was twenty centimetres wide. → The biggest one ever recovered in the United States was 20 centimeters wide. 
+OK   n13 | So those rings are the story of a hailstone's trip through the storm, frozen in ice. → So those rings are the story of a hailstones trip through the storm, frozen in ice. 
+mismatches: 2 (lang=en, model=base.en)
