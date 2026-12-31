@@ -1,0 +1,27 @@
+n01 1.989 How does a spider make silk?
+n02 6.208 This is an orb weaver. Her silk comes out here, from tiny taps at the tip of her belly.
+n03 5.204 Look inside, and you find silk glands. An orb weaver has five kinds.
+n04 7.677 This one makes the strongest thread, called dragline. In here, silk is still a thick liquid, full of protein.
+n05 4.828 The liquid flows down a long tube that gets narrower and narrower.
+n06 4.635 There, it goes through a mild acid bath, and the pull on it grows.
+n07 5.433 Some of the protein packs into hard little crystals. That makes the thread strong.
+n08 3.796 The rest stays loose and coiled. That makes it stretch.
+n09 4.304 By the time it leaves the spider, the liquid is a solid thread.
+n10 5.491 She doesn't squirt it out. She pulls it, with a back leg, or just by moving away.
+n11 8.706 Each thread is only a few thousandths of a millimetre thick. Yet it's harder to snap than mild steel of the same thickness.
+n12 4.803 Strong threads hold up the web. Stretchy, sticky ones catch dinner.
+n13 4.816 So a spider makes silk by pulling a liquid until it turns solid.
+n01 0.3 2.289 How does a spider make silk?
+n02 2.989 9.197 This is an orb weaver. Her silk comes out here, from tiny taps at the tip of her belly.
+n03 9.897 15.101 Look inside, and you find silk glands. An orb weaver has five kinds.
+n04 15.701 23.378 This one makes the strongest thread, called dragline. In here, silk is still a thick liquid, full of protein.
+n05 23.978 28.806 The liquid flows down a long tube that gets narrower and narrower.
+n06 29.206 33.841 There, it goes through a mild acid bath, and the pull on it grows.
+n07 34.441 39.873 Some of the protein packs into hard little crystals. That makes the thread strong.
+n08 40.273 44.07 The rest stays loose and coiled. That makes it stretch.
+n09 44.77 49.074 By the time it leaves the spider, the liquid is a solid thread.
+n10 49.774 55.265 She doesn't squirt it out. She pulls it, with a back leg, or just by moving away.
+n11 55.965 64.671 Each thread is only a few thousandths of a millimetre thick. Yet it's harder to snap than mild steel of the same thickness.
+n12 65.371 70.174 Strong threads hold up the web. Stretchy, sticky ones catch dinner.
+n13 70.974 75.79 So a spider makes silk by pulling a liquid until it turns solid.
+total 76.39 s | words 184 | peak 0.832

@@ -1,0 +1,83 @@
+{
+ "total": 76.39,
+ "cues": [
+  {
+   "id": "n01",
+   "t0": 0.3,
+   "t1": 2.289,
+   "text": "How does a spider make silk?"
+  },
+  {
+   "id": "n02",
+   "t0": 2.989,
+   "t1": 9.197,
+   "text": "This is an orb weaver. Her silk comes out here, from tiny taps at the tip of her belly."
+  },
+  {
+   "id": "n03",
+   "t0": 9.897,
+   "t1": 15.101,
+   "text": "Look inside, and you find silk glands. An orb weaver has five kinds."
+  },
+  {
+   "id": "n04",
+   "t0": 15.701,
+   "t1": 23.378,
+   "text": "This one makes the strongest thread, called dragline. In here, silk is still a thick liquid, full of protein."
+  },
+  {
+   "id": "n05",
+   "t0": 23.978,
+   "t1": 28.806,
+   "text": "The liquid flows down a long tube that gets narrower and narrower."
+  },
+  {
+   "id": "n06",
+   "t0": 29.206,
+   "t1": 33.841,
+   "text": "There, it goes through a mild acid bath, and the pull on it grows."
+  },
+  {
+   "id": "n07",
+   "t0": 34.441,
+   "t1": 39.873,
+   "text": "Some of the protein packs into hard little crystals. That makes the thread strong."
+  },
+  {
+   "id": "n08",
+   "t0": 40.273,
+   "t1": 44.07,
+   "text": "The rest stays loose and coiled. That makes it stretch."
+  },
+  {
+   "id": "n09",
+   "t0": 44.77,
+   "t1": 49.074,
+   "text": "By the time it leaves the spider, the liquid is a solid thread."
+  },
+  {
+   "id": "n10",
+   "t0": 49.774,
+   "t1": 55.265,
+   "text": "She doesn't squirt it out. She pulls it, with a back leg, or just by moving away."
+  },
+  {
+   "id": "n11",
+   "t0": 55.965,
+   "t1": 64.671,
+   "text": "Each thread is only a few thousandths of a millimetre thick. Yet it's harder to snap than mild steel of the same thickness."
+  },
+  {
+   "id": "n12",
+   "t0": 65.371,
+   "t1": 70.174,
+   "text": "Strong threads hold up the web. Stretchy, sticky ones catch dinner."
+  },
+  {
+   "id": "n13",
+   "t0": 70.974,
+   "t1": 75.79,
+   "text": "So a spider makes silk by pulling a liquid until it turns solid."
+  }
+ ]
+}
