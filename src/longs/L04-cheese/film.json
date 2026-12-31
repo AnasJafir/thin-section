@@ -1,17 +1,1714 @@
 {
- "no": "L04", "slug": "thin-section-L04-cheese", "serie": "Field to table", "format": "16:9",
- "hook": ["What hides", "inside a", "<em>pebble?</em>"],
+ "no": "L04",
+ "slug": "thin-section-L04-cheese",
+ "serie": "Field to table",
+ "format": "16:9",
+ "hook": [
+  "How does milk",
+  "turn into",
+  "<em>cheese?</em>"
+ ],
  "legendes": {
-  "n02": ["Cut it open,", "and you find <b>layers</b>."],
-  "n03": ["Each ring is a moment", "when the stone <b>grew</b>."]
+  "n01": [
+   "How does milk",
+   "turn into <b>cheese</b>?"
+  ],
+  "n02": [
+   "It takes about <b>ten kilos of milk</b>",
+   "to make a single kilo of cheese."
+  ],
+  "n03": [
+   "So where does all the rest go?"
+  ],
+  "n04": [
+   "And how does something so mild",
+   "end up with so much flavour?"
+  ],
+  "n05": [
+   "To find out,",
+   "let's start inside a drop of milk."
+  ],
+  "n06": [
+   "Milk is about",
+   "eighty-seven percent water."
+  ],
+  "n07": [
+   "Floating in that water",
+   "are tiny drops of fat."
+  ],
+  "n08": [
+   "Around them,",
+   "far smaller still,",
+   "are round clusters of a protein called casein."
+  ],
+  "n09": [
+   "Light scatters off both of them.",
+   "That's why milk looks white."
+  ],
+  "n10": [
+   "There is sugar in there too,",
+   "called lactose."
+  ],
+  "n11": [
+   "Now look closer at the casein.",
+   "Each cluster wears a coat",
+   "of fine protein hairs."
+  ],
+  "n12": [
+   "The hairs keep the clusters from sticking together,",
+   "so the milk stays liquid."
+  ],
+  "n13": [
+   "To make cheese,",
+   "you have to get past those hairs."
+  ],
+  "n14": [
+   "First, the milk is warmed to about thirty degrees,",
+   "and helpful bacteria",
+   "are stirred in."
+  ],
+  "n15": [
+   "They feed on the lactose,",
+   "and turn it into lactic acid."
+  ],
+  "n16": [
+   "Little by little,",
+   "the milk becomes more acidic."
+  ],
+  "n17": [
+   "Remember that acid.",
+   "It will help push the water out later on."
+  ],
+  "n18": [
+   "Then comes rennet,",
+   "and everything changes."
+  ],
+  "n19": [
+   "Rennet carries an enzyme called chymosin,",
+   "which works like a tiny pair of scissors."
+  ],
+  "n20": [
+   "It snips the hairs",
+   "off the casein clusters."
+  ],
+  "n21": [
+   "With nothing left to hold them apart,",
+   "the clusters begin to stick."
+  ],
+  "n22": [
+   "One joins another,",
+   "and another,",
+   "until they form a single net."
+  ],
+  "n23": [
+   "The net traps the drops of fat,",
+   "and the water too."
+  ],
+  "n24": [
+   "In thirty to forty minutes,",
+   "a whole vat of milk",
+   "has set into a soft gel."
+  ],
+  "n25": [
+   "Traditionally,",
+   "rennet came from the stomachs of young calves."
+  ],
+  "n26": [
+   "Today, in North America,",
+   "more than eighty percent of cheese",
+   "is made with chymosin",
+   "produced by microbes instead."
+  ],
+  "n27": [
+   "Now the gel has to lose its water.",
+   "So it is cut."
+  ],
+  "n28": [
+   "For a cheddar,",
+   "into cubes about half a centimetre wide."
+  ],
+  "n29": [
+   "Small cubes have more surface,",
+   "so the water has a shorter way out."
+  ],
+  "n30": [
+   "The net shrinks,",
+   "and squeezes out a thin liquid called whey.",
+   "The pieces left behind",
+   "are the curds."
+  ],
+  "n31": [
+   "Warming the vat to thirty-nine degrees",
+   "makes them shrink even more."
+  ],
+  "n32": [
+   "Then the whey is drained away.",
+   "That's where most of our ten kilos went."
+  ],
+  "n33": [
+   "People worked this out",
+   "a very long time ago."
+  ],
+  "n34": [
+   "In Poland,",
+   "archaeologists found clay sieves,",
+   "about seven thousand years old,",
+   "with traces of milk still in them."
+  ],
+  "n35": [
+   "For a cheddar,",
+   "the curds knit together into slabs,",
+   "which are stacked and turned."
+  ],
+  "n36": [
+   "The slabs are broken up,",
+   "and salt is mixed in.",
+   "It draws out even more whey."
+  ],
+  "n37": [
+   "Then the curds go into a mould,",
+   "and they are pressed overnight."
+  ],
+  "n38": [
+   "By morning, it looks like cheese.",
+   "But most of its flavour is still to come."
+  ],
+  "n39": [
+   "What it needs now is time.",
+   "Weeks, months,",
+   "sometimes years, in a cool room."
+  ],
+  "n40": [
+   "From the outside,",
+   "nothing seems to happen."
+  ],
+  "n41": [
+   "Inside,",
+   "enzymes are taking the net apart,",
+   "piece by piece."
+  ],
+  "n42": [
+   "They cut long proteins",
+   "into smaller and smaller fragments,",
+   "and some of those fragments are flavours."
+  ],
+  "n43": [
+   "The fat breaks down too,",
+   "and releases flavours of its own."
+  ],
+  "n44": [
+   "The cheese becomes less rubbery,",
+   "and melts more easily."
+  ],
+  "n45": [
+   "In some old cheeses,",
+   "you can even bite on tiny, crunchy crystals."
+  ],
+  "n46": [
+   "They are tyrosine,",
+   "one of the building blocks of protein,",
+   "set free with age."
+  ],
+  "n47": [
+   "And the holes in Swiss cheese?",
+   "Those are made by bacteria too.",
+   "They give off carbon dioxide."
+  ],
+  "n48": [
+   "The gas gathers around microscopic specks of hay",
+   "that get into the milk,",
+   "and each speck can grow into a hole."
+  ],
+  "n49": [
+   "The cleaner the milk,",
+   "the fewer the holes."
+  ],
+  "n50": [
+   "So, cheese is milk",
+   "that let go of its water,",
+   "and held on to its protein and fat."
+  ],
+  "n51": [
+   "One small snip to make it set,",
+   "and then, a lot of time."
+  ]
  },
- "couleurs": {"ring|rings|layers|each ring": "#B9A6F2"},
- "figs": [{"de": "n02", "a": "n02f", "n": "01", "texte": "A pebble · model"}, {"de": "n03", "a": "n03f", "n": "02", "texte": "The rings, closer"}],
- "etiquettes": [{"repere": "anneau", "indice": "01", "nom": "Ring", "detail": "one layer", "de": "n03+0.4", "a": "n03f-0.3", "cote": "droite"}],
- "puces": [{"texte": "cut at <b>z = 0</b>", "de": "n02+0.8", "a": "n02f"}],
- "chapitres": [],
- "musique": {"styles": "air slow*2 still"},
- "sons": [{"type": "cut", "t": "n02+0.3"}, {"type": "whoosh", "t": "n03-0.4", "d": 0.8, "v": 0.5}],
- "lame": {"nom": "Pebble", "latin": "agate", "piece": "Rock, thin section", "coupe": "T.S."},
- "controle": [1.8, {"t": "n02f-0.2"}, {"t": "n03f-0.6", "sujet": "anneau"}, "fin-0.4", "fin+5"]
+ "couleurs": {
+  "fat|drops of fat": "#FFD65C",
+  "casein|casein clusters|clusters|cluster|hairs|protein hairs|net|proteins": "#BFD0FF",
+  "lactose": "#F7A3D3",
+  "lactic acid|acid": "#FF8463",
+  "bacteria": "#97DB62",
+  "rennet|chymosin|enzyme|enzymes": "#45DCCF",
+  "water": "#63BBFF",
+  "whey": "#E2E36E",
+  "curds|cubes": "#FFEBC0",
+  "flavours": "#FFA94F",
+  "carbon dioxide|gas": "#CDB0FF",
+  "hay|specks of hay|speck": "#DDBE55",
+  "clay sieves": "#E0966B"
+ },
+ "figs": [
+  {
+   "de": "n02+0.6",
+   "a": "n03f+0.3",
+   "n": "01",
+   "texte": "Milk and cheese · to scale"
+  },
+  {
+   "de": "n06-0.4",
+   "a": "n10f+0.3",
+   "n": "02",
+   "texte": "Inside milk · not to scale"
+  },
+  {
+   "de": "n11+0.4",
+   "a": "n13f+0.6",
+   "n": "03",
+   "texte": "Casein clusters · simplified model"
+  },
+  {
+   "de": "n14-1.2",
+   "a": "n14f+0.2",
+   "n": "04",
+   "texte": "The cheese vat, cut in half · model"
+  },
+  {
+   "de": "n15+0.2",
+   "a": "n17f+0.6",
+   "n": "05",
+   "texte": "Lactic acid bacteria · not to scale"
+  },
+  {
+   "de": "n18-1.2",
+   "a": "n21f+0.2",
+   "n": "06",
+   "texte": "Rennet at work · simplified model"
+  },
+  {
+   "de": "n22+0.3",
+   "a": "n23f+0.2",
+   "n": "07",
+   "texte": "The casein net · simplified model"
+  },
+  {
+   "de": "n24+0.1",
+   "a": "n24f+0.2",
+   "n": "08",
+   "texte": "The cheese vat, cut in half · model"
+  },
+  {
+   "de": "n25+0.1",
+   "a": "n26f+0.8",
+   "n": "09",
+   "texte": "Where rennet comes from · model"
+  },
+  {
+   "de": "n27-1.4",
+   "a": "n27f+0.2",
+   "n": "10",
+   "texte": "Cutting the curd · model"
+  },
+  {
+   "de": "n28+0.2",
+   "a": "n30f+0.2",
+   "n": "11",
+   "texte": "Curd cubes in whey · enlarged"
+  },
+  {
+   "de": "n31+0.1",
+   "a": "n32+2.0",
+   "n": "12",
+   "texte": "Heating and draining · model"
+  },
+  {
+   "de": "n32+2.4",
+   "a": "n32f+0.2",
+   "n": "13",
+   "texte": "Ten kilos of milk · to scale"
+  },
+  {
+   "de": "n33+0.1",
+   "a": "n34f+0.2",
+   "n": "14",
+   "texte": "Clay sieve · reconstruction"
+  },
+  {
+   "de": "n35+0.1",
+   "a": "n35f+0.2",
+   "n": "15",
+   "texte": "Curd slabs · model"
+  },
+  {
+   "de": "n36+0.1",
+   "a": "n36f+0.2",
+   "n": "16",
+   "texte": "Salting · model"
+  },
+  {
+   "de": "n37+0.1",
+   "a": "n38f+0.8",
+   "n": "17",
+   "texte": "The mould and the press · model"
+  },
+  {
+   "de": "n39-1.2",
+   "a": "n40f+0.2",
+   "n": "18",
+   "texte": "The ripening room"
+  },
+  {
+   "de": "n41+0.3",
+   "a": "n43f+0.2",
+   "n": "19",
+   "texte": "Inside ripening cheese · simplified"
+  },
+  {
+   "de": "n44+0.1",
+   "a": "n44f+0.2",
+   "n": "20",
+   "texte": "Ripe cheese on bread"
+  },
+  {
+   "de": "n45+0.1",
+   "a": "n46f+0.2",
+   "n": "21",
+   "texte": "Aged cheese, broken open · enlarged"
+  },
+  {
+   "de": "n47+0.1",
+   "a": "n49f+0.6",
+   "n": "22",
+   "texte": "Swiss-type cheese, cut open · model"
+  }
+ ],
+ "chapitres": [
+  {
+   "t": "n06-1.6",
+   "titre": "Inside a drop of milk"
+  },
+  {
+   "t": "n14-1.9",
+   "titre": "Helpful bacteria"
+  },
+  {
+   "t": "n18-1.8",
+   "titre": "One small snip"
+  },
+  {
+   "t": "n27-2.1",
+   "titre": "Losing the water"
+  },
+  {
+   "t": "n39-1.9",
+   "titre": "Time"
+  }
+ ],
+ "etiquettes": [
+  {
+   "repere": "gras",
+   "indice": "01",
+   "nom": "Drop of fat",
+   "detail": "",
+   "de": "n07+1.8",
+   "a": "n07f+0.3",
+   "cote": "gauche"
+  },
+  {
+   "repere": "caseine",
+   "indice": "02",
+   "nom": "Casein cluster",
+   "detail": "50 to 250 nanometres",
+   "de": "n08+3.0",
+   "a": "n08f+0.2",
+   "cote": "droite"
+  },
+  {
+   "repere": "lactose",
+   "indice": "03",
+   "nom": "Lactose",
+   "detail": "milk sugar",
+   "de": "n10+1.7",
+   "a": "n10f+0.2",
+   "cote": "droite"
+  },
+  {
+   "repere": "poils",
+   "indice": "01",
+   "nom": "Protein hairs",
+   "detail": "they keep clusters apart",
+   "de": "n11+3.2",
+   "a": "n11f+0.2",
+   "cote": "droite"
+  },
+  {
+   "repere": "cadran",
+   "indice": "01",
+   "nom": "Thermometer",
+   "detail": "30 °C",
+   "de": "n14+1.6",
+   "a": "n14+3.4",
+   "cote": "droite"
+  },
+  {
+   "repere": "bact",
+   "indice": "01",
+   "nom": "Lactic bacteria",
+   "detail": "the starter culture",
+   "de": "n15+0.4",
+   "a": "n15+1.9",
+   "cote": "gauche"
+  },
+  {
+   "repere": "acide",
+   "indice": "02",
+   "nom": "Lactic acid",
+   "detail": "made from lactose",
+   "de": "n15+3.0",
+   "a": "n16-0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "enzyme",
+   "indice": "01",
+   "nom": "Chymosin",
+   "detail": "the enzyme in rennet",
+   "de": "n19+1.0",
+   "a": "n19+3.2",
+   "cote": "droite"
+  },
+  {
+   "repere": "nu",
+   "indice": "02",
+   "nom": "Bare clusters",
+   "detail": "now they stick",
+   "de": "n21+3.0",
+   "a": "n21f",
+   "cote": "droite"
+  },
+  {
+   "repere": "filet",
+   "indice": "01",
+   "nom": "Casein net",
+   "detail": "",
+   "de": "n22+3.2",
+   "a": "n22f+0.2",
+   "cote": "gauche"
+  },
+  {
+   "repere": "grasf",
+   "indice": "02",
+   "nom": "Trapped fat",
+   "detail": "",
+   "de": "n23+0.9",
+   "a": "n23+2.2",
+   "cote": "droite"
+  },
+  {
+   "repere": "eau",
+   "indice": "03",
+   "nom": "Trapped water",
+   "detail": "",
+   "de": "n23+2.7",
+   "a": "n23f+0.2",
+   "cote": "gauche"
+  },
+  {
+   "repere": "gel",
+   "indice": "01",
+   "nom": "Gel",
+   "detail": "soft, like a flan",
+   "de": "n24+3.9",
+   "a": "n24f+0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "caillette",
+   "indice": "01",
+   "nom": "Fourth stomach",
+   "detail": "of a young calf",
+   "de": "n25+1.6",
+   "a": "n25f+0.2",
+   "cote": "droite"
+  },
+  {
+   "repere": "levure",
+   "indice": "02",
+   "nom": "Yeast cell",
+   "detail": "one of the microbes used",
+   "de": "n26+4.4",
+   "a": "n26+6.2",
+   "cote": "droite"
+  },
+  {
+   "repere": "gene",
+   "indice": "03",
+   "nom": "Chymosin gene",
+   "detail": "copied from a calf",
+   "de": "n26+6.4",
+   "a": "n26f+0.6",
+   "cote": "gauche"
+  },
+  {
+   "repere": "suinte",
+   "indice": "01",
+   "nom": "Whey",
+   "detail": "",
+   "de": "n30+2.4",
+   "a": "n30+4.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "cube2",
+   "indice": "02",
+   "nom": "Curd",
+   "detail": "",
+   "de": "n30+4.5",
+   "a": "n30f+0.1",
+   "cote": "gauche"
+  },
+  {
+   "repere": "cadran",
+   "indice": "01",
+   "nom": "Thermometer",
+   "detail": "39 °C",
+   "de": "n31+1.4",
+   "a": "n31+3.4",
+   "cote": "droite"
+  },
+  {
+   "repere": "petitlait",
+   "indice": "02",
+   "nom": "Whey",
+   "detail": "",
+   "de": "n32+0.7",
+   "a": "n32+1.9",
+   "cote": "droite"
+  },
+  {
+   "repere": "petit",
+   "indice": "01",
+   "nom": "Whey",
+   "detail": "about nine kilos",
+   "de": "n32+3.2",
+   "a": "n32f+0.2",
+   "cote": "gauche"
+  },
+  {
+   "repere": "tamis",
+   "indice": "01",
+   "nom": "Clay sieve",
+   "detail": "about 7,000 years old",
+   "de": "n34+2.0",
+   "a": "n34+5.7",
+   "cote": "droite"
+  },
+  {
+   "repere": "plaque",
+   "indice": "01",
+   "nom": "Curd slab",
+   "detail": "",
+   "de": "n35+1.4",
+   "a": "n35+3.3",
+   "cote": "droite"
+  },
+  {
+   "repere": "sel",
+   "indice": "01",
+   "nom": "Salt",
+   "detail": "",
+   "de": "n36+2.2",
+   "a": "n36+3.5",
+   "cote": "droite"
+  },
+  {
+   "repere": "moule",
+   "indice": "01",
+   "nom": "Mould",
+   "detail": "",
+   "de": "n37+0.8",
+   "a": "n37+2.2",
+   "cote": "droite"
+  },
+  {
+   "repere": "enzyme2",
+   "indice": "01",
+   "nom": "Enzyme",
+   "detail": "",
+   "de": "n41+1.0",
+   "a": "n41f",
+   "cote": "droite"
+  },
+  {
+   "repere": "gout",
+   "indice": "02",
+   "nom": "Flavour",
+   "detail": "a small protein fragment",
+   "de": "n42+4.4",
+   "a": "n42f+0.2",
+   "cote": "droite"
+  },
+  {
+   "repere": "gras2",
+   "indice": "03",
+   "nom": "Fat",
+   "detail": "breaking down",
+   "de": "n43+1.0",
+   "a": "n43f+0.1",
+   "cote": "droite"
+  },
+  {
+   "repere": "cristal",
+   "indice": "01",
+   "nom": "Tyrosine",
+   "detail": "an amino acid",
+   "de": "n46+0.3",
+   "a": "n46f",
+   "cote": "droite"
+  },
+  {
+   "repere": "gaz",
+   "indice": "01",
+   "nom": "Carbon dioxide",
+   "detail": "",
+   "de": "n47+4.7",
+   "a": "n47f+0.3",
+   "cote": "droite"
+  },
+  {
+   "repere": "foin",
+   "indice": "02",
+   "nom": "Speck of hay",
+   "detail": "",
+   "de": "n48+2.0",
+   "a": "n48+4.9",
+   "cote": "gauche"
+  },
+  {
+   "repere": "plus",
+   "indice": "01",
+   "nom": "More specks",
+   "detail": "more holes",
+   "de": "n49+1.1",
+   "a": "n49f+0.5",
+   "cote": "gauche"
+  },
+  {
+   "repere": "moins",
+   "indice": "02",
+   "nom": "Fewer specks",
+   "detail": "fewer holes",
+   "de": "n49+1.3",
+   "a": "n49f+0.5",
+   "cote": "droite"
+  }
+ ],
+ "puces": [
+  {
+   "texte": "<b>10 kg</b> of milk = <b>1 kg</b> of cheese",
+   "de": "n02+2.4",
+   "a": "n03f+0.1"
+  },
+  {
+   "texte": "<b>87%</b> water",
+   "de": "n06+1.2",
+   "a": "n07-0.1"
+  },
+  {
+   "texte": "milk: <b>30 °C</b>",
+   "de": "n14+1.4",
+   "a": "n14+3.5"
+  },
+  {
+   "texte": "set in <b>30 to 40 min</b>",
+   "de": "n24+0.4",
+   "a": "n24f"
+  },
+  {
+   "texte": "North America: <b>over 80%</b>",
+   "de": "n26+2.2",
+   "a": "n26f"
+  },
+  {
+   "texte": "cheddar: <b>½ cm</b> cubes",
+   "de": "n28+2.2",
+   "a": "n29-0.1"
+  },
+  {
+   "texte": "vat: <b>39 °C</b>",
+   "de": "n31+1.4",
+   "a": "n31f"
+  },
+  {
+   "texte": "clay sieve: about <b>7,000 years</b>",
+   "de": "n34+3.6",
+   "a": "n34f"
+  },
+  {
+   "texte": "pressed <b>overnight</b>",
+   "de": "n37+2.4",
+   "a": "n37f+0.2"
+  },
+  {
+   "texte": "ripening: <b>weeks to years</b>",
+   "de": "n39+2.0",
+   "a": "n39f+0.2"
+  }
+ ],
+ "musique": {
+  "styles": "air*3 slow*6 spin*8 walk*6 slow*4 spin*10 walk*8 drone*6 walk*18 slow*6 drone*4 spin*12 walk*8 slow*5 still*5"
+ },
+ "sons": [
+  {
+   "t": 0.25,
+   "type": "cut"
+  },
+  {
+   "t": 0.35,
+   "type": "slide",
+   "v": 0.5
+  },
+  {
+   "t": "n02+0.30",
+   "type": "tick",
+   "v": 0.3
+  },
+  {
+   "t": "n02+0.47",
+   "type": "land",
+   "v": 0.3
+  },
+  {
+   "t": "n02+0.64",
+   "type": "tick",
+   "v": 0.3
+  },
+  {
+   "t": "n02+0.81",
+   "type": "land",
+   "v": 0.3
+  },
+  {
+   "t": "n02+0.98",
+   "type": "tick",
+   "v": 0.3
+  },
+  {
+   "t": "n02+1.15",
+   "type": "land",
+   "v": 0.3
+  },
+  {
+   "t": "n02+1.32",
+   "type": "tick",
+   "v": 0.3
+  },
+  {
+   "t": "n02+1.49",
+   "type": "land",
+   "v": 0.3
+  },
+  {
+   "t": "n02+1.66",
+   "type": "tick",
+   "v": 0.3
+  },
+  {
+   "t": "n02+1.83",
+   "type": "land",
+   "v": 0.3
+  },
+  {
+   "t": "n03+0.1",
+   "type": "pour",
+   "t1": "n03f"
+  },
+  {
+   "t": "n04+0.1",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.4
+  },
+  {
+   "t": "n04+0.3",
+   "type": "slide",
+   "v": 0.35
+  },
+  {
+   "t": "n05+0.6",
+   "type": "whoosh",
+   "d": 1.2,
+   "v": 0.5
+  },
+  {
+   "t": "n06-1.7",
+   "type": "plop",
+   "v": 0.35
+  },
+  {
+   "t": "n06-1.5",
+   "type": "bed",
+   "t1": "n13f+0.8",
+   "lo": 120,
+   "hi": 900,
+   "v": 0.022,
+   "mod": 0.5
+  },
+  {
+   "t": "n09+0.5",
+   "type": "ding",
+   "v": 0.22
+  },
+  {
+   "t": "n10+0.7",
+   "type": "ding",
+   "v": 0.18
+  },
+  {
+   "t": "n11-0.3",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.45
+  },
+  {
+   "t": "n12+1.7",
+   "type": "squeeze",
+   "v": 0.3
+  },
+  {
+   "t": "n14-2.1",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.55
+  },
+  {
+   "t": "n14-1.8",
+   "type": "bed",
+   "t1": "n15-0.3",
+   "lo": 150,
+   "hi": 1100,
+   "v": 0.028,
+   "mod": 0.8
+  },
+  {
+   "t": "n14+3.6",
+   "type": "slide",
+   "v": 0.25
+  },
+  {
+   "t": "n15-0.3",
+   "type": "plop",
+   "v": 0.3
+  },
+  {
+   "t": "n15",
+   "type": "bed",
+   "t1": "n17f+1",
+   "lo": 120,
+   "hi": 900,
+   "v": 0.022,
+   "mod": 0.5
+  },
+  {
+   "t": "n15+1.0",
+   "type": "plop",
+   "v": 0.16,
+   "pan": -0.3
+  },
+  {
+   "t": "n15+1.8",
+   "type": "plop",
+   "v": 0.16,
+   "pan": 0.2
+  },
+  {
+   "t": "n15+2.7",
+   "type": "plop",
+   "v": 0.18,
+   "pan": -0.1
+  },
+  {
+   "t": "n15+3.4",
+   "type": "plop",
+   "v": 0.16,
+   "pan": 0.3
+  },
+  {
+   "t": "n16+0.8",
+   "type": "plop",
+   "v": 0.14,
+   "pan": -0.2
+  },
+  {
+   "t": "n18-2.0",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.55
+  },
+  {
+   "t": "n18-1.6",
+   "type": "bed",
+   "t1": "n23f+0.3",
+   "lo": 120,
+   "hi": 900,
+   "v": 0.022,
+   "mod": 0.5
+  },
+  {
+   "t": "n19+2.80",
+   "type": "snap",
+   "v": 0.22,
+   "pan": -0.4
+  },
+  {
+   "t": "n19+3.22",
+   "type": "snap",
+   "v": 0.22,
+   "pan": 0.27
+  },
+  {
+   "t": "n19+3.64",
+   "type": "snap",
+   "v": 0.22,
+   "pan": 0.0
+  },
+  {
+   "t": "n19+4.06",
+   "type": "snap",
+   "v": 0.22,
+   "pan": -0.27
+  },
+  {
+   "t": "n19+4.48",
+   "type": "snap",
+   "v": 0.22,
+   "pan": 0.4
+  },
+  {
+   "t": "n19+4.90",
+   "type": "snap",
+   "v": 0.22,
+   "pan": 0.13
+  },
+  {
+   "t": "n19+5.32",
+   "type": "snap",
+   "v": 0.22,
+   "pan": -0.13
+  },
+  {
+   "t": "n19+5.74",
+   "type": "snap",
+   "v": 0.22,
+   "pan": -0.4
+  },
+  {
+   "t": "n19+6.16",
+   "type": "snap",
+   "v": 0.22,
+   "pan": 0.27
+  },
+  {
+   "t": "n19+6.58",
+   "type": "snap",
+   "v": 0.22,
+   "pan": 0.0
+  },
+  {
+   "t": "n19+7.00",
+   "type": "snap",
+   "v": 0.22,
+   "pan": -0.27
+  },
+  {
+   "t": "n19+7.42",
+   "type": "snap",
+   "v": 0.22,
+   "pan": 0.4
+  },
+  {
+   "t": "n19+7.84",
+   "type": "snap",
+   "v": 0.22,
+   "pan": 0.13
+  },
+  {
+   "t": "n19+8.26",
+   "type": "snap",
+   "v": 0.22,
+   "pan": -0.13
+  },
+  {
+   "t": "n19+8.68",
+   "type": "snap",
+   "v": 0.22,
+   "pan": -0.4
+  },
+  {
+   "t": "n19+9.10",
+   "type": "snap",
+   "v": 0.22,
+   "pan": 0.27
+  },
+  {
+   "t": "n19+9.52",
+   "type": "snap",
+   "v": 0.22,
+   "pan": 0.0
+  },
+  {
+   "t": "n21+2.3",
+   "type": "squeeze",
+   "v": 0.35
+  },
+  {
+   "t": "n22+0.1",
+   "type": "tick",
+   "v": 0.25
+  },
+  {
+   "t": "n22+0.9",
+   "type": "tick",
+   "v": 0.25
+  },
+  {
+   "t": "n22+1.7",
+   "type": "tick",
+   "v": 0.25
+  },
+  {
+   "t": "n22+2.6",
+   "type": "lift",
+   "v": 0.3
+  },
+  {
+   "t": "n24-0.4",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.4
+  },
+  {
+   "t": "n24+3.8",
+   "type": "squeeze",
+   "v": 0.35
+  },
+  {
+   "t": "n25-0.4",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.4
+  },
+  {
+   "t": "n25+0.7",
+   "type": "cut"
+  },
+  {
+   "t": "n26+0.9",
+   "type": "whoosh",
+   "d": 1.8,
+   "v": 0.45
+  },
+  {
+   "t": "n26+6.4",
+   "type": "ding",
+   "v": 0.2
+  },
+  {
+   "t": "n27-2.3",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.55
+  },
+  {
+   "t": "n27+1.3",
+   "type": "slide",
+   "v": 0.5
+  },
+  {
+   "t": "n27+2.4",
+   "type": "slide",
+   "v": 0.4
+  },
+  {
+   "t": "n28+0.1",
+   "type": "cut"
+  },
+  {
+   "t": "n28+0.6",
+   "type": "slide",
+   "v": 0.45
+  },
+  {
+   "t": "n28+2.0",
+   "type": "slide",
+   "v": 0.4
+  },
+  {
+   "t": "n28+3.4",
+   "type": "slide",
+   "v": 0.35
+  },
+  {
+   "t": "n30",
+   "type": "bed",
+   "t1": "n31-0.3",
+   "lo": 250,
+   "hi": 1800,
+   "v": 0.022,
+   "mod": 0.7
+  },
+  {
+   "t": "n30+0.3",
+   "type": "squeeze",
+   "v": 0.4
+  },
+  {
+   "t": "n30+1.6",
+   "type": "plop",
+   "v": 0.16,
+   "pan": -0.2
+  },
+  {
+   "t": "n30+2.4",
+   "type": "plop",
+   "v": 0.16,
+   "pan": 0.25
+  },
+  {
+   "t": "n30+3.3",
+   "type": "plop",
+   "v": 0.15
+  },
+  {
+   "t": "n31",
+   "type": "bed",
+   "t1": "n32",
+   "lo": 150,
+   "hi": 1000,
+   "v": 0.026,
+   "mod": 0.6
+  },
+  {
+   "t": "n32+0.3",
+   "type": "pour",
+   "t1": "n32+2.1"
+  },
+  {
+   "t": "n32+2.3",
+   "type": "pour",
+   "t1": "n32f"
+  },
+  {
+   "t": "n33-0.4",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.4
+  },
+  {
+   "t": "n34+0.4",
+   "type": "plop",
+   "v": 0.13,
+   "pan": -0.2
+  },
+  {
+   "t": "n34+1.3",
+   "type": "plop",
+   "v": 0.13,
+   "pan": 0.2
+  },
+  {
+   "t": "n34+2.2",
+   "type": "plop",
+   "v": 0.13,
+   "pan": 0.05
+  },
+  {
+   "t": "n34+3.1",
+   "type": "plop",
+   "v": 0.13,
+   "pan": -0.2
+  },
+  {
+   "t": "n34+4.0",
+   "type": "plop",
+   "v": 0.13,
+   "pan": 0.2
+  },
+  {
+   "t": "n34+4.9",
+   "type": "plop",
+   "v": 0.13,
+   "pan": 0.05
+  },
+  {
+   "t": "n34+5.8",
+   "type": "plop",
+   "v": 0.13,
+   "pan": -0.2
+  },
+  {
+   "t": "n34+6.7",
+   "type": "plop",
+   "v": 0.13,
+   "pan": 0.2
+  },
+  {
+   "t": "n35-0.4",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.4
+  },
+  {
+   "t": "n35+1.5",
+   "type": "lift",
+   "v": 0.4
+  },
+  {
+   "t": "n35+3.1",
+   "type": "land",
+   "v": 0.6
+  },
+  {
+   "t": "n35+3.8",
+   "type": "lift",
+   "v": 0.4
+  },
+  {
+   "t": "n35f+0.1",
+   "type": "land",
+   "v": 0.6
+  },
+  {
+   "t": "n36+0.2",
+   "type": "crack",
+   "v": 0.35
+  },
+  {
+   "t": "n36+0.6",
+   "type": "crack",
+   "v": 0.3
+  },
+  {
+   "t": "n36+1.1",
+   "type": "crack",
+   "v": 0.3
+  },
+  {
+   "t": "n36+1.6",
+   "type": "bed",
+   "t1": "n37-0.4",
+   "lo": 3000,
+   "hi": 9000,
+   "v": 0.022,
+   "mod": 1.2
+  },
+  {
+   "t": "n37-0.4",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.4
+  },
+  {
+   "t": "n37+1.7",
+   "type": "squeeze",
+   "v": 0.5
+  },
+  {
+   "t": "n37+2.6",
+   "type": "squeeze",
+   "v": 0.4
+  },
+  {
+   "t": "n38-0.1",
+   "type": "lift",
+   "v": 0.5
+  },
+  {
+   "t": "n38+0.4",
+   "type": "slide",
+   "v": 0.35
+  },
+  {
+   "t": "n39-2.1",
+   "type": "whoosh",
+   "d": 1.2,
+   "v": 0.55
+  },
+  {
+   "t": "n39-1.8",
+   "type": "bed",
+   "t1": "n41-0.4",
+   "lo": 60,
+   "hi": 380,
+   "v": 0.03,
+   "mod": 0.3
+  },
+  {
+   "t": "n39+1.95",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n39+2.55",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n39+3.3",
+   "type": "tick",
+   "v": 0.35
+  },
+  {
+   "t": "n41-0.4",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.45
+  },
+  {
+   "t": "n41",
+   "type": "bed",
+   "t1": "n43f+0.2",
+   "lo": 120,
+   "hi": 900,
+   "v": 0.022,
+   "mod": 0.5
+  },
+  {
+   "t": "n41+1.20",
+   "type": "snap",
+   "v": 0.17,
+   "pan": -0.4
+  },
+  {
+   "t": "n41+1.82",
+   "type": "snap",
+   "v": 0.17,
+   "pan": 0.2
+  },
+  {
+   "t": "n41+2.44",
+   "type": "snap",
+   "v": 0.17,
+   "pan": -0.2
+  },
+  {
+   "t": "n41+3.06",
+   "type": "snap",
+   "v": 0.17,
+   "pan": 0.4
+  },
+  {
+   "t": "n41+3.68",
+   "type": "snap",
+   "v": 0.17,
+   "pan": 0.0
+  },
+  {
+   "t": "n41+4.30",
+   "type": "snap",
+   "v": 0.17,
+   "pan": -0.4
+  },
+  {
+   "t": "n41+4.92",
+   "type": "snap",
+   "v": 0.17,
+   "pan": 0.2
+  },
+  {
+   "t": "n41+5.54",
+   "type": "snap",
+   "v": 0.17,
+   "pan": -0.2
+  },
+  {
+   "t": "n41+6.16",
+   "type": "snap",
+   "v": 0.17,
+   "pan": 0.4
+  },
+  {
+   "t": "n41+6.78",
+   "type": "snap",
+   "v": 0.17,
+   "pan": 0.0
+  },
+  {
+   "t": "n41+7.40",
+   "type": "snap",
+   "v": 0.17,
+   "pan": -0.4
+  },
+  {
+   "t": "n41+8.02",
+   "type": "snap",
+   "v": 0.17,
+   "pan": 0.2
+  },
+  {
+   "t": "n41+8.64",
+   "type": "snap",
+   "v": 0.17,
+   "pan": -0.2
+  },
+  {
+   "t": "n41+9.26",
+   "type": "snap",
+   "v": 0.17,
+   "pan": 0.4
+  },
+  {
+   "t": "n41+9.88",
+   "type": "snap",
+   "v": 0.17,
+   "pan": 0.0
+  },
+  {
+   "t": "n41+10.50",
+   "type": "snap",
+   "v": 0.17,
+   "pan": -0.4
+  },
+  {
+   "t": "n42+4.4",
+   "type": "ding",
+   "v": 0.22
+  },
+  {
+   "t": "n43+1.9",
+   "type": "ding",
+   "v": 0.18
+  },
+  {
+   "t": "n44-0.4",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.4
+  },
+  {
+   "t": "n44+1.4",
+   "type": "bed",
+   "t1": "n45-0.3",
+   "lo": 2500,
+   "hi": 8000,
+   "v": 0.02
+  },
+  {
+   "t": "n45-0.4",
+   "type": "whoosh",
+   "d": 0.9,
+   "v": 0.4
+  },
+  {
+   "t": "n45+3.8",
+   "type": "crack",
+   "v": 0.45
+  },
+  {
+   "t": "n45+4.3",
+   "type": "crack",
+   "v": 0.35
+  },
+  {
+   "t": "n46+0.2",
+   "type": "ding",
+   "v": 0.2
+  },
+  {
+   "t": "n47-0.4",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.45
+  },
+  {
+   "t": "n47+4.6",
+   "type": "plop",
+   "v": 0.18
+  },
+  {
+   "t": "n48+0.5",
+   "type": "plop",
+   "v": 0.15,
+   "pan": -0.2
+  },
+  {
+   "t": "n48+1.2",
+   "type": "plop",
+   "v": 0.15,
+   "pan": 0.2
+  },
+  {
+   "t": "n48+3.8",
+   "type": "squeeze",
+   "v": 0.4
+  },
+  {
+   "t": "n48+5.2",
+   "type": "plop",
+   "v": 0.3
+  },
+  {
+   "t": "n49+0.1",
+   "type": "cut"
+  },
+  {
+   "t": "n49+0.2",
+   "type": "slide",
+   "v": 0.4
+  },
+  {
+   "t": "n50-1.6",
+   "type": "whoosh",
+   "d": 1.1,
+   "v": 0.55
+  },
+  {
+   "t": "n51+0.3",
+   "type": "snap",
+   "v": 0.35
+  },
+  {
+   "t": "n51f+0.3",
+   "type": "whoosh",
+   "d": 1,
+   "v": 0.7
+  },
+  {
+   "t": "fin+0.5",
+   "type": "bed",
+   "t1": "fin+6.5",
+   "lo": 2500,
+   "hi": 8000,
+   "v": 0.015
+  }
+ ],
+ "lame": {
+  "nom": "Cheese",
+  "latin": "protein net and fat",
+  "italique": false,
+  "piece": "Hard cheese, stained section",
+  "coupe": "T.S."
+ },
+ "controle": [
+  1.8,
+  {
+   "t": "n03-0.3"
+  },
+  {
+   "t": "n04f-0.3",
+   "sujet": "part"
+  },
+  {
+   "t": "n07f-0.3",
+   "sujet": "gras"
+  },
+  {
+   "t": "n08f-0.3",
+   "sujet": "caseine"
+  },
+  {
+   "t": "n11f-0.3",
+   "sujet": "poils"
+  },
+  {
+   "t": "n14+2.5",
+   "sujet": "cadran"
+  },
+  {
+   "t": "n15f-0.4",
+   "sujet": "bact"
+  },
+  {
+   "t": "n19+2.8",
+   "sujet": "enzyme"
+  },
+  {
+   "t": "n21f-0.2",
+   "sujet": "nu"
+  },
+  {
+   "t": "n22f-0.2",
+   "sujet": "filet"
+  },
+  {
+   "t": "n24f-0.3",
+   "sujet": "gel"
+  },
+  {
+   "t": "n25f-0.4",
+   "sujet": "caillette"
+  },
+  {
+   "t": "n26f",
+   "sujet": "levure"
+  },
+  {
+   "t": "n27f-0.4"
+  },
+  {
+   "t": "n29f-0.4",
+   "sujet": "cube"
+  },
+  {
+   "t": "n30f-0.6",
+   "sujet": "cube"
+  },
+  {
+   "t": "n32+1.6",
+   "sujet": "petitlait"
+  },
+  {
+   "t": "n32f-0.3",
+   "sujet": "petit"
+  },
+  {
+   "t": "n34+4.6",
+   "sujet": "tamis"
+  },
+  {
+   "t": "n35+3",
+   "sujet": "plaque"
+  },
+  {
+   "t": "n36+3.2",
+   "sujet": "sel"
+  },
+  {
+   "t": "n37f-0.3",
+   "sujet": "moule"
+  },
+  {
+   "t": "n38f",
+   "sujet": "jeune"
+  },
+  {
+   "t": "n40f",
+   "sujet": "croute"
+  },
+  {
+   "t": "n42f-0.4",
+   "sujet": "gout"
+  },
+  {
+   "t": "n44f-0.2",
+   "sujet": "fondu"
+  },
+  {
+   "t": "n46f-0.3",
+   "sujet": "cristal"
+  },
+  {
+   "t": "n48+3.6",
+   "sujet": "foin"
+  },
+  {
+   "t": "n49f"
+  },
+  {
+   "t": "n51+2",
+   "sujet": "part"
+  },
+  "fin-0.4",
+  "fin+5"
+ ]
 }
