@@ -1,0 +1,14 @@
+   1.79 s  centre        0.43  ok
+   8.79 s  filieres      0.23  ok
+  14.75 s  glandes       0.30  ok
+  19.62 s  sac           0.36  ok
+  25.92 s  prot          0.28  ok
+  31.75 s  acide         0.27  ok
+  39.29 s  cristal       0.28  ok
+  43.58 s  ressort       0.29  ok
+  48.62 s  bec           0.30  ok
+  54.71 s  patte         0.38  ok
+  61.92 s  soie          0.35  ok
+  69.71 s  spirale       0.29  ok
+  76.04 s  centre        0.39  ok
+  81.46 s  centre        0.30  ok
