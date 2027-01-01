@@ -1,0 +1,51 @@
+1
+00:00:00,300 --> 00:00:01,936
+How does hail form?
+
+2
+00:00:02,636 --> 00:00:09,008
+Cut a hailstone in half, and you can find rings inside. Some are clear, some are cloudy.
+
+3
+00:00:09,608 --> 00:00:12,884
+To see why, let's go inside a thunderstorm.
+
+4
+00:00:13,584 --> 00:00:20,636
+Warm air rushes upward. That's an updraft. It carries raindrops up to where the air is freezing cold.
+
+5
+00:00:21,136 --> 00:00:24,411
+The drops freeze into little balls of ice.
+
+6
+00:00:25,011 --> 00:00:31,822
+Now they run into more drops, still liquid. The water freezes onto the ice, and the hailstone grows.
+
+7
+00:00:32,522 --> 00:00:38,177
+If the water freezes instantly, air bubbles get trapped, and the ice looks cloudy.
+
+8
+00:00:38,677 --> 00:00:43,332
+If it freezes slowly, the bubbles escape, and the ice is clear.
+
+9
+00:00:44,032 --> 00:00:49,931
+As the stone drifts through different parts of the storm, it can add one layer after another.
+
+10
+00:00:50,631 --> 00:00:54,447
+When it gets too heavy for the updraft to hold, it falls.
+
+11
+00:00:55,047 --> 00:01:02,448
+Small ones come down at up to forty kilometres an hour. Giant ones can pass a hundred and sixty.
+
+12
+00:01:03,148 --> 00:01:08,908
+The biggest one ever recovered in the United States was twenty centimetres wide.
+
+13
+00:01:09,708 --> 00:01:15,742
+So those rings are the story of a hailstone's trip through the storm, frozen in ice.

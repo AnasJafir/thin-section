@@ -1,0 +1,24 @@
+images 131 à 184 : 6136 s, Intel(R) Xeon(R) 6975P-C
+images 1710 à 1775 : 6689 s, Intel(R) Xeon(R) 6973P-C
+images 787 à 967 : 7019 s, AMD EPYC 9V74 80-Core Processor
+images 0 à 39 : 6204 s, Intel(R) Xeon(R) 6975P-C
+images 1529 à 1573 : 6910 s, INTEL(R) XEON(R) PLATINUM 8573C
+images 740 à 787 : 5678 s, AMD EPYC 9V45 96-Core Processor
+images 228 à 398 : 6834 s, AMD EPYC 9V45 96-Core Processor
+images 1377 à 1459 : 6117 s, Intel(R) Xeon(R) 6975P-C
+images 184 à 228 : 8607 s, AMD EPYC 7763 64-Core Processor
+images 1775 à 1835 : 4972 s, AMD EPYC 9V45 96-Core Processor
+images 1205 à 1254 : 7000 s, AMD EPYC 9V74 80-Core Processor
+images 1459 à 1529 : 4938 s, AMD EPYC 9V45 96-Core Processor
+images 1299 à 1377 : 7388 s, AMD EPYC 9V74 80-Core Processor
+images 1652 à 1710 : 5967 s, Intel(R) Xeon(R) 6975P-C
+images 1120 à 1205 : 8941 s, AMD EPYC 7763 64-Core Processor
+images 967 à 1120 : 6435 s, Intel(R) Xeon(R) 6975P-C
+images 398 à 687 : 8391 s, AMD EPYC 7763 64-Core Processor
+images 1573 à 1613 : 6010 s, Intel(R) Xeon(R) 6975P-C
+images 1613 à 1652 : 4955 s, AMD EPYC 9V45 96-Core Processor
+images 74 à 131 : 5116 s, AMD EPYC 9V45 96-Core Processor
+images 39 à 74 : 6794 s, AMD EPYC 9V74 80-Core Processor
+images 1835 à 2003 : 4301 s, Intel(R) Xeon(R) 6975P-C
+images 1254 à 1299 : 9062 s, AMD EPYC 7763 64-Core Processor
+images 687 à 740 : 6138 s, Intel(R) Xeon(R) 6975P-C
