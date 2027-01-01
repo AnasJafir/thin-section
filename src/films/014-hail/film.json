@@ -3,7 +3,7 @@
  "slug": "thin-section-014-hail",
  "serie": "The Earth",
  "format": "9:16",
- "hook": [
+ "hook_fin": "n01f+0.55", "hook": [
   "How does",
   "hail",
   "<em>form?</em>"
